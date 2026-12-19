@@ -108,6 +108,12 @@ body.online #pauseStats{display:none}
 .toggles button{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;padding:10px 16px}
 .toggles span{flex:none;min-width:58px;text-align:center;border-radius:99px;padding:3px 10px;font-size:13px;background:#ffffff26}
 .toggles span.on{background:#2fbf71;color:#04210f}
+details.hall{background:#ffffff12;border-radius:12px;padding:8px 12px;margin:6px 0;text-align:left}
+details.hall summary{cursor:pointer;font-weight:700}
+details.hall p{font-size:12.5px;margin:6px 0;opacity:.85}
+details.hall textarea{width:100%;box-sizing:border-box;font:13px ui-monospace,monospace}
+details.hall canvas{display:block;width:100%;height:auto;border-radius:4px;margin-top:6px}
+details.hall label{display:block;margin-top:6px;font-size:14px}
 .panel.help{flex:0 1 auto;min-height:0;overflow:auto;max-width:760px}
 .ad{flex:none;width:320px;max-width:94%;height:50px;margin-top:auto}
 #over .ad{margin-top:4px}
@@ -154,6 +160,19 @@ body.online #pauseStats{display:none}
 #edRoster th{font-size:11px}
 #edRoster tr.bench td{border-top:2px solid #ffffff40}
 #teams .panel{overflow-x:auto;flex:none}
+#resumeBtn{display:flex;align-items:center;gap:14px;background:linear-gradient(90deg,#1f9d55,#137a3e);border:2px solid #7dffb0;border-radius:14px;padding:8px 18px;min-height:46px;animation:rsp 2s infinite}
+#resumeBtn[hidden]{display:none}
+#resumeBtn span{font:clamp(16px,2.2vw,20px) 'Lilita One',sans-serif;font-weight:400}
+#resumeBtn small{font-size:13px;opacity:.9}
+@keyframes rsp{50%{box-shadow:0 0 0 6px #7dffb033}}
+#subsT .attrs{white-space:normal}
+#subsT .ac{display:inline-block;background:#ffffff14;border-radius:6px;padding:1px 5px;margin:1px 2px;font-size:11px;font-weight:700;opacity:.9}
+#subsT .ac b{color:#fff}
+#subsT .ac.kon{background:#5cff8a1f}
+#subsT .ac em{font-style:normal;font-size:10px;margin-left:2px}
+#subsT .ac em.up{color:#5cff8a}#subsT .ac em.dn{color:#ff8a8a}
+#subsT .ocn{display:inline-block;margin-left:6px;color:var(--gold);font-weight:800}
+#subsT button.sb{display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left}
 </style>
 </head>
 <body>
@@ -170,6 +189,7 @@ body.online #pauseStats{display:none}
 
   <div id="menu" class="ov">
     <h1>Siatkówka <b>6 na 6</b></h1>
+    <button id="resumeBtn" hidden><span>▶ Dokończ przerwany mecz</span><small id="resumeInfo"></small></button>
     <div id="modes"><button data-v="match"><i>🏐</i><b>Szybki mecz</b><small>z komputerem</small></button><button data-v="league"><i>🏆</i><b>Liga</b><small id="subLeague">każdy z każdym</small></button><button data-v="cup"><i>🥇</i><b>Turniej</b><small id="subCup">grupy i finał</small></button><button data-v="online"><i>👥</i><b>Online</b><small>mecz na kod</small></button></div>
     <div class="row small"><button id="teamsBtn">👕 Drużyny i składy</button><button id="setBtn">⚙ Ustawienia</button><button id="helpBtn">❓ Jak grać?</button></div>
     <div class="ad" id="adMenu"></div>
@@ -199,6 +219,12 @@ body.online #pauseStats{display:none}
       <button id="voiceBtn"><b>🎙 Komentarz głosowy</b><span></span></button>
       <button id="repBtn"><b>🔁 Powtórki akcji</b><span></span></button>
       <button id="chTgl"><b>📹 Challenge (weryfikacja wideo)</b><span></span></button>
+      <details class="hall"><summary>🏟 Sponsorzy hali (we wszystkich meczach)</summary>
+        <p>Jedna reklama w linii: <b>tekst; kolor tła; kolor napisu</b>. Wyświetlane na bandach LED po reklamach gospodarza. Reklamy konkretnej drużyny ustawisz w „Drużyny i składy”.</p>
+        <textarea id="hallTxt" rows="3" spellcheck="false"></textarea>
+        <canvas id="hallC" width="1024" height="40"></canvas>
+        <div class="row" style="margin:6px 0 0"><button class="small" id="hallDef">Przywróć domyślnych</button></div>
+      </details>
     </div>
     <div class="row"><button class="go" id="setBack">Gotowe</button></div>
   </div>
@@ -241,6 +267,12 @@ body.online #pauseStats{display:none}
     <div class="panel">
       <div class="pick"><label>Nazwa <input id="edName" maxlength="22" size="14"></label><label>Skrót <input id="edAb" maxlength="3" size="3"></label><label>Siła <input id="edOvr" type="range" min="50" max="99"><b id="edOvrV"></b></label></div>
       <div class="pick" style="margin:6px 0"><label>Koszulka <input type="color" id="ed_shirt"></label><label>Spodenki <input type="color" id="ed_shorts"></label><label>Numery <input type="color" id="ed_num"></label><label>Libero <input type="color" id="ed_lib"></label></div>
+      <details class="hall"><summary>🏟 Reklamy w hali (gdy ta drużyna jest gospodarzem)</summary>
+        <p>Jedna reklama w linii: <b>tekst; kolor tła; kolor napisu</b>, np. <i>PIEKARNIA NOWAK; #e30613; #ffffff</i>. Pojawiają się na bandach LED wokół boiska, gdy ta drużyna gra u siebie (Twoja drużyna w szybkim meczu, gospodarz w lidze i turnieju). Puste = reklamy domyślne w barwach drużyny. Sponsorzy wspólni dla wszystkich hal są w Ustawieniach.</p>
+        <textarea id="edAds" rows="3" spellcheck="false" placeholder="PIEKARNIA NOWAK; #e30613; #ffffff&#10;AUTO SERWIS; #ffd400; #111111"></textarea>
+        <label>Napis na parkiecie <input id="edFloor" maxlength="18" size="16" placeholder="np. nazwa hali lub miasta"></label>
+        <canvas id="edAdsC" width="1024" height="40"></canvas><div id="edAdsF" class="lbl"></div>
+      </details>
       <table class="st" id="edRoster"></table>
     </div>
     <div class="row"><button class="go" id="edSave">Zapisz</button><button id="edIO">Import / eksport</button><button id="edReset">Domyślne drużyny</button><button id="edBack">Wróć</button></div>
@@ -383,6 +415,7 @@ const hexRGB = h => { const v = parseInt(String(h).replace('#', ''), 16) || 0; r
 const colDist = (a, b) => { const x = hexRGB(a), y = hexRGB(b); return Math.hypot(x[0] - y[0], x[1] - y[1], x[2] - y[2]); };
 // drużyny w bieżącym meczu (z rozwiązanym konfliktem kolorów strojów)
 let MT = [null, null];
+let hallHost = null; // id gospodarza meczu (liga/turniej); domyślnie drużyna gracza
 function setMatchTeams(myId, oppId) {
   if (myId === oppId) oppId = TEAMS.find(t => t.id !== myId).id;
   setMatchTeamsObj(teamById(myId), teamById(oppId));
@@ -399,6 +432,45 @@ function setMatchTeamsObj(A, B) {
   for (const t of [a, b]) { t.libNo = t.players[6].no; if (colDist(t.libNum, t.lib) < 80) t.libNum = colDist(t.lib, '#ffffff') > 150 ? '#ffffff' : '#111111'; }
   MT = [a, b];
 }
+// ================= reklamy w hali (bandy LED i parkiet) =================
+// Każda drużyna może mieć własne reklamy, pokazywane gdy jest gospodarzem meczu: ads = [{t: tekst, bg: tło, fg: kolor napisu}],
+// floor = napis na parkiecie. Do tego globalni sponsorzy (Ustawienia), wyświetlani w każdej hali.
+const HALL_KEY = 'siatk-hall-v1';
+const HALL_DEF = [{t: 'SIATKÓWKA 6 NA 6', bg: '#081226', fg: '#ffffff'}, {t: 'TWOJA REKLAMA TUTAJ', bg: '#ffd84d', fg: '#111111'}];
+function parseAds(x) {
+  const col = (c, d) => /^#[0-9a-f]{6}$/i.test(String(c || '').trim()) ? String(c).trim().toLowerCase() : /^#[0-9a-f]{3}$/i.test(String(c || '').trim()) ? '#' + String(c).trim().slice(1).split('').map(h => h + h).join('').toLowerCase() : d;
+  const list = typeof x === 'string' ? x.split(/\n/) : Array.isArray(x) ? x : [];
+  return list.map(a => {
+    if (typeof a === 'string') { const [t, bg, fg] = a.split(';').map(v => v.trim()); a = {t, bg, fg}; }
+    if (!a || typeof a !== 'object') return null;
+    const t = String(a.t || a.text || a.tekst || '').replace(/\s+/g, ' ').trim().slice(0, 30);
+    return t ? {t, bg: col(a.bg || a.tlo, '#081226'), fg: col(a.fg || a.kolor, '#ffffff')} : null;
+  }).filter(Boolean).slice(0, 10);
+}
+const adsText = list => (list || []).map(a => `${a.t}; ${a.bg}; ${a.fg}`).join('\n');
+const hallGlobal = () => { const g = LS.get(HALL_KEY, null); return Array.isArray(g) ? parseAds(g) : HALL_DEF; };
+function hallFor(team) {
+  let own = team && team.ads && team.ads.length ? team.ads : null;
+  if (!own && team) own = team.id === 'pol' ? [{t: 'SIATKÓWKA', bg: '#081226', fg: '#ffffff'}, {t: 'BIAŁO-CZERWONI', bg: '#d4143a', fg: '#ffffff'}, {t: 'POLSKA', bg: '#081226', fg: '#ffd84d'}]
+    : [{t: team.name.toUpperCase(), bg: team.shirt, fg: colDist(team.num, team.shirt) > 110 ? team.num : (colDist('#ffffff', team.shirt) > 110 ? '#ffffff' : '#111111')}, {t: 'DO BOJU, ' + team.ab + '!', bg: '#081226', fg: '#ffffff'}];
+  return {led: [...(own || []), ...hallGlobal()], floor: (team && (team.floor || (team.id === 'pol' ? 'POLSKA' : team.name.toUpperCase()))) || 'SIATKÓWKA'};
+}
+// rysuje pasek LED: bloki reklam w swoich kolorach, powtórzone i przeskalowane, by pasek zapętlał się bez szwu
+function drawLed(g, w, h, items) {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#05070d'; g.fillRect(0, 0, w, h);
+  if (!items.length) return;
+  const fs = Math.round(h * .62); g.font = `${fs}px "Lilita One", sans-serif`; g.textBaseline = 'middle'; g.textAlign = 'center';
+  const ws = items.map(a => g.measureText(a.t).width + h * 1.1), S = ws.reduce((a, b) => a + b, 0);
+  const k = Math.max(1, Math.round(w / S)), sx = w / (k * S);
+  g.save(); g.scale(sx, 1); let x = 0;
+  for (let r = 0; r < k; r++) items.forEach((a, i) => {
+    g.fillStyle = a.bg; g.fillRect(x + 2, 2, ws[i] - 4, h - 4);
+    g.fillStyle = a.fg; g.fillText(a.t, x + ws[i] / 2, h / 2 + 2); x += ws[i];
+  });
+  g.restore();
+  // siatka diod
+  g.fillStyle = 'rgba(0,0,0,.22)'; for (let y = 0; y < h; y += 4) g.fillRect(0, y, w, 1); for (let xx = 0; xx < w; xx += 4) g.fillRect(xx, 0, 1, h);
+}
 function normTeam(o, fallbackId) {
   if (!o || typeof o !== 'object') throw new Error('to nie jest drużyna');
   const col = (c, d) => /^#[0-9a-f]{6}$/i.test(c || '') ? c.toLowerCase() : d;
@@ -410,6 +482,8 @@ function normTeam(o, fallbackId) {
     sock: col(o.sock, '#ffffff'), lib: col(o.lib || o.libero, '#1a1d24'), libNum: col(o.libNum, '#ffffff'),
     players: rosterFrom(o.players || o.zawodnicy || o.sklad || []),
   };
+  const ads = parseAds(o.ads || o.reklamy), fl = String(o.floor || o.parkiet || '').trim().slice(0, 18);
+  if (ads.length) t.ads = ads; if (fl) t.floor = fl;
   return withAttrs(t, t.players.some(p => p.a));
 }
 const POS_MAP = {s: 'S', r: 'S', setter: 'S', rozgrywający: 'S', rozgrywajacy: 'S', oh: 'OH', p: 'OH', przyjmujący: 'OH', przyjmujacy: 'OH', outside: 'OH',
@@ -1359,12 +1433,18 @@ function openSubs() {
 }
 function renderSubs() {
   const bar = v => `<span class="stb"><i style="width:${Math.round(v * 100)}%;background:${v < .45 ? '#ff6b6b' : v < .7 ? '#ffd84d' : '#5cff8a'}"></i></span>`;
+  // najważniejsze cechy dla pozycji + kondycja
+  const keys = r => [...Object.entries(ROLE_W[r]).sort((a, b) => b[1] - a[1]).slice(0, 3).map(e => e[0]), 'kon'];
+  const chips = (a, r, cmp) => a ? keys(r).map(k => { const d = cmp ? a[k] - cmp[k] : 0; return `<span class="ac${k === 'kon' ? ' kon' : ''}">${ATTR_AB[k]} <b>${a[k]}</b>${d ? `<em class="${d > 0 ? 'up' : 'dn'}">${d > 0 ? '+' : ''}${d}</em>` : ''}</span>`; }).join('') : '';
+  const entry = no => MT[0].players.find(x => x.no === no) || {};
   $('subsInfo').textContent = `Zmiany w tym secie: ${SUBS[0]} z 6 · zawodnik rezerwowy wchodzi za gracza na tej samej pozycji`;
-  $('subsT').innerHTML = '<tr><th class="nm">Na boisku</th><th>Siły</th><th class="nm">Rezerwa</th></tr>' + teams[0].map((p, j) => {
-    const name = p.lib ? MT[0].players[6].name + ' (libero)' : playerName(p);
+  $('subsT').innerHTML = '<tr><th class="nm">Na boisku</th><th>Siły</th><th class="nm">Cechy</th><th class="nm">Rezerwa</th></tr>' + teams[0].map((p, j) => {
+    const r = p.lib ? 'L' : p.role, e = p.lib ? MT[0].players[6] : entry(p.num), a = e.a;
     const opts2 = p.lib ? [] : BENCH[0].map((b, bi) => [b, bi]).filter(([b]) => b.role === p.role);
-    return `<tr><td class="nm"><span class="no">${p.lib ? MT[0].libNo : p.num}</span>${esc(surname(name))}<i>${ROLE_AB[p.lib ? 'L' : p.role]}</i></td><td>${bar(p.lib ? 1 : p.st ?? 1)}</td><td class="nm">${opts2.map(([b, bi]) =>
-      `<button class="small" data-s="${j}" data-b="${bi}"${SUBS[0] >= 6 ? ' disabled' : ''}>⇄ ${b.no} ${esc(surname((MT[0].players.find(x => x.no === b.no) || {}).name || ''))} ${Math.round(b.st * 100)}%</button>`).join(' ') || (p.lib ? '<i>libero za środkowego</i>' : '')}</td></tr>`;
+    return `<tr><td class="nm"><span class="no">${p.lib ? MT[0].libNo : p.num}</span>${esc(surname(e.name || playerName(p)))}<i>${ROLE_AB[r]}</i>${a ? `<span class="ocn">${plRating(a, r)}</span>` : ''}</td><td>${bar(p.lib ? 1 : p.st ?? 1)}</td><td class="nm attrs">${chips(a, r)}</td><td class="nm">${opts2.map(([b, bi]) => {
+      const be = entry(b.no), ba = be.a;
+      return `<button class="small sb" data-s="${j}" data-b="${bi}"${SUBS[0] >= 6 ? ' disabled' : ''}><span>⇄ ${b.no} ${esc(surname(be.name || ''))} · ${Math.round(b.st * 100)}%${ba ? ` · <b class="ocn">${plRating(ba, r)}</b>` : ''}</span><span class="attrs">${chips(ba, r, a)}</span></button>`;
+    }).join(' ') || (p.lib ? '<i>libero za środkowego</i>' : '')}</td></tr>`;
   }).join('');
 }
 const mgrOK = () => !demo && !NET.live && !paused && !REPLAY && (state === 'point' || state === 'serve' || state === 'timeout' || state === 'setover') && !charging;
@@ -1791,9 +1871,9 @@ function processEvent() {
     ball.dead = true; pending = null; blockPlan = null; hideChoices();
     launch(from, {x: e.x, y: BR, z: dirBack * .5}, Math.sqrt(2 * from.y / G) + .05, null, 'netfall');
     banner = {t: 'Siatka!', sub: '', until: now + 1.2};
-    sfx('net', e.x); netShake = 1;
+    sfx('net', e.x); netShake = .35; netHit(e.x, e.y, -dirBack, .32);
   } else if (e.type === 'tool') {
-    sfx('block', e.x); shake = .2;
+    sfx('block', e.x); shake = .2; netHit(e.x, NET_H - .1, 1, .06);
     floatTxtAt('Obicie!', e.x, 3.4, 0);
     const sx = Math.sign(e.x) || 1;
     launch({x: e.x, y: e.y, z: -dirBack * .2}, {x: sx * (5.6 + Math.random() * 2.5), y: BR, z: -dirBack * (4 + Math.random() * 6)}, .95, e.by, 'tool');
@@ -1802,7 +1882,7 @@ function processEvent() {
     award(1 - hitter, 'Poza antenką');
   } else if (e.type === 'block') {
     const bt = e.by, r = Math.random(); ball.blk = e.blocker;
-    sfx('block', e.x); shake = .3;
+    sfx('block', e.x); shake = .3; netHit(e.x, NET_H - .12, Math.sign(ball.z || 1), .08);
     floatTxtAt('BLOK!', e.x, 3.4, 0);
     if (r < .42 + e.q * .2) {
       const w = toW(hitter, rnd() * 3.5, .8 + Math.random() * 2.6);
@@ -2380,10 +2460,11 @@ scene.add(key);
 const fill = new T3.DirectionalLight(C('#9fc3ff'), .35); fill.position.set(-10, 12, 16); scene.add(fill);
 const rim = new T3.DirectionalLight(C('#ffffff'), .35); rim.position.set(0, 14, -22); scene.add(rim);
 
-// parkiet: strefa wolna, boisko, linie (tekstura rysowana)
+// parkiet: strefa wolna, boisko, linie (tekstura rysowana); napis na środku zależy od gospodarza
+const FLOOR = {tex: null, draw: null};
 {
-  const PPM = 64, W = 16, L = 28;
-  const tex = canvasTex(W * PPM, L * PPM, (g, w, h) => {
+  const PPM = 64, W = 16, L = 28; // parkiet
+  FLOOR.draw = (g, w, h, word) => {
     g.fillStyle = '#1652a0'; g.fillRect(0, 0, w, h);
     const X = x => (x + W / 2) * PPM, Z = z => (z + L / 2) * PPM;
     g.fillStyle = '#d9611c'; g.fillRect(X(-HW), Z(-HL), 9 * PPM, 18 * PPM);
@@ -2395,9 +2476,10 @@ const rim = new T3.DirectionalLight(C('#ffffff'), .35); rim.position.set(0, 14, 
     g.setLineDash([.15 * PPM, .2 * PPM]);
     for (const z of [-3, 3]) for (const s of [-1, 1]) { g.beginPath(); g.moveTo(X(s * HW), Z(z)); g.lineTo(X(s * (HW + 1.75)), Z(z)); g.stroke(); }
     g.setLineDash([]);
-    g.save(); g.translate(X(0), Z(6)); g.fillStyle = 'rgba(255,255,255,.14)'; g.font = `${1.3 * PPM}px "Lilita One", sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('POLSKA', 0, 0); g.restore();
+    g.save(); g.translate(X(0), Z(6)); g.fillStyle = 'rgba(255,255,255,.14)'; g.font = `${1.3 * PPM}px "Lilita One", sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(word || 'POLSKA', 0, 0, 8.6 * PPM); g.restore();
     g.save(); g.translate(X(0), Z(-6)); g.rotate(Math.PI); g.fillStyle = 'rgba(255,255,255,.12)'; g.font = `${1.1 * PPM}px "Lilita One", sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('SIATKÓWKA', 0, 0); g.restore();
-  });
+  };
+  const tex = FLOOR.tex = canvasTex(W * PPM, L * PPM, (g, w, h) => FLOOR.draw(g, w, h, 'POLSKA'));
   const floor = new T3.Mesh(new T3.PlaneGeometry(W, L), std('#ffffff', {map: tex, roughness: .32}));
   floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
   const outer = new T3.Mesh(new T3.PlaneGeometry(90, 70), std('#141f36', {roughness: .9}));
@@ -2405,6 +2487,32 @@ const rim = new T3.DirectionalLight(C('#ffffff'), .35); rim.position.set(0, 14, 
 }
 
 // siatka, słupki, antenki, stanowisko sędziego
+// NETW: siatka faluje lekko i ugina się po uderzeniu piłki (fala rozchodzi się i wygasa)
+const NETW = {mesh: null, base: null, imp: [], t: 0, pz: 0, nrm: 0};
+function netHit(x, y, dir, amp) {
+  NETW.imp.push({x: clamp(x, -4.8, 4.8), y: clamp(y - 1.93, -.5, .5), d: dir || 1, a: amp, t0: NETW.t});
+  if (NETW.imp.length > 6) NETW.imp.shift();
+}
+function netWave(dt) {
+  const M = NETW.mesh; if (!M) return;
+  NETW.t += dt; const t = NETW.t;
+  // piłka przelatująca tuż nad taśmą lekko ją porusza
+  if (ball && !REPLAY) { const z = ball.z; if (NETW.pz && Math.sign(z) !== Math.sign(NETW.pz) && Math.abs(ball.x) < HW + .3 && ball.y < NET_H + .35 && ball.y > NET_H - .2 && !ball.held) netHit(ball.x, NET_H - .02, Math.sign(z), .045); NETW.pz = z; }
+  NETW.imp = NETW.imp.filter(I => t - I.t0 < 2.6);
+  const P = M.geometry.attributes.position, A = P.array, B = NETW.base;
+  for (let i = 0; i < A.length; i += 3) {
+    const x = B[i], y = B[i + 1];
+    const tieX = clamp((4.95 - Math.abs(x)) / .7, 0, 1), fy = .3 + .7 * Math.sin(Math.PI * (y + .5));
+    let z = .01 * Math.sin(t * 1.3 + x * .7) * Math.sin(t * .63 + x * .29 + y);
+    for (const I of NETW.imp) {
+      const age = t - I.t0, dx = x - I.x, dy = (y - I.y) * 1.6, dist = Math.hypot(dx, dy);
+      z += I.d * I.a * (Math.exp(-age * 2.2) * Math.cos(age * 9 - dist * 4) * .6 + Math.exp(-age * 4) * .5) * Math.exp(-dist * dist / (.3 + age * 1.8));
+    }
+    A[i + 2] = z * tieX * fy;
+  }
+  P.needsUpdate = true;
+  if ((NETW.nrm += dt) > .1 || NETW.imp.length) { NETW.nrm = 0; M.geometry.computeVertexNormals(); }
+}
 const netGroup = new T3.Group(); scene.add(netGroup);
 {
   const meshTex = canvasTex(512, 64, (g, w, h) => {
@@ -2412,8 +2520,9 @@ const netGroup = new T3.Group(); scene.add(netGroup);
     for (let x = 0; x <= w; x += 6.4) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); }
     for (let y = 0; y <= h; y += 6.4) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
   });
-  const net = new T3.Mesh(new T3.PlaneGeometry(9.9, 1), new T3.MeshStandardMaterial({map: meshTex, transparent: true, alphaTest: .3, side: T3.DoubleSide, roughness: 1}));
+  const net = new T3.Mesh(new T3.PlaneGeometry(9.9, 1, 66, 8), new T3.MeshStandardMaterial({map: meshTex, transparent: true, alphaTest: .3, side: T3.DoubleSide, roughness: 1}));
   net.position.set(0, 1.93, 0); net.castShadow = true; netGroup.add(net);
+  NETW.mesh = net; NETW.base = Float32Array.from(net.geometry.attributes.position.array);
   const tapeM = std('#ffffff', {roughness: .5});
   const top = new T3.Mesh(new T3.BoxGeometry(9.9, .07, .03), tapeM); top.position.set(0, NET_H - .035, 0); netGroup.add(top);
   const bot = new T3.Mesh(new T3.BoxGeometry(9.9, .05, .02), tapeM); bot.position.set(0, 1.45, 0); netGroup.add(bot);
@@ -2465,15 +2574,16 @@ const fanMeshes = [];
   }
 }
 // bandy LED
-const ledTex = canvasTex(1024, 64, (g, w, h) => {
-  g.fillStyle = '#081226'; g.fillRect(0, 0, w, h);
-  g.font = '40px "Lilita One", sans-serif'; g.textBaseline = 'middle';
-  const parts = [['SIATKÓWKA', '#ffffff'], ['•', '#d4143a'], ['BIAŁO-CZERWONI', '#ffffff'], ['•', '#d4143a'], ['POLSKA', '#ffd84d'], ['•', '#d4143a']];
-  let x = 10; for (const [t, c] of parts) { g.fillStyle = c; g.fillText(t, x, h / 2 + 2); x += g.measureText(t).width + 24; }
-}, true);
+const ledTex = canvasTex(2048, 64, (g, w, h) => drawLed(g, w, h, hallFor(DEFAULT_TEAMS[0]).led), true);
+let hallSig = '', hallCur = null;
+function setHall(team) {
+  hallCur = team && team.id; const H = hallFor(team), sig = JSON.stringify(H); if (sig === hallSig) return; hallSig = sig;
+  const c = ledTex.image; drawLed(c.getContext('2d'), c.width, c.height, H.led); ledTex.needsUpdate = true;
+  if (FLOOR.tex) { const f = FLOOR.tex.image; FLOOR.draw(f.getContext('2d'), f.width, f.height, H.floor); FLOOR.tex.needsUpdate = true; }
+}
 const ledMat = new T3.MeshBasicMaterial({map: ledTex, toneMapped: false});
 {
-  const far = new T3.Mesh(new T3.BoxGeometry(18, .85, .1), ledMat); far.position.set(0, .43, -13.6); ledTex.repeat.set(1.6, 1); scene.add(far);
+  const far = new T3.Mesh(new T3.BoxGeometry(18, .85, .1), ledMat); far.position.set(0, .43, -13.6); ledTex.repeat.set(.8, 1); scene.add(far);
   for (const s of [-1, 1]) {
     const side = new T3.Mesh(new T3.BoxGeometry(.1, .85, 24), ledMat); side.position.set(s * 8.6, .43, -1); scene.add(side);
   }
@@ -2917,7 +3027,8 @@ function unproj(sx, sy) {
 function render3D(dt) {
   updateCamera(dt);
   shake = Math.max(0, shake - dt); netShake = Math.max(0, netShake - dt * 2);
-  netGroup.position.z = netShake * Math.sin(now * 40) * .06;
+  netGroup.position.z = netShake * Math.sin(now * 40) * .025;
+  netWave(dt);
   ledTex.offset.x = (ledTex.offset.x + dt * .05) % 1;
   const P = pending, celebrating = state === 'point' || state === 'setover' || state === 'over';
   for (const t of [0, 1]) teams[t].forEach((p, i) => {
@@ -3185,11 +3296,13 @@ function frame(t) {
 }
 
 // ================= mecz i menu =================
-function startMatch(isDemo, objs) {
+function startMatch(isDemo, objs, resuming) {
   demo = isDemo; if (!isDemo) keepAwake(true);
+  if (!isDemo && !resuming) clearResume();
   if (objs) setMatchTeamsObj(objs[0], objs[1]);
   else if (isDemo) { const ids = TEAMS.map(t => t.id); const a = ids.includes(opts.my) ? opts.my : ids[0]; setMatchTeams(a, ids.includes(opts.opp) && opts.opp !== a ? opts.opp : ids.find(x => x !== a)); }
   else setMatchTeams(opts.my, opts.opp);
+  setHall(MT.find(t => t && t.id === hallHost) || MT[0]); hallHost = null;
   newStats(); overDone = false; overAt = 0;
   BENCH = [benchFor(0), benchFor(1)]; resetSetMgmt(); streak = {team: -1, n: 0}; timeout = null; toReq = null; tiredWarn = {}; callout = {t: '', until: 0};
   REC.buf = []; REC.want = null; REPLAY = null;
@@ -3203,6 +3316,37 @@ function startMatch(isDemo, objs) {
   newRally();
   save();
 }
+// ================= przerwany mecz: zapis i wznowienie =================
+const RESUME_KEY = 'siatk-resume-v1';
+function saveResume() {
+  if (REPLAY && !demo) endReplay();
+  if (demo || NET.live || NET.role || overDone || !teams || !MT[0] || state === 'over' || state === 'menu') return;
+  const so = state === 'setover';
+  const d = {v: 1, t: Date.now(), MT, level: opts.level, len: opts.len, my: opts.my, opp: opts.opp, mode: opts.mode, inComp, compMode: inComp ? opts.mode : null,
+    score: so ? [0, 0] : [...score], sets: [...sets], setNo: so ? setNo + 1 : setNo, serveTeam, lastWinner, streak: so ? {team: -1, n: 0} : streak,
+    TO: so ? [0, 0] : TO, SUBS: so ? [0, 0] : SUBS, chLeft: so ? [2, 2] : CH.left, BENCH, ST,
+    pl: teams.map(T => T.map(p => ({zone: p.zone, num: p.num, st: p.st ?? 1})))};
+  LS.set(RESUME_KEY, d);
+}
+const clearResume = () => LS.del(RESUME_KEY);
+const getResume = () => { const d = LS.get(RESUME_KEY, null); return d && d.v === 1 && d.MT && d.pl ? d : null; };
+function resumeMatch() {
+  const d = getResume(); if (!d) return false;
+  opts.level = d.level; opts.len = d.len; opts.my = d.my; opts.opp = d.opp;
+  if (d.inComp) { opts.mode = d.compMode; loadComp(d.compMode); if (!COMP || COMP.done) { clearResume(); return false; } }
+  initAudio(); paused = false; inComp = !!d.inComp; showOnly(null);
+  startMatch(false, d.MT, true);
+  score = d.score; sets = d.sets; setNo = d.setNo; serveTeam = d.serveTeam; lastWinner = d.lastWinner; streak = d.streak || {team: -1, n: 0};
+  TO = d.TO; SUBS = d.SUBS; CH.left = d.chLeft || [2, 2]; if (d.BENCH) BENCH = d.BENCH; if (d.ST) ST = d.ST;
+  teams.forEach((T, i) => T.forEach((p, j) => { const o = d.pl[i][j]; if (o) { p.zone = o.zone; p.num = o.num; p.st = o.st; } }));
+  walkBack = true; newRally(); walkBack = false;
+  banner = {t: 'Wznowienie meczu', sub: `${kit(0).ab} ${sets[0]}:${sets[1]} ${kit(1).ab} · set ${setNo} (${score[0]}:${score[1]})`, until: now + 2.6};
+  return true;
+}
+function resumeInfo() {
+  const d = getResume(); if (!d) return '';
+  return `${esc(d.MT[0].ab)} <b>${d.sets[0]}:${d.sets[1]}</b> ${esc(d.MT[1].ab)} · set ${d.setNo} (${d.score[0]}:${d.score[1]})${d.inComp ? (d.compMode === 'league' ? ' · liga' : ' · turniej') : ''}`;
+}
 function save() {
   if (demo) return;
   window.claude?.hot?.snapshot?.(() => ({opts, score, sets, setNo, serveTeam, zones: teams.map(t => t.map(p => p.zone))}));
@@ -3210,6 +3354,7 @@ function save() {
 let overDone = false, inComp = false;
 function showOver() {
   if (overDone) return; overDone = true;
+  if (!demo) clearResume();
   if (!demo) ADS.afterMatch();
   const win = sets[0] > sets[1];
   document.getElementById('overT').innerHTML = win ? esc(kit(0).name) + ' <b>wygrywa!</b>' : esc(kit(1).name) + ' wygrywa';
@@ -3234,6 +3379,7 @@ function togglePause() {
   try { if (ac) paused ? ac.suspend() : ac.resume(); } catch (e) {}
 }
 function toMenu() {
+  saveResume();
   voiceStop(); keepAwake(false);
   if (REPLAY) endReplay();
   overAt = 0;
@@ -3295,6 +3441,7 @@ function refreshMenu() {
   $('selOpp').innerHTML = TEAMS.filter(t => t.id !== opts.my).map(t => `<option value="${esc(t.id)}"${t.id === opts.opp ? ' selected' : ''}>${esc(t.name)} (${t.ovr})</option>`).join('');
   const peek = t => LS.get('siatk-' + t + '-v1', null);
   for (const [t, id, def] of [['league', 'subLeague', 'każdy z każdym'], ['cup', 'subCup', 'grupy i finał']]) { const c = peek(t); $(id).textContent = c && !c.done ? 'Kontynuuj · ' + stageNameOf(c) : def; }
+  { const ri = resumeInfo(); $('resumeBtn').hidden = !ri; $('resumeInfo').innerHTML = ri; }
   $('setupT').textContent = {match: 'Szybki mecz', league: 'Liga', cup: 'Turniej'}[opts.mode] || 'Mecz';
   document.querySelectorAll('#levels button').forEach(b => b.classList.toggle('on', +b.dataset.v === opts.level));
   document.querySelectorAll('#lens button').forEach(b => b.classList.toggle('on', b.dataset.v === opts.len));
@@ -3377,6 +3524,9 @@ function playCompMatch() {
   if (COMP.done) return startComp(true);
   const m = myMatch();
   opts.my = COMP.my; opts.opp = m[0] === COMP.my ? m[1] : m[0]; opts.len = COMP.len;
+  hallHost = m[0];
+  const r = getResume();
+  if (r && r.inComp && r.compMode === opts.mode && r.opp === opts.opp && resumeMatch()) return;
   begin(true);
 }
 // --------- statystyki ---------
@@ -3390,6 +3540,7 @@ function edLoad(id) {
   $('edSel').innerHTML = TEAMS.map(x => `<option value="${esc(x.id)}"${x.id === id ? ' selected' : ''}>${esc(x.name)}</option>`).join('');
   $('edName').value = t.name; $('edAb').value = t.ab; $('edOvr').value = t.ovr; $('edOvrV').textContent = t.ovr;
   for (const k of ['shirt', 'shorts', 'num', 'lib']) $('ed_' + k).value = t[k];
+  $('edAds').value = adsText(t.ads); $('edFloor').value = t.floor || ''; edAdsPrev();
   edRoster(t.players);
 }
 function edRoster(ps) {
@@ -3412,7 +3563,13 @@ function edCollect() {
   const t = teamById(edId);
   const A = edAttrs(), players = [...document.querySelectorAll('#edRoster input.pn')].map((el, i) => ({no: +document.querySelectorAll('#edRoster input.no')[i].value, name: el.value, a: A[i]}));
   return normTeam({id: t.id, name: $('edName').value, ab: $('edAb').value, ovr: $('edOvr').value, shirt: $('ed_shirt').value, shorts: $('ed_shorts').value, num: $('ed_num').value,
-    sock: t.sock, lib: $('ed_lib').value, libNum: t.libNum, players});
+    sock: t.sock, lib: $('ed_lib').value, libNum: t.libNum, players, ads: $('edAds').value, floor: $('edFloor').value});
+}
+function edAdsPrev() {
+  const c = $('edAdsC'), t = teamById(edId), own = parseAds($('edAds').value);
+  const H = hallFor(Object.assign({}, t, {name: $('edName').value || t.name, ab: $('edAb').value || t.ab, shirt: $('ed_shirt').value, num: $('ed_num').value, ads: own, floor: $('edFloor').value.trim()}));
+  drawLed(c.getContext('2d'), c.width, c.height, H.led);
+  $('edAdsF').textContent = 'Parkiet: ' + H.floor + (own.length ? '' : ' · (bez własnych reklam – domyślne)');
 }
 function edMsg(t, bad) { $('edMsg').textContent = t; $('edMsg').style.color = bad ? '#ff8a8a' : '#9dffb5'; }
 function edSave(quiet) {
@@ -3447,6 +3604,7 @@ function importText(txt) {
 }
 function exportTxt(all) {
   const strip = t => ({id: t.id, name: t.name, ab: t.ab, ovr: t.ovr, shirt: t.shirt, shorts: t.shorts, num: t.num, lib: t.lib,
+    ...(t.ads && t.ads.length ? {ads: t.ads} : {}), ...(t.floor ? {floor: t.floor} : {}),
     players: t.players.map((p, i) => ({no: p.no, name: p.name, pos: ROLE_AB[ROSTER_ALL[i]], ...p.a}))});
   $('edTxt').value = JSON.stringify(all ? {teams: TEAMS.map(strip)} : strip(edCollect()), null, 1);
   edMsg(all ? 'Wszystkie drużyny są w polu powyżej. Skopiuj i wyślij znajomym.' : 'Drużyna jest w polu powyżej. Skopiuj i wyślij znajomym.');
@@ -3454,6 +3612,7 @@ function exportTxt(all) {
 function edIOShow() { const bx = $('edIOBox'); bx.hidden = false; $('edIO').textContent = 'Zamknij import'; requestAnimationFrame(() => bx.scrollIntoView({behavior: 'smooth', block: 'start'})); }
 function wireUI() {
   document.querySelectorAll('#modes button').forEach(b => b.onclick = () => { initAudio(); if (b.dataset.v === 'online') return showNetLobby(); opts.mode = b.dataset.v; refreshMenu(); showOnly('setup'); });
+  $('resumeBtn').onclick = () => { if (!resumeMatch()) refreshMenu(); };
   $('setupBack').onclick = () => { showOnly('menu'); refreshMenu(); };
   $('helpBtn').onclick = () => { showOnly('help'); $('help').querySelector('.panel').scrollTop = 0; };
   $('helpBack').onclick = () => showOnly('menu');
@@ -3466,6 +3625,11 @@ function wireUI() {
   const setTxt = () => { tgl('sndTgl', !muted); tgl('voiceBtn', VOICE.on); tgl('repBtn', REC.on); tgl('chTgl', CH.on); };
   $('sndTgl').onclick = () => { initAudio(); setMuted(!muted); setTxt(); };
   $('chTgl').onclick = () => { CH.on = !CH.on; LS.set('siatk-challenge', CH.on); setTxt(); };
+  const hallPrev = () => { const c = $('hallC'); drawLed(c.getContext('2d'), c.width, c.height, hallGlobal()); };
+  $('hallTxt').value = adsText(hallGlobal()); hallPrev();
+  $('hallTxt').oninput = () => { LS.set(HALL_KEY, parseAds($('hallTxt').value)); hallPrev(); if (MT[0]) setHall(MT.find(t => t && t.id === hallCur) || MT[0]); };
+  $('hallDef').onclick = () => { LS.del(HALL_KEY); $('hallTxt').value = adsText(hallGlobal()); hallPrev(); if (MT[0]) setHall(MT.find(t => t && t.id === hallCur) || MT[0]); };
+  for (const id of ['edAds', 'edFloor', 'edName', 'edAb', 'ed_shirt', 'ed_num']) $(id).addEventListener('input', edAdsPrev);
   $('netMy').onchange = e => { opts.my = e.target.value; saveOpts(); };
   $('netHostBtn').onclick = netHost;
   $('chBtn').onclick = () => { chAsk(0); $('chBtn').hidden = true; };
@@ -3534,7 +3698,8 @@ document.getElementById('toMenu2').onclick = toMenu;
 document.getElementById('pauseBtn').onclick = togglePause;
 document.getElementById('sndBtn').onclick = () => { initAudio(); setMuted(!muted); };
 setMuted(muted);
-addEventListener('visibilitychange', () => { if (document.hidden && !demo && !paused && state !== 'over') togglePause(); if (!document.hidden && state !== 'menu' && !demo) keepAwake(true); });
+addEventListener('pagehide', saveResume);
+addEventListener('visibilitychange', () => { if (document.hidden) saveResume(); if (document.hidden && !demo && !paused && state !== 'over') togglePause(); if (!document.hidden && state !== 'menu' && !demo) keepAwake(true); });
 // ekran nie gaśnie w trakcie meczu (przeglądarka: Wake Lock; Android: flaga w aplikacji)
 let wakeLock = null;
 async function keepAwake(on) {
@@ -3557,7 +3722,7 @@ function boot(data) {
   document.getElementById('load').remove();
   requestAnimationFrame(frame);
 }
-window.__dbg = {CH, chAsk, get REPLAY() { return REPLAY; }, get state2() { return state; }, toLogical, POSE, runPose, get rigs() { return rigs; }, VOICE, speak, voiceStop, scene, get celeb() { return celeb; }, sfx, audioReset() { ac = null; noiseBuf = null; crowdG = null; voices = null; }, initAudio, get ac() { return ac; }, audioTick, choose: k => pickChoice(k), set atkType(v) { pickAtk(v); }, get atkType() { return atkType; }, set serveShort(v) { serveShort = v; }, get rallyTired() { return rallyTired; }, get state() { return state; }, get score() { return score; }, get sets() { return sets; }, step, tap, press, release, startMatch, opts,
+window.__dbg = {CH, chAsk, netHit, NETW, get REPLAY() { return REPLAY; }, get state2() { return state; }, toLogical, POSE, runPose, get rigs() { return rigs; }, VOICE, speak, voiceStop, scene, get celeb() { return celeb; }, sfx, audioReset() { ac = null; noiseBuf = null; crowdG = null; voices = null; }, initAudio, get ac() { return ac; }, audioTick, choose: k => pickChoice(k), set atkType(v) { pickAtk(v); }, get atkType() { return atkType; }, set serveShort(v) { serveShort = v; }, get rallyTired() { return rallyTired; }, get state() { return state; }, get score() { return score; }, get sets() { return sets; }, step, tap, press, release, startMatch, opts,
   get pending() { return pending; }, get blockPlan() { return blockPlan; }, get ball() { return ball; }, get now() { return now; }, get banner() { return banner; },
   get serveInfo() { return serveInfo; }, get lastWinner() { return lastWinner; }, NET, netHost, netJoin, showNetLobby, get REPLAY() { return REPLAY; }, get callout() { return callout; }, get timeout() { return timeout; }, get TO() { return TO; }, get SUBS() { return SUBS; }, get BENCH() { return BENCH; }, askTimeout, openSubs, REC, get ST() { return ST; }, get COMP() { return COMP; }, get MT() { return MT; }, simMatch, statsHTML, showHub, showStats, openTeams, importText, finishMyMatch, standings, get TEAMS() { return TEAMS; }, get teams() { return teams; }, set demo(v) { demo = v; }, get demo() { return demo; }, unproj, proj, render3D, drawOverlay, powerAt, camBase, camNear, get camZoom() { return camZoom; }, camera, renderer};
 window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? null);
