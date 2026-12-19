@@ -148,6 +148,12 @@ body.online #pauseStats{display:none}
 .splay{display:flex;gap:8px}
 .splay .go{flex:1;min-height:clamp(46px,10vh,58px);font-size:clamp(19px,2.6vw,24px);border-radius:14px;box-shadow:0 6px 18px #dc143c55}
 @media (max-width:600px){.sgrid{grid-template-columns:1fr}}
+#edRoster input.at{width:44px;padding:4px 2px;text-align:center}
+#edRoster input.at.key{background:#ffd84d26;border-color:#ffd84d88}
+#edRoster td.ocn{font-weight:800;color:var(--gold);min-width:30px}
+#edRoster th{font-size:11px}
+#edRoster tr.bench td{border-top:2px solid #ffffff40}
+#teams .panel{overflow-x:auto;flex:none}
 </style>
 </head>
 <body>
@@ -207,6 +213,7 @@ body.online #pauseStats{display:none}
     <p><b>Liga i turniej:</b> wybierz swoją drużynę, a pozostałe mecze kolejki rozegrają się same. Postęp zapisuje się automatycznie, więc możesz wrócić później („Kontynuuj”).</p>
     <p><b>Online (mecz na kod):</b> jedna osoba wybiera „Online” i „Załóż mecz”, a druga wpisuje pokazany kod i wybiera „Dołącz”. Każdy gra swoją drużyną i widzi boisko ze swojej strony. Najlepiej działa na Wi-Fi.</p>
     <p><b>Czas i zmiany:</b> między akcjami możesz wziąć czas (2 w secie) – przerywa serię rywala i daje odpocząć – albo zmienić zmęczonego zawodnika (6 zmian w secie). Zmęczeni zawodnicy atakują słabiej. Po ładnych akcjach zobaczysz powtórkę – dotknij, by ją pominąć (wyłączysz je w pauzie).</p>
+    <p><b>Atrybuty zawodników:</b> każdy zawodnik ma 6 cech (30–99): ATK – atak (siła i skuteczność), BLK – blok, ZAG – zagrywka, PRZ – przyjęcie i obrona, ROZ – rozegranie (celność wystawy), KON – kondycja (jak szybko się męczy). Cechy ważne dla danej pozycji są podświetlone, a OCN to ocena zawodnika na jego pozycji. Siła drużyny to średnia ocen pierwszej siódemki; suwak „Siła” podnosi albo obniża wszystkie cechy naraz.</p>
     <p><b>Własne składy:</b> w „Drużyny i składy” zmienisz nazwy, numery, zawodników, kolory i siłę drużyny. Możesz też wkleić skład (JSON albo linie „numer; imię i nazwisko; pozycja”) i wyeksportować go dla znajomych.</p>
     <p><b>Komputer:</b> mysz zamiast palca. Spacja: przytrzymaj i puść (siła serwu), a dalej naciskaj w odpowiednim momencie. Klawisze 1–6 wybierają rozegranie, Q/W/E/R rodzaj ataku, P pauzuje.</p>
     <p><b>Challenge (weryfikacja wideo):</b> sędzia czasem się myli przy piłkach tuż przy linii albo przy obiciu bloku. Gdy pojawi się złoty przycisk „📹 Challenge”, możesz poprosić o sprawdzenie. Masz 2 challenge w secie; trafiony nie przepada. Komputer też potrafi poprosić o weryfikację.</p>
@@ -318,13 +325,41 @@ function genPlayers(id, nums) {
 const allNums = nums => { const a = [...nums]; for (const c of RES_NUMS) if (a.length < 11 && !a.includes(c)) a.push(c); return a; };
 const T = (id, name, ab, ovr, shirt, shorts, num, lib, libNum, nums, sock = '#ffffff') => ({id, name, ab, ovr, shirt, shorts, num, sock, lib, libNum, players: genPlayers(id, allNums(nums))});
 // starsze zapisane składy (7 zawodników) dostają 4 rezerwowych
+// ================= atrybuty zawodników =================
+// 6 cech (30–99): atak, blok, zagrywka, przyjęcie i obrona, rozegranie, kondycja
+const ATTR_KEYS = ['atk', 'blk', 'srv', 'rec', 'set', 'kon'];
+const ATTR_AB = {atk: 'ATK', blk: 'BLK', srv: 'ZAG', rec: 'PRZ', set: 'ROZ', kon: 'KON'};
+const ATTR_PL = {atk: 'Atak', blk: 'Blok', srv: 'Zagrywka', rec: 'Przyjęcie i obrona', set: 'Rozegranie', kon: 'Kondycja'};
+const ATTR_ALIAS = {atk: ['atak', 'attack'], blk: ['blok', 'block'], srv: ['zagrywka', 'zag', 'serwis', 'serve'], rec: ['przyjecie', 'przyjęcie', 'prz', 'obrona', 'reception'], set: ['rozegranie', 'roz', 'setting'], kon: ['kondycja', 'stamina']};
+const ROLE_MOD = {S: {atk: -14, blk: -6, srv: -2, rec: -3, set: 4, kon: 0}, OH: {atk: 1, blk: -4, srv: 0, rec: 2, set: -18, kon: 0}, MB: {atk: 0, blk: 4, srv: -4, rec: -22, set: -22, kon: 0},
+  OP: {atk: 2, blk: -2, srv: 2, rec: -16, set: -20, kon: 0}, L: {atk: -35, blk: -35, srv: -20, rec: 1, set: -10, kon: 2}};
+const ROLE_W = {S: {set: .55, srv: .15, blk: .15, rec: .15}, OH: {atk: .35, rec: .35, srv: .15, blk: .15}, MB: {blk: .45, atk: .35, srv: .2}, OP: {atk: .55, srv: .25, blk: .2}, L: {rec: 1}};
+const hashStr = s => { let h = 2166136261; for (const c of String(s)) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
+function readAttrs(p) {
+  const src = p && (p.a || p.atrybuty || p.attr || p); if (!src || typeof src !== 'object') return null;
+  const o = {}; let any = false;
+  for (const k of ATTR_KEYS) { const v = [k, ...ATTR_ALIAS[k]].map(n => src[n]).find(v => v != null && v !== '' && isFinite(+v)); if (v != null) { o[k] = clamp(Math.round(+v), 30, 99); any = true; } }
+  return any ? o : null;
+}
+function fixAttrs(a, role, ovr, seed) {
+  let h = hashStr(seed); const r = () => { h = Math.imul(h ^ h >>> 15, 2246822507) >>> 0; return h % 7 - 3; };
+  const o = {}; for (const k of ATTR_KEYS) { const d = clamp(Math.round(ovr + ROLE_MOD[role][k] + r()), 30, 99); o[k] = a && a[k] != null ? clamp(Math.round(+a[k]) || d, 30, 99) : d; }
+  return o;
+}
+const plRating = (a, role) => Math.round(Object.entries(ROLE_W[role]).reduce((s, [k, w]) => s + a[k] * w, 0));
+const teamRating = t => Math.round(t.players.slice(0, 7).reduce((s, p, i) => s + plRating(p.a, ROSTER_ALL[i]), 0) / 7);
+function withAttrs(t, explicit) {
+  t.players.forEach((p, i) => { p.a = fixAttrs(p.a, ROSTER_ALL[i], t.ovr, t.id + ':' + p.no + ':' + p.name); });
+  if (explicit) t.ovr = clamp(teamRating(t), 50, 99);
+  return t;
+}
 function fixRoster(t) {
-  if (t.players.length >= 11) return t;
+  if (t.players.length >= 11) return withAttrs(t);
   const used = new Set(t.players.map(p => p.no)), names = new Set(t.players.map(p => surname(p.name)));
   const pool = genPlayers(NAMEP[t.id] ? t.id : 'pol', Array.from({length: 40}, (_, i) => 60 + i)).filter(p => !names.has(surname(p.name)));
   const free = [...RES_NUMS, ...Array.from({length: 99}, (_, i) => i + 1)].filter(n => !used.has(n));
   while (t.players.length < 11) { const n = free.shift(); used.add(n); const q = pool.shift(); t.players.push({no: n, name: q ? q.name : ROLE_PL[ROSTER_ALL[t.players.length]] + ' ' + n}); }
-  return t;
+  return withAttrs(t);
 }
 const DEFAULT_TEAMS = [
   T('pol', 'Polska', 'POL', 86, '#f4f4f4', '#d4143a', '#d4143a', '#d4143a', '#ffffff', [2, 9, 15, 11, 18, 6, 16]),
@@ -375,14 +410,14 @@ function normTeam(o, fallbackId) {
     sock: col(o.sock, '#ffffff'), lib: col(o.lib || o.libero, '#1a1d24'), libNum: col(o.libNum, '#ffffff'),
     players: rosterFrom(o.players || o.zawodnicy || o.sklad || []),
   };
-  return t;
+  return withAttrs(t, t.players.some(p => p.a));
 }
 const POS_MAP = {s: 'S', r: 'S', setter: 'S', rozgrywający: 'S', rozgrywajacy: 'S', oh: 'OH', p: 'OH', przyjmujący: 'OH', przyjmujacy: 'OH', outside: 'OH',
   mb: 'MB', ś: 'MB', s2: 'MB', środkowy: 'MB', srodkowy: 'MB', middle: 'MB', op: 'OP', a: 'OP', atakujący: 'OP', atakujacy: 'OP', opposite: 'OP', l: 'L', libero: 'L'};
 function rosterFrom(list) {
   const ps = (Array.isArray(list) ? list : []).map(p => typeof p === 'string' ? {name: p} : p || {}).map(p => ({
     no: clamp(Math.round(+(p.no ?? p.nr ?? p.numer ?? p.number) || 0), 0, 99), name: String(p.name || p.nazwisko || p.imie || '').trim().slice(0, 30),
-    pos: POS_MAP[String(p.pos || p.pozycja || p.role || '').trim().toLowerCase()] || null}));
+    pos: POS_MAP[String(p.pos || p.pozycja || p.role || '').trim().toLowerCase()] || null, a: readAttrs(p)}));
   const out = new Array(11).fill(null), used = new Set();
   // najpierw dopasuj po pozycjach, potem uzupełnij kolejnością
   ROSTER_ALL.forEach((r, i) => { const k = ps.findIndex((p, j) => !used.has(j) && p.pos === r); if (k >= 0) { used.add(k); out[i] = ps[k]; } });
@@ -393,7 +428,7 @@ function rosterFrom(list) {
   return out.map((p, i) => {
     let no = dup[i];
     if (!no) { while (taken.has(nx)) nx++; no = nx; taken.add(nx); }
-    return {no, name: p && p.name ? p.name : ROLE_PL[ROSTER_ALL[i]] + ' ' + no};
+    return {no, name: p && p.name ? p.name : ROLE_PL[ROSTER_ALL[i]] + ' ' + no, a: p && p.a || null};
   });
 }
 // tekst: „numer; imię nazwisko; pozycja” w każdej linii (pozycja: R, P, Ś, A, L)
@@ -449,6 +484,20 @@ function sp(p) {
   return T.players[k];
 }
 const stAdd = (p, k, n = 1) => { const o = sp(p); if (o) o[k] += n; };
+// atrybuty zawodnika na boisku (po numerze, z uwzględnieniem zmian i libero)
+function pA(p) {
+  const k = p && MT[p.t]; if (!k) return null;
+  const e = p.lib ? k.players[6] : k.players.find(x => x.no === p.num);
+  return e && e.a || null;
+}
+// wpływ cechy na jakość zagrania: komputer ma już w lvl() siłę drużyny, więc liczymy różnicę względem niej;
+// u gracza (czas reakcji decyduje) wpływ jest trochę mniejszy
+function aD(p, k) {
+  const a = pA(p); if (!a || a[k] == null) return 0;
+  return isUser(p.t) ? (a[k] - 84) * .0055 : (a[k] - MT[p.t].ovr) * .008;
+}
+const aRaw = (p, k) => { const a = pA(p); return a && a[k] != null ? (a[k] - 84) * .008 : 0; };
+const konF = p => { const a = pA(p); return a ? clamp(1 - (a.kon - 80) * .025, .55, 1.6) : 1; };
 function playerName(p) {
   const k = MT[p.t]; if (!k) return '#' + p.num;
   if (p.lib) return k.players[6].name;
@@ -1519,9 +1568,9 @@ function planBlock(D, aw, T, play) {
   if (pRead) floatTxtAt('Rywal czyta rozegranie!', ax, 3.8, D === 1 ? -.5 : .5);
   if ((T > .8 || pRead) && mb && mb !== front[0] && (play !== 'X' || pRead)) blockers.push(mb);
   const tA = now + T, mod = pRead ? .1 : BLK_MOD[play] || 0;
-  const q = clamp(lvl(D).blk + rnd() * .3 + mod, 0, 1);
+  const q = clamp(lvl(D).blk + rnd() * .3 + mod + blockers.reduce((s, p) => s + aD(p, 'blk'), 0) / blockers.length, 0, 1);
   blockers.forEach((p, i) => {
-    p.st = Math.max(0, (p.st ?? 1) - .02);
+    p.st = Math.max(0, (p.st ?? 1) - .02 * konF(p));
     const bx = i === 0 ? ax : ax + (ax > 0 ? -.75 : .75);
     p.gx = bx; p.gz = D === 0 ? .45 : -.45; p.spd = 5.5;
     p.jumpH = .75;
@@ -1551,6 +1600,7 @@ function doPass(P, q) {
   if (ball.kind === 'serve') { ball.recBy = pl; stAdd(pl, 'rec'); }
   if (q < 0 || d > 1.4) { pl.anim = 'dive'; pl.animT = now; sfx('squeak', pl.x); if (P.user || d > 1.4) floatTxt(pl, d > 1.4 ? 'Nie sięgnął' : 'Pudło'); return; }
   pl.anim = d > .8 ? 'dive' : 'pass'; pl.animT = now;
+  if (P.user) q = clamp(q + aD(pl, 'rec'), 0, 1);
   if (d > .8) q *= .65;
   if (ball.kind === 'attack') q -= Math.max(0, (Math.hypot(ball.v0.x, ball.v0.z) - 12) * .025);
   if (ball.kind === 'serve' && P.user) q -= ball.serveDiff * .3;
@@ -1585,7 +1635,7 @@ function doSet(P) {
   if (d > 1.4) { floatTxt(pl, 'Nie dobiegł'); return; }
   pl.anim = 'set'; pl.animT = now;
   const ideal = toW(t, 1.2, 1.0);
-  const err = Math.hypot(b.x - ideal.x, b.z - ideal.z) + (d > .7 ? 1 : 0);
+  const err = (Math.hypot(b.x - ideal.x, b.z - ideal.z) + (d > .7 ? 1 : 0)) * clamp(1 - aRaw(pl, 'set') * 2.2, .6, 1.5) + (pl.role === 'S' ? 0 : .15);
   const o = attackOptions(t, pl);
   if (!Object.keys(o).length) { doAttack({pl, team: t}, {q: .3, tip: true}); return; }
   let ch = isUser(t) ? (t === 0 ? userChoice : NET.rChoice) : null;
@@ -1630,7 +1680,8 @@ function doAttack(P, o) {
   if (!o.dump) { pl.anim = 'spike'; pl.animT = now; }
   let q = o.q, type = o.tip ? 'T' : (o.type || 'S'), forced = false;
   if (!o.dump && (d > 1.15 || b.y < 1.4)) { type = 'T'; q = .2; forced = true; }
-  if (!o.dump) { q = Math.max(.1, q - (1 - (pl.st ?? 1)) * .25); pl.st = Math.max(0, (pl.st ?? 1) - .045); }
+  if (!o.dump && !forced) q = clamp(q + aD(pl, 'atk'), .05, 1);
+  if (!o.dump) { q = Math.max(.1, q - (1 - (pl.st ?? 1)) * .25); pl.st = Math.max(0, (pl.st ?? 1) - .045 * konF(pl)); }
   REC.atk++;
   if (pl === rallyTired && !o.dump) { q = Math.max(.15, q - .12); if (t === 0 && !demo) floatTxt(pl, 'Spóźniony po przyjęciu'); }
   ball.lastToucher = pl; ball.intended = null; ball.atk = pl; stAdd(pl, 'att');
@@ -1709,7 +1760,7 @@ function processPending() {
       pending = null;
       if (P.leave) { floatTxt(P.pl, 'Aut!'); return; }
       if (P.type === 'pass') {
-        const base = (ball.kind === 'serve' ? lvl(P.team).pass - ball.serveDiff * .4 : lvl(P.team).dig + ball.digMod) - (1 - (P.pl.st ?? 1)) * .12;
+        const base = (ball.kind === 'serve' ? lvl(P.team).pass - ball.serveDiff * .4 : lvl(P.team).dig + ball.digMod) - (1 - (P.pl.st ?? 1)) * .12 + aD(P.pl, 'rec');
         let q = clamp(base + rnd() * .38, 0, 1);
         if (q < .12) q = -1;
         doPass(P, q);
@@ -1886,6 +1937,7 @@ function doServe(target, jump, power, user, short = false) {
 }
 function serveHit(tq, power) {
   const {srv, target, jump, user, short} = serveInfo, t = srv.t, b = ballPos(), opp = 1 - t;
+  tq = clamp(tq + aD(srv, 'srv'), 0, 1);
   const over = Math.max(0, power - .85);
   // idealne trafienie: szybsza i bardziej płaska zagrywka (z wyskoku – z rotacją górną)
   const pf = short || over > .02 ? 0 : clamp((tq - .8) / .2, 0, 1) * clamp((power - .45) / .25, 0, 1);
@@ -1905,7 +1957,7 @@ function serveHit(tq, power) {
   const lz = Math.abs(toW(opp, tg.x, tg.z).z);
   const shortB = lz < 3.6 ? (short ? .22 : .12) : 0;
   ball.serveDiff = clamp(clamp((v - 9.5) / 12, 0, 1) * .6 + clamp(gap / 2.6, 0, 1) * .35 + line + shortB + (jump ? 0 : .12 * power), 0, 1);
-  srv.anim = 'swing'; srv.animT = now; srv.st = Math.max(0, (srv.st ?? 1) - (jump ? .03 : .01));
+  srv.anim = 'swing'; srv.animT = now; srv.st = Math.max(0, (srv.st ?? 1) - (jump ? .03 : .01) * konF(srv));
   state = 'rally';
   ball.lastToucher = srv; ball.server = srv; stAdd(srv, 'srv');
   launch(b, tg, T, t, 'serve', spin);
@@ -3341,12 +3393,24 @@ function edLoad(id) {
   edRoster(t.players);
 }
 function edRoster(ps) {
-  $('edRoster').innerHTML = '<tr><th>Pozycja</th><th>Nr</th><th class="nm">Imię i nazwisko</th></tr>' + ps.map((p, i) =>
-    `<tr><td class="nm">${i >= 7 ? 'rezerwa: ' : ''}${ROLE_PL[ROSTER_ALL[i]]}${i === 4 || i === 5 ? ' 2' : i === 1 || i === 2 ? ' 1' : ''}</td><td><input class="no" type="number" min="1" max="99" value="${p.no}" data-i="${i}"></td><td><input class="pn" maxlength="30" value="${esc(p.name)}" data-i="${i}"></td></tr>`).join('');
+  const ROLE_SH = {S: 'R', OH: 'P', MB: 'Ś', OP: 'A', L: 'L'};
+  $('edRoster').innerHTML = '<tr><th>Poz.</th><th>Nr</th><th class="nm">Imię i nazwisko</th>' + ATTR_KEYS.map(k => `<th title="${ATTR_PL[k]}">${ATTR_AB[k]}</th>`).join('') + '<th title="Ocena ogólna na tej pozycji">OCN</th></tr>' + ps.map((p, i) => {
+    const r = ROSTER_ALL[i], a = p.a || fixAttrs(null, r, +$('edOvr').value || 80, edId + ':' + p.no + ':' + p.name), w = ROLE_W[r];
+    return `<tr${i === 7 ? ' class="bench"' : ''}><td class="nm" title="${i >= 7 ? 'rezerwa: ' : ''}${ROLE_PL[r]}">${ROLE_SH[r]}${i >= 7 ? '<i>rez.</i>' : ''}</td><td><input class="no" type="number" min="1" max="99" value="${p.no}" data-i="${i}"></td><td><input class="pn" maxlength="30" value="${esc(p.name)}" data-i="${i}"></td>` +
+      ATTR_KEYS.map(k => `<td><input class="at${w[k] ? ' key' : ''}" type="number" inputmode="numeric" min="30" max="99" value="${a[k]}" data-i="${i}" data-k="${k}"></td>`).join('') + `<td class="ocn" data-i="${i}">${plRating(a, r)}</td></tr>`;
+  }).join('');
+  edOvrPrev = +$('edOvr').value;
+}
+let edOvrPrev = 80;
+const edAttrs = () => { const out = []; document.querySelectorAll('#edRoster input.at').forEach(el => { const i = +el.dataset.i; (out[i] = out[i] || {})[el.dataset.k] = clamp(Math.round(+el.value) || 30, 30, 99); }); return out; };
+function edRates() {
+  const A = edAttrs(); let s = 0;
+  document.querySelectorAll('#edRoster td.ocn').forEach(td => { const i = +td.dataset.i, r = plRating(A[i], ROSTER_ALL[i]); td.textContent = r; if (i < 7) s += r; });
+  const o = clamp(Math.round(s / 7), 50, 99); $('edOvr').value = o; $('edOvrV').textContent = o; edOvrPrev = o;
 }
 function edCollect() {
   const t = teamById(edId);
-  const players = [...document.querySelectorAll('#edRoster input.pn')].map((el, i) => ({no: +document.querySelectorAll('#edRoster input.no')[i].value, name: el.value}));
+  const A = edAttrs(), players = [...document.querySelectorAll('#edRoster input.pn')].map((el, i) => ({no: +document.querySelectorAll('#edRoster input.no')[i].value, name: el.value, a: A[i]}));
   return normTeam({id: t.id, name: $('edName').value, ab: $('edAb').value, ovr: $('edOvr').value, shirt: $('ed_shirt').value, shorts: $('ed_shorts').value, num: $('ed_num').value,
     sock: t.sock, lib: $('ed_lib').value, libNum: t.libNum, players});
 }
@@ -3383,7 +3447,7 @@ function importText(txt) {
 }
 function exportTxt(all) {
   const strip = t => ({id: t.id, name: t.name, ab: t.ab, ovr: t.ovr, shirt: t.shirt, shorts: t.shorts, num: t.num, lib: t.lib,
-    players: t.players.map((p, i) => ({no: p.no, name: p.name, pos: ROLE_AB[ROSTER_ALL[i]]}))});
+    players: t.players.map((p, i) => ({no: p.no, name: p.name, pos: ROLE_AB[ROSTER_ALL[i]], ...p.a}))});
   $('edTxt').value = JSON.stringify(all ? {teams: TEAMS.map(strip)} : strip(edCollect()), null, 1);
   edMsg(all ? 'Wszystkie drużyny są w polu powyżej. Skopiuj i wyślij znajomym.' : 'Drużyna jest w polu powyżej. Skopiuj i wyślij znajomym.');
 }
@@ -3434,7 +3498,11 @@ function wireUI() {
   $('pauseStats').onclick = () => showStats('pause');
   $('statsBack').onclick = () => showOnly(statsBack);
   $('edSel').onchange = e => edLoad(e.target.value);
-  $('edOvr').oninput = e => $('edOvrV').textContent = e.target.value;
+  // suwak „Siła” przesuwa wszystkie cechy o tyle samo; ręczna zmiana cechy przelicza siłę drużyny
+  $('edOvr').oninput = e => { const v = +e.target.value, d = v - edOvrPrev; edOvrPrev = v; $('edOvrV').textContent = v;
+    document.querySelectorAll('#edRoster input.at').forEach(el => el.value = clamp((+el.value || 30) + d, 30, 99));
+    document.querySelectorAll('#edRoster td.ocn').forEach(td => { const i = +td.dataset.i; td.textContent = plRating(edAttrs()[i], ROSTER_ALL[i]); }); };
+  $('edRoster').addEventListener('change', e => { if (e.target.classList.contains('at')) edRates(); });
   $('edSave').onclick = () => edSave();
   $('edBack').onclick = () => { showOnly('menu'); refreshMenu(); };
   $('edIO').onclick = () => { if ($('edIOBox').hidden) { edMsg(''); edIOShow(); } else { $('edIOBox').hidden = true; $('edIO').textContent = 'Import / eksport'; } };
