@@ -127,7 +127,7 @@ body.online #pauseStats{display:none}
     <p><b>Komputer:</b> mysz zamiast palca. Spacja: przytrzymaj i puść (siła serwu), a dalej naciskaj w odpowiednim momencie. Klawisze 1–6 wybierają rozegranie, Q/W/E/R rodzaj ataku, P pauzuje.</p></details>
   </div>
 
-  <div id="pause" class="ov" hidden><h1>Pauza</h1><div class="row"><button class="go" id="resume">Graj dalej</button><button id="pauseStats">Statystyki</button><button id="repBtn">Powtórki: wł.</button><button id="toMenu">Menu</button></div></div>
+  <div id="pause" class="ov" hidden><h1>Pauza</h1><div class="row"><button class="go" id="resume">Graj dalej</button><button id="pauseStats">Statystyki</button><button id="repBtn">Powtórki: wł.</button><button id="voiceBtn">Komentarz głosowy: wł.</button><button id="toMenu">Menu</button></div></div>
   <div id="over" class="ov" hidden><h1 id="overT"></h1><p id="overS" style="font-size:18px;margin:0"></p><p class="mvp" id="overM"></p><div class="row"><button class="go" id="again">Rewanż</button><button id="overStats">Statystyki</button><button id="toMenu2">Menu</button></div></div>
   <div id="subs" class="ov" hidden><h1 style="font-size:clamp(22px,3.5vw,32px)">Zmiany</h1><div class="lbl" id="subsInfo" style="opacity:.85"></div><div class="panel"><table class="st" id="subsT"></table></div><div class="row"><button class="go" id="subsOk">Graj dalej</button></div></div>
   <div id="stats" class="ov" hidden><h1 style="font-size:clamp(22px,3.5vw,32px)">Statystyki meczu</h1><div class="panel" id="statsP"></div><div class="row"><button class="go" id="statsBack">Wróć</button></div></div>
@@ -803,8 +803,8 @@ function guestFrame() {
     if (now < t - .02) return true;
     if (k === 'fx') { const n = e[0] === 'cheer' ? 'boo' : e[0] === 'boo' ? 'cheer' : e[0]; if (now - t < .4) sfx(n, mx(e[1])); if (n === 'cheer') try { navigator.vibrate?.(40); } catch (_) {} }
     else if (k === 'fl') floats.push({t: e.t, x: mx(e.x), y: e.y, z: mx(e.z), t0: e.t0});
-    else if (k === 'co') callout = e;
-    else banner = e;
+    else if (k === 'co') { callout = e; if (e.v) speak(e.v, e.p ?? 1); }
+    else { banner = e; if (e.v) speak(e.v, 2); }
     return false;
   });
   const prevState = state;
@@ -943,7 +943,50 @@ function drawReplay() {
 const pick = a => a[Math.floor(Math.random() * a.length)];
 const sur = p => p ? surname(playerName(p)) : '';
 let callout = {t: '', until: 0}, streak = {team: -1, n: 0};
-function say(t, d = 3) { callout = {t, until: now + d}; }
+function say(t, d = 3, pri = 1, v) { callout = {t, until: now + d, v: v || t, p: pri}; speak(v || t, pri); }
+const plN = (n, a, b, c) => n === 1 ? a : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) ? b : c;
+// ================= komentarz głosowy =================
+const VOICE = {on: LS.get('siatk-voice', true), q: [], busy: false, plv: null, tts: null, gen: 0};
+function voiceInit() {
+  const P = window.Capacitor && window.Capacitor.Plugins;
+  VOICE.tts = (P && P.TextToSpeech) || null;
+  if (!VOICE.tts && window.speechSynthesis) {
+    const pickV = () => {
+      const vs = speechSynthesis.getVoices().filter(v => /^pl/i.test(v.lang));
+      VOICE.plv = vs.find(v => /google|zosia|natural|online|neural/i.test(v.name)) || vs[0] || null;
+    };
+    pickV(); try { speechSynthesis.addEventListener('voiceschanged', pickV); } catch (e) {}
+    // iOS/Safari: mowa musi zostać „odblokowana” dotknięciem
+    const unlock = () => { try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch (e) {} };
+    document.addEventListener('pointerdown', unlock, {once: true, capture: true});
+  }
+}
+function voiceOK() { return VOICE.on && !muted && !demo && !!(VOICE.tts || (window.speechSynthesis && VOICE.plv)); }
+const spk = t => String(t).replace(/\([^)]*\)/g, '').replace(/(\d+):(\d+)/g, '$1 do $2').replace(/\s*[–—·]\s*/g, ', ').replace(/\s+/g, ' ').trim();
+// pri 2: przerwij i mów od razu · 1: do kolejki · 0: tylko gdy cisza
+function speak(text, pri = 1) {
+  if (!text || !voiceOK()) return;
+  text = spk(text); if (!text) return;
+  if (pri >= 2) { voiceStop(); VOICE.q = [text]; voiceNext(); return; }
+  if (pri === 0 && (VOICE.busy || VOICE.q.length)) return;
+  if (VOICE.q.length < 2) VOICE.q.push(text);
+  if (!VOICE.busy) voiceNext();
+}
+function voiceStop() {
+  VOICE.gen++; VOICE.busy = false; VOICE.q = [];
+  try { if (VOICE.tts) VOICE.tts.stop().catch(() => {}); else if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {}
+}
+function voiceNext() {
+  const text = VOICE.q.shift();
+  if (!text) { VOICE.busy = false; return; }
+  VOICE.busy = true; const g = ++VOICE.gen;
+  const done = () => { if (g === VOICE.gen) { VOICE.busy = false; voiceNext(); } };
+  setTimeout(done, 1500 + text.length * 110); // zabezpieczenie, gdy silnik nie zgłosi końca
+  try {
+    if (VOICE.tts) VOICE.tts.speak({text, lang: 'pl-PL', rate: 1.15, pitch: 1.0, volume: 1.0, category: 'ambient'}).then(done, done);
+    else { const u = new SpeechSynthesisUtterance(text); u.voice = VOICE.plv; u.lang = VOICE.plv.lang; u.rate = 1.12; u.pitch = 1; u.onend = u.onerror = done; speechSynthesis.speak(u); }
+  } catch (e) { done(); }
+}
 function commentFor(team, why) {
   const k = ball.ck, loser = 1 - team, A = ball.atk, S = ball.server, B = ball.blk;
   if (why === 'As serwisowy!') return pick([`As serwisowy! ${sur(S)} nie do przyjęcia!`, `${sur(S)} punktuje zagrywką!`, `Bomba z pola zagrywki – ${sur(S)}!`, `Asa posyła ${sur(S)}!`]);
@@ -961,9 +1004,9 @@ function afterPointTalk(team) {
   if (state === 'point') {
     const tgt = opts.len === 'short' || (opts.len === 'full' && setNo === 5) ? 15 : 25, need = opts.len === 'full' ? 3 : 1;
     const w = score[0] > score[1] ? 0 : 1;
-    if (score[w] >= tgt - 1 && score[w] > score[1 - w]) say((sets[w] === need - 1 ? 'Piłka meczowa: ' : 'Piłka setowa: ') + kit(w).name, 3.5);
-    else if (streak.n >= 3) say(`Seria ${streak.n} punktów: ${kit(team).name}`, 3);
-    else if (REC.atk >= 5) say(`Co za wymiana! ${REC.atk} ataki w akcji`, 3);
+    if (score[w] >= tgt - 1 && score[w] > score[1 - w]) say((sets[w] === need - 1 ? 'Piłka meczowa: ' : 'Piłka setowa: ') + kit(w).name, 3.5, 1, (sets[w] === need - 1 ? 'Piłka meczowa dla drużyny ' : 'Piłka setowa dla drużyny ') + kit(w).name + '!');
+    else if (streak.n >= 3) say(`Seria ${streak.n} punktów: ${kit(team).name}`, 3, 1, `${kit(team).name} ma już ${streak.n} ${plN(streak.n, 'punkt', 'punkty', 'punktów')} z rzędu!`);
+    else if (REC.atk >= 5) say(`Co za wymiana! ${REC.atk} ${plN(REC.atk, 'atak', 'ataki', 'ataków')} w akcji`, 3, 1, 'Co za wymiana!');
   }
 }
 // ================= czas i zmiany =================
@@ -985,7 +1028,8 @@ function startTimeout() {
   for (const tt of [0, 1]) teams[tt].forEach((p, i) => { const a = i / 6 * Math.PI * 2; p.gx = cen[tt].x + Math.cos(a) * .85 - .4; p.gz = cen[tt].z + Math.sin(a) * .85; p.spd = 2.6; });
   for (const p of teams[t]) p.st = Math.min(1, (p.st ?? 1) + .08);
   if (streak.team !== t) streak = {team: -1, n: 0};
-  banner = {t: 'Czas: ' + kit(t).name, sub: t === 0 ? 'Trener uspokaja grę' : 'Rywal przerywa Twoją serię', until: now + 2.5};
+  banner = {t: 'Czas: ' + kit(t).name, sub: t === 0 ? 'Trener uspokaja grę' : 'Rywal przerywa Twoją serię', until: now + 2.5, v: `Czas dla drużyny ${kit(t).name}.`};
+  speak(banner.v, 2);
   sfx('whistle'); document.getElementById('serveT').hidden = true;
 }
 function endTimeout() { timeout = null; walkBack = true; newRally(); walkBack = false; }
@@ -995,7 +1039,7 @@ function doSub(t, slot, bi) {
   if (!p || !b || b.role !== p.role || SUBS[t] >= 6) return false;
   const out = {no: p.num, role: p.role, st: p.st ?? 1};
   p.num = b.no; p.st = b.st; BENCH[t][bi] = out; SUBS[t]++;
-  say(`Zmiana: ${kit(t).ab} – wchodzi ${p.num} ${sur(p)}, schodzi ${out.no}`, 3.5);
+  say(`Zmiana: ${kit(t).ab} – wchodzi ${p.num} ${sur(p)}, schodzi ${out.no}`, 3.5, 1, `Zmiana w drużynie ${kit(t).name}. Na boisko wchodzi ${sur(p)}.`);
   return true;
 }
 function aiManage() {
@@ -1007,7 +1051,7 @@ function aiManage() {
     if ((p.st ?? 1) < .42 && SUBS[t] < 6) { const bi = BENCH[t].findIndex(b => b.role === p.role && b.st > .75); if (bi >= 0) doSub(t, j, bi); }
   });
   const tired = teams[0].filter(p => !p.lib && (p.st ?? 1) < .45);
-  if (tired.length && !tiredWarn[tired[0].num + ':' + setNo]) { tiredWarn[tired[0].num + ':' + setNo] = 1; say(`${sur(tired[0])} jest zmęczony – zrób zmianę (⇄)`, 4); }
+  if (tired.length && !tiredWarn[tired[0].num + ':' + setNo]) { tiredWarn[tired[0].num + ':' + setNo] = 1; say(`${sur(tired[0])} jest zmęczony – zrób zmianę (⇄)`, 4, 0, `${sur(tired[0])} opada z sił.`); }
 }
 function staminaTick() {
   for (const t of [0, 1]) { for (const p of teams[t]) p.st = Math.min(1, (p.st ?? 1) + .01); for (const b of BENCH[t]) b.st = Math.min(1, b.st + .03); }
@@ -1499,6 +1543,8 @@ function award(team, why) {
   if (team !== serveTeam) rotate(team);
   serveTeam = team;
   banner = {t: 'Punkt: ' + kit(team).name, sub: commentFor(team, why), until: now + 2};
+  banner.v = banner.sub && banner.sub !== why ? banner.sub : `${why}. Punkt dla drużyny ${kit(team).name}.`;
+  if (!demo) speak(banner.v, 2);
   if (!demo) { sfx('whistleEnd'); sfx(team === 0 ? 'cheer' : 'boo'); try { navigator.vibrate?.(team === 0 ? 40 : [30, 40, 30]); } catch (e) {} }
   const tgt = opts.len === 'short' || (opts.len === 'full' && setNo === 5) ? 15 : 25;
   const [a, b] = score;
@@ -1508,11 +1554,13 @@ function award(team, why) {
     const need = opts.len === 'full' ? 3 : 1;
     if (sets[w] >= need) {
       state = 'over'; stateT = now; sfx('whistleOver');
-      banner = {t: '', sub: '', until: 0};
+      banner = {t: '', sub: '', until: 0, v: `Koniec meczu! Wygrywa ${kit(w).name}, ${sets[w]} do ${sets[1 - w]} w setach!`};
+      if (!demo) speak(banner.v, 1);
       if (!demo) overAt = performance.now() + 1800; else setTimeout(() => demo && startMatch(true), 2500);
     } else {
       state = 'setover'; stateT = now; sfx('whistleSet');
-      banner = {t: 'Set: ' + kit(w).name + '!', sub: `${a}:${b} · sety ${sets[0]}:${sets[1]}`, until: now + 3};
+      banner = {t: 'Set: ' + kit(w).name + '!', sub: `${a}:${b} · sety ${sets[0]}:${sets[1]}`, until: now + 3, v: `Set dla drużyny ${kit(w).name}, ${Math.max(a, b)} do ${Math.min(a, b)}!`};
+      if (!demo) speak(banner.v, 1);
     }
   }
   planCeleb(team, state !== 'point');
@@ -1531,7 +1579,7 @@ function newRally() {
   state = 'serve'; stateT = now; charging = false; chargeP = 0;
   aim = toW(1 - serveTeam, 0, serveShort && serveTeam === 0 ? 2.2 : 6.5);
   document.getElementById('serveT').hidden = !(serveTeam === 0 && !demo);
-  if (!demo) say(`Zagrywka: ${srv.num} ${sur(srv)} (${kit(serveTeam).ab})`, 2.4);
+  if (!demo) say(`Zagrywka: ${srv.num} ${sur(srv)} (${kit(serveTeam).ab})`, 2.4, 0, Math.random() < .5 ? `Zagrywa ${sur(srv)}.` : pick([`${sur(srv)} w polu zagrywki.`, `Serwuje ${sur(srv)}.`, `Do zagrywki ${sur(srv)}.`]));
 }
 
 // ================= radość i smutek po punkcie =================
@@ -1918,7 +1966,7 @@ function audioTick() {
   if (state === 'serve' && serveTeam === 1 && now - stateT > .3 && t > fanWhistleT) { fanWhistleT = t + .5; fanWhistles(t); }
 }
 function setMuted(m) {
-  muted = m;
+  muted = m; if (m) voiceStop();
   try { localStorage.setItem('siatk-mute', m ? '1' : '0'); } catch (e) {}
   if (master) master.gain.setTargetAtTime(m ? 0 : .9, ac.currentTime, .05);
   const b = document.getElementById('sndBtn'); if (b) { b.textContent = m ? '🔇' : '🔊'; b.setAttribute('aria-label', m ? 'Włącz dźwięk' : 'Wycisz'); }
@@ -2722,9 +2770,11 @@ function togglePause() {
   if (NET.live) { const e = document.getElementById('pause'); e.hidden = !e.hidden; return; } // online: gra toczy się dalej
   paused = !paused; charging = false;
   document.getElementById('pause').hidden = !paused;
+  if (paused) voiceStop();
   try { if (ac) paused ? ac.suspend() : ac.resume(); } catch (e) {}
 }
 function toMenu() {
+  voiceStop();
   if (REPLAY) endReplay();
   overAt = 0;
   if (NET.role) netClose();
@@ -2908,6 +2958,9 @@ function wireUI() {
   $('subsOk').onclick = () => { showOnly(null); paused = false; last = performance.now(); };
   const repTxt = () => $('repBtn').textContent = 'Powtórki: ' + (REC.on ? 'wł.' : 'wył.');
   repTxt(); $('repBtn').onclick = () => { REC.on = !REC.on; LS.set('siatk-replay', REC.on); repTxt(); };
+  const vTxt = () => $('voiceBtn').textContent = 'Komentarz głosowy: ' + (VOICE.on ? 'wł.' : 'wył.');
+  vTxt(); $('voiceBtn').onclick = () => { VOICE.on = !VOICE.on; LS.set('siatk-voice', VOICE.on); vTxt(); if (!VOICE.on) voiceStop(); };
+  voiceInit();
   $('netJoinBtn').onclick = netJoin;
   $('netIn').onkeydown = e => { if (e.key === 'Enter') netJoin(); };
   $('netBack').onclick = () => { netClose(); showOnly('menu'); refreshMenu(); };
@@ -2973,7 +3026,7 @@ function boot(data) {
   document.getElementById('load').remove();
   requestAnimationFrame(frame);
 }
-window.__dbg = {scene, get celeb() { return celeb; }, sfx, audioReset() { ac = null; noiseBuf = null; crowdG = null; voices = null; }, initAudio, get ac() { return ac; }, audioTick, choose: k => pickChoice(k), set atkType(v) { pickAtk(v); }, get atkType() { return atkType; }, set serveShort(v) { serveShort = v; }, get rallyTired() { return rallyTired; }, get state() { return state; }, get score() { return score; }, get sets() { return sets; }, step, tap, press, release, startMatch, opts,
+window.__dbg = {VOICE, speak, voiceStop, scene, get celeb() { return celeb; }, sfx, audioReset() { ac = null; noiseBuf = null; crowdG = null; voices = null; }, initAudio, get ac() { return ac; }, audioTick, choose: k => pickChoice(k), set atkType(v) { pickAtk(v); }, get atkType() { return atkType; }, set serveShort(v) { serveShort = v; }, get rallyTired() { return rallyTired; }, get state() { return state; }, get score() { return score; }, get sets() { return sets; }, step, tap, press, release, startMatch, opts,
   get pending() { return pending; }, get blockPlan() { return blockPlan; }, get ball() { return ball; }, get now() { return now; }, get banner() { return banner; },
   get serveInfo() { return serveInfo; }, get lastWinner() { return lastWinner; }, NET, netHost, netJoin, showNetLobby, get REPLAY() { return REPLAY; }, get callout() { return callout; }, get timeout() { return timeout; }, get TO() { return TO; }, get SUBS() { return SUBS; }, get BENCH() { return BENCH; }, askTimeout, openSubs, REC, get ST() { return ST; }, get COMP() { return COMP; }, get MT() { return MT; }, simMatch, statsHTML, showHub, showStats, openTeams, importText, finishMyMatch, standings, get TEAMS() { return TEAMS; }, get teams() { return teams; }, set demo(v) { demo = v; }, get demo() { return demo; }, unproj, proj, render3D, drawOverlay, powerAt, camBase, camNear, get camZoom() { return camZoom; }, camera, renderer};
 window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? null);
