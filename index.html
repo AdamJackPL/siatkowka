@@ -83,6 +83,7 @@ label.btn{font:800 clamp(13px,1.8vw,16px) Nunito,sans-serif;border-radius:10px;p
 #subs{justify-content:flex-start}#subs .panel{flex:0 1 auto;min-height:0;overflow:auto}
 #subsT button{min-height:32px;padding:3px 10px;font-size:13px;margin:2px 0}
 .stb{display:inline-block;width:70px;height:8px;background:#ffffff22;border-radius:4px;overflow:hidden;vertical-align:middle}.stb i{display:block;height:100%}
+.inv{flex-wrap:wrap;gap:6px;justify-content:center}
 .code{font:clamp(40px,8vw,64px)/1 'Lilita One',sans-serif;letter-spacing:.12em;color:var(--gold);margin:4px 0}
 #netHostBox[hidden]{display:none}
 #netIn{font-size:20px;letter-spacing:.15em;text-transform:uppercase;width:7.5em;text-align:center}
@@ -136,7 +137,7 @@ body.online #pauseStats{display:none}
   <div id="net" class="ov" hidden><h1 style="font-size:clamp(24px,4vw,40px)">Mecz online <b>na kod</b></h1>
     <div class="pick"><label>Twoja drużyna <select id="netMy"></select></label></div>
     <div class="row"><button class="go" id="netHostBtn">Załóż mecz</button></div>
-    <div id="netHostBox" hidden><div class="code" id="netCode"></div><button class="small" id="netCopy">Kopiuj kod</button></div>
+    <div id="netHostBox" hidden><div class="code" id="netCode"></div><div class="lbl" style="opacity:1">Wyślij zaproszenie – druga osoba kliknie link i od razu dołączy:</div><div class="row inv"><button class="small go" id="invShare">📨 Udostępnij…</button><button class="small" data-inv="wa">WhatsApp</button><button class="small" data-inv="fb">Messenger</button><button class="small" data-inv="sms">SMS</button><button class="small" data-inv="mail">E-mail</button><button class="small" id="netCopy">Kopiuj link</button></div></div><div id="netApp" class="lbl" hidden style="opacity:1"><a href="#" id="netAppLink" style="color:var(--gold)">Masz aplikację na Androida? Otwórz mecz w aplikacji</a></div>
     <div class="pick"><label>albo wpisz kod <input id="netIn" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text"></label><button id="netJoinBtn">Dołącz</button></div>
     <div id="netMsg" class="lbl" style="opacity:1;max-width:600px"></div>
     <div class="row"><button id="netBack">Wróć</button></div></div>
@@ -592,7 +593,7 @@ async function netHost() {
   const tryOpen = (left) => {
     NET.code = newCode();
     const peer = NET.peer = new Peer(NET_PREFIX + NET.code, netCfg());
-    peer.on('open', () => { $('netHostBox').hidden = false; $('netCode').textContent = NET.code; netStatus('Podaj ten kod drugiej osobie i poczekaj, aż dołączy.'); });
+    peer.on('open', () => { $('netHostBox').hidden = false; $('netCode').textContent = NET.code; netStatus('Wyślij zaproszenie albo podaj kod i poczekaj, aż druga osoba dołączy.'); });
     peer.on('error', e => { if (e.type === 'unavailable-id' && left > 0) { peer.destroy(); tryOpen(left - 1); } else if (NET.role === 'host' && !NET.live) netStatus(netErrTxt(e), true); });
     peer.on('disconnected', () => { if (NET.role === 'host') try { peer.reconnect(); } catch (e) {} });
     peer.on('connection', c => {
@@ -619,6 +620,51 @@ async function netJoin() {
     wireConn(c);
     setTimeout(() => { if (NET.role === 'guest' && !NET.live && !(c.open)) netStatus('Nie udało się połączyć. Spróbuj na tej samej sieci Wi-Fi albo zamień się rolami.', true); }, 15000);
   });
+}
+// ---- zaproszenia: link z kodem meczu, odbiorca po kliknięciu od razu dołącza ----
+const WEB_URL = 'https://adamjackpl.github.io/siatkowka/';
+let pendingInvite = '';
+function inviteLink(code) {
+  const here = /^https?:$/.test(location.protocol) && !/claude|localhost|127\.0/.test(location.host) ? location.origin + location.pathname : WEB_URL;
+  return here + '?mecz=' + code;
+}
+const inviteText = code => `Zagrajmy w Siatkówkę 6 na 6! 🏐 Kliknij, żeby dołączyć do mojego meczu: ${inviteLink(code)} (kod: ${code})`;
+async function shareInvite() {
+  const code = NET.code; if (!code) return;
+  const text = inviteText(code), url = inviteLink(code), P = window.Capacitor && window.Capacitor.Plugins;
+  try {
+    if (P && P.Share) await P.Share.share({title: 'Mecz siatkówki', text, dialogTitle: 'Wyślij zaproszenie'});
+    else if (navigator.share) await navigator.share({title: 'Mecz siatkówki', text});
+    else { await navigator.clipboard.writeText(text); netStatus('Skopiowano zaproszenie – wklej je w komunikatorze albo mailu.'); }
+  } catch (e) { if (e && e.name !== 'AbortError' && !/cancel/i.test(e.message || '')) netStatus('Link: ' + url); }
+}
+function sendInvite(kind) {
+  const code = NET.code; if (!code) return;
+  const t = encodeURIComponent(inviteText(code)), u = encodeURIComponent(inviteLink(code));
+  const url = {wa: 'https://wa.me/?text=' + t, fb: 'fb-messenger://share/?link=' + u,
+    sms: (/iPhone|iPad/i.test(navigator.userAgent) ? 'sms:&body=' : 'sms:?body=') + t, mail: 'mailto:?subject=' + encodeURIComponent('Zaproszenie do meczu siatkówki') + '&body=' + t}[kind];
+  if (kind === 'fb' && !/Android|iPhone|iPad/i.test(navigator.userAgent)) return shareInvite(); // Messenger tylko na telefonie
+  if (kind === 'wa' && !window.Capacitor) window.open(url, '_blank'); else location.href = url;
+}
+function inviteCode(str) { const m = /[?&#](?:mecz|m)=([A-Za-z0-9]{4,6})/.exec(str || '') || /siatkowka:\/\/mecz\/([A-Za-z0-9]{4,6})/.exec(str || ''); return m ? m[1].toUpperCase() : ''; }
+function joinInvite(code) {
+  if (!code) return;
+  if (NET.live) return; // już gramy
+  if (state !== 'menu') toMenu();
+  showNetLobby(); $('netIn').value = code; pendingInvite = code;
+  const isAndroidWeb = /Android/i.test(navigator.userAgent) && !window.Capacitor;
+  $('netApp').hidden = !isAndroidWeb;
+  netStatus('Zaproszenie do meczu ' + code + ' – dołączam…');
+  netJoin();
+}
+function checkInvite() {
+  const code = inviteCode(location.search + location.hash);
+  if (code) { try { history.replaceState(null, '', location.pathname); } catch (e) {} joinInvite(code); }
+  const App = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
+  if (App) {
+    try { App.getLaunchUrl().then(r => { if (r && r.url) joinInvite(inviteCode(r.url)); }).catch(() => {}); } catch (e) {}
+    try { App.addListener('appUrlOpen', d => joinInvite(inviteCode(d.url))); } catch (e) {}
+  }
 }
 function wireConn(c) {
   c.on('open', () => {
@@ -3143,7 +3189,11 @@ function wireUI() {
   $('netJoinBtn').onclick = netJoin;
   $('netIn').onkeydown = e => { if (e.key === 'Enter') netJoin(); };
   $('netBack').onclick = () => { netClose(); showOnly('menu'); refreshMenu(); };
-  $('netCopy').onclick = async () => { try { await navigator.clipboard.writeText(NET.code); netStatus('Skopiowano kod ' + NET.code + '.'); } catch (e) { netStatus('Przepisz kod: ' + NET.code); } };
+  $('netCopy').onclick = async () => { const L = inviteLink(NET.code); try { await navigator.clipboard.writeText(L); netStatus('Skopiowano link. Wklej go w wiadomości.'); } catch (e) { netStatus('Link: ' + L); } };
+  $('invShare').onclick = () => shareInvite();
+  document.querySelectorAll('[data-inv]').forEach(b => b.onclick = () => sendInvite(b.dataset.inv));
+  $('netAppLink').onclick = e => { e.preventDefault(); const c = NET.code || pendingInvite; netClose(); location.href = `intent://mecz/${c}#Intent;scheme=siatkowka;package=pl.siatkowka.szesc;S.browser_fallback_url=${encodeURIComponent(inviteLink(c))};end`; };
+  setTimeout(checkInvite, 300);
   $('selMy').onchange = e => { opts.my = e.target.value; refreshMenu(); };
   $('selOpp').onchange = e => { opts.opp = e.target.value; saveOpts(); };
   document.querySelectorAll('#levels button').forEach(b => b.onclick = () => { opts.level = +b.dataset.v; refreshMenu(); });
