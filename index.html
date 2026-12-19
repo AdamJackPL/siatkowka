@@ -594,8 +594,10 @@ async function netHost() {
     const peer = NET.peer = new Peer(NET_PREFIX + NET.code, netCfg());
     peer.on('open', () => { $('netHostBox').hidden = false; $('netCode').textContent = NET.code; netStatus('Podaj ten kod drugiej osobie i poczekaj, aż dołączy.'); });
     peer.on('error', e => { if (e.type === 'unavailable-id' && left > 0) { peer.destroy(); tryOpen(left - 1); } else if (NET.role === 'host' && !NET.live) netStatus(netErrTxt(e), true); });
-    peer.on('disconnected', () => { if (NET.role === 'host' && !NET.live) try { peer.reconnect(); } catch (e) {} });
+    peer.on('disconnected', () => { if (NET.role === 'host') try { peer.reconnect(); } catch (e) {} });
     peer.on('connection', c => {
+      // w trakcie meczu: gość wraca po zerwaniu – przyjmij nowe połączenie w miejsce martwego
+      if (NET.conn && NET.live && (!NET.conn.open || performance.now() - NET.lastRecv > 2500)) { const old = NET.conn; NET.conn = null; try { old.close(); } catch (e) {} }
       if (NET.conn) { c.on('open', () => { c.send(JSON.stringify({t: 'busy'})); setTimeout(() => c.close(), 300); }); return; }
       NET.conn = c; wireConn(c);
     });
@@ -610,6 +612,7 @@ async function netJoin() {
   netStatus('Łączenie…');
   try { await loadPeerJS(); } catch (e) { NET.role = null; return netStatus(e.message, true); }
   const peer = NET.peer = new Peer(netCfg());
+  peer.on('disconnected', () => { if (NET.role === 'guest' && NET.live) try { peer.reconnect(); } catch (e) {} });
   peer.on('error', e => { if (NET.role === 'guest' && !NET.live) netStatus(e.type === 'peer-unavailable' ? 'Nie ma meczu o takim kodzie. Sprawdź kod.' : netErrTxt(e), true); });
   peer.on('open', () => {
     const c = NET.conn = peer.connect(NET_PREFIX + code, {reliable: true});
@@ -620,12 +623,15 @@ async function netJoin() {
 function wireConn(c) {
   c.on('open', () => {
     NET.lastRecv = performance.now();
-    if (NET.role === 'guest') { netSend({t: 'hello', v: NET_VER, team: teamById(opts.my)}); netStatus('Połączono! Czekam na start…'); }
+    if (NET.role === 'guest' && NET.live) netSend({t: 'hello', v: NET_VER, resume: true});
+    else if (NET.role === 'guest') { netSend({t: 'hello', v: NET_VER, team: teamById(opts.my)}); netStatus('Połączono! Czekam na start…'); }
     else netStatus('Ktoś dołącza…');
   });
   c.on('data', d => { NET.lastRecv = performance.now(); let m; try { m = typeof d === 'string' ? JSON.parse(d) : d; } catch (e) { return; } netMsg(m); });
-  c.on('close', () => { if (NET.role) netClose('Połączenie zostało przerwane.'); });
-  c.on('error', () => { if (NET.role) netClose('Błąd połączenia.'); });
+  // zerwanie w trakcie meczu nie kończy gry: czekamy do 30 s na powrót (gość łączy się ponownie sam)
+  const lost = why => { if (NET.conn !== c) return; if (!NET.live) { if (NET.role) netClose(why); return; } NET.conn = null; };
+  c.on('close', () => lost('Połączenie zostało przerwane.'));
+  c.on('error', () => lost('Błąd połączenia.'));
 }
 function netMsg(m) {
   if (m.t === 'bye') return netClose('Druga osoba wyszła z meczu.');
@@ -634,6 +640,7 @@ function netMsg(m) {
   if (m.t === 'pong') { NET.ping = Math.round(performance.now() - m.a); return; }
   if (NET.role === 'host') {
     if (m.t === 'hello') {
+      if (m.resume) { if (NET.live) NET.lastRecv = performance.now(); return; }
       if (m.v !== NET_VER) { netSend({t: 'err', msg: 'Inna wersja gry – zaktualizujcie oboje.'}); return; }
       let gt; try { gt = normTeam(m.team); } catch (e) { gt = JSON.parse(JSON.stringify(TEAMS[1])); }
       NET.guestTeam = gt; netStart();
@@ -779,6 +786,7 @@ function applySnap(s0, s1, f, mir) {
 }
 // ---------- gość ----------
 function guestStart(m) {
+  keepAwake(true);
   NET.live = true; NET.buf = []; NET.off = null; NET.sent = {}; NET.overShown = false; NET.optsKey = ''; NET.evq = []; overDone = false;
   opts.len = m.len; opts.level = m.level; inComp = false; paused = false;
   MT = [m.MT[1], m.MT[0]];
@@ -870,10 +878,21 @@ function showChoicesList(list) {
 }
 function netTick(t) {
   if (!NET.live) return;
-  if (NET.role === 'host' && t - NET.lastSend > 33) { NET.lastSend = t; netSnapshot(); }
+  const dc = NET.conn && NET.conn.dataChannel;
+  if (NET.role === 'host' && t - NET.lastSend > 33 && NET.conn && NET.conn.open && (!dc || dc.bufferedAmount < 64000)) { NET.lastSend = t; netSnapshot(); }
   if (NET.role === 'guest' && t - (NET.lastPing || 0) > 1000) { NET.lastPing = t; netSend({t: 'ping', a: t}); }
   if (NET.role === 'host' && t - (NET.lastPing || 0) > 1000) { NET.lastPing = t; netSend({t: 'ping', a: t}); }
-  if (NET.lastRecv && t - NET.lastRecv > 8000) netClose('Brak połączenia z drugim graczem.');
+  // przerwa w łączności: gra staje (u gospodarza), gość próbuje połączyć się ponownie; koniec dopiero po 30 s
+  NET.stall = !NET.conn || !NET.conn.open || (NET.lastRecv && performance.now() - NET.lastRecv > 2500);
+  if (NET.stall) { if (!NET.lostT) NET.lostT = t; } else NET.lostT = 0;
+  if (NET.lostT && t - NET.lostT > 30000) return netClose('Połączenie zerwane na dłużej niż 30 sekund.');
+  if (NET.role === 'guest' && NET.lostT && t - NET.lostT > 1500 && (!NET.conn || !NET.conn.open || t - NET.lostT > 6000) && t - (NET.retryT || 0) > 3000) { NET.retryT = t; guestReconnect(); }
+}
+function guestReconnect() {
+  const peer = NET.peer; if (!peer || peer.destroyed) return;
+  if (peer.disconnected) { try { peer.reconnect(); } catch (e) {} return; }
+  const old = NET.conn; NET.conn = null; if (old) try { old.close(); } catch (e) {}
+  const c = NET.conn = peer.connect(NET_PREFIX + NET.code, {reliable: true}); wireConn(c);
 }
 
 // ================= powtórki =================
@@ -2845,7 +2864,13 @@ function drawOverlay() {
   ctx.clearRect(0, 0, 1000, 560);
   if (REPLAY) { hint = ''; if (!atkEl.hidden) atkEl.hidden = true; if (!chEl.hidden) hideChoices(); drawHud(); drawReplay(); updMgr(); return; }
   drawCues(); drawFloats(); drawHud(); drawCallout(); updMgr();
-  if (NET.live) { ctx.textAlign = 'left'; ctx.font = '800 12px Nunito, sans-serif'; ctx.fillStyle = NET.ping > 250 ? '#ff8a8a' : '#9dffb5'; ctx.textBaseline = 'middle'; ctx.fillText(`ONLINE · ${NET.ping || '–'} ms`, 70, 84); }
+  if (NET.live) { ctx.textAlign = 'left'; ctx.font = '800 12px Nunito, sans-serif'; ctx.fillStyle = NET.ping > 250 ? '#ff8a8a' : '#9dffb5'; ctx.textBaseline = 'middle'; ctx.fillText(`ONLINE · ${NET.ping || '–'} ms`, 70, 84);
+    if (NET.stall && NET.lostT && performance.now() - NET.lostT > 600) {
+      const left = Math.max(0, 30 - Math.floor((performance.now() - NET.lostT) / 1000));
+      ctx.fillStyle = '#0b1424e0'; ctx.fillRect(250, 220, 500, 96); ctx.textAlign = 'center'; ctx.fillStyle = '#fff'; ctx.font = '26px "Lilita One", sans-serif';
+      ctx.fillText('Słabe połączenie…', 500, 252); ctx.font = '800 15px Nunito, sans-serif'; ctx.fillStyle = '#ffd84d';
+      ctx.fillText(`Łączę ponownie z drugim graczem (${left} s)`, 500, 290);
+    } }
 }
 
 // ================= rozmiar i pętla =================
@@ -2862,7 +2887,7 @@ function frame(t) {
   const real = Math.min(.1, (t - last) / 1000); last = t;
   if (NET.role === 'guest' && NET.live) guestFrame();
   else if (REPLAY) replayFrame(real);
-  else if (!paused && state !== 'menu') {
+  else if (!paused && state !== 'menu' && !(NET.live && NET.stall)) {
     acc += real * timeScale();
     while (acc >= STEP) {
       if (netHold()) { netHoldTick(STEP); acc -= STEP; continue; }
@@ -2881,7 +2906,7 @@ function frame(t) {
 
 // ================= mecz i menu =================
 function startMatch(isDemo, objs) {
-  demo = isDemo;
+  demo = isDemo; if (!isDemo) keepAwake(true);
   if (objs) setMatchTeamsObj(objs[0], objs[1]);
   else if (isDemo) { const ids = TEAMS.map(t => t.id); const a = ids.includes(opts.my) ? opts.my : ids[0]; setMatchTeams(a, ids.includes(opts.opp) && opts.opp !== a ? opts.opp : ids.find(x => x !== a)); }
   else setMatchTeams(opts.my, opts.opp);
@@ -2928,7 +2953,7 @@ function togglePause() {
   try { if (ac) paused ? ac.suspend() : ac.resume(); } catch (e) {}
 }
 function toMenu() {
-  voiceStop();
+  voiceStop(); keepAwake(false);
   if (REPLAY) endReplay();
   overAt = 0;
   if (NET.role) netClose();
@@ -3165,7 +3190,15 @@ document.getElementById('toMenu2').onclick = toMenu;
 document.getElementById('pauseBtn').onclick = togglePause;
 document.getElementById('sndBtn').onclick = () => { initAudio(); setMuted(!muted); };
 setMuted(muted);
-addEventListener('visibilitychange', () => { if (document.hidden && !demo && !paused && state !== 'over') togglePause(); });
+addEventListener('visibilitychange', () => { if (document.hidden && !demo && !paused && state !== 'over') togglePause(); if (!document.hidden && state !== 'menu' && !demo) keepAwake(true); });
+// ekran nie gaśnie w trakcie meczu (przeglądarka: Wake Lock; Android: flaga w aplikacji)
+let wakeLock = null;
+async function keepAwake(on) {
+  try {
+    if (on && !wakeLock && navigator.wakeLock && !document.hidden) { wakeLock = await navigator.wakeLock.request('screen'); wakeLock.addEventListener('release', () => { wakeLock = null; }); }
+    else if (!on && wakeLock) { const w = wakeLock; wakeLock = null; await w.release(); }
+  } catch (e) {}
+}
 
 function boot(data) {
   startMatch(true);
