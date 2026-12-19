@@ -3332,7 +3332,7 @@ let statsBack = 'over';
 function showStats(from) { statsBack = from; $('statsP').innerHTML = statsHTML(); showOnly('stats'); }
 // --------- edytor drużyn ---------
 let edId = null;
-function openTeams() { showOnly('teams'); $('edIOBox').hidden = true; edLoad(edId && TEAMS.find(t => t.id === edId) ? edId : opts.my); }
+function openTeams() { showOnly('teams'); $('edIOBox').hidden = true; $('edIO').textContent = 'Import / eksport'; edLoad(edId && TEAMS.find(t => t.id === edId) ? edId : opts.my); }
 function edLoad(id) {
   edId = id; const t = teamById(id);
   $('edSel').innerHTML = TEAMS.map(x => `<option value="${esc(x.id)}"${x.id === id ? ' selected' : ''}>${esc(x.name)}</option>`).join('');
@@ -3353,9 +3353,9 @@ function edCollect() {
 function edMsg(t, bad) { $('edMsg').textContent = t; $('edMsg').style.color = bad ? '#ff8a8a' : '#9dffb5'; }
 function edSave(quiet) {
   const n = edCollect(), nums = n.players.map(p => p.no);
-  if (new Set(nums).size !== nums.length) { edMsg('Dwóch zawodników ma ten sam numer – popraw numery.', true); $('edIOBox').hidden = false; return false; }
+  if (new Set(nums).size !== nums.length) { edMsg('Dwóch zawodników ma ten sam numer – popraw numery.', true); edIOShow(); return false; }
   const i = TEAMS.findIndex(t => t.id === edId); TEAMS[i] = n; saveTeams(); edLoad(n.id);
-  if (!quiet) { $('edIOBox').hidden = false; edMsg('Zapisano drużynę ' + n.name + '.'); }
+  if (!quiet) { edIOShow(); edMsg('Zapisano drużynę ' + n.name + '.'); }
   return true;
 }
 function importText(txt) {
@@ -3387,6 +3387,7 @@ function exportTxt(all) {
   $('edTxt').value = JSON.stringify(all ? {teams: TEAMS.map(strip)} : strip(edCollect()), null, 1);
   edMsg(all ? 'Wszystkie drużyny są w polu powyżej. Skopiuj i wyślij znajomym.' : 'Drużyna jest w polu powyżej. Skopiuj i wyślij znajomym.');
 }
+function edIOShow() { const bx = $('edIOBox'); bx.hidden = false; $('edIO').textContent = 'Zamknij import'; requestAnimationFrame(() => bx.scrollIntoView({behavior: 'smooth', block: 'start'})); }
 function wireUI() {
   document.querySelectorAll('#modes button').forEach(b => b.onclick = () => { initAudio(); if (b.dataset.v === 'online') return showNetLobby(); opts.mode = b.dataset.v; refreshMenu(); showOnly('setup'); });
   $('setupBack').onclick = () => { showOnly('menu'); refreshMenu(); };
@@ -3436,20 +3437,20 @@ function wireUI() {
   $('edOvr').oninput = e => $('edOvrV').textContent = e.target.value;
   $('edSave').onclick = () => edSave();
   $('edBack').onclick = () => { showOnly('menu'); refreshMenu(); };
-  $('edIO').onclick = () => { $('edIOBox').hidden = !$('edIOBox').hidden; edMsg(''); };
+  $('edIO').onclick = () => { if ($('edIOBox').hidden) { edMsg(''); edIOShow(); } else { $('edIOBox').hidden = true; $('edIO').textContent = 'Import / eksport'; } };
   $('edNew').onclick = () => {
     const n = normTeam({name: 'Nowa drużyna', ab: 'NOW', ovr: 80, shirt: '#2a9d8f', shorts: '#1a1d24', num: '#ffffff', lib: '#ffd400', players: []});
-    TEAMS.push(n); saveTeams(); edLoad(n.id); $('edIOBox').hidden = false; edMsg('Dodano nową drużynę: wpisz nazwę i zawodników, potem „Zapisz”.');
+    TEAMS.push(n); saveTeams(); edLoad(n.id); edIOShow(); edMsg('Dodano nową drużynę: wpisz nazwę i zawodników, potem „Zapisz”.');
   };
   $('edDel').onclick = () => {
     const used = ['league', 'cup'].some(m => { const c = LS.get('siatk-' + m + '-v1', null); return c && !c.done && c.ids.includes(edId); });
-    $('edIOBox').hidden = false;
+    edIOShow();
     if (used) return edMsg('Ta drużyna gra w trwającej lidze albo turnieju – nie można jej usunąć.', true);
     if (TEAMS.length <= 2) return edMsg('Muszą zostać co najmniej dwie drużyny.', true);
     if (!confirm('Usunąć drużynę ' + teamById(edId).name + '?')) return;
     TEAMS = TEAMS.filter(t => t.id !== edId); saveTeams(); edLoad(TEAMS[0].id); edMsg('Usunięto.');
   };
-  $('edReset').onclick = () => { if (!confirm('Przywrócić domyślne drużyny? Twoje zmiany i dodane drużyny znikną.')) return; TEAMS = JSON.parse(JSON.stringify(DEFAULT_TEAMS)); saveTeams(); edLoad(TEAMS[0].id); $('edIOBox').hidden = false; edMsg('Przywrócono domyślne drużyny.'); };
+  $('edReset').onclick = () => { if (!confirm('Przywrócić domyślne drużyny? Twoje zmiany i dodane drużyny znikną.')) return; TEAMS = JSON.parse(JSON.stringify(DEFAULT_TEAMS)); saveTeams(); edLoad(TEAMS[0].id); edIOShow(); edMsg('Przywrócono domyślne drużyny.'); };
   $('edImp').onclick = () => importText($('edTxt').value);
   $('edFile').onchange = e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { $('edTxt').value = r.result; importText(String(r.result)); }; r.readAsText(f); e.target.value = ''; };
   $('edExp').onclick = () => exportTxt(false);
