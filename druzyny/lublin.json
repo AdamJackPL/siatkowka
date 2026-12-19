@@ -1,0 +1,134 @@
+{
+ "id": "lublin",
+ "name": "Bogdanka LUK Lublin",
+ "ab": "LUB",
+ "ovr": 88,
+ "shirt": "#0b7a3b",
+ "shorts": "#ffffff",
+ "num": "#ffffff",
+ "lib": "#ffd200",
+ "libNum": "#0b7a3b",
+ "players": [
+  {
+   "no": 4,
+   "name": "Marcin Komenda",
+   "pos": "R",
+   "atk": 71,
+   "blk": 83,
+   "srv": 83,
+   "rec": 85,
+   "set": 92,
+   "kon": 84
+  },
+  {
+   "no": 9,
+   "name": "Wilfredo Leon",
+   "pos": "P",
+   "atk": 95,
+   "blk": 85,
+   "srv": 91,
+   "rec": 91,
+   "set": 76,
+   "kon": 90
+  },
+  {
+   "no": 1,
+   "name": "Mousse Gueye",
+   "pos": "Ś",
+   "atk": 88,
+   "blk": 89,
+   "srv": 82,
+   "rec": 62,
+   "set": 62,
+   "kon": 87
+  },
+  {
+   "no": 6,
+   "name": "Mateusz Malinowski",
+   "pos": "A",
+   "atk": 90,
+   "blk": 86,
+   "srv": 87,
+   "rec": 70,
+   "set": 64,
+   "kon": 89
+  },
+  {
+   "no": 12,
+   "name": "Ran Takahashi",
+   "pos": "P",
+   "atk": 88,
+   "blk": 82,
+   "srv": 87,
+   "rec": 89,
+   "set": 67,
+   "kon": 85
+  },
+  {
+   "no": 11,
+   "name": "Aleks Grozdanov",
+   "pos": "Ś",
+   "atk": 85,
+   "blk": 88,
+   "srv": 79,
+   "rec": 63,
+   "set": 64,
+   "kon": 89
+  },
+  {
+   "no": 10,
+   "name": "Tomohiro Ogawa",
+   "pos": "L",
+   "atk": 53,
+   "blk": 51,
+   "srv": 71,
+   "rec": 88,
+   "set": 75,
+   "kon": 92
+  },
+  {
+   "no": 24,
+   "name": "Rafał Prokopczuk",
+   "pos": "R",
+   "atk": 70,
+   "blk": 73,
+   "srv": 83,
+   "rec": 81,
+   "set": 84,
+   "kon": 85
+  },
+  {
+   "no": 5,
+   "name": "Mikołaj Sawicki",
+   "pos": "P",
+   "atk": 83,
+   "blk": 78,
+   "srv": 81,
+   "rec": 84,
+   "set": 62,
+   "kon": 81
+  },
+  {
+   "no": 16,
+   "name": "Daenan Gyimah",
+   "pos": "Ś",
+   "atk": 85,
+   "blk": 84,
+   "srv": 80,
+   "rec": 58,
+   "set": 60,
+   "kon": 85
+  },
+  {
+   "no": 35,
+   "name": "Kewin Sasak",
+   "pos": "A",
+   "atk": 84,
+   "blk": 84,
+   "srv": 88,
+   "rec": 68,
+   "set": 61,
+   "kon": 81
+  }
+ ]
+}

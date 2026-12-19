@@ -1,0 +1,134 @@
+{
+ "id": "katowice",
+ "name": "GKS Katowice",
+ "ab": "GKS",
+ "ovr": 77,
+ "shirt": "#00843d",
+ "shorts": "#16181d",
+ "num": "#ffd200",
+ "lib": "#ffd200",
+ "libNum": "#00843d",
+ "players": [
+  {
+   "no": 14,
+   "name": "Grzegorz Pająk",
+   "pos": "R",
+   "atk": 64,
+   "blk": 70,
+   "srv": 75,
+   "rec": 71,
+   "set": 81,
+   "kon": 76
+  },
+  {
+   "no": 9,
+   "name": "Gonzalo Quiroga",
+   "pos": "P",
+   "atk": 78,
+   "blk": 73,
+   "srv": 76,
+   "rec": 74,
+   "set": 54,
+   "kon": 78
+  },
+  {
+   "no": 1,
+   "name": "Bartłomiej Krulicki",
+   "pos": "Ś",
+   "atk": 75,
+   "blk": 82,
+   "srv": 74,
+   "rec": 55,
+   "set": 52,
+   "kon": 72
+  },
+  {
+   "no": 11,
+   "name": "Michał Superlak",
+   "pos": "A",
+   "atk": 76,
+   "blk": 75,
+   "srv": 80,
+   "rec": 56,
+   "set": 57,
+   "kon": 78
+  },
+  {
+   "no": 5,
+   "name": "Wojciech Ferens",
+   "pos": "P",
+   "atk": 78,
+   "blk": 71,
+   "srv": 76,
+   "rec": 73,
+   "set": 54,
+   "kon": 75
+  },
+  {
+   "no": 7,
+   "name": "Szymon Gregorowicz",
+   "pos": "Ś",
+   "atk": 77,
+   "blk": 79,
+   "srv": 68,
+   "rec": 52,
+   "set": 49,
+   "kon": 72
+  },
+  {
+   "no": 23,
+   "name": "Damian Hudzik",
+   "pos": "L",
+   "atk": 42,
+   "blk": 41,
+   "srv": 57,
+   "rec": 77,
+   "set": 62,
+   "kon": 78
+  },
+  {
+   "no": 13,
+   "name": "Matthew Knigge",
+   "pos": "R",
+   "atk": 54,
+   "blk": 66,
+   "srv": 67,
+   "rec": 65,
+   "set": 75,
+   "kon": 70
+  },
+  {
+   "no": 10,
+   "name": "Damian Domagała",
+   "pos": "P",
+   "atk": 69,
+   "blk": 64,
+   "srv": 74,
+   "rec": 75,
+   "set": 50,
+   "kon": 73
+  },
+  {
+   "no": 8,
+   "name": "Aleksa Batak",
+   "pos": "Ś",
+   "atk": 74,
+   "blk": 73,
+   "srv": 64,
+   "rec": 49,
+   "set": 50,
+   "kon": 70
+  },
+  {
+   "no": 12,
+   "name": "Wojciech Włodarczyk",
+   "pos": "A",
+   "atk": 70,
+   "blk": 69,
+   "srv": 72,
+   "rec": 58,
+   "set": 51,
+   "kon": 69
+  }
+ ]
+}

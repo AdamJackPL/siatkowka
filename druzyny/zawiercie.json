@@ -1,0 +1,134 @@
+{
+ "id": "zawiercie",
+ "name": "Warta Zawiercie",
+ "ab": "ZAW",
+ "ovr": 89,
+ "shirt": "#ffd200",
+ "shorts": "#16181d",
+ "num": "#16181d",
+ "lib": "#16181d",
+ "libNum": "#ffd200",
+ "players": [
+  {
+   "no": 1,
+   "name": "Michael Wright",
+   "pos": "R",
+   "atk": 70,
+   "blk": 84,
+   "srv": 84,
+   "rec": 81,
+   "set": 94,
+   "kon": 89
+  },
+  {
+   "no": 21,
+   "name": "Tomasz Fornal",
+   "pos": "P",
+   "atk": 88,
+   "blk": 82,
+   "srv": 90,
+   "rec": 88,
+   "set": 69,
+   "kon": 89
+  },
+  {
+   "no": 7,
+   "name": "Jakub Kochanowski",
+   "pos": "Ś",
+   "atk": 91,
+   "blk": 97,
+   "srv": 84,
+   "rec": 68,
+   "set": 68,
+   "kon": 87
+  },
+  {
+   "no": 11,
+   "name": "Kamil Rychlicki",
+   "pos": "A",
+   "atk": 88,
+   "blk": 84,
+   "srv": 92,
+   "rec": 69,
+   "set": 67,
+   "kon": 88
+  },
+  {
+   "no": 3,
+   "name": "Aaron Russell",
+   "pos": "P",
+   "atk": 87,
+   "blk": 82,
+   "srv": 85,
+   "rec": 87,
+   "set": 71,
+   "kon": 91
+  },
+  {
+   "no": 20,
+   "name": "Mateusz Bieniek",
+   "pos": "Ś",
+   "atk": 85,
+   "blk": 89,
+   "srv": 82,
+   "rec": 69,
+   "set": 64,
+   "kon": 88
+  },
+  {
+   "no": 10,
+   "name": "Jakub Popiwczak",
+   "pos": "L",
+   "atk": 52,
+   "blk": 56,
+   "srv": 71,
+   "rec": 91,
+   "set": 81,
+   "kon": 91
+  },
+  {
+   "no": 15,
+   "name": "Miguel Tavares Rodrigues",
+   "pos": "R",
+   "atk": 71,
+   "blk": 80,
+   "srv": 81,
+   "rec": 78,
+   "set": 90,
+   "kon": 86
+  },
+  {
+   "no": 2,
+   "name": "Bartosz Kwolek",
+   "pos": "P",
+   "atk": 86,
+   "blk": 79,
+   "srv": 83,
+   "rec": 87,
+   "set": 69,
+   "kon": 87
+  },
+  {
+   "no": 5,
+   "name": "Miłosz Zniszczoł",
+   "pos": "Ś",
+   "atk": 83,
+   "blk": 87,
+   "srv": 79,
+   "rec": 59,
+   "set": 64,
+   "kon": 87
+  },
+  {
+   "no": 9,
+   "name": "Bartłomiej Bołądź",
+   "pos": "A",
+   "atk": 89,
+   "blk": 80,
+   "srv": 86,
+   "rec": 70,
+   "set": 65,
+   "kon": 86
+  }
+ ]
+}

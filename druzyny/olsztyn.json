@@ -1,0 +1,134 @@
+{
+ "id": "olsztyn",
+ "name": "AZS Olsztyn",
+ "ab": "OLS",
+ "ovr": 80,
+ "shirt": "#ffffff",
+ "shorts": "#00843d",
+ "num": "#00843d",
+ "lib": "#00843d",
+ "libNum": "#ffffff",
+ "players": [
+  {
+   "no": 6,
+   "name": "Johannes Tille",
+   "pos": "R",
+   "atk": 64,
+   "blk": 74,
+   "srv": 77,
+   "rec": 73,
+   "set": 82,
+   "kon": 76
+  },
+  {
+   "no": 2,
+   "name": "Moritz Karlitzek",
+   "pos": "P",
+   "atk": 82,
+   "blk": 76,
+   "srv": 76,
+   "rec": 83,
+   "set": 58,
+   "kon": 78
+  },
+  {
+   "no": 11,
+   "name": "Seweryn Lipiński",
+   "pos": "Ś",
+   "atk": 77,
+   "blk": 80,
+   "srv": 75,
+   "rec": 55,
+   "set": 59,
+   "kon": 78
+  },
+  {
+   "no": 91,
+   "name": "Jan Hadrava",
+   "pos": "A",
+   "atk": 83,
+   "blk": 78,
+   "srv": 82,
+   "rec": 62,
+   "set": 62,
+   "kon": 78
+  },
+  {
+   "no": 15,
+   "name": "Paweł Halaba",
+   "pos": "P",
+   "atk": 81,
+   "blk": 72,
+   "srv": 79,
+   "rec": 81,
+   "set": 61,
+   "kon": 78
+  },
+  {
+   "no": 12,
+   "name": "Karol Urbanowicz",
+   "pos": "Ś",
+   "atk": 75,
+   "blk": 84,
+   "srv": 71,
+   "rec": 56,
+   "set": 56,
+   "kon": 76
+  },
+  {
+   "no": 5,
+   "name": "Jakub Ciunajtis",
+   "pos": "L",
+   "atk": 39,
+   "blk": 43,
+   "srv": 56,
+   "rec": 80,
+   "set": 70,
+   "kon": 77
+  },
+  {
+   "no": 4,
+   "name": "Łukasz Kozub",
+   "pos": "R",
+   "atk": 62,
+   "blk": 71,
+   "srv": 72,
+   "rec": 68,
+   "set": 77,
+   "kon": 73
+  },
+  {
+   "no": 22,
+   "name": "Karol Borkowski",
+   "pos": "P",
+   "atk": 73,
+   "blk": 73,
+   "srv": 75,
+   "rec": 77,
+   "set": 55,
+   "kon": 76
+  },
+  {
+   "no": 19,
+   "name": "Paweł Cieślik",
+   "pos": "Ś",
+   "atk": 71,
+   "blk": 78,
+   "srv": 71,
+   "rec": 55,
+   "set": 51,
+   "kon": 73
+  },
+  {
+   "no": 31,
+   "name": "Arthur Szwarc",
+   "pos": "A",
+   "atk": 80,
+   "blk": 71,
+   "srv": 77,
+   "rec": 58,
+   "set": 56,
+   "kon": 78
+  }
+ ]
+}

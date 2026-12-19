@@ -1,0 +1,134 @@
+{
+ "id": "bra_kadra",
+ "name": "Brazylia 2026",
+ "ab": "BRA",
+ "ovr": 87,
+ "shirt": "#ffd400",
+ "shorts": "#1d4fa3",
+ "num": "#1d4fa3",
+ "lib": "#1d4fa3",
+ "libNum": "#ffffff",
+ "players": [
+  {
+   "no": 14,
+   "name": "Fernando Kreling",
+   "pos": "R",
+   "atk": 73,
+   "blk": 80,
+   "srv": 84,
+   "rec": 80,
+   "set": 90,
+   "kon": 85
+  },
+  {
+   "no": 18,
+   "name": "Ricardo Lucarelli",
+   "pos": "P",
+   "atk": 89,
+   "blk": 83,
+   "srv": 89,
+   "rec": 91,
+   "set": 67,
+   "kon": 89
+  },
+  {
+   "no": 23,
+   "name": "Flávio Gualberto",
+   "pos": "Ś",
+   "atk": 84,
+   "blk": 86,
+   "srv": 81,
+   "rec": 64,
+   "set": 63,
+   "kon": 83
+  },
+  {
+   "no": 1,
+   "name": "Darlan Souza",
+   "pos": "A",
+   "atk": 90,
+   "blk": 81,
+   "srv": 85,
+   "rec": 69,
+   "set": 64,
+   "kon": 85
+  },
+  {
+   "no": 8,
+   "name": "Henrique Honorato",
+   "pos": "P",
+   "atk": 89,
+   "blk": 82,
+   "srv": 88,
+   "rec": 90,
+   "set": 69,
+   "kon": 86
+  },
+  {
+   "no": 11,
+   "name": "Judson Nunes",
+   "pos": "Ś",
+   "atk": 86,
+   "blk": 88,
+   "srv": 78,
+   "rec": 64,
+   "set": 62,
+   "kon": 88
+  },
+  {
+   "no": 16,
+   "name": "Douglas Pureza",
+   "pos": "L",
+   "atk": 47,
+   "blk": 51,
+   "srv": 68,
+   "rec": 86,
+   "set": 77,
+   "kon": 89
+  },
+  {
+   "no": 5,
+   "name": "Matheus Gonçalves",
+   "pos": "R",
+   "atk": 67,
+   "blk": 73,
+   "srv": 76,
+   "rec": 81,
+   "set": 86,
+   "kon": 84
+  },
+  {
+   "no": 6,
+   "name": "Adriano Xavier",
+   "pos": "P",
+   "atk": 85,
+   "blk": 76,
+   "srv": 81,
+   "rec": 82,
+   "set": 62,
+   "kon": 82
+  },
+  {
+   "no": 7,
+   "name": "Matheus Santos",
+   "pos": "Ś",
+   "atk": 79,
+   "blk": 83,
+   "srv": 78,
+   "rec": 62,
+   "set": 56,
+   "kon": 81
+  },
+  {
+   "no": 17,
+   "name": "Bryan Silva",
+   "pos": "A",
+   "atk": 82,
+   "blk": 77,
+   "srv": 82,
+   "rec": 65,
+   "set": 60,
+   "kon": 78
+  }
+ ]
+}

@@ -1,0 +1,134 @@
+{
+ "id": "pol_kadra",
+ "name": "Polska 2026",
+ "ab": "POL",
+ "ovr": 91,
+ "shirt": "#f4f4f4",
+ "shorts": "#d4143a",
+ "num": "#d4143a",
+ "lib": "#d4143a",
+ "libNum": "#ffffff",
+ "players": [
+  {
+   "no": 4,
+   "name": "Marcin Komenda",
+   "pos": "R",
+   "atk": 74,
+   "blk": 86,
+   "srv": 86,
+   "rec": 88,
+   "set": 95,
+   "kon": 87
+  },
+  {
+   "no": 9,
+   "name": "Wilfredo Leon",
+   "pos": "P",
+   "atk": 98,
+   "blk": 88,
+   "srv": 94,
+   "rec": 94,
+   "set": 79,
+   "kon": 93
+  },
+  {
+   "no": 77,
+   "name": "Bartłomiej Lemański",
+   "pos": "Ś",
+   "atk": 92,
+   "blk": 93,
+   "srv": 83,
+   "rec": 68,
+   "set": 67,
+   "kon": 92
+  },
+  {
+   "no": 35,
+   "name": "Kewin Sasak",
+   "pos": "A",
+   "atk": 90,
+   "blk": 90,
+   "srv": 94,
+   "rec": 74,
+   "set": 67,
+   "kon": 87
+  },
+  {
+   "no": 11,
+   "name": "Aleksander Śliwka",
+   "pos": "P",
+   "atk": 91,
+   "blk": 88,
+   "srv": 88,
+   "rec": 93,
+   "set": 70,
+   "kon": 90
+  },
+  {
+   "no": 73,
+   "name": "Jakub Nowak",
+   "pos": "Ś",
+   "atk": 88,
+   "blk": 96,
+   "srv": 88,
+   "rec": 70,
+   "set": 69,
+   "kon": 92
+  },
+  {
+   "no": 10,
+   "name": "Jakub Popiwczak",
+   "pos": "L",
+   "atk": 54,
+   "blk": 58,
+   "srv": 73,
+   "rec": 93,
+   "set": 83,
+   "kon": 93
+  },
+  {
+   "no": 5,
+   "name": "Jan Firlej",
+   "pos": "R",
+   "atk": 75,
+   "blk": 82,
+   "srv": 87,
+   "rec": 86,
+   "set": 91,
+   "kon": 87
+  },
+  {
+   "no": 21,
+   "name": "Tomasz Fornal",
+   "pos": "P",
+   "atk": 87,
+   "blk": 81,
+   "srv": 89,
+   "rec": 87,
+   "set": 68,
+   "kon": 88
+  },
+  {
+   "no": 34,
+   "name": "Szymon Jakubiszak",
+   "pos": "Ś",
+   "atk": 84,
+   "blk": 89,
+   "srv": 79,
+   "rec": 64,
+   "set": 61,
+   "kon": 86
+  },
+  {
+   "no": 19,
+   "name": "Bartłomiej Bołądź",
+   "pos": "A",
+   "atk": 91,
+   "blk": 82,
+   "srv": 88,
+   "rec": 72,
+   "set": 67,
+   "kon": 88
+  }
+ ]
+}

@@ -1,0 +1,134 @@
+{
+ "id": "skra",
+ "name": "Skra Bełchatów",
+ "ab": "SKR",
+ "ovr": 83,
+ "shirt": "#ffcc00",
+ "shorts": "#16181d",
+ "num": "#16181d",
+ "lib": "#16181d",
+ "libNum": "#ffcc00",
+ "players": [
+  {
+   "no": 12,
+   "name": "Grzegorz Łomacz",
+   "pos": "R",
+   "atk": 64,
+   "blk": 77,
+   "srv": 78,
+   "rec": 79,
+   "set": 84,
+   "kon": 84
+  },
+  {
+   "no": 1,
+   "name": "Alan Souza",
+   "pos": "P",
+   "atk": 83,
+   "blk": 76,
+   "srv": 79,
+   "rec": 83,
+   "set": 63,
+   "kon": 84
+  },
+  {
+   "no": 15,
+   "name": "Michał Szalacha",
+   "pos": "Ś",
+   "atk": 81,
+   "blk": 86,
+   "srv": 79,
+   "rec": 59,
+   "set": 60,
+   "kon": 77
+  },
+  {
+   "no": 19,
+   "name": "Bartłomiej Zawalski",
+   "pos": "A",
+   "atk": 85,
+   "blk": 81,
+   "srv": 83,
+   "rec": 68,
+   "set": 62,
+   "kon": 83
+  },
+  {
+   "no": 5,
+   "name": "Arkadiusz Żakieta",
+   "pos": "P",
+   "atk": 78,
+   "blk": 78,
+   "srv": 79,
+   "rec": 82,
+   "set": 62,
+   "kon": 80
+  },
+  {
+   "no": 13,
+   "name": "Mateusz Nowak",
+   "pos": "Ś",
+   "atk": 81,
+   "blk": 82,
+   "srv": 79,
+   "rec": 60,
+   "set": 58,
+   "kon": 81
+  },
+  {
+   "no": 3,
+   "name": "Maksym Kędzierski",
+   "pos": "L",
+   "atk": 45,
+   "blk": 47,
+   "srv": 60,
+   "rec": 82,
+   "set": 71,
+   "kon": 85
+  },
+  {
+   "no": 4,
+   "name": "Błażej Bień",
+   "pos": "R",
+   "atk": 60,
+   "blk": 73,
+   "srv": 78,
+   "rec": 77,
+   "set": 79,
+   "kon": 80
+  },
+  {
+   "no": 9,
+   "name": "Igor Grobelny",
+   "pos": "P",
+   "atk": 82,
+   "blk": 77,
+   "srv": 75,
+   "rec": 79,
+   "set": 61,
+   "kon": 77
+  },
+  {
+   "no": 23,
+   "name": "Jordan Zaleszczyk",
+   "pos": "Ś",
+   "atk": 76,
+   "blk": 78,
+   "srv": 73,
+   "rec": 56,
+   "set": 52,
+   "kon": 78
+  },
+  {
+   "no": 27,
+   "name": "Kajetan Tokajuk",
+   "pos": "A",
+   "atk": 79,
+   "blk": 75,
+   "srv": 78,
+   "rec": 60,
+   "set": 60,
+   "kon": 79
+  }
+ ]
+}

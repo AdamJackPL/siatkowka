@@ -1,0 +1,134 @@
+{
+ "id": "projekt",
+ "name": "Projekt Warszawa",
+ "ab": "PRO",
+ "ovr": 87,
+ "shirt": "#14161b",
+ "shorts": "#14161b",
+ "num": "#f2c500",
+ "lib": "#f2c500",
+ "libNum": "#14161b",
+ "players": [
+  {
+   "no": 5,
+   "name": "Jan Firlej",
+   "pos": "R",
+   "atk": 74,
+   "blk": 81,
+   "srv": 86,
+   "rec": 85,
+   "set": 90,
+   "kon": 86
+  },
+  {
+   "no": 11,
+   "name": "Aleksander Śliwka",
+   "pos": "P",
+   "atk": 87,
+   "blk": 84,
+   "srv": 84,
+   "rec": 89,
+   "set": 66,
+   "kon": 86
+  },
+  {
+   "no": 6,
+   "name": "Karol Kłos",
+   "pos": "Ś",
+   "atk": 86,
+   "blk": 91,
+   "srv": 81,
+   "rec": 65,
+   "set": 63,
+   "kon": 88
+  },
+  {
+   "no": 16,
+   "name": "Yuri Romanò",
+   "pos": "A",
+   "atk": 90,
+   "blk": 85,
+   "srv": 90,
+   "rec": 72,
+   "set": 67,
+   "kon": 84
+  },
+  {
+   "no": 10,
+   "name": "Bartosz Bednorz",
+   "pos": "P",
+   "atk": 87,
+   "blk": 83,
+   "srv": 84,
+   "rec": 86,
+   "set": 67,
+   "kon": 82
+  },
+  {
+   "no": 9,
+   "name": "Yurii Semeniuk",
+   "pos": "Ś",
+   "atk": 86,
+   "blk": 88,
+   "srv": 82,
+   "rec": 65,
+   "set": 64,
+   "kon": 86
+  },
+  {
+   "no": 18,
+   "name": "Damian Wojtaszek",
+   "pos": "L",
+   "atk": 54,
+   "blk": 52,
+   "srv": 64,
+   "rec": 89,
+   "set": 76,
+   "kon": 90
+  },
+  {
+   "no": 85,
+   "name": "Michał Kozłowski",
+   "pos": "R",
+   "atk": 70,
+   "blk": 76,
+   "srv": 79,
+   "rec": 76,
+   "set": 85,
+   "kon": 79
+  },
+  {
+   "no": 7,
+   "name": "Kevin Tillie",
+   "pos": "P",
+   "atk": 85,
+   "blk": 81,
+   "srv": 79,
+   "rec": 84,
+   "set": 64,
+   "kon": 84
+  },
+  {
+   "no": 77,
+   "name": "Bartłomiej Lemański",
+   "pos": "Ś",
+   "atk": 85,
+   "blk": 86,
+   "srv": 76,
+   "rec": 61,
+   "set": 60,
+   "kon": 85
+  },
+  {
+   "no": 15,
+   "name": "Bartosz Gomułka",
+   "pos": "A",
+   "atk": 84,
+   "blk": 76,
+   "srv": 83,
+   "rec": 64,
+   "set": 61,
+   "kon": 81
+  }
+ ]
+}

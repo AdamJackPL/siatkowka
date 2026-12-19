@@ -1,0 +1,134 @@
+{
+ "id": "trefl",
+ "name": "Trefl Gdańsk",
+ "ab": "TRE",
+ "ovr": 82,
+ "shirt": "#ffd400",
+ "shorts": "#16181d",
+ "num": "#16181d",
+ "lib": "#d4143a",
+ "libNum": "#ffffff",
+ "players": [
+  {
+   "no": 49,
+   "name": "Joe Worsley",
+   "pos": "R",
+   "atk": 69,
+   "blk": 72,
+   "srv": 79,
+   "rec": 74,
+   "set": 81,
+   "kon": 83
+  },
+  {
+   "no": 10,
+   "name": "Damian Kogut",
+   "pos": "P",
+   "atk": 82,
+   "blk": 74,
+   "srv": 80,
+   "rec": 80,
+   "set": 64,
+   "kon": 77
+  },
+  {
+   "no": 1,
+   "name": "Piotr Nowakowski",
+   "pos": "Ś",
+   "atk": 82,
+   "blk": 82,
+   "srv": 79,
+   "rec": 57,
+   "set": 55,
+   "kon": 78
+  },
+  {
+   "no": 9,
+   "name": "Aliaksei Nasevich",
+   "pos": "A",
+   "atk": 82,
+   "blk": 81,
+   "srv": 82,
+   "rec": 65,
+   "set": 58,
+   "kon": 78
+  },
+  {
+   "no": 17,
+   "name": "Piotr Orczyk",
+   "pos": "P",
+   "atk": 78,
+   "blk": 76,
+   "srv": 82,
+   "rec": 85,
+   "set": 65,
+   "kon": 78
+  },
+  {
+   "no": 22,
+   "name": "Moustapha M'Baye",
+   "pos": "Ś",
+   "atk": 79,
+   "blk": 81,
+   "srv": 74,
+   "rec": 59,
+   "set": 59,
+   "kon": 80
+  },
+  {
+   "no": 8,
+   "name": "Voitto Köykkä",
+   "pos": "L",
+   "atk": 43,
+   "blk": 45,
+   "srv": 62,
+   "rec": 83,
+   "set": 72,
+   "kon": 80
+  },
+  {
+   "no": 4,
+   "name": "Przemysław Stępień",
+   "pos": "R",
+   "atk": 62,
+   "blk": 72,
+   "srv": 74,
+   "rec": 73,
+   "set": 79,
+   "kon": 77
+  },
+  {
+   "no": 27,
+   "name": "Michał Gierżot",
+   "pos": "P",
+   "atk": 80,
+   "blk": 73,
+   "srv": 75,
+   "rec": 77,
+   "set": 57,
+   "kon": 74
+  },
+  {
+   "no": 6,
+   "name": "Mariusz Schamlewski",
+   "pos": "Ś",
+   "atk": 74,
+   "blk": 82,
+   "srv": 75,
+   "rec": 55,
+   "set": 54,
+   "kon": 75
+  },
+  {
+   "no": 7,
+   "name": "Damian Schulz",
+   "pos": "A",
+   "atk": 77,
+   "blk": 78,
+   "srv": 82,
+   "rec": 61,
+   "set": 60,
+   "kon": 74
+  }
+ ]
+}

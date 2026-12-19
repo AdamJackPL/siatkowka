@@ -1,0 +1,134 @@
+{
+ "id": "resovia",
+ "name": "Asseco Resovia",
+ "ab": "RES",
+ "ovr": 86,
+ "shirt": "#c8102e",
+ "shorts": "#ffffff",
+ "num": "#ffffff",
+ "lib": "#16181d",
+ "libNum": "#ffffff",
+ "players": [
+  {
+   "no": 19,
+   "name": "Marcin Janusz",
+   "pos": "R",
+   "atk": 72,
+   "blk": 83,
+   "srv": 84,
+   "rec": 81,
+   "set": 93,
+   "kon": 84
+  },
+  {
+   "no": 12,
+   "name": "Artur Szalpuk",
+   "pos": "P",
+   "atk": 85,
+   "blk": 79,
+   "srv": 83,
+   "rec": 85,
+   "set": 64,
+   "kon": 87
+  },
+  {
+   "no": 1,
+   "name": "Mateusz Poręba",
+   "pos": "Ś",
+   "atk": 85,
+   "blk": 86,
+   "srv": 82,
+   "rec": 61,
+   "set": 64,
+   "kon": 87
+  },
+  {
+   "no": 21,
+   "name": "Karol Butryn",
+   "pos": "A",
+   "atk": 85,
+   "blk": 84,
+   "srv": 84,
+   "rec": 71,
+   "set": 66,
+   "kon": 85
+  },
+  {
+   "no": 18,
+   "name": "Klemen Čebulj",
+   "pos": "P",
+   "atk": 83,
+   "blk": 79,
+   "srv": 85,
+   "rec": 89,
+   "set": 63,
+   "kon": 86
+  },
+  {
+   "no": 2,
+   "name": "Dawid Woch",
+   "pos": "Ś",
+   "atk": 86,
+   "blk": 90,
+   "srv": 82,
+   "rec": 63,
+   "set": 62,
+   "kon": 82
+  },
+  {
+   "no": 16,
+   "name": "Paweł Zatorski",
+   "pos": "L",
+   "atk": 50,
+   "blk": 51,
+   "srv": 65,
+   "rec": 84,
+   "set": 78,
+   "kon": 91
+  },
+  {
+   "no": 3,
+   "name": "Wiktor Nowak",
+   "pos": "R",
+   "atk": 65,
+   "blk": 76,
+   "srv": 75,
+   "rec": 78,
+   "set": 82,
+   "kon": 81
+  },
+  {
+   "no": 10,
+   "name": "Tobias Brand",
+   "pos": "P",
+   "atk": 85,
+   "blk": 74,
+   "srv": 83,
+   "rec": 82,
+   "set": 62,
+   "kon": 84
+  },
+  {
+   "no": 22,
+   "name": "Bela Bartha",
+   "pos": "Ś",
+   "atk": 77,
+   "blk": 82,
+   "srv": 75,
+   "rec": 59,
+   "set": 56,
+   "kon": 79
+  },
+  {
+   "no": 5,
+   "name": "Łukasz Kaczmarek",
+   "pos": "A",
+   "atk": 84,
+   "blk": 78,
+   "srv": 86,
+   "rec": 65,
+   "set": 59,
+   "kon": 85
+  }
+ ]
+}

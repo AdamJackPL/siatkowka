@@ -1,0 +1,134 @@
+{
+ "id": "chelm",
+ "name": "ChKS Chełm",
+ "ab": "CHE",
+ "ovr": 78,
+ "shirt": "#7a1f3d",
+ "shorts": "#ffffff",
+ "num": "#ffffff",
+ "lib": "#ffd200",
+ "libNum": "#7a1f3d",
+ "players": [
+  {
+   "no": 9,
+   "name": "Jay Blankenau",
+   "pos": "R",
+   "atk": 62,
+   "blk": 71,
+   "srv": 73,
+   "rec": 70,
+   "set": 81,
+   "kon": 74
+  },
+  {
+   "no": 12,
+   "name": "Amirhossein Esfandiar",
+   "pos": "P",
+   "atk": 79,
+   "blk": 75,
+   "srv": 75,
+   "rec": 79,
+   "set": 57,
+   "kon": 75
+  },
+  {
+   "no": 8,
+   "name": "Jędrzej Gruszczyński",
+   "pos": "Ś",
+   "atk": 78,
+   "blk": 79,
+   "srv": 72,
+   "rec": 52,
+   "set": 53,
+   "kon": 73
+  },
+  {
+   "no": 1,
+   "name": "Maciej Muzaj",
+   "pos": "A",
+   "atk": 76,
+   "blk": 76,
+   "srv": 79,
+   "rec": 63,
+   "set": 54,
+   "kon": 79
+  },
+  {
+   "no": 88,
+   "name": "Tytus Nowik",
+   "pos": "P",
+   "atk": 78,
+   "blk": 71,
+   "srv": 73,
+   "rec": 78,
+   "set": 60,
+   "kon": 72
+  },
+  {
+   "no": 6,
+   "name": "Daniel Ostaszewski",
+   "pos": "Ś",
+   "atk": 76,
+   "blk": 76,
+   "srv": 74,
+   "rec": 55,
+   "set": 51,
+   "kon": 72
+  },
+  {
+   "no": 3,
+   "name": "Jakub Olszewski",
+   "pos": "L",
+   "atk": 40,
+   "blk": 37,
+   "srv": 57,
+   "rec": 75,
+   "set": 63,
+   "kon": 76
+  },
+  {
+   "no": 15,
+   "name": "Yuki Imahashi",
+   "pos": "R",
+   "atk": 60,
+   "blk": 68,
+   "srv": 70,
+   "rec": 71,
+   "set": 79,
+   "kon": 71
+  },
+  {
+   "no": 2,
+   "name": "Mariusz Marcyniak",
+   "pos": "P",
+   "atk": 72,
+   "blk": 68,
+   "srv": 74,
+   "rec": 71,
+   "set": 55,
+   "kon": 69
+  },
+  {
+   "no": 25,
+   "name": "Cezary Sapiński",
+   "pos": "Ś",
+   "atk": 75,
+   "blk": 75,
+   "srv": 70,
+   "rec": 47,
+   "set": 53,
+   "kon": 71
+  },
+  {
+   "no": 13,
+   "name": "Łukasz Swodczyk",
+   "pos": "A",
+   "atk": 77,
+   "blk": 73,
+   "srv": 77,
+   "rec": 56,
+   "set": 49,
+   "kon": 70
+  }
+ ]
+}

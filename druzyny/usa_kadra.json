@@ -1,0 +1,134 @@
+{
+ "id": "usa_kadra",
+ "name": "USA 2026",
+ "ab": "USA",
+ "ovr": 88,
+ "shirt": "#0a2a66",
+ "shorts": "#0a2a66",
+ "num": "#ffffff",
+ "lib": "#d4143a",
+ "libNum": "#ffffff",
+ "players": [
+  {
+   "no": 11,
+   "name": "Micah Christenson",
+   "pos": "R",
+   "atk": 72,
+   "blk": 83,
+   "srv": 86,
+   "rec": 83,
+   "set": 94,
+   "kon": 86
+  },
+  {
+   "no": 24,
+   "name": "TJ DeFalco",
+   "pos": "P",
+   "atk": 88,
+   "blk": 82,
+   "srv": 90,
+   "rec": 87,
+   "set": 72,
+   "kon": 88
+  },
+  {
+   "no": 4,
+   "name": "Jeff Jendryk",
+   "pos": "Ś",
+   "atk": 83,
+   "blk": 87,
+   "srv": 81,
+   "rec": 64,
+   "set": 67,
+   "kon": 89
+  },
+  {
+   "no": 1,
+   "name": "Matt Anderson",
+   "pos": "A",
+   "atk": 87,
+   "blk": 87,
+   "srv": 90,
+   "rec": 71,
+   "set": 67,
+   "kon": 84
+  },
+  {
+   "no": 2,
+   "name": "Aaron Russell",
+   "pos": "P",
+   "atk": 86,
+   "blk": 81,
+   "srv": 84,
+   "rec": 86,
+   "set": 70,
+   "kon": 90
+  },
+  {
+   "no": 15,
+   "name": "Taylor Averill",
+   "pos": "Ś",
+   "atk": 88,
+   "blk": 88,
+   "srv": 79,
+   "rec": 64,
+   "set": 64,
+   "kon": 86
+  },
+  {
+   "no": 22,
+   "name": "Erik Shoji",
+   "pos": "L",
+   "atk": 50,
+   "blk": 54,
+   "srv": 70,
+   "rec": 91,
+   "set": 75,
+   "kon": 92
+  },
+  {
+   "no": 5,
+   "name": "Micah Ma'a",
+   "pos": "R",
+   "atk": 69,
+   "blk": 75,
+   "srv": 84,
+   "rec": 80,
+   "set": 86,
+   "kon": 82
+  },
+  {
+   "no": 7,
+   "name": "Ethan Champlin",
+   "pos": "P",
+   "atk": 84,
+   "blk": 81,
+   "srv": 80,
+   "rec": 83,
+   "set": 66,
+   "kon": 86
+  },
+  {
+   "no": 12,
+   "name": "Max Holt",
+   "pos": "Ś",
+   "atk": 83,
+   "blk": 89,
+   "srv": 81,
+   "rec": 63,
+   "set": 61,
+   "kon": 85
+  },
+  {
+   "no": 16,
+   "name": "Kyle Ensing",
+   "pos": "A",
+   "atk": 82,
+   "blk": 81,
+   "srv": 85,
+   "rec": 66,
+   "set": 59,
+   "kon": 83
+  }
+ ]
+}

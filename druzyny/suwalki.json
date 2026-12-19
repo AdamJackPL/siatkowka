@@ -1,0 +1,134 @@
+{
+ "id": "suwalki",
+ "name": "Ślepsk Suwałki",
+ "ab": "SUW",
+ "ovr": 80,
+ "shirt": "#1d3c78",
+ "shorts": "#ffffff",
+ "num": "#ffffff",
+ "lib": "#ffd200",
+ "libNum": "#1d3c78",
+ "players": [
+  {
+   "no": 2,
+   "name": "Ángel Trinidad de Haro",
+   "pos": "R",
+   "atk": 67,
+   "blk": 69,
+   "srv": 74,
+   "rec": 76,
+   "set": 82,
+   "kon": 81
+  },
+  {
+   "no": 15,
+   "name": "Moritz Reichert",
+   "pos": "P",
+   "atk": 79,
+   "blk": 77,
+   "srv": 79,
+   "rec": 83,
+   "set": 59,
+   "kon": 79
+  },
+  {
+   "no": 33,
+   "name": "Łukasz Usowicz",
+   "pos": "Ś",
+   "atk": 75,
+   "blk": 82,
+   "srv": 76,
+   "rec": 53,
+   "set": 57,
+   "kon": 77
+  },
+  {
+   "no": 9,
+   "name": "Bartosz Filipiak",
+   "pos": "A",
+   "atk": 82,
+   "blk": 77,
+   "srv": 78,
+   "rec": 64,
+   "set": 61,
+   "kon": 76
+  },
+  {
+   "no": 7,
+   "name": "Ignacio Luengas",
+   "pos": "P",
+   "atk": 75,
+   "blk": 74,
+   "srv": 80,
+   "rec": 76,
+   "set": 57,
+   "kon": 80
+  },
+  {
+   "no": 95,
+   "name": "Jakub Macyra",
+   "pos": "Ś",
+   "atk": 77,
+   "blk": 82,
+   "srv": 71,
+   "rec": 52,
+   "set": 53,
+   "kon": 74
+  },
+  {
+   "no": 14,
+   "name": "Bartosz Mariański",
+   "pos": "L",
+   "atk": 43,
+   "blk": 46,
+   "srv": 55,
+   "rec": 76,
+   "set": 70,
+   "kon": 78
+  },
+  {
+   "no": 5,
+   "name": "Karol Jankiewicz",
+   "pos": "R",
+   "atk": 63,
+   "blk": 65,
+   "srv": 75,
+   "rec": 71,
+   "set": 76,
+   "kon": 73
+  },
+  {
+   "no": 10,
+   "name": "Marcel Hendzelewski",
+   "pos": "P",
+   "atk": 72,
+   "blk": 70,
+   "srv": 74,
+   "rec": 77,
+   "set": 57,
+   "kon": 74
+  },
+  {
+   "no": 11,
+   "name": "Paweł Pietraszko",
+   "pos": "Ś",
+   "atk": 73,
+   "blk": 76,
+   "srv": 73,
+   "rec": 49,
+   "set": 49,
+   "kon": 76
+  },
+  {
+   "no": 3,
+   "name": "Maksymilian Łysoń",
+   "pos": "A",
+   "atk": 75,
+   "blk": 70,
+   "srv": 76,
+   "rec": 61,
+   "set": 55,
+   "kon": 71
+  }
+ ]
+}

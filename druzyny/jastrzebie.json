@@ -1,0 +1,134 @@
+{
+ "id": "jastrzebie",
+ "name": "Jastrzębie Barkom",
+ "ab": "JAS",
+ "ovr": 80,
+ "shirt": "#f07a1a",
+ "shorts": "#16181d",
+ "num": "#16181d",
+ "lib": "#16181d",
+ "libNum": "#f07a1a",
+ "players": [
+  {
+   "no": 4,
+   "name": "Maxwell Elgert",
+   "pos": "R",
+   "atk": 63,
+   "blk": 69,
+   "srv": 79,
+   "rec": 74,
+   "set": 85,
+   "kon": 77
+  },
+  {
+   "no": 5,
+   "name": "Brodie Hofer",
+   "pos": "P",
+   "atk": 77,
+   "blk": 76,
+   "srv": 77,
+   "rec": 78,
+   "set": 59,
+   "kon": 77
+  },
+  {
+   "no": 31,
+   "name": "Sebastian Adamczyk",
+   "pos": "Ś",
+   "atk": 81,
+   "blk": 82,
+   "srv": 74,
+   "rec": 56,
+   "set": 57,
+   "kon": 79
+  },
+  {
+   "no": 7,
+   "name": "Adam Lorenc",
+   "pos": "A",
+   "atk": 82,
+   "blk": 74,
+   "srv": 82,
+   "rec": 61,
+   "set": 57,
+   "kon": 76
+  },
+  {
+   "no": 19,
+   "name": "Bartosz Firszt",
+   "pos": "P",
+   "atk": 80,
+   "blk": 77,
+   "srv": 79,
+   "rec": 80,
+   "set": 62,
+   "kon": 77
+  },
+  {
+   "no": 18,
+   "name": "Wojciech Dudzik",
+   "pos": "Ś",
+   "atk": 80,
+   "blk": 84,
+   "srv": 72,
+   "rec": 56,
+   "set": 56,
+   "kon": 76
+  },
+  {
+   "no": 2,
+   "name": "Kamil Szymura",
+   "pos": "L",
+   "atk": 46,
+   "blk": 40,
+   "srv": 58,
+   "rec": 79,
+   "set": 66,
+   "kon": 82
+  },
+  {
+   "no": 10,
+   "name": "Jakob Thelle",
+   "pos": "R",
+   "atk": 63,
+   "blk": 66,
+   "srv": 70,
+   "rec": 71,
+   "set": 79,
+   "kon": 73
+  },
+  {
+   "no": 3,
+   "name": "Lorenzo Pope",
+   "pos": "P",
+   "atk": 73,
+   "blk": 70,
+   "srv": 77,
+   "rec": 74,
+   "set": 53,
+   "kon": 72
+  },
+  {
+   "no": 8,
+   "name": "Andrij Rohożyn",
+   "pos": "Ś",
+   "atk": 73,
+   "blk": 79,
+   "srv": 68,
+   "rec": 53,
+   "set": 51,
+   "kon": 77
+  },
+  {
+   "no": 13,
+   "name": "Wasyl Tupczij",
+   "pos": "A",
+   "atk": 77,
+   "blk": 69,
+   "srv": 75,
+   "rec": 56,
+   "set": 54,
+   "kon": 73
+  }
+ ]
+}

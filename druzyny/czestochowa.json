@@ -1,0 +1,134 @@
+{
+ "id": "czestochowa",
+ "name": "Norwid Częstochowa",
+ "ab": "CZE",
+ "ovr": 78,
+ "shirt": "#8b1a1a",
+ "shorts": "#ffffff",
+ "num": "#ffffff",
+ "lib": "#ffd200",
+ "libNum": "#8b1a1a",
+ "players": [
+  {
+   "no": 17,
+   "name": "Željko Čorić",
+   "pos": "R",
+   "atk": 64,
+   "blk": 69,
+   "srv": 74,
+   "rec": 72,
+   "set": 78,
+   "kon": 78
+  },
+  {
+   "no": 9,
+   "name": "Mateusz Kufka",
+   "pos": "P",
+   "atk": 80,
+   "blk": 69,
+   "srv": 75,
+   "rec": 76,
+   "set": 59,
+   "kon": 78
+  },
+  {
+   "no": 73,
+   "name": "Jakub Nowak",
+   "pos": "Ś",
+   "atk": 75,
+   "blk": 83,
+   "srv": 75,
+   "rec": 57,
+   "set": 56,
+   "kon": 79
+  },
+  {
+   "no": 16,
+   "name": "Pablo Kukartsev",
+   "pos": "A",
+   "atk": 78,
+   "blk": 76,
+   "srv": 78,
+   "rec": 63,
+   "set": 55,
+   "kon": 78
+  },
+  {
+   "no": 5,
+   "name": "Jakub Kiedos",
+   "pos": "P",
+   "atk": 74,
+   "blk": 69,
+   "srv": 76,
+   "rec": 79,
+   "set": 56,
+   "kon": 77
+  },
+  {
+   "no": 11,
+   "name": "Isaac Heslinga",
+   "pos": "Ś",
+   "atk": 73,
+   "blk": 78,
+   "srv": 70,
+   "rec": 53,
+   "set": 50,
+   "kon": 75
+  },
+  {
+   "no": 1,
+   "name": "Oskar Hakert",
+   "pos": "L",
+   "atk": 43,
+   "blk": 43,
+   "srv": 53,
+   "rec": 73,
+   "set": 67,
+   "kon": 76
+  },
+  {
+   "no": 22,
+   "name": "Oskar Madsen",
+   "pos": "R",
+   "atk": 55,
+   "blk": 69,
+   "srv": 69,
+   "rec": 68,
+   "set": 75,
+   "kon": 69
+  },
+  {
+   "no": 6,
+   "name": "Daniel Popiela",
+   "pos": "P",
+   "atk": 74,
+   "blk": 71,
+   "srv": 70,
+   "rec": 77,
+   "set": 54,
+   "kon": 69
+  },
+  {
+   "no": 10,
+   "name": "Bartosz Rembisz",
+   "pos": "Ś",
+   "atk": 69,
+   "blk": 74,
+   "srv": 65,
+   "rec": 52,
+   "set": 48,
+   "kon": 68
+  },
+  {
+   "no": 21,
+   "name": "Mads Kyed Jensen",
+   "pos": "A",
+   "atk": 71,
+   "blk": 73,
+   "srv": 71,
+   "rec": 54,
+   "set": 55,
+   "kon": 75
+  }
+ ]
+}

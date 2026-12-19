@@ -1,0 +1,134 @@
+{
+ "id": "zaksa",
+ "name": "ZAKSA Kędzierzyn-Koźle",
+ "ab": "ZAK",
+ "ovr": 82,
+ "shirt": "#0050a0",
+ "shorts": "#ffffff",
+ "num": "#ffffff",
+ "lib": "#ffd200",
+ "libNum": "#0050a0",
+ "players": [
+  {
+   "no": 5,
+   "name": "Quinn Isaacson",
+   "pos": "R",
+   "atk": 67,
+   "blk": 76,
+   "srv": 77,
+   "rec": 79,
+   "set": 86,
+   "kon": 83
+  },
+  {
+   "no": 10,
+   "name": "Mateusz Rećko",
+   "pos": "P",
+   "atk": 78,
+   "blk": 73,
+   "srv": 77,
+   "rec": 85,
+   "set": 62,
+   "kon": 80
+  },
+  {
+   "no": 34,
+   "name": "Szymon Jakubiszak",
+   "pos": "Ś",
+   "atk": 78,
+   "blk": 83,
+   "srv": 73,
+   "rec": 58,
+   "set": 55,
+   "kon": 80
+  },
+  {
+   "no": 23,
+   "name": "Aleksander Maciejewski",
+   "pos": "A",
+   "atk": 78,
+   "blk": 76,
+   "srv": 81,
+   "rec": 63,
+   "set": 59,
+   "kon": 77
+  },
+  {
+   "no": 13,
+   "name": "Rafał Szymura",
+   "pos": "P",
+   "atk": 78,
+   "blk": 76,
+   "srv": 80,
+   "rec": 83,
+   "set": 65,
+   "kon": 80
+  },
+  {
+   "no": 66,
+   "name": "Kamil Kosiba",
+   "pos": "Ś",
+   "atk": 79,
+   "blk": 86,
+   "srv": 73,
+   "rec": 56,
+   "set": 58,
+   "kon": 81
+  },
+  {
+   "no": 1,
+   "name": "Remigiusz Kapica",
+   "pos": "L",
+   "atk": 45,
+   "blk": 41,
+   "srv": 62,
+   "rec": 77,
+   "set": 67,
+   "kon": 79
+  },
+  {
+   "no": 17,
+   "name": "Jan Zimmermann",
+   "pos": "R",
+   "atk": 61,
+   "blk": 72,
+   "srv": 72,
+   "rec": 73,
+   "set": 84,
+   "kon": 79
+  },
+  {
+   "no": 8,
+   "name": "Fabian Plak",
+   "pos": "P",
+   "atk": 77,
+   "blk": 72,
+   "srv": 76,
+   "rec": 77,
+   "set": 60,
+   "kon": 80
+  },
+  {
+   "no": 12,
+   "name": "Bartosz Zych",
+   "pos": "Ś",
+   "atk": 79,
+   "blk": 82,
+   "srv": 72,
+   "rec": 54,
+   "set": 51,
+   "kon": 76
+  },
+  {
+   "no": 77,
+   "name": "Marcin Krawiecki",
+   "pos": "A",
+   "atk": 76,
+   "blk": 75,
+   "srv": 77,
+   "rec": 57,
+   "set": 53,
+   "kon": 76
+  }
+ ]
+}

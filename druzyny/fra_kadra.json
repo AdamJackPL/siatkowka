@@ -1,0 +1,134 @@
+{
+ "id": "fra_kadra",
+ "name": "Francja 2026",
+ "ab": "FRA",
+ "ovr": 89,
+ "shirt": "#1b2a6b",
+ "shorts": "#1b2a6b",
+ "num": "#ffffff",
+ "lib": "#d4143a",
+ "libNum": "#ffffff",
+ "players": [
+  {
+   "no": 6,
+   "name": "Benjamin Toniutti",
+   "pos": "R",
+   "atk": 72,
+   "blk": 86,
+   "srv": 84,
+   "rec": 89,
+   "set": 90,
+   "kon": 86
+  },
+  {
+   "no": 9,
+   "name": "Earvin Ngapeth",
+   "pos": "P",
+   "atk": 91,
+   "blk": 85,
+   "srv": 91,
+   "rec": 89,
+   "set": 75,
+   "kon": 87
+  },
+  {
+   "no": 4,
+   "name": "Barthélémy Chinenyeze",
+   "pos": "Ś",
+   "atk": 85,
+   "blk": 92,
+   "srv": 81,
+   "rec": 68,
+   "set": 64,
+   "kon": 90
+  },
+  {
+   "no": 21,
+   "name": "Théo Faure",
+   "pos": "A",
+   "atk": 91,
+   "blk": 86,
+   "srv": 92,
+   "rec": 74,
+   "set": 71,
+   "kon": 88
+  },
+  {
+   "no": 17,
+   "name": "Trévor Clévenot",
+   "pos": "P",
+   "atk": 87,
+   "blk": 83,
+   "srv": 85,
+   "rec": 92,
+   "set": 69,
+   "kon": 87
+  },
+  {
+   "no": 18,
+   "name": "Nicolas Le Goff",
+   "pos": "Ś",
+   "atk": 87,
+   "blk": 90,
+   "srv": 84,
+   "rec": 68,
+   "set": 66,
+   "kon": 90
+  },
+  {
+   "no": 2,
+   "name": "Jenia Grebennikov",
+   "pos": "L",
+   "atk": 56,
+   "blk": 56,
+   "srv": 67,
+   "rec": 92,
+   "set": 78,
+   "kon": 92
+  },
+  {
+   "no": 11,
+   "name": "Antoine Brizard",
+   "pos": "R",
+   "atk": 67,
+   "blk": 78,
+   "srv": 83,
+   "rec": 80,
+   "set": 88,
+   "kon": 87
+  },
+  {
+   "no": 7,
+   "name": "Kevin Tillie",
+   "pos": "P",
+   "atk": 87,
+   "blk": 83,
+   "srv": 81,
+   "rec": 86,
+   "set": 66,
+   "kon": 86
+  },
+  {
+   "no": 3,
+   "name": "Quentin Jouffroy",
+   "pos": "Ś",
+   "atk": 83,
+   "blk": 88,
+   "srv": 81,
+   "rec": 63,
+   "set": 60,
+   "kon": 85
+  },
+  {
+   "no": 1,
+   "name": "Jean Patry",
+   "pos": "A",
+   "atk": 85,
+   "blk": 79,
+   "srv": 83,
+   "rec": 67,
+   "set": 62,
+   "kon": 81
+  }
+ ]
+}

@@ -1,0 +1,134 @@
+{
+ "id": "ita_kadra",
+ "name": "Włochy 2026",
+ "ab": "ITA",
+ "ovr": 91,
+ "shirt": "#1f5fbf",
+ "shorts": "#ffffff",
+ "num": "#ffffff",
+ "lib": "#f4f4f4",
+ "libNum": "#1f5fbf",
+ "players": [
+  {
+   "no": 6,
+   "name": "Simone Giannelli",
+   "pos": "R",
+   "atk": 75,
+   "blk": 86,
+   "srv": 91,
+   "rec": 92,
+   "set": 96,
+   "kon": 94
+  },
+  {
+   "no": 5,
+   "name": "Alessandro Michieletto",
+   "pos": "P",
+   "atk": 94,
+   "blk": 88,
+   "srv": 93,
+   "rec": 97,
+   "set": 75,
+   "kon": 92
+  },
+  {
+   "no": 14,
+   "name": "Gianluca Galassi",
+   "pos": "Ś",
+   "atk": 89,
+   "blk": 94,
+   "srv": 83,
+   "rec": 70,
+   "set": 66,
+   "kon": 90
+  },
+  {
+   "no": 16,
+   "name": "Yuri Romanò",
+   "pos": "A",
+   "atk": 94,
+   "blk": 89,
+   "srv": 94,
+   "rec": 76,
+   "set": 71,
+   "kon": 88
+  },
+  {
+   "no": 15,
+   "name": "Daniele Lavia",
+   "pos": "P",
+   "atk": 89,
+   "blk": 85,
+   "srv": 93,
+   "rec": 90,
+   "set": 73,
+   "kon": 93
+  },
+  {
+   "no": 18,
+   "name": "Giovanni Sanguinetti",
+   "pos": "Ś",
+   "atk": 87,
+   "blk": 95,
+   "srv": 82,
+   "rec": 67,
+   "set": 69,
+   "kon": 89
+  },
+  {
+   "no": 7,
+   "name": "Fabio Balaso",
+   "pos": "L",
+   "atk": 60,
+   "blk": 55,
+   "srv": 73,
+   "rec": 91,
+   "set": 84,
+   "kon": 93
+  },
+  {
+   "no": 8,
+   "name": "Riccardo Sbertoli",
+   "pos": "R",
+   "atk": 75,
+   "blk": 79,
+   "srv": 82,
+   "rec": 82,
+   "set": 92,
+   "kon": 83
+  },
+  {
+   "no": 12,
+   "name": "Mattia Bottolo",
+   "pos": "P",
+   "atk": 86,
+   "blk": 84,
+   "srv": 89,
+   "rec": 91,
+   "set": 65,
+   "kon": 85
+  },
+  {
+   "no": 20,
+   "name": "Pardo Mati",
+   "pos": "Ś",
+   "atk": 85,
+   "blk": 89,
+   "srv": 80,
+   "rec": 61,
+   "set": 64,
+   "kon": 86
+  },
+  {
+   "no": 11,
+   "name": "Kamil Rychlicki",
+   "pos": "A",
+   "atk": 87,
+   "blk": 83,
+   "srv": 91,
+   "rec": 68,
+   "set": 66,
+   "kon": 87
+  }
+ ]
+}

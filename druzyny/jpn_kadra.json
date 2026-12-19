@@ -1,0 +1,134 @@
+{
+ "id": "jpn_kadra",
+ "name": "Japonia 2026",
+ "ab": "JPN",
+ "ovr": 89,
+ "shirt": "#d81e3a",
+ "shorts": "#d81e3a",
+ "num": "#ffffff",
+ "lib": "#16181d",
+ "libNum": "#ffffff",
+ "players": [
+  {
+   "no": 2,
+   "name": "Masahiro Sekita",
+   "pos": "R",
+   "atk": 72,
+   "blk": 82,
+   "srv": 89,
+   "rec": 84,
+   "set": 94,
+   "kon": 87
+  },
+  {
+   "no": 14,
+   "name": "Yūki Ishikawa",
+   "pos": "P",
+   "atk": 94,
+   "blk": 83,
+   "srv": 91,
+   "rec": 91,
+   "set": 74,
+   "kon": 93
+  },
+  {
+   "no": 21,
+   "name": "Akihiro Yamauchi",
+   "pos": "Ś",
+   "atk": 90,
+   "blk": 93,
+   "srv": 80,
+   "rec": 66,
+   "set": 65,
+   "kon": 89
+  },
+  {
+   "no": 11,
+   "name": "Yūji Nishida",
+   "pos": "A",
+   "atk": 94,
+   "blk": 86,
+   "srv": 88,
+   "rec": 76,
+   "set": 69,
+   "kon": 86
+  },
+  {
+   "no": 12,
+   "name": "Ran Takahashi",
+   "pos": "P",
+   "atk": 89,
+   "blk": 83,
+   "srv": 88,
+   "rec": 90,
+   "set": 68,
+   "kon": 86
+  },
+  {
+   "no": 10,
+   "name": "Kentaro Takahashi",
+   "pos": "Ś",
+   "atk": 85,
+   "blk": 88,
+   "srv": 82,
+   "rec": 65,
+   "set": 68,
+   "kon": 85
+  },
+  {
+   "no": 20,
+   "name": "Tomohiro Ogawa",
+   "pos": "L",
+   "atk": 55,
+   "blk": 53,
+   "srv": 73,
+   "rec": 90,
+   "set": 77,
+   "kon": 94
+  },
+  {
+   "no": 9,
+   "name": "Masaki Oya",
+   "pos": "R",
+   "atk": 71,
+   "blk": 76,
+   "srv": 80,
+   "rec": 77,
+   "set": 87,
+   "kon": 83
+  },
+  {
+   "no": 6,
+   "name": "Tatsunori Otsuka",
+   "pos": "P",
+   "atk": 86,
+   "blk": 78,
+   "srv": 85,
+   "rec": 84,
+   "set": 68,
+   "kon": 87
+  },
+  {
+   "no": 7,
+   "name": "Taishi Onodera",
+   "pos": "Ś",
+   "atk": 85,
+   "blk": 91,
+   "srv": 82,
+   "rec": 63,
+   "set": 63,
+   "kon": 83
+  },
+  {
+   "no": 24,
+   "name": "Keihan Takahashi",
+   "pos": "A",
+   "atk": 87,
+   "blk": 80,
+   "srv": 83,
+   "rec": 68,
+   "set": 66,
+   "kon": 84
+  }
+ ]
+}
