@@ -115,6 +115,39 @@ body.online #pauseStats{display:none}
 .ad.ph::after{content:'MIEJSCE NA REKLAMĘ · 320×50'}
 .ad.off{display:none}
 #menu{justify-content:safe center}
+#setup{background:#050a14ee;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+#setup [hidden]{display:none!important}
+.scard{width:min(900px,97%);background:linear-gradient(170deg,#16243d,#0b1424);border:1px solid #ffffff22;border-radius:22px;padding:clamp(10px,2vh,18px) clamp(12px,2vw,22px);box-shadow:0 18px 50px #000a}
+.shead{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin-bottom:clamp(6px,1.6vh,14px)}
+.shead h2{margin:0;font:clamp(24px,3.6vw,36px)/1 'Lilita One',sans-serif;font-weight:400;color:#fff}
+.back{justify-self:start;min-height:36px;padding:4px 14px;background:#ffffff14;font-size:14px}
+.sgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(10px,2.2vw,24px);align-items:center}
+.steams{display:flex;flex-direction:column;gap:4px}
+.tcard{position:relative;display:block;text-align:left;cursor:pointer}
+.tcard select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+.cap{display:block;font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;opacity:.6;margin:0 0 4px 4px;text-align:left}
+.tc{display:flex;align-items:center;gap:12px;background:#ffffff10;border:2px solid #ffffff26;border-radius:16px;padding:8px 12px;transition:border-color .15s}
+.tcard:hover .tc,.tcard:focus-within .tc{border-color:#ffffff70}
+.crest{flex:none;width:clamp(40px,6vw,52px);height:clamp(40px,6vw,52px);border-radius:50%;display:grid;place-items:center;font:clamp(14px,2vw,18px) 'Lilita One',sans-serif;border:4px solid;box-shadow:inset 0 -6px 0 #0003}
+.tn{flex:1;min-width:0}
+.tn b{display:block;font:clamp(17px,2.3vw,22px)/1.1 'Lilita One',sans-serif;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tn small{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;opacity:.85;margin-top:3px}
+.bar{flex:1;max-width:120px;height:6px;border-radius:3px;background:#ffffff20;overflow:hidden}
+.bar u{display:block;height:100%;background:linear-gradient(90deg,#ffd84d,#ff8a3d);text-decoration:none}
+.chev{opacity:.6;font-size:13px;font-weight:800}
+.locked .chev,.locked select{display:none}.locked{cursor:default}
+.vs{align-self:center;font:18px 'Lilita One',sans-serif;color:var(--gold);margin:-2px 0}
+.sopts{display:flex;flex-direction:column;gap:clamp(6px,1.4vh,12px)}
+.opt{text-align:left}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#0006;border-radius:14px;padding:4px}
+.seg button{min-height:clamp(40px,8vh,52px);border-radius:10px;background:transparent;padding:4px 6px;line-height:1.1;font-size:clamp(14px,1.9vw,17px);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.seg button small{font-size:11px;font-weight:700;opacity:.65}
+.seg button.on{background:#fff;color:#0b1424;box-shadow:0 2px 8px #0006}
+.seg button.on small{opacity:.75}
+#modeInfo{margin:0;opacity:.8;font-size:13px}
+.splay{display:flex;gap:8px}
+.splay .go{flex:1;min-height:clamp(46px,10vh,58px);font-size:clamp(19px,2.6vw,24px);border-radius:14px;box-shadow:0 6px 18px #dc143c55}
+@media (max-width:600px){.sgrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -136,14 +169,22 @@ body.online #pauseStats{display:none}
     <div class="ad" id="adMenu"></div>
   </div>
   <div id="setup" class="ov" hidden>
-    <h1 id="setupT" style="font-size:clamp(24px,4vw,40px)">Szybki mecz</h1>
-    <div class="pick"><label id="myL">Twoja drużyna <select id="selMy"></select></label><label id="oppL">Rywal <select id="selOpp"></select></label></div>
-    <div class="lbl">Poziom</div>
-    <div class="row" id="levels"><button data-v="0">Łatwy</button><button data-v="1" class="on">Średni</button><button data-v="2">Trudny</button></div>
-    <div class="lbl" id="lensLbl">Długość meczu</div>
-    <div class="row" id="lensRow"><div class="row" id="lens"><button data-v="short" class="on">1 set do 15</button><button data-v="set">1 set do 25</button><button data-v="full">Do 3 wygranych setów</button></div></div>
-    <div class="lbl" id="modeInfo"></div>
-    <div class="row"><button class="go" id="start">Graj</button><button id="newComp" hidden>Nowa liga</button><button id="setupBack">Wróć</button></div>
+    <div class="scard">
+      <div class="shead"><button id="setupBack" class="back">‹ Wróć</button><h2 id="setupT">Szybki mecz</h2><span></span></div>
+      <div class="sgrid">
+        <div class="steams">
+          <label id="myL" class="tcard"><span class="cap">Twoja drużyna</span><div class="tc" id="tcMy"></div><select id="selMy"></select></label>
+          <div class="vs" id="vsMark">VS</div>
+          <label id="oppL" class="tcard"><span class="cap">Rywal</span><div class="tc" id="tcOpp"></div><select id="selOpp"></select></label>
+        </div>
+        <div class="sopts">
+          <div class="opt"><span class="cap">Poziom</span><div class="seg" id="levels"><button data-v="0">Łatwy<small>na start</small></button><button data-v="1" class="on">Średni<small>wyrównany</small></button><button data-v="2">Trudny<small>wyzwanie</small></button></div></div>
+          <div class="opt" id="lensRow"><span class="cap" id="lensLbl">Długość meczu</span><div class="seg" id="lens"><button data-v="short" class="on">1 set<small>do 15 pkt</small></button><button data-v="set">1 set<small>do 25 pkt</small></button><button data-v="full">Pełny mecz<small>do 3 setów</small></button></div></div>
+          <div class="lbl" id="modeInfo"></div>
+          <div class="splay"><button class="go" id="start">▶ Graj</button><button id="newComp" hidden>Nowa liga</button></div>
+        </div>
+      </div>
+    </div>
   </div>
   <div id="settings" class="ov" hidden>
     <h1 style="font-size:clamp(24px,4vw,40px)">Ustawienia</h1>
@@ -3197,6 +3238,8 @@ function refreshMenu() {
   if (!TEAMS.find(t => t.id === opts.opp) || opts.opp === opts.my) opts.opp = TEAMS.find(t => t.id !== opts.my).id;
   if (opts.mode === 'online') opts.mode = 'match';
   $('selMy').innerHTML = teamOptions(opts.my);
+  const tcH = t => `<i class="crest" style="background:${esc(t.shirt)};color:${esc(t.num)};border-color:${esc(t.shorts)}">${esc(t.ab)}</i><span class="tn"><b>${esc(t.name)}</b><small>Siła ${t.ovr}<em class="bar"><u style="width:${Math.round(clamp((t.ovr - 50) / 49, .05, 1) * 100)}%"></u></em></small></span><span class="chev">zmień ▾</span>`;
+  $('tcMy').innerHTML = tcH(teamById(opts.my)); $('tcOpp').innerHTML = tcH(teamById(opts.opp));
   $('selOpp').innerHTML = TEAMS.filter(t => t.id !== opts.my).map(t => `<option value="${esc(t.id)}"${t.id === opts.opp ? ' selected' : ''}>${esc(t.name)} (${t.ovr})</option>`).join('');
   const peek = t => LS.get('siatk-' + t + '-v1', null);
   for (const [t, id, def] of [['league', 'subLeague', 'każdy z każdym'], ['cup', 'subCup', 'grupy i finał']]) { const c = peek(t); $(id).textContent = c && !c.done ? 'Kontynuuj · ' + stageNameOf(c) : def; }
@@ -3204,11 +3247,11 @@ function refreshMenu() {
   document.querySelectorAll('#levels button').forEach(b => b.classList.toggle('on', +b.dataset.v === opts.level));
   document.querySelectorAll('#lens button').forEach(b => b.classList.toggle('on', b.dataset.v === opts.len));
   const m = opts.mode, saved = m !== 'match' ? loadComp(m) : null, live = saved && !saved.done;
-  $('oppL').hidden = m !== 'match';
-  $('myL').hidden = !!live;
+  $('oppL').hidden = m !== 'match'; $('vsMark').hidden = m !== 'match';
+  $('selMy').disabled = !!live; $('myL').classList.toggle('locked', !!live); if (live) $('tcMy').innerHTML = tcH(teamById(saved.my));
   $('lensRow').hidden = $('lensLbl').hidden = !!live;
   const nm = m === 'league' ? 'ligę' : 'turniej';
-  $('start').textContent = m === 'match' ? 'Graj' : live ? 'Kontynuuj ' + nm : 'Rozpocznij ' + nm;
+  $('start').textContent = '▶ ' + (m === 'match' ? 'Graj' : live ? 'Kontynuuj ' + nm : 'Rozpocznij ' + nm);
   $('newComp').hidden = !live; $('newComp').textContent = m === 'league' ? 'Nowa liga' : 'Nowy turniej';
   $('modeInfo').innerHTML = m === 'league' ? (live ? `Twoja drużyna: <b>${esc(teamById(saved.my).name)}</b> · ${stageNameOf(saved)} · ${LEN_TXT[saved.len]}` : `${Math.min(8, TEAMS.length)} drużyn, każdy z każdym. ${opts.len === 'full' ? 'Za 3:0 i 3:1 są 3 punkty, za 3:2 – 2, a przegrany 2:3 dostaje 1.' : 'Za zwycięstwo są 3 punkty.'}`)
     : m === 'cup' ? (live ? `Twoja drużyna: <b>${esc(teamById(saved.my).name)}</b> · ${stageNameOf(saved)} · ${LEN_TXT[saved.len]}` : '8 drużyn: dwie grupy po 4, dwie najlepsze z każdej grają w półfinałach, potem finał.') : '';
@@ -3377,7 +3420,7 @@ function wireUI() {
   $('netAppLink').onclick = e => { e.preventDefault(); const c = NET.code || pendingInvite; netClose(); location.href = `intent://mecz/${c}#Intent;scheme=siatkowka;package=pl.siatkowka.szesc;S.browser_fallback_url=${encodeURIComponent(inviteLink(c))};end`; };
   setTimeout(checkInvite, 300);
   $('selMy').onchange = e => { opts.my = e.target.value; refreshMenu(); };
-  $('selOpp').onchange = e => { opts.opp = e.target.value; saveOpts(); };
+  $('selOpp').onchange = e => { opts.opp = e.target.value; refreshMenu(); };
   document.querySelectorAll('#levels button').forEach(b => b.onclick = () => { opts.level = +b.dataset.v; refreshMenu(); });
   document.querySelectorAll('#lens button').forEach(b => b.onclick = () => { opts.len = b.dataset.v; refreshMenu(); });
   $('start').onclick = () => opts.mode === 'match' ? begin(false) : startComp(false);
