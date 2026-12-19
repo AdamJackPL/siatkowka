@@ -1,0 +1,474 @@
+0	(S – setter, OH – outside hitter, MB – middle blocker, OPP – opposite, L – libero). The first 7 are the starting six and the libero, the next 4 are substitutes. Data stays only on your device.
+1	(short, just behind the block; tap right behind the net) or
+2	(fast, but easy to block),
+3	(only when the setter plays in the front row).
+4	(off the blocker's outer hand and out, which wins the point; risky). When the ring around the ball closes, tap a spot on the opponent's court.
+5	(slower and precise, into a gap in the defence),
+6	(the middle jumps for a quick set, and the ball goes fast to the wing, so the opponent's block is late) and
+7	+ New
+8	, e.g.
+9	. They appear on the LED boards around the court when this team plays at home (your team in a quick match, the home team in league and tournament). Empty = default ads in team colours. Sponsors shared by all arenas are in Settings.
+10	. Shown on the LED boards after the home team's ads. Ads for a specific team are set in "Teams & rosters".
+11	1 set
+12	1 set to 15
+13	1 set to 25
+14	1. put your finger (or cursor) on the spot on the opponent's court you are aiming at, and hold. 2. the power bar rises and falls – release in the green zone (red is too hard, easy to hit out). 3. the player tosses the ball: tap when the ring around the ball closes. The float is safer and "dances", the jump serve is faster but risky. Serving between receivers or at the line makes reception harder.
+15	6 vs 6
+16	8 teams: two groups of 4, the top two of each play the semi-finals, then the final.
+17	ATTACK
+18	ATTACK ({0})! Tap a spot on the opponent's court
+19	Service ace!
+20	Service ace! {0} is unreturnable!
+21	Ace/Err
+22	{0} serves an ace!
+23	Service aces
+24	Attack (kills)
+25	Attack:
+26	Player attributes:
+27	Out!
+28	BLOCK TOUCHED THE BALL
+29	BLOCK!
+30	BLOCK! Tap when the opponent attacks
+31	Stuff block!
+32	Block! {0} builds a wall!
+33	Block:
+34	Volleyball court
+35	A bomb from the service line – {0}!
+36	Bomb!
+37	No connection to the game server. Check the internet and try again.
+38	Connection error.
+39	Connection error:
+40	Attack error – {0}.
+41	Error in team data:
+42	Service error – {0}.
+43	Challenge (video review):
+44	Challenge! {0} asks for a review.
+45	Challenge: {0}
+46	What a rally!
+47	What a rally! {0} {1} in play
+48	Time-out for {0}.
+49	Time-outs and substitutions:
+50	COME ON!
+51	COME ON,
+52	The referee's decision stands.
+53	Decision upheld
+54	Decision upheld · {0} still has {1} challenge
+55	Decision overturned!
+56	Decision overturned! Point for {0}.
+57	Decision overturned! Point: {0}
+58	{0} to serve.
+59	New team added: enter the name and players, then "Save".
+60	Default teams
+61	Tap to skip
+62	Join
+63	The other player left the match.
+64	Team
+65	The team is in the box above. Copy it and send it to friends.
+66	Teams & rosters
+67	Two players have the same number – fix the numbers.
+68	Match length
+69	E-mail
+70	Export team
+71	Export all
+72	Group stage · round {0} of 3
+73	Final
+74	Final and 3rd place match
+75	Float
+76	Done
+77	Done: added {0}, updated {1}.
+78	Play
+79	Play on
+80	Play: {0} – {1}
+81	Congratulations!
+82	Group A
+83	Group B
+84	Groups · round {0}
+85	Perfect!
+86	Name
+87	Import / export
+88	Import
+89	Different game version – both of you need to update.
+90	How to play?
+91	One ad per line:
+92	TIP! Tap a spot just behind the opponent's net
+93	Tip
+94	Setter dump
+95	Setter dump!
+96	Tip – {0} finds the gap!
+97	Round {0}
+98	Round {0} of {1}
+99	Computer:
+100	Match over! {0} wins, {1} to {2} in sets!
+101	Continue ·
+102	Copy
+103	Copy link
+104	Shirt
+105	Quick
+106	Someone is joining…
+107	Libero
+108	Leaders
+109	League
+110	League and tournament:
+111	The league needs at least 4 teams.
+112	MVP: {0} ({1}) · {2} pts
+113	Got the Android app? Open the match in the app
+114	Pt ratio
+115	3rd place match
+116	Online match
+117	Volleyball match
+118	Match: {0} (the host sets the length in the menu).
+119	Menu
+120	Messenger
+121	Power
+122	At least two teams must remain.
+123	On court
+124	First paste a roster or choose a file.
+125	Court floor text
+126	Name
+127	Didn't get there
+128	There is no match with this code. Check the code.
+129	Can't read JSON:
+130	Couldn't reach it
+131	Couldn't connect. Try on the same Wi-Fi network or swap roles.
+132	Couldn't load the 3D graphics. Refresh the page.
+133	Couldn't load the network module. Check the internet.
+134	No players found in the text.
+135	Nobody reached the ball!
+136	New team
+137	New league
+138	New tournament
+139	Numbers
+140	OFF THE BLOCK! Tap now (aim at the blocker's hand)
+141	ONLINE · {0} ms
+142	Block-out
+143	Block-out!
+144	Off the block!
+145	Defence! Tap when the ring closes
+146	Turn your phone sideways,
+147	Online
+148	Online (match by code):
+149	Pause
+150	Full match
+151	First serve:
+152	Ball coming your way…
+153	Match point for
+154	Match point:
+155	Ball not returned
+156	Set point for
+157	Set point:
+158	The ball drops between the players.
+159	Ball in
+160	Ball in the net
+161	Shot
+162	Shot!
+163	Toss…
+164	Powerful attack – {0}!
+165	Outside the antenna
+166	Level
+167	Connection lost for more than 30 seconds.
+168	The connection was interrupted.
+169	Connected! Waiting for the start…
+170	Get ready to attack: {0} (change on the right)
+171	Reception (perfect %)
+172	Reception and defence
+173	Reception and defence:
+174	Reception! Tap when the ring closes (out? don't touch)
+175	Hold your finger on the opponent's court (target), release in the green power zone
+176	Restore the default teams? Your changes and added teams will be lost.
+177	Default teams restored.
+178	Restore defaults
+179	Miss
+180	Stuff block – {0}!
+181	Release in the green zone!
+182	Semi-final
+183	Semi-finals
+184	Total (+{0} from opponent errors)
+185	Rematch
+186	Setting (tactics):
+187	Opponent
+188	The opponent reads the set!
+189	The opponent breaks your run
+190	The opponent read it!
+191	SET {0}
+192	VOLLEYBALL 6 VS 6
+193	SMS
+194	Run of {0} points: {1}
+195	Serve (3 steps):
+196	Opponent serving…
+197	{0} serves.
+198	Set to {0}, {1} to {2}!
+199	Sets {0}:{1} ({2})
+200	Sets: {0}
+201	Net!
+202	Volleyball
+203	Volleyball 6 vs 6
+204	Strength
+205	Strength {0}
+206	Strength
+207	Copied to clipboard.
+208	Link copied. Paste it in a message.
+209	Invitation copied – paste it in a messenger or e-mail.
+210	Short
+211	Short serve!
+212	Successful attack – {0}.
+213	Successful attack!
+214	Shorts
+215	Clever tip
+216	Clever! {0} uses the opponent's block.
+217	Too late!
+218	Late after reception
+219	Statistics
+220	Match statistics
+221	Statistics will appear after the first round.
+222	Quick match
+223	Weak connection
+224	Weak connection…
+225	Weak
+226	Slovenia
+227	YOUR AD HERE
+228	This team plays in an ongoing league or tournament – it can't be deleted.
+229	This browser doesn't support online play.
+230	Table
+231	This match already has two players.
+232	Fixtures and results
+233	The coach calms the game
+234	Hard
+235	Tournament
+236	The tournament needs at least 8 teams. Add them in "Teams & rosters".
+237	Connections are blocked here (in the Claude preview). Online play works in the Android app and on the game's page opened in a normal browser, also on iPhone.
+238	Your team
+239	Your team:
+240	Hit! Tap when the ring closes
+241	Settings
+242	Deleted.
+243	Delete team
+244	Delete
+245	VS
+246	IN
+247	At the attacker!
+248	Decoy → left
+249	Decoy → right
+250	Decoy → wing
+251	Decoy!
+252	Loaded {0} players into the {1} roster. Check and click "Save".
+253	Loading the arena…
+254	WhatsApp
+255	Paste a roster: a JSON file from an export or one player per line
+256	Enter the code from the host.
+257	Back
+258	All teams are in the box above. Copy them and send to friends.
+259	Choose the set (bottom) and the attack type (right)
+260	Mute
+261	Score {0}:{1}
+262	Send an invitation
+263	Send an invitation or give the code and wait for the other player to join.
+264	Send an invitation – the other person clicks the link and joins straight away:
+265	Resuming the match
+266	Custom rosters:
+267	Italy
+268	Sound on
+269	From file
+270	Jump
+271	3:0 and 3:1 give 3 points, 3:2 gives 2, and the 2:3 loser gets 1.
+272	Too hard!
+273	A win is worth 3 points.
+274	Start over? Current progress will be deleted.
+275	Let's play Volleyball 6 vs 6! 🏐 Click to join my match: {0} (code: {1})
+276	{0} serves.
+277	Tactical serve:
+278	Serve {0} – {1}.
+279	Serve: {0} {1} ({2})
+280	Close import
+281	Team saved
+282	Save
+283	Match invitation
+284	Volleyball match invitation
+285	The player walks to the service line…
+286	Select the text and copy it manually.
+287	Create match
+288	Substitution for {0}. {1} comes on.
+289	Substitution: {0} – {1} {2} on, {3} off
+290	Subs
+291	Substitutions this set: {0} of 6 · a substitute replaces a player in the same position
+292	Winner:
+293	or enter the code
+294	hits it out
+295	hits it into the net
+296	opposite
+297	attacks
+298	to 15 pts
+299	to 25 pts
+300	best of 3 sets
+301	first to 3 sets
+302	tap when the opponent attacks.
+303	groups and final
+304	one player chooses "Online" and "Create match", the other enters the shown code and chooses "Join". Each plays their own team and sees the court from their side. Works best on Wi-Fi.
+305	round robin
+306	each player has 6 attributes (30–99): ATK – attack (power and efficiency), BLK – block, SRV – serve, REC – reception and defence, SET – setting (accuracy), STA – stamina (how fast he tires). Attributes that matter for a position are highlighted, and OVR is the player's rating in his position. Team strength is the average rating of the first seven; the "Strength" slider raises or lowers all attributes at once.
+307	tip
+308	setter dump
+309	libero for the middle
+310	league
+311	match by code
+312	between rallies you can call a time-out (2 per set) – it breaks the opponent's run and gives a rest – or substitute a tired player (6 subs per set). Tired players attack weaker. After nice rallies you'll see a replay – tap to skip it (turn them off in pause).
+313	power
+314	mouse instead of a finger. Space: hold and release (serve power), then press at the right moment. Keys 1–6 choose the set, Q/W/E/R the attack type, P pauses.
+315	by code
+316	at start
+317	e.g. arena or city name
+318	number; first and last name; position
+319	block-out
+320	shot
+321	outside hitter
+322	reception
+323	points
+324	setter
+325	checking the block touch
+326	checking whether the ball was in
+327	the referee sometimes gets it wrong on balls right at the line or off the block. When the gold "📹 Challenge" button appears, you can ask for a review. You have 2 challenges per set; a successful one isn't lost. The computer can ask for a review too.
+328	that's the best way to play.
+329	text; background colour; text colour
+330	this is not a team
+331	hits it outside the antenna
+332	out
+333	into the net
+334	in "Teams & rosters" you can change names, numbers, players, colours and team strength. You can also paste a roster (JSON or lines "number; first and last name; position") and export it for friends.
+335	decoy
+336	choose your team, and the other matches of the round play out by themselves. Progress is saved automatically, so you can come back later ("Continue").
+337	wins!
+338	even
+339	high ball to the wing (safe, but a double block awaits), quick in the middle (fast, needs a good pass), right wing, pipe from the back row,
+340	challenge
+341	vs computer
+342	on the right choose the type:
+343	the player runs to the ball himself, and you tap when the ring closes. Don't touch a ball going out!
+344	change ▾
+345	{0} teams, round robin. {1}
+346	{0} is tired – make a substitution (⇄)
+347	{0} finishes the attack!
+348	{0} has {1} {2} in a row!
+349	{0} is unstoppable!
+350	{0} uses the block!
+351	{0} is running out of steam.
+352	{0} misses the serve.
+353	{0} scores with the serve!
+354	{0} with a clever tip!
+355	{0} at the service line.
+356	{0} stops the attack with a block!
+357	{0} – champions!
+358	{0}. Point for {1}.
+359	{0}: touch {1}/3
+360	· (no own ads – defaults)
+361	· Your position: {0}
+362	· league
+363	· tournament
+364	Easy
+365	Connecting to the server…
+366	Connecting…
+367	Reconnecting to the other player ({0} s)
+368	Medium
+369	middle blocker
+370	– joining…
+371	"Short" is a short serve just behind the net, while the receivers stand deep. The orange circle shows the front-row receiver: if you serve at him, he attacks weaker after receiving and gets the ball less often.
+372	‹ Back
+373	⇄ Subs
+374	⏱ Time-out
+375	⏱ Time-out ({0})
+376	▶ Finish the interrupted match
+377	▶ Play
+378	⚙ Settings
+379	❓ How to play?
+380	🎙 Voice commentary
+381	🏟 Arena ads (when this team is the host)
+382	🏟 Arena sponsors (in all matches)
+383	👕 Teams & rosters
+384	📨 Share…
+385	📹 CHALLENGE
+386	📹 Challenge
+387	📹 Challenge (video review)
+388	📹 Challenge ({0})
+389	🔁 Replays
+390	🔊 Sound
+391	ATK
+392	BLK
+393	SRV
+394	REC
+395	SET
+396	STA
+397	OVR
+398	P
+399	W
+400	L
+401	Pts
+402	Sets
+403	Attributes
+404	Substitute
+405	Stamina
+406	Points
+407	Attack
+408	Block
+409	Serve
+410	Setting
+411	Attack: kills / attempts
+412	Service aces / service errors
+413	Stuff blocks
+414	Digs
+415	Reception: perfect % / errors
+416	Attack efficiency (kills − errors − blocked) / attempts
+417	Point ratio
+418	Overall rating in this position
+419	Eff.
+420	Digs
+421	Rec.
+422	Left
+423	Right
+424	Pipe
+425	Out
+426	Continue · {0}
+427	{0} · Round {1} of {2} · {3}
+428	Floor: {0}
+429	Floor: {0} · (no own ads – defaults)
+430	Team {0} saved.
+431	substitute: {0}
+432	sub.
+433	ON
+434	OFF
+435	DEMO
+436	WHITE AND RED
+437	VOLLEYBALL
+438	COME ON, {0}!
+439	First serve: {0}
+440	Delete team {0}?
+441	Continue
+442	Continue league
+443	Continue tournament
+444	▶ Continue league
+445	▶ Start league
+446	▶ Start tournament
+447	▶ Continue tournament
+448	Serve: {0}
+449	point
+450	points
+451	Your team: {0}
+452	Pos.
+453	No.
+454	libero
+455	Next
+456	· Round {0} of {1} · {2}
+457	{0} hits it out.
+458	{0} hits it into the net.
+459	{0} hits it outside the antenna.
+460	Point: {0}
+461	Time-out: {0}
+462	round {0} of {1}
+463	Group stage
+464	AD SPACE · 320×50
+465	⏩ Game speed
+466	Calm
+467	Normal
+468	Fast
+469	Good
+470	Terrible
+471	Over the net
+472	Match
+473	set {0} ({1})

@@ -1,0 +1,474 @@
+0	(L – levantador, P – ponteiro, C – central, O – oposto, Lb – líbero). Os 7 primeiros são o sexteto titular e o líbero, os 4 seguintes são reservas. Os dados ficam só no seu aparelho.
+1	(curta, logo atrás do bloqueio; toque logo atrás da rede) ou
+2	(rápida, mas fácil de bloquear),
+3	(só quando o levantador está na rede).
+4	(na mão de fora do bloqueador e para fora, o que dá o ponto; arriscado). Quando o anel em volta da bola se fechar, toque num ponto da quadra adversária.
+5	(mais lenta e precisa, no buraco da defesa),
+6	(o central salta para a bola rápida e a bola vai veloz para a ponta, então o bloqueio adversário chega atrasado) e
+7	+ Novo
+8	, ex.
+9	. Aparecem nas placas de LED em volta da quadra quando este time joga em casa (seu time na partida rápida, o mandante na liga e no torneio). Vazio = publicidade padrão nas cores do time. Os patrocinadores comuns a todos os ginásios estão em Configurações.
+10	. Mostrados nas placas de LED depois da publicidade do mandante. A publicidade de cada time é definida em “Times e elencos”.
+11	1 set
+12	1 set até 15
+13	1 set até 25
+14	1. ponha o dedo (ou o cursor) no ponto da quadra adversária que quer atingir e segure. 2. a barra de força sobe e desce: solte na zona verde (vermelho é forte demais, fácil errar para fora). 3. o jogador lança a bola: toque quando o anel em volta da bola se fechar. O saque flutuante é mais seguro e “dança”, o viagem é mais rápido mas arriscado. Sacar entre os passadores ou na linha dificulta a recepção.
+15	6 contra 6
+16	8 times: dois grupos de 4, os dois melhores de cada grupo jogam as semifinais e depois a final.
+17	ATAQUE
+18	ATAQUE ({0})! Toque num ponto da quadra adversária
+19	Ace!
+20	Ace! {0} é impossível de receber!
+21	Ace/Erro
+22	Ace de {0}!
+23	Aces
+24	Ataque (pontos)
+25	Ataque:
+26	Atributos dos jogadores:
+27	Fora!
+28	O BLOQUEIO TOCOU NA BOLA
+29	BLOQUEIO!
+30	BLOQUEIO! Toque quando o adversário atacar
+31	Ponto de bloqueio!
+32	Bloqueio! {0} levanta uma muralha!
+33	Bloqueio:
+34	Quadra de vôlei
+35	Uma bomba no saque – {0}!
+36	Bomba!
+37	Sem conexão com o servidor do jogo. Verifique a internet e tente de novo.
+38	Erro de conexão.
+39	Erro de conexão:
+40	Erro de ataque – {0}.
+41	Erro nos dados do time:
+42	Erro de saque – {0}.
+43	Desafio (revisão em vídeo):
+44	Desafio! {0} pede a revisão.
+45	Desafio: {0}
+46	Que rali!
+47	Que rali! {0} {1} em jogo
+48	Tempo para {0}.
+49	Tempos e substituições:
+50	VAMOS!
+51	VAMOS,
+52	A decisão do árbitro é mantida.
+53	Decisão mantida
+54	Decisão mantida · {0} ainda tem {1} desafio
+55	Decisão revertida!
+56	Decisão revertida! Ponto para {0}.
+57	Decisão revertida! Ponto: {0}
+58	{0} no saque.
+59	Novo time adicionado: digite o nome e os jogadores e depois “Salvar”.
+60	Times padrão
+61	Toque para pular
+62	Entrar
+63	O outro jogador saiu da partida.
+64	Time
+65	O time está no quadro acima. Copie e envie para os amigos.
+66	Times e elencos
+67	Dois jogadores têm o mesmo número – corrija os números.
+68	Duração da partida
+69	E-mail
+70	Exportar time
+71	Exportar todos
+72	Fase de grupos · rodada {0} de 3
+73	Final
+74	Final e disputa do 3º lugar
+75	Flutuante
+76	Pronto
+77	Pronto: {0} adicionados, {1} atualizados.
+78	Jogar
+79	Continuar jogando
+80	Jogar: {0} – {1}
+81	Parabéns!
+82	Grupo A
+83	Grupo B
+84	Grupos · rodada {0}
+85	Perfeito!
+86	Nome e sobrenome
+87	Importar / exportar
+88	Importar
+89	Versão do jogo diferente – atualizem os dois.
+90	Como jogar?
+91	Um anúncio por linha:
+92	LARGADA! Toque logo atrás da rede adversária
+93	Largada
+94	Largada do levantador
+95	Largada do levantador!
+96	Largada – {0} acha o buraco!
+97	Rodada {0}
+98	Rodada {0} de {1}
+99	Computador:
+100	Fim de jogo! {0} vence, {1} a {2} em sets!
+101	Continuar ·
+102	Copiar
+103	Copiar link
+104	Camisa
+105	Rápida
+106	Alguém está entrando…
+107	Líbero
+108	Destaques
+109	Liga
+110	Liga e torneio:
+111	A liga precisa de pelo menos 4 times.
+112	MVP: {0} ({1}) · {2} pts
+113	Tem o app de Android? Abra a partida no app
+114	Saldo pts
+115	Disputa do 3º lugar
+116	Partida online
+117	Partida de vôlei
+118	Partida: {0} (a duração é definida pelo anfitrião no menu).
+119	Menu
+120	Messenger
+121	Forte
+122	Precisam ficar pelo menos dois times.
+123	Em quadra
+124	Primeiro cole um elenco ou escolha um arquivo.
+125	Texto no piso da quadra
+126	Nome
+127	Não alcançou
+128	Não existe partida com esse código. Confira o código.
+129	Não consigo ler o JSON:
+130	Não alcançou
+131	Não foi possível conectar. Tente na mesma rede Wi-Fi ou troquem de papel.
+132	Não foi possível carregar os gráficos 3D. Recarregue a página.
+133	Não foi possível carregar o módulo de rede. Verifique a internet.
+134	Nenhum jogador encontrado no texto.
+135	Ninguém alcançou a bola!
+136	Novo time
+137	Nova liga
+138	Novo torneio
+139	Números
+140	EXPLORANDO O BLOQUEIO! Toque agora (mire na mão do bloqueador)
+141	ONLINE · {0} ms
+142	Explorada no bloqueio
+143	Explorou o bloqueio!
+144	No bloqueio!
+145	Defesa! Toque quando o anel se fechar
+146	Vire o celular na horizontal,
+147	Online
+148	Online (partida por código):
+149	Pausa
+150	Partida completa
+151	Primeiro saque:
+152	A bola vem para vocês…
+153	Match point para
+154	Match point:
+155	Bola não recebida
+156	Set point para
+157	Set point:
+158	A bola cai entre os jogadores.
+159	Bola dentro
+160	Bola na rede
+161	Colocada
+162	Colocada!
+163	Lançamento…
+164	Ataque forte – {0}!
+165	Fora da antena
+166	Nível
+167	Conexão perdida por mais de 30 segundos.
+168	A conexão foi interrompida.
+169	Conectados! Aguardando o início…
+170	Prepare o ataque: {0} (mude à direita)
+171	Recepção (perfeita %)
+172	Recepção e defesa
+173	Recepção e defesa:
+174	Recepção! Toque quando o anel se fechar (fora? não toque)
+175	Segure o dedo na quadra adversária (alvo) e solte na zona verde de força
+176	Restaurar os times padrão? Suas alterações e os times adicionados serão perdidos.
+177	Times padrão restaurados.
+178	Restaurar padrão
+179	Erro
+180	Ponto de bloqueio – {0}!
+181	Solte na zona verde!
+182	Semifinal
+183	Semifinais
+184	Total (+{0} de erros do adversário)
+185	Revanche
+186	Levantamento (tática):
+187	Adversário
+188	O adversário lê o levantamento!
+189	O adversário interrompe sua sequência
+190	O adversário leu a jogada!
+191	SET {0}
+192	VÔLEI 6 CONTRA 6
+193	SMS
+194	Sequência de {0} pontos: {1}
+195	Saque (3 etapas):
+196	Saque do adversário…
+197	{0} saca.
+198	Set para {0}, {1} a {2}!
+199	Sets {0}:{1} ({2})
+200	Sets: {0}
+201	Rede!
+202	Vôlei
+203	Vôlei 6 contra 6
+204	Força
+205	Força {0}
+206	Força
+207	Copiado para a área de transferência.
+208	Link copiado. Cole numa mensagem.
+209	Convite copiado – cole num mensageiro ou e-mail.
+210	Curto
+211	Saque curto!
+212	Ataque certeiro – {0}.
+213	Ataque certeiro!
+214	Calção
+215	Largada esperta
+216	Esperto! {0} explora o bloqueio adversário.
+217	Atrasado!
+218	Atrasado depois da recepção
+219	Estatísticas
+220	Estatísticas da partida
+221	As estatísticas aparecem depois da primeira rodada.
+222	Partida rápida
+223	Conexão fraca
+224	Conexão fraca…
+225	Fraco
+226	Eslovênia
+227	SUA PUBLICIDADE AQUI
+228	Este time joga uma liga ou torneio em andamento – não pode ser excluído.
+229	Este navegador não suporta o jogo online.
+230	Tabela
+231	Esta partida já tem dois jogadores.
+232	Jogos e resultados
+233	O técnico acalma o jogo
+234	Difícil
+235	Torneio
+236	O torneio precisa de pelo menos 8 times. Adicione em “Times e elencos”.
+237	Aqui (na prévia do Claude) as conexões estão bloqueadas. O jogo online funciona no app de Android e na página do jogo aberta num navegador normal, também no iPhone.
+238	Seu time
+239	Seu time:
+240	Ataque! Toque quando o anel se fechar
+241	Configurações
+242	Excluído.
+243	Excluir time
+244	Excluir
+245	VS
+246	DENTRO
+247	No atacante!
+248	Finta → esquerda
+249	Finta → direita
+250	Finta → ponta
+251	Finta!
+252	{0} jogadores carregados no elenco de {1}. Confira e clique em “Salvar”.
+253	Carregando o ginásio…
+254	WhatsApp
+255	Cole um elenco: arquivo JSON de uma exportação ou um jogador por linha
+256	Digite o código do anfitrião.
+257	Voltar
+258	Todos os times estão no quadro acima. Copie e envie para os amigos.
+259	Escolha o levantamento (embaixo) e o tipo de ataque (à direita)
+260	Silenciar
+261	Placar {0}:{1}
+262	Enviar convite
+263	Envie um convite ou passe o código e espere a outra pessoa entrar.
+264	Envie um convite – a outra pessoa clica no link e entra na hora:
+265	Retomando a partida
+266	Elencos próprios:
+267	Itália
+268	Ativar som
+269	Do arquivo
+270	Viagem
+271	3:0 e 3:1 valem 3 pontos, 3:2 vale 2, e quem perde por 2:3 ganha 1.
+272	Forte demais!
+273	Uma vitória vale 3 pontos.
+274	Começar de novo? O progresso atual será apagado.
+275	Vamos jogar Vôlei 6 contra 6! 🏐 Clique para entrar na minha partida: {0} (código: {1})
+276	{0} saca.
+277	Saque tático:
+278	Saque {0} – {1}.
+279	Saque: {0} {1} ({2})
+280	Fechar importação
+281	Time salvo
+282	Salvar
+283	Convite para a partida
+284	Convite para uma partida de vôlei
+285	O jogador vai para o saque…
+286	Selecione o texto e copie manualmente.
+287	Criar partida
+288	Substituição no {0}. Entra {1}.
+289	Substituição: {0} – entra {1} {2}, sai {3}
+290	Substituições
+291	Substituições neste set: {0} de 6 · o reserva entra no lugar de um jogador da mesma posição
+292	Vencedor:
+293	ou digite o código
+294	ataca para fora
+295	ataca na rede
+296	oposto
+297	ataques
+298	até 15 pts
+299	até 25 pts
+300	melhor de 3 sets
+301	até 3 sets vencidos
+302	toque quando o adversário atacar.
+303	grupos e final
+304	uma pessoa escolhe “Online” e “Criar partida”, a outra digita o código mostrado e escolhe “Entrar”. Cada um joga com seu time e vê a quadra do seu lado. Funciona melhor no Wi-Fi.
+305	todos contra todos
+306	cada jogador tem 6 atributos (30–99): ATA – ataque (força e eficiência), BLO – bloqueio, SAQ – saque, REC – recepção e defesa, LEV – levantamento (precisão), RES – resistência (quão rápido se cansa). Os atributos importantes para cada posição ficam destacados, e GER é a nota do jogador na sua posição. A força do time é a média dos sete primeiros; o controle “Força” sobe ou desce todos os atributos de uma vez.
+307	largada
+308	largada do levantador
+309	líbero no lugar do central
+310	liga
+311	partida por código
+312	entre os ralis você pode pedir tempo (2 por set) – interrompe a sequência do adversário e dá descanso – ou substituir um jogador cansado (6 substituições por set). Jogadores cansados atacam pior. Depois das jogadas bonitas você vê o replay – toque para pular (dá para desligar na pausa).
+313	forte
+314	mouse em vez do dedo. Espaço: segure e solte (força do saque), depois aperte no momento certo. As teclas 1–6 escolhem o levantamento, Q/W/E/R o tipo de ataque, P pausa.
+315	por código
+316	no início
+317	ex. nome do ginásio ou da cidade
+318	número; nome e sobrenome; posição
+319	explorada no bloqueio
+320	colocada
+321	ponteiro
+322	recepção
+323	pontos
+324	levantador
+325	verificando o toque no bloqueio
+326	verificando se a bola foi dentro
+327	o árbitro às vezes erra em bolas perto da linha ou em toques no bloqueio. Quando aparecer o botão dourado “📹 Challenge”, você pode pedir a revisão. Você tem 2 desafios por set; um desafio certo não é perdido. O computador também pode pedir a revisão.
+328	assim se joga melhor.
+329	texto; cor de fundo; cor do texto
+330	isto não é um time
+331	bate fora da antena
+332	para fora
+333	na rede
+334	em “Times e elencos” você muda nomes, números, jogadores, cores e a força do time. Também pode colar um elenco (JSON ou linhas “número; nome e sobrenome; posição”) e exportá-lo para os amigos.
+335	finta
+336	escolha seu time, e as outras partidas da rodada se jogam sozinhas. O progresso é salvo automaticamente, então dá para voltar depois (“Continuar”).
+337	vence!
+338	equilibrado
+339	bola alta na ponta (segura, mas espera um bloqueio duplo), rápida no meio (veloz, precisa de boa recepção), saída de rede, pipe do fundo,
+340	desafio
+341	contra o computador
+342	à direita escolha o tipo:
+343	o jogador corre sozinho até a bola, e você toca quando o anel se fechar. Não toque numa bola que vai para fora!
+344	mudar ▾
+345	{0} times, todos contra todos. {1}
+346	{0} está cansado – faça uma substituição (⇄)
+347	{0} fecha o ataque!
+348	{0} já tem {1} {2} seguidos!
+349	{0} é imparável!
+350	{0} explora o bloqueio!
+351	{0} está sem fôlego.
+352	{0} erra o saque.
+353	{0} pontua no saque!
+354	{0} com uma largada esperta!
+355	{0} no saque.
+356	{0} para o ataque no bloqueio!
+357	{0} – campeões!
+358	{0}. Ponto para {1}.
+359	{0}: toque {1}/3
+360	· (sem publicidade própria – padrão)
+361	· Sua posição: {0}
+362	· liga
+363	· torneio
+364	Fácil
+365	Conectando ao servidor…
+366	Conectando…
+367	Reconectando ao outro jogador ({0} s)
+368	Médio
+369	central
+370	– entrando…
+371	“Curto” é um saque curto logo atrás da rede, enquanto os passadores ficam no fundo. O círculo laranja mostra o passador da rede: se você sacar nele, depois da recepção ele ataca pior e recebe menos bolas.
+372	‹ Voltar
+373	⇄ Substituições
+374	⏱ Tempo
+375	⏱ Tempo ({0})
+376	▶ Terminar a partida interrompida
+377	▶ Jogar
+378	⚙ Configurações
+379	❓ Como jogar?
+380	🎙 Narração por voz
+381	🏟 Publicidade no ginásio (quando este time é o mandante)
+382	🏟 Patrocinadores do ginásio (em todas as partidas)
+383	👕 Times e elencos
+384	📨 Compartilhar…
+385	📹 DESAFIO
+386	📹 Desafio
+387	📹 Desafio (revisão em vídeo)
+388	📹 Desafio ({0})
+389	🔁 Replays
+390	🔊 Som
+391	ATA
+392	BLO
+393	SAQ
+394	REC
+395	LEV
+396	RES
+397	GER
+398	J
+399	V
+400	D
+401	Pts
+402	Sets
+403	Atributos
+404	Reserva
+405	Resistência
+406	Pontos
+407	Ataque
+408	Bloqueio
+409	Saque
+410	Levantamento
+411	Ataque: pontos / tentativas
+412	Aces / erros de saque
+413	Pontos de bloqueio
+414	Defesas
+415	Recepção: perfeita % / erros
+416	Eficiência de ataque (pontos − erros − bloqueados) / tentativas
+417	Saldo de pontos
+418	Nota geral nesta posição
+419	Ef.
+420	Def.
+421	Rec.
+422	Esquerda
+423	Direita
+424	Pipe
+425	Fora
+426	Continuar · {0}
+427	{0} · Rodada {1} de {2} · {3}
+428	Piso: {0}
+429	Piso: {0} · (sem publicidade própria – padrão)
+430	Time {0} salvo.
+431	reserva: {0}
+432	res.
+433	SIM
+434	NÃO
+435	DEMO
+436	BRANCO E VERMELHO
+437	VÔLEI
+438	VAMOS, {0}!
+439	Primeiro saque: {0}
+440	Excluir o time {0}?
+441	Continuar
+442	Continuar a liga
+443	Continuar o torneio
+444	▶ Continuar a liga
+445	▶ Começar a liga
+446	▶ Começar o torneio
+447	▶ Continuar o torneio
+448	Saque: {0}
+449	ponto
+450	pontos
+451	Seu time: {0}
+452	Pos.
+453	Nº
+454	líbero
+455	Próximo
+456	· Rodada {0} de {1} · {2}
+457	{0} ataca para fora.
+458	{0} ataca na rede.
+459	{0} bate fora da antena.
+460	Ponto: {0}
+461	Tempo: {0}
+462	rodada {0} de {1}
+463	Fase de grupos
+464	ESPAÇO PUBLICITÁRIO · 320×50
+465	⏩ Velocidade do jogo
+466	Calma
+467	Normal
+468	Rápida
+469	Bom
+470	Péssimo
+471	De graça
+472	Partida
+473	set {0} ({1})

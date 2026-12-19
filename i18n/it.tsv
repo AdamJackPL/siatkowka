@@ -1,0 +1,474 @@
+0	(P – palleggiatore, S – schiacciatore, C – centrale, O – opposto, L – libero). I primi 7 sono il sestetto titolare e il libero, i successivi 4 sono le riserve. I dati restano solo sul tuo dispositivo.
+1	(corta, appena dietro il muro; tocca subito dietro la rete) oppure
+2	(veloce, ma facile da murare),
+3	(solo quando il palleggiatore è in prima linea).
+4	(sulla mano esterna del muro e fuori, punto guadagnato; rischioso). Quando l'anello intorno alla palla si chiude, tocca un punto del campo avversario.
+5	(più lento e preciso, nel buco della difesa),
+6	(il centrale salta per la veloce e la palla va rapida all'ala, così il muro avversario arriva in ritardo) e
+7	+ Nuova
+8	, es.
+9	. Compaiono sui LED intorno al campo quando questa squadra gioca in casa (la tua squadra nella partita veloce, la squadra di casa in campionato e torneo). Vuoto = pubblicità predefinita nei colori della squadra. Gli sponsor comuni a tutti i palazzetti sono nelle Impostazioni.
+10	. Mostrati sui LED dopo la pubblicità della squadra di casa. La pubblicità di una squadra si imposta in „Squadre e rose“.
+11	1 set
+12	1 set ai 15
+13	1 set ai 25
+14	1. appoggia il dito (o il cursore) sul punto del campo avversario che vuoi colpire e tieni premuto. 2. la barra della potenza sale e scende: rilascia nella zona verde (il rosso è troppo forte, facile finire fuori). 3. il giocatore lancia la palla: tocca quando l'anello intorno alla palla si chiude. La flottante è più sicura e „balla“, la battuta in salto è più veloce ma rischiosa. Battere tra i ricevitori o sulla linea rende difficile la ricezione.
+15	6 contro 6
+16	8 squadre: due gironi da 4, le prime due di ogni girone giocano le semifinali, poi la finale.
+17	ATTACCO
+18	ATTACCO ({0})! Tocca un punto del campo avversario
+19	Ace!
+20	Ace! {0} imprendibile!
+21	Ace/Err
+22	Ace di {0}!
+23	Ace
+24	Attacco (punti)
+25	Attacco:
+26	Caratteristiche dei giocatori:
+27	Fuori!
+28	IL MURO HA TOCCATO LA PALLA
+29	MURO!
+30	MURO! Tocca quando l'avversario attacca
+31	Muro punto!
+32	Muro! {0} alza un muro!
+33	Muro:
+34	Campo da pallavolo
+35	Una bomba dai nove metri – {0}!
+36	Bomba!
+37	Nessuna connessione al server di gioco. Controlla internet e riprova.
+38	Errore di connessione.
+39	Errore di connessione:
+40	Errore in attacco – {0}.
+41	Errore nei dati della squadra:
+42	Errore in battuta – {0}.
+43	Challenge (video check):
+44	Challenge! {0} chiede il video check.
+45	Challenge: {0}
+46	Che scambio!
+47	Che scambio! {0} {1} in gioco
+48	Time-out per {0}.
+49	Time-out e cambi:
+50	FORZA!
+51	FORZA,
+52	La decisione dell'arbitro resta.
+53	Decisione confermata
+54	Decisione confermata · {0} ha ancora {1} challenge
+55	Decisione ribaltata!
+56	Decisione ribaltata! Punto per {0}.
+57	Decisione ribaltata! Punto: {0}
+58	Batte {0}.
+59	Nuova squadra aggiunta: inserisci nome e giocatori, poi „Salva“.
+60	Squadre predefinite
+61	Tocca per saltare
+62	Entra
+63	L'altro giocatore ha lasciato la partita.
+64	Squadra
+65	La squadra è nel riquadro sopra. Copiala e mandala agli amici.
+66	Squadre e rose
+67	Due giocatori hanno lo stesso numero – correggi i numeri.
+68	Durata della partita
+69	E-mail
+70	Esporta squadra
+71	Esporta tutte
+72	Fase a gironi · giornata {0} di 3
+73	Finale
+74	Finale e finale 3º posto
+75	Flottante
+76	Fatto
+77	Fatto: aggiunte {0}, aggiornate {1}.
+78	Gioca
+79	Continua a giocare
+80	Gioca: {0} – {1}
+81	Complimenti!
+82	Girone A
+83	Girone B
+84	Gironi · giornata {0}
+85	Perfetto!
+86	Nome e cognome
+87	Importa / esporta
+88	Importa
+89	Versione del gioco diversa – aggiornate entrambi.
+90	Come si gioca?
+91	Una pubblicità per riga:
+92	PALLONETTO! Tocca appena dietro la rete avversaria
+93	Pallonetto
+94	Seconda del palleggiatore
+95	Seconda del palleggiatore!
+96	Pallonetto – {0} trova il buco!
+97	Giornata {0}
+98	Giornata {0} di {1}
+99	Computer:
+100	Fine partita! Vince {0}, {1} a {2} nei set!
+101	Continua ·
+102	Copia
+103	Copia link
+104	Maglia
+105	Veloce
+106	Qualcuno sta entrando…
+107	Libero
+108	Migliori
+109	Campionato
+110	Campionato e torneo:
+111	Il campionato richiede almeno 4 squadre.
+112	MVP: {0} ({1}) · {2} punti
+113	Hai l'app Android? Apri la partita nell'app
+114	Quoz. punti
+115	Finale 3º posto
+116	Partita online
+117	Partita di pallavolo
+118	Partita: {0} (la durata la sceglie chi ospita nel menu).
+119	Menu
+120	Messenger
+121	Potente
+122	Devono restare almeno due squadre.
+123	In campo
+124	Prima incolla una rosa o scegli un file.
+125	Scritta sul parquet
+126	Nome
+127	Non ci è arrivato
+128	Nessuna partita con questo codice. Controlla il codice.
+129	Impossibile leggere il JSON:
+130	Non ci è arrivato
+131	Connessione non riuscita. Prova sulla stessa rete Wi-Fi o scambiatevi i ruoli.
+132	Impossibile caricare la grafica 3D. Ricarica la pagina.
+133	Impossibile caricare il modulo di rete. Controlla internet.
+134	Nessun giocatore trovato nel testo.
+135	Nessuno arriva sulla palla!
+136	Nuova squadra
+137	Nuovo campionato
+138	Nuovo torneo
+139	Numeri
+140	MANI-FUORI! Tocca ora (mira alla mano del muro)
+141	ONLINE · {0} ms
+142	Mani-fuori
+143	Mani-fuori!
+144	Mani-fuori!
+145	Difesa! Tocca quando l'anello si chiude
+146	Gira il telefono in orizzontale,
+147	Online
+148	Online (partita con codice):
+149	Pausa
+150	Partita intera
+151	Prima battuta:
+152	La palla arriva da voi…
+153	Match point per
+154	Match point:
+155	Palla non ricevuta
+156	Set point per
+157	Set point:
+158	La palla cade tra i giocatori.
+159	Palla dentro
+160	Palla in rete
+161	Piazzata
+162	Piazzata!
+163	Lancio…
+164	Attacco potente – {0}!
+165	Fuori dall'antenna
+166	Livello
+167	Connessione persa per più di 30 secondi.
+168	La connessione si è interrotta.
+169	Connessi! In attesa dell'inizio…
+170	Prepara l'attacco: {0} (cambia a destra)
+171	Ricezione (perfetta %)
+172	Ricezione e difesa
+173	Ricezione e difesa:
+174	Ricezione! Tocca quando l'anello si chiude (fuori? non toccare)
+175	Tieni il dito sul campo avversario (bersaglio), rilascia nella zona verde
+176	Ripristinare le squadre predefinite? Le tue modifiche e le squadre aggiunte andranno perse.
+177	Squadre predefinite ripristinate.
+178	Ripristina predefiniti
+179	Mancato
+180	Muro punto – {0}!
+181	Rilascia nella zona verde!
+182	Semifinale
+183	Semifinali
+184	Totale (+{0} da errori avversari)
+185	Rivincita
+186	Alzata (tattica):
+187	Avversario
+188	L'avversario legge l'alzata!
+189	L'avversario interrompe la tua serie
+190	L'avversario l'aveva letta!
+191	SET {0}
+192	PALLAVOLO 6 CONTRO 6
+193	SMS
+194	Serie di {0} punti: {1}
+195	Battuta (3 fasi):
+196	Battuta avversaria…
+197	Batte {0}.
+198	Set per {0}, {1} a {2}!
+199	Set {0}:{1} ({2})
+200	Set: {0}
+201	Rete!
+202	Pallavolo
+203	Pallavolo 6 contro 6
+204	Forza
+205	Forza {0}
+206	Forza
+207	Copiato negli appunti.
+208	Link copiato. Incollalo in un messaggio.
+209	Invito copiato – incollalo in una chat o in una e-mail.
+210	Corta
+211	Battuta corta!
+212	Attacco vincente – {0}.
+213	Attacco vincente!
+214	Pantaloncini
+215	Pallonetto astuto
+216	Furbo! {0} sfrutta il muro avversario.
+217	In ritardo!
+218	In ritardo dopo la ricezione
+219	Statistiche
+220	Statistiche della partita
+221	Le statistiche appariranno dopo la prima giornata.
+222	Partita veloce
+223	Connessione debole
+224	Connessione debole…
+225	Debole
+226	Slovenia
+227	LA TUA PUBBLICITÀ QUI
+228	Questa squadra gioca in un campionato o torneo in corso – non si può eliminare.
+229	Questo browser non supporta il gioco online.
+230	Classifica
+231	Questa partita ha già due giocatori.
+232	Calendario e risultati
+233	L'allenatore calma il gioco
+234	Difficile
+235	Torneo
+236	Il torneo richiede almeno 8 squadre. Aggiungile in „Squadre e rose“.
+237	Qui (nell'anteprima di Claude) le connessioni sono bloccate. Il gioco online funziona nell'app Android e sulla pagina del gioco aperta in un normale browser, anche su iPhone.
+238	La tua squadra
+239	La tua squadra:
+240	Colpisci! Tocca quando l'anello si chiude
+241	Impostazioni
+242	Eliminata.
+243	Elimina squadra
+244	Elimina
+245	VS
+246	DENTRO
+247	Sull'attaccante!
+248	Finta → sinistra
+249	Finta → destra
+250	Finta → ala
+251	Finta!
+252	Caricati {0} giocatori nella rosa di {1}. Controlla e clicca „Salva“.
+253	Caricamento del palazzetto…
+254	WhatsApp
+255	Incolla una rosa: file JSON da un'esportazione oppure un giocatore per riga
+256	Inserisci il codice di chi ospita.
+257	Indietro
+258	Tutte le squadre sono nel riquadro sopra. Copiale e mandale agli amici.
+259	Scegli l'alzata (in basso) e il tipo di attacco (a destra)
+260	Silenzia
+261	Punteggio {0}:{1}
+262	Invia invito
+263	Invia un invito o comunica il codice e aspetta che l'altra persona entri.
+264	Invia un invito – l'altra persona clicca il link ed entra subito:
+265	Ripresa della partita
+266	Rose personalizzate:
+267	Italia
+268	Attiva audio
+269	Da file
+270	In salto
+271	3:0 e 3:1 valgono 3 punti, 3:2 vale 2, e chi perde 2:3 prende 1.
+272	Troppo forte!
+273	Una vittoria vale 3 punti.
+274	Ricominciare? I progressi attuali verranno cancellati.
+275	Giochiamo a Pallavolo 6 contro 6! 🏐 Clicca per entrare nella mia partita: {0} (codice: {1})
+276	Batte {0}.
+277	Battuta tattica:
+278	Battuta {0} – {1}.
+279	Battuta: {0} {1} ({2})
+280	Chiudi importazione
+281	Squadra salvata
+282	Salva
+283	Invito alla partita
+284	Invito a una partita di pallavolo
+285	Il giocatore va in battuta…
+286	Seleziona il testo e copialo a mano.
+287	Crea partita
+288	Cambio per {0}. Entra {1}.
+289	Cambio: {0} – entra {1} {2}, esce {3}
+290	Cambi
+291	Cambi in questo set: {0} su 6 · la riserva entra al posto di un giocatore nello stesso ruolo
+292	Vincitore:
+293	oppure inserisci il codice
+294	attacca fuori
+295	attacca in rete
+296	opposto
+297	attacchi
+298	ai 15 punti
+299	ai 25 punti
+300	al meglio dei 3 set
+301	a 3 set vinti
+302	tocca quando l'avversario attacca.
+303	gironi e finale
+304	una persona sceglie „Online“ e „Crea partita“, l'altra inserisce il codice mostrato e sceglie „Entra“. Ognuno gioca con la propria squadra e vede il campo dal proprio lato. Funziona meglio in Wi-Fi.
+305	tutti contro tutti
+306	ogni giocatore ha 6 caratteristiche (30–99): ATT – attacco (potenza ed efficacia), MUR – muro, BAT – battuta, RIC – ricezione e difesa, ALZ – alzata (precisione), RES – resistenza (quanto si stanca). Le caratteristiche importanti per un ruolo sono evidenziate, e VAL è la valutazione del giocatore nel suo ruolo. La forza della squadra è la media dei primi sette; il cursore „Forza“ alza o abbassa tutte le caratteristiche insieme.
+307	pallonetto
+308	seconda del palleggiatore
+309	libero al posto del centrale
+310	campionato
+311	partita con codice
+312	tra un'azione e l'altra puoi chiamare un time-out (2 per set) – interrompe la serie avversaria e fa riposare – oppure cambiare un giocatore stanco (6 cambi per set). I giocatori stanchi attaccano peggio. Dopo le belle azioni vedrai il replay – tocca per saltarlo (si disattiva in pausa).
+313	potente
+314	mouse invece del dito. Spazio: tieni premuto e rilascia (potenza della battuta), poi premi al momento giusto. I tasti 1–6 scelgono l'alzata, Q/W/E/R il tipo di attacco, P mette in pausa.
+315	con codice
+316	all'inizio
+317	es. nome del palazzetto o della città
+318	numero; nome e cognome; ruolo
+319	mani-fuori
+320	piazzata
+321	schiacciatore
+322	ricezione
+323	punti
+324	palleggiatore
+325	controlliamo il tocco del muro
+326	controlliamo se la palla era dentro
+327	l'arbitro a volte sbaglia sulle palle vicino alla linea o sui tocchi del muro. Quando compare il pulsante dorato „📹 Challenge“, puoi chiedere il controllo. Hai 2 challenge per set; quella vinta non si perde. Anche il computer può chiedere il video check.
+328	così si gioca meglio.
+329	testo; colore di sfondo; colore del testo
+330	questa non è una squadra
+331	colpisce fuori dall'antenna
+332	fuori
+333	in rete
+334	in „Squadre e rose“ cambi nomi, numeri, giocatori, colori e forza della squadra. Puoi anche incollare una rosa (JSON o righe „numero; nome e cognome; ruolo“) ed esportarla per gli amici.
+335	finta
+336	scegli la tua squadra, le altre partite della giornata si giocano da sole. I progressi si salvano automaticamente, così puoi tornare più tardi („Continua“).
+337	vince!
+338	equilibrato
+339	palla alta all'ala (sicura, ma c'è il muro a due), veloce al centro (rapida, serve una buona ricezione), ala destra, pipe dalla seconda linea,
+340	sfida
+341	contro il computer
+342	a destra scegli il tipo:
+343	il giocatore corre da solo verso la palla, e tu tocchi quando l'anello si chiude. Non toccare la palla che va fuori!
+344	cambia ▾
+345	{0} squadre, tutti contro tutti. {1}
+346	{0} è stanco – fai un cambio (⇄)
+347	{0} chiude l'attacco!
+348	{0} ha già {1} {2} di fila!
+349	{0} è inarrestabile!
+350	{0} sfrutta il muro!
+351	{0} è senza forze.
+352	{0} sbaglia la battuta.
+353	{0} fa punto in battuta!
+354	{0} con un pallonetto astuto!
+355	{0} in battuta.
+356	{0} ferma l'attacco a muro!
+357	{0} – campioni!
+358	{0}. Punto per {1}.
+359	{0}: tocco {1}/3
+360	· (nessuna pubblicità propria – predefinita)
+361	· La tua posizione: {0}
+362	· campionato
+363	· torneo
+364	Facile
+365	Connessione al server…
+366	Connessione…
+367	Riconnessione all'altro giocatore ({0} s)
+368	Medio
+369	centrale
+370	– entro…
+371	„Corta“ è una battuta corta appena dietro la rete, mentre i ricevitori stanno lontani. Il cerchio arancione indica il ricevitore di prima linea: se batti su di lui, dopo la ricezione attacca peggio e riceve meno palloni.
+372	‹ Indietro
+373	⇄ Cambi
+374	⏱ Time-out
+375	⏱ Time-out ({0})
+376	▶ Completa la partita interrotta
+377	▶ Gioca
+378	⚙ Impostazioni
+379	❓ Come si gioca?
+380	🎙 Telecronaca vocale
+381	🏟 Pubblicità nel palazzetto (quando questa squadra gioca in casa)
+382	🏟 Sponsor del palazzetto (in tutte le partite)
+383	👕 Squadre e rose
+384	📨 Condividi…
+385	📹 CHALLENGE
+386	📹 Challenge
+387	📹 Challenge (video check)
+388	📹 Challenge ({0})
+389	🔁 Replay
+390	🔊 Audio
+391	ATT
+392	MUR
+393	BAT
+394	RIC
+395	ALZ
+396	RES
+397	VAL
+398	G
+399	V
+400	P
+401	Pt
+402	Set
+403	Caratt.
+404	Riserva
+405	Resistenza
+406	Punti
+407	Attacco
+408	Muro
+409	Battuta
+410	Alzata
+411	Attacco: punti / tentativi
+412	Ace / errori in battuta
+413	Muri punto
+414	Difese
+415	Ricezione: perfetta % / errori
+416	Efficienza d'attacco (punti − errori − murati) / tentativi
+417	Quoziente punti
+418	Valutazione generale in questo ruolo
+419	Eff.
+420	Dif.
+421	Ric.
+422	Sinistra
+423	Destra
+424	Pipe
+425	Fuori
+426	Continua · {0}
+427	{0} · Giornata {1} di {2} · {3}
+428	Parquet: {0}
+429	Parquet: {0} · (nessuna pubblicità propria – predefinita)
+430	Squadra {0} salvata.
+431	riserva: {0}
+432	ris.
+433	SÌ
+434	NO
+435	DEMO
+436	BIANCO-ROSSI
+437	PALLAVOLO
+438	FORZA, {0}!
+439	Prima battuta: {0}
+440	Eliminare la squadra {0}?
+441	Continua
+442	Continua il campionato
+443	Continua il torneo
+444	▶ Continua il campionato
+445	▶ Inizia il campionato
+446	▶ Inizia il torneo
+447	▶ Continua il torneo
+448	Battuta: {0}
+449	punto
+450	punti
+451	La tua squadra: {0}
+452	Ruolo
+453	N.
+454	libero
+455	Avanti
+456	· Giornata {0} di {1} · {2}
+457	{0} attacca fuori.
+458	{0} attacca in rete.
+459	{0} colpisce fuori dall'antenna.
+460	Punto: {0}
+461	Time-out: {0}
+462	giornata {0} di {1}
+463	Fase a gironi
+464	SPAZIO PUBBLICITARIO · 320×50
+465	⏩ Velocità di gioco
+466	Calma
+467	Normale
+468	Veloce
+469	Bene
+470	Pessimo
+471	Palla spinta
+472	Partita
+473	set {0} ({1})

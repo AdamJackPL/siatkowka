@@ -1,0 +1,474 @@
+0	(Z – Zuspieler, AA – Außenangreifer, MB – Mittelblocker, D – Diagonalangreifer, L – Libero). Die ersten 7 sind die Startsechs und der Libero, die nächsten 4 sind Auswechselspieler. Die Daten bleiben nur auf deinem Gerät.
+1	(kurz hinter den Block; tippe direkt hinter das Netz) oder
+2	(schnell, aber leicht zu blocken),
+3	(nur wenn der Zuspieler vorne spielt).
+4	(an die äußere Hand des Blockers und ins Aus, das bringt den Punkt; riskant). Wenn sich der Ring um den Ball schließt, tippe auf eine Stelle im gegnerischen Feld.
+5	(langsamer und genau, in die Lücke der Abwehr),
+6	(der Mittelblocker springt zum Schnellangriff, der Ball geht schnell auf die Außenposition, also kommt der gegnerische Block zu spät) und
+7	+ Neu
+8	, z. B.
+9	. Sie erscheinen auf den LED-Banden rund ums Feld, wenn dieses Team zu Hause spielt (dein Team im Schnellspiel, der Gastgeber in Liga und Turnier). Leer = Standardwerbung in Teamfarben. Gemeinsame Sponsoren aller Hallen findest du in den Einstellungen.
+10	. Werden auf den LED-Banden nach der Werbung des Gastgebers gezeigt. Werbung eines bestimmten Teams stellst du unter „Teams & Kader“ ein.
+11	1 Satz
+12	1 Satz bis 15
+13	1 Satz bis 25
+14	1. Lege den Finger (oder Cursor) auf die Stelle im gegnerischen Feld, auf die du zielst, und halte. 2. Der Kraftbalken steigt und fällt – lass im grünen Bereich los (rot ist zu stark, schnell im Aus). 3. Der Spieler wirft den Ball hoch: tippe, wenn sich der Ring um den Ball schließt. Der Flatteraufschlag ist sicherer und „flattert“, der Sprungaufschlag ist schneller, aber riskant. Aufschläge zwischen die Annahmespieler oder an die Linie erschweren die Annahme.
+15	6 gegen 6
+16	8 Teams: zwei Gruppen à 4, die besten zwei jeder Gruppe spielen das Halbfinale, dann das Finale.
+17	ANGRIFF
+18	ANGRIFF ({0})! Tippe auf eine Stelle im gegnerischen Feld
+19	Ass!
+20	Ass! {0} ist nicht anzunehmen!
+21	Ass/Fehl
+22	{0} schlägt ein Ass!
+23	Asse
+24	Angriff (Punkte)
+25	Angriff:
+26	Spielerwerte:
+27	Aus!
+28	BLOCK HAT DEN BALL BERÜHRT
+29	BLOCK!
+30	BLOCK! Tippe, wenn der Gegner angreift
+31	Blockpunkt!
+32	Block! {0} macht dicht!
+33	Block:
+34	Volleyballfeld
+35	Eine Bombe von der Aufschlaglinie – {0}!
+36	Bombe!
+37	Keine Verbindung zum Spielserver. Prüfe das Internet und versuche es erneut.
+38	Verbindungsfehler.
+39	Verbindungsfehler:
+40	Angriffsfehler – {0}.
+41	Fehler in den Teamdaten:
+42	Aufschlagfehler – {0}.
+43	Challenge (Videobeweis):
+44	Challenge! {0} verlangt den Videobeweis.
+45	Challenge: {0}
+46	Was für ein Ballwechsel!
+47	Was für ein Ballwechsel! {0} {1} im Spiel
+48	Auszeit für {0}.
+49	Auszeiten und Wechsel:
+50	AUF GEHT'S!
+51	AUF GEHT'S,
+52	Die Entscheidung des Schiedsrichters bleibt.
+53	Entscheidung bestätigt
+54	Entscheidung bestätigt · {0} hat noch {1} Challenge
+55	Entscheidung geändert!
+56	Entscheidung geändert! Punkt für {0}.
+57	Entscheidung geändert! Punkt: {0}
+58	{0} schlägt auf.
+59	Neues Team hinzugefügt: Name und Spieler eintragen, dann „Speichern“.
+60	Standardteams
+61	Tippen zum Überspringen
+62	Beitreten
+63	Der andere Spieler hat das Spiel verlassen.
+64	Team
+65	Das Team steht im Feld oben. Kopiere es und schicke es Freunden.
+66	Teams & Kader
+67	Zwei Spieler haben dieselbe Nummer – korrigiere die Nummern.
+68	Spiellänge
+69	E-Mail
+70	Team exportieren
+71	Alle exportieren
+72	Gruppenphase · Spieltag {0} von 3
+73	Finale
+74	Finale und Spiel um Platz 3
+75	Flatter
+76	Fertig
+77	Fertig: {0} hinzugefügt, {1} aktualisiert.
+78	Spielen
+79	Weiterspielen
+80	Spielen: {0} – {1}
+81	Glückwunsch!
+82	Gruppe A
+83	Gruppe B
+84	Gruppen · Spieltag {0}
+85	Perfekt!
+86	Vor- und Nachname
+87	Import / Export
+88	Importieren
+89	Andere Spielversion – beide müssen aktualisieren.
+90	Spielanleitung
+91	Eine Werbung pro Zeile:
+92	LOB! Tippe direkt hinter das gegnerische Netz
+93	Lob
+94	Zuspielerfinte
+95	Zuspielerfinte!
+96	Lob – {0} findet die Lücke!
+97	Spieltag {0}
+98	Spieltag {0} von {1}
+99	Computer:
+100	Spielende! {0} gewinnt mit {1} zu {2} Sätzen!
+101	Weiter ·
+102	Kopieren
+103	Link kopieren
+104	Trikot
+105	Schnell
+106	Jemand tritt bei…
+107	Libero
+108	Bestenliste
+109	Liga
+110	Liga und Turnier:
+111	Die Liga braucht mindestens 4 Teams.
+112	MVP: {0} ({1}) · {2} Pkt.
+113	Hast du die Android-App? Öffne das Spiel in der App
+114	Ballpunkte
+115	Spiel um Platz 3
+116	Online-Spiel
+117	Volleyballspiel
+118	Spiel: {0} (die Länge legt der Gastgeber im Menü fest).
+119	Menü
+120	Messenger
+121	Hart
+122	Es müssen mindestens zwei Teams bleiben.
+123	Auf dem Feld
+124	Füge zuerst einen Kader ein oder wähle eine Datei.
+125	Schriftzug auf dem Hallenboden
+126	Name
+127	Nicht erreicht
+128	Kein Spiel mit diesem Code. Prüfe den Code.
+129	JSON kann nicht gelesen werden:
+130	Nicht erreicht
+131	Verbindung fehlgeschlagen. Versuche es im selben WLAN oder tauscht die Rollen.
+132	3D-Grafik konnte nicht geladen werden. Lade die Seite neu.
+133	Netzwerkmodul konnte nicht geladen werden. Prüfe das Internet.
+134	Keine Spieler im Text gefunden.
+135	Niemand erreicht den Ball!
+136	Neues Team
+137	Neue Liga
+138	Neues Turnier
+139	Nummern
+140	BLOCK-AUS! Tippe jetzt (ziele auf die Hand des Blockers)
+141	ONLINE · {0} ms
+142	Block-Aus
+143	Block-Aus!
+144	Block-Aus!
+145	Abwehr! Tippe, wenn sich der Ring schließt
+146	Dreh das Handy quer,
+147	Online
+148	Online (Spiel per Code):
+149	Pause
+150	Ganzes Spiel
+151	Erster Aufschlag:
+152	Der Ball kommt zu euch…
+153	Matchball für
+154	Matchball:
+155	Ball nicht angenommen
+156	Satzball für
+157	Satzball:
+158	Der Ball fällt zwischen die Spieler.
+159	Ball im Feld
+160	Ball im Netz
+161	Platziert
+162	Platziert!
+163	Hochwurf…
+164	Wuchtiger Angriff – {0}!
+165	Außerhalb der Antenne
+166	Stufe
+167	Verbindung länger als 30 Sekunden unterbrochen.
+168	Die Verbindung wurde unterbrochen.
+169	Verbunden! Warte auf den Start…
+170	Angriff vorbereiten: {0} (rechts ändern)
+171	Annahme (perfekt %)
+172	Annahme und Abwehr
+173	Annahme und Abwehr:
+174	Annahme! Tippe, wenn sich der Ring schließt (Aus? nicht berühren)
+175	Halte den Finger aufs gegnerische Feld (Ziel), lass im grünen Kraftbereich los
+176	Standardteams wiederherstellen? Deine Änderungen und hinzugefügten Teams gehen verloren.
+177	Standardteams wiederhergestellt.
+178	Standard wiederherstellen
+179	Daneben
+180	Blockpunkt – {0}!
+181	Im grünen Bereich loslassen!
+182	Halbfinale
+183	Halbfinale
+184	Gesamt (+{0} aus Fehlern des Gegners)
+185	Revanche
+186	Zuspiel (Taktik):
+187	Gegner
+188	Der Gegner liest das Zuspiel!
+189	Der Gegner stoppt deine Serie
+190	Der Gegner hat es gelesen!
+191	SATZ {0}
+192	VOLLEYBALL 6 GEGEN 6
+193	SMS
+194	Serie von {0} Punkten: {1}
+195	Aufschlag (3 Schritte):
+196	Gegner schlägt auf…
+197	{0} schlägt auf.
+198	Satz für {0}, {1} zu {2}!
+199	Sätze {0}:{1} ({2})
+200	Sätze: {0}
+201	Netz!
+202	Volleyball
+203	Volleyball 6 gegen 6
+204	Stärke
+205	Stärke {0}
+206	Stärke
+207	In die Zwischenablage kopiert.
+208	Link kopiert. Füge ihn in eine Nachricht ein.
+209	Einladung kopiert – füge sie in einen Messenger oder eine E-Mail ein.
+210	Kurz
+211	Kurzer Aufschlag!
+212	Erfolgreicher Angriff – {0}.
+213	Erfolgreicher Angriff!
+214	Hose
+215	Cleverer Lob
+216	Clever! {0} nutzt den gegnerischen Block.
+217	Zu spät!
+218	Zu spät nach der Annahme
+219	Statistik
+220	Spielstatistik
+221	Die Statistik erscheint nach dem ersten Spieltag.
+222	Schnellspiel
+223	Schwache Verbindung
+224	Schwache Verbindung…
+225	Schwach
+226	Slowenien
+227	DEINE WERBUNG HIER
+228	Dieses Team spielt in einer laufenden Liga oder einem Turnier – es kann nicht gelöscht werden.
+229	Dieser Browser unterstützt kein Online-Spiel.
+230	Tabelle
+231	Dieses Spiel hat schon zwei Spieler.
+232	Spielplan und Ergebnisse
+233	Der Trainer beruhigt das Spiel
+234	Schwer
+235	Turnier
+236	Das Turnier braucht mindestens 8 Teams. Füge sie unter „Teams & Kader“ hinzu.
+237	Hier (in der Claude-Vorschau) sind Verbindungen blockiert. Online-Spiele funktionieren in der Android-App und auf der Spielseite in einem normalen Browser, auch auf dem iPhone.
+238	Dein Team
+239	Dein Team:
+240	Schlag! Tippe, wenn sich der Ring schließt
+241	Einstellungen
+242	Gelöscht.
+243	Team löschen
+244	Löschen
+245	VS
+246	IM FELD
+247	Auf den Angreifer!
+248	Finte → links
+249	Finte → rechts
+250	Finte → Außen
+251	Finte!
+252	{0} Spieler in den Kader von {1} geladen. Prüfe und klicke „Speichern“.
+253	Halle wird geladen…
+254	WhatsApp
+255	Kader einfügen: JSON-Datei aus einem Export oder ein Spieler pro Zeile
+256	Gib den Code des Gastgebers ein.
+257	Zurück
+258	Alle Teams stehen im Feld oben. Kopiere sie und schicke sie Freunden.
+259	Wähle das Zuspiel (unten) und die Angriffsart (rechts)
+260	Stumm
+261	Stand {0}:{1}
+262	Einladung senden
+263	Sende eine Einladung oder nenne den Code und warte, bis die andere Person beitritt.
+264	Sende eine Einladung – die andere Person klickt den Link und ist sofort dabei:
+265	Spiel wird fortgesetzt
+266	Eigene Kader:
+267	Italien
+268	Ton an
+269	Aus Datei
+270	Sprung
+271	3:0 und 3:1 bringen 3 Punkte, 3:2 bringt 2, und der Verlierer bei 2:3 bekommt 1.
+272	Zu stark!
+273	Ein Sieg bringt 3 Punkte.
+274	Neu beginnen? Der aktuelle Fortschritt wird gelöscht.
+275	Lass uns Volleyball 6 gegen 6 spielen! 🏐 Klick, um meinem Spiel beizutreten: {0} (Code: {1})
+276	{0} schlägt auf.
+277	Taktischer Aufschlag:
+278	Aufschlag {0} – {1}.
+279	Aufschlag: {0} {1} ({2})
+280	Import schließen
+281	Team gespeichert
+282	Speichern
+283	Spieleinladung
+284	Einladung zum Volleyballspiel
+285	Der Spieler geht zum Aufschlag…
+286	Markiere den Text und kopiere ihn von Hand.
+287	Spiel erstellen
+288	Wechsel bei {0}. {1} kommt aufs Feld.
+289	Wechsel: {0} – {1} {2} kommt, {3} geht
+290	Wechsel
+291	Wechsel in diesem Satz: {0} von 6 · ein Ersatzspieler ersetzt einen Spieler auf derselben Position
+292	Sieger:
+293	oder gib den Code ein
+294	schlägt ins Aus
+295	schlägt ins Netz
+296	Diagonalangreifer
+297	Angriffe
+298	bis 15 Pkt.
+299	bis 25 Pkt.
+300	bis 3 Sätze
+301	bis 3 Gewinnsätze
+302	tippe, wenn der Gegner angreift.
+303	Gruppen und Finale
+304	eine Person wählt „Online“ und „Spiel erstellen“, die andere gibt den angezeigten Code ein und wählt „Beitreten“. Jeder spielt sein eigenes Team und sieht das Feld von seiner Seite. Funktioniert am besten im WLAN.
+305	jeder gegen jeden
+306	jeder Spieler hat 6 Werte (30–99): ANG – Angriff (Kraft und Effizienz), BLO – Block, AUF – Aufschlag, ANN – Annahme und Abwehr, ZUS – Zuspiel (Genauigkeit), KON – Kondition (wie schnell er ermüdet). Wichtige Werte für eine Position sind hervorgehoben, GES ist die Bewertung des Spielers auf seiner Position. Die Teamstärke ist der Durchschnitt der ersten Sieben; der Regler „Stärke“ hebt oder senkt alle Werte zugleich.
+307	Lob
+308	Zuspielerfinte
+309	Libero für den Mittelblocker
+310	Liga
+311	Spiel per Code
+312	zwischen den Ballwechseln kannst du eine Auszeit nehmen (2 pro Satz) – sie stoppt die Serie des Gegners und gibt Erholung – oder einen müden Spieler auswechseln (6 Wechsel pro Satz). Müde Spieler greifen schwächer an. Nach schönen Ballwechseln siehst du eine Wiederholung – tippe, um sie zu überspringen (abschaltbar in der Pause).
+313	hart
+314	Maus statt Finger. Leertaste: halten und loslassen (Aufschlagkraft), danach im richtigen Moment drücken. Tasten 1–6 wählen das Zuspiel, Q/W/E/R die Angriffsart, P pausiert.
+315	per Code
+316	zum Start
+317	z. B. Name der Halle oder Stadt
+318	Nummer; Vor- und Nachname; Position
+319	Block-Aus
+320	platziert
+321	Außenangreifer
+322	Annahme
+323	Punkte
+324	Zuspieler
+325	Blockberührung wird geprüft
+326	es wird geprüft, ob der Ball im Feld war
+327	der Schiedsrichter irrt sich manchmal bei Bällen an der Linie oder bei Blockberührungen. Wenn der goldene Knopf „📹 Challenge“ erscheint, kannst du den Videobeweis verlangen. Du hast 2 Challenges pro Satz; eine erfolgreiche verfällt nicht. Auch der Computer kann den Videobeweis verlangen.
+328	so spielt es sich am besten.
+329	Text; Hintergrundfarbe; Textfarbe
+330	das ist kein Team
+331	schlägt außerhalb der Antenne
+332	ins Aus
+333	ins Netz
+334	unter „Teams & Kader“ änderst du Namen, Nummern, Spieler, Farben und Teamstärke. Du kannst auch einen Kader einfügen (JSON oder Zeilen „Nummer; Vor- und Nachname; Position“) und ihn für Freunde exportieren.
+335	Finte
+336	wähle dein Team, die übrigen Spiele des Spieltags laufen von selbst. Der Fortschritt wird automatisch gespeichert, du kannst später zurückkehren („Weiter“).
+337	gewinnt!
+338	ausgeglichen
+339	hoher Ball nach außen (sicher, aber ein Doppelblock wartet), Schnellangriff in der Mitte (schnell, braucht gute Annahme), rechte Seite, Pipe aus dem Hinterfeld,
+340	Herausforderung
+341	gegen den Computer
+342	rechts wählst du die Art:
+343	der Spieler läuft selbst zum Ball, und du tippst, wenn sich der Ring schließt. Einen Ball, der ins Aus geht, nicht berühren!
+344	ändern ▾
+345	{0} Teams, jeder gegen jeden. {1}
+346	{0} ist müde – wechsle aus (⇄)
+347	{0} verwandelt den Angriff!
+348	{0} hat schon {1} {2} in Folge!
+349	{0} ist nicht zu stoppen!
+350	{0} schlägt den Block an!
+351	{0} geht die Kraft aus.
+352	{0} verschlägt den Aufschlag.
+353	{0} punktet mit dem Aufschlag!
+354	{0} mit einem cleveren Lob!
+355	{0} an der Aufschlaglinie.
+356	{0} stoppt den Angriff mit dem Block!
+357	{0} – Meister!
+358	{0}. Punkt für {1}.
+359	{0}: Ballkontakt {1}/3
+360	· (keine eigene Werbung – Standard)
+361	· Dein Platz: {0}
+362	· Liga
+363	· Turnier
+364	Leicht
+365	Verbinde mit dem Server…
+366	Verbinde…
+367	Verbinde erneut mit dem anderen Spieler ({0} s)
+368	Mittel
+369	Mittelblocker
+370	– trete bei…
+371	„Kurz“ ist ein kurzer Aufschlag direkt hinters Netz, während die Annahmespieler tief stehen. Der orange Kreis zeigt den Annahmespieler aus der vorderen Reihe: Schlägst du auf ihn auf, greift er nach der Annahme schwächer an und bekommt seltener den Ball.
+372	‹ Zurück
+373	⇄ Wechsel
+374	⏱ Auszeit
+375	⏱ Auszeit ({0})
+376	▶ Unterbrochenes Spiel beenden
+377	▶ Spielen
+378	⚙ Einstellungen
+379	❓ Spielanleitung
+380	🎙 Sprachkommentar
+381	🏟 Hallenwerbung (wenn dieses Team Gastgeber ist)
+382	🏟 Hallensponsoren (in allen Spielen)
+383	👕 Teams & Kader
+384	📨 Teilen…
+385	📹 CHALLENGE
+386	📹 Challenge
+387	📹 Challenge (Videobeweis)
+388	📹 Challenge ({0})
+389	🔁 Wiederholungen
+390	🔊 Ton
+391	ANG
+392	BLO
+393	AUF
+394	ANN
+395	ZUS
+396	KON
+397	GES
+398	Sp
+399	S
+400	N
+401	Pkt
+402	Sätze
+403	Werte
+404	Ersatz
+405	Kondition
+406	Punkte
+407	Angriff
+408	Block
+409	Aufschlag
+410	Zuspiel
+411	Angriff: Punkte / Versuche
+412	Asse / Aufschlagfehler
+413	Blockpunkte
+414	Abwehraktionen
+415	Annahme: perfekt % / Fehler
+416	Angriffseffizienz (Punkte − Fehler − geblockt) / Versuche
+417	Ballpunktverhältnis
+418	Gesamtwertung auf dieser Position
+419	Eff.
+420	Abw.
+421	Ann.
+422	Links
+423	Rechts
+424	Pipe
+425	Aus
+426	Weiter · {0}
+427	{0} · Spieltag {1} von {2} · {3}
+428	Hallenboden: {0}
+429	Hallenboden: {0} · (keine eigene Werbung – Standard)
+430	Team {0} gespeichert.
+431	Ersatz: {0}
+432	Ers.
+433	AN
+434	AUS
+435	DEMO
+436	WEISS-ROT
+437	VOLLEYBALL
+438	AUF GEHT'S, {0}!
+439	Erster Aufschlag: {0}
+440	Team {0} löschen?
+441	Weiter
+442	Liga fortsetzen
+443	Turnier fortsetzen
+444	▶ Liga fortsetzen
+445	▶ Liga starten
+446	▶ Turnier starten
+447	▶ Turnier fortsetzen
+448	Aufschlag: {0}
+449	Punkt
+450	Punkte
+451	Dein Team: {0}
+452	Pos.
+453	Nr.
+454	Libero
+455	Weiter
+456	· Spieltag {0} von {1} · {2}
+457	{0} schlägt ins Aus.
+458	{0} schlägt ins Netz.
+459	{0} schlägt außerhalb der Antenne.
+460	Punkt: {0}
+461	Auszeit: {0}
+462	Spieltag {0} von {1}
+463	Gruppenphase
+464	WERBEFLÄCHE · 320×50
+465	⏩ Spieltempo
+466	Ruhig
+467	Normal
+468	Schnell
+469	Gut
+470	Katastrophal
+471	Überspielt
+472	Spiel
+473	Satz {0} ({1})

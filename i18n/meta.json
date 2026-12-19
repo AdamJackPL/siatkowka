@@ -1,0 +1,14 @@
+{
+ "en": {"to": "to", "roles": {"S": "S", "OH": "OH", "MB": "MB", "OP": "OPP", "L": "L"},
+  "names": {"Polska": "Poland", "Brazylia": "Brazil", "Włochy": "Italy", "Francja": "France", "Japonia": "Japan", "Słowenia": "Slovenia", "Argentyna": "Argentina", "Serbia": "Serbia", "Niemcy": "Germany", "Kanada": "Canada", "Holandia": "Netherlands"}},
+ "de": {"to": "zu", "roles": {"S": "Z", "OH": "AA", "MB": "MB", "OP": "D", "L": "L"},
+  "names": {"Polska": "Polen", "Brazylia": "Brasilien", "Włochy": "Italien", "Francja": "Frankreich", "Japonia": "Japan", "Słowenia": "Slowenien", "Argentyna": "Argentinien", "Serbia": "Serbien", "Niemcy": "Deutschland", "Kanada": "Kanada", "Holandia": "Niederlande"}},
+ "it": {"to": "a", "roles": {"S": "P", "OH": "S", "MB": "C", "OP": "O", "L": "L"},
+  "names": {"Polska": "Polonia", "Brazylia": "Brasile", "Włochy": "Italia", "Francja": "Francia", "Japonia": "Giappone", "Słowenia": "Slovenia", "Argentyna": "Argentina", "Serbia": "Serbia", "Niemcy": "Germania", "Kanada": "Canada", "Holandia": "Paesi Bassi"}},
+ "es": {"to": "a", "roles": {"S": "C", "OH": "R", "MB": "C2", "OP": "O", "L": "L"},
+  "names": {"Polska": "Polonia", "Brazylia": "Brasil", "Włochy": "Italia", "Francja": "Francia", "Japonia": "Japón", "Słowenia": "Eslovenia", "Argentyna": "Argentina", "Serbia": "Serbia", "Niemcy": "Alemania", "Kanada": "Canadá", "Holandia": "Países Bajos"}},
+ "fr": {"to": "à", "roles": {"S": "P", "OH": "R4", "MB": "C", "OP": "PT", "L": "L"},
+  "names": {"Polska": "Pologne", "Brazylia": "Brésil", "Włochy": "Italie", "Francja": "France", "Japonia": "Japon", "Słowenia": "Slovénie", "Argentyna": "Argentine", "Serbia": "Serbie", "Niemcy": "Allemagne", "Kanada": "Canada", "Holandia": "Pays-Bas"}},
+ "pt": {"to": "a", "roles": {"S": "L", "OH": "P", "MB": "C", "OP": "O", "L": "Lb"},
+  "names": {"Polska": "Polônia", "Brazylia": "Brasil", "Włochy": "Itália", "Francja": "França", "Japonia": "Japão", "Słowenia": "Eslovênia", "Argentyna": "Argentina", "Serbia": "Sérvia", "Niemcy": "Alemanha", "Kanada": "Canadá", "Holandia": "Holanda"}}
+}
