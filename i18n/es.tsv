@@ -472,3 +472,11 @@
 471	Pase de mano
 472	Partido
 473	set {0} ({1})
+474	📢 Anuncios del servidor
+475	país: {0}
+476	campañas: {0}
+477	clubes: {0}
+478	sin conexión ({0})
+479	sin conexión
+480	🌐 Club del servidor – solo lectura. La plantilla y los patrocinadores los define el administrador del juego.
+481	Club del servidor – no se puede editar ni eliminar.

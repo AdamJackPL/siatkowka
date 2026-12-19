@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Siatkówka 6 na 6 – panel reklam i klubów</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1220;color:#e8eefc}
+header{padding:14px 16px;background:#111b30;border-bottom:1px solid #22304f;position:sticky;top:0;z-index:5;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header h1{font-size:17px;margin:0 auto 0 0}
+main{max-width:980px;margin:0 auto;padding:12px 14px 60px}
+h2{font-size:16px;margin:22px 0 8px;display:flex;align-items:center;gap:10px}
+.card{background:#131d33;border:1px solid #22304f;border-radius:12px;padding:12px;margin:10px 0}
+.card.off{opacity:.55}
+.row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:4px 0}
+label{display:flex;gap:6px;align-items:center;font-size:13.5px;color:#b9c6e4}
+input,select,textarea{font:inherit;background:#0b1220;color:#e8eefc;border:1px solid #2c3d63;border-radius:8px;padding:5px 8px}
+input[type=color]{padding:0;width:38px;height:30px}
+textarea{width:100%;min-height:90px;font:13px ui-monospace,monospace}
+button{font:inherit;font-weight:600;background:#22345a;color:#fff;border:0;border-radius:9px;padding:7px 12px;cursor:pointer}
+button.go{background:#1f8f4e}button.bad{background:#8f2a2a}button.sm{padding:4px 9px;font-size:13px}
+.led{background:#05070d;border-radius:6px;padding:4px;display:flex;gap:4px;overflow-x:auto;min-height:40px;align-items:center}
+.led img{height:36px;image-rendering:auto}
+.led .tx{height:36px;display:flex;align-items:center;padding:0 12px;font-weight:800;white-space:nowrap;border-radius:2px}
+.hint{font-size:12.5px;color:#93a3c7}
+.sp{border-left:3px solid #2c3d63;padding-left:10px;margin:8px 0}
+#msg{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);background:#1f8f4e;padding:9px 16px;border-radius:10px;display:none;max-width:90vw;z-index:9}
+#msg.bad{background:#8f2a2a}
+.new{color:#ffd84d;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+  <h1>🏐 Panel reklam i klubów</h1>
+  <label>Podgląd dla kraju <input id="pcc" size="3" maxlength="2" value="PL"></label>
+  <button id="dl">⬇ Pobierz pliki</button>
+  <button class="go" id="save">☁ Zapisz na GitHub</button>
+</header>
+<main>
+  <div class="card">
+    <div class="row"><b>Połączenie z GitHub</b><span class="hint">Token zostaje tylko w tej przeglądarce (localStorage). Potrzebny token „fine-grained” z dostępem <i>Contents: Read and write</i> tylko do repozytorium gry.</span></div>
+    <div class="row">
+      <label>Repozytorium <input id="repo" size="22" value="AdamJackPL/siatkowka"></label>
+      <label>Gałąź <input id="branch" size="6" value="main"></label>
+      <label>Token <input id="tok" type="password" size="30" placeholder="github_pat_…"></label>
+      <button class="sm" id="forget">Zapomnij token</button>
+    </div>
+    <div class="hint">Po zapisie GitHub Pages publikuje zmiany zwykle w 1–2 minuty, a gra pobiera je przy starcie i po powrocie do aplikacji (najpóźniej po ~10 min).</div>
+  </div>
+
+  <h2>📢 Kampanie (bandy LED w każdym meczu) <button class="sm" id="addC">+ Kampania</button></h2>
+  <div class="hint">Kraje: kody ISO oddzielone przecinkami (PL, DE, IT, GB…) albo * = wszystkie. Zalecany rozmiar GIF: 384×64 px (6:1), do ~200 KB. Tekst to zapas, gdy obrazek się nie wczyta.</div>
+  <div id="camps"></div>
+
+  <h2>🏟 Kluby z serwera i ich sponsorzy <button class="sm" id="addK">+ Klub</button></h2>
+  <div class="hint">Sponsorzy klubu lecą na bandach tylko wtedy, gdy ten klub jest gospodarzem meczu. Gracze nie mogą tych klubów edytować. Skład: jedna linia „numer; imię i nazwisko; pozycja” (R, P, Ś, A, L), pierwszych 7 to szóstka z libero — można zostawić puste.</div>
+  <div id="clubs"></div>
+
+  <h2>👁 Podgląd band dla kraju <span id="pccv"></span></h2>
+  <div class="card"><div class="hint">Mecz bez gospodarza z serwera (kampanie):</div><div class="led" id="pv0"></div><div id="pvK"></div></div>
+</main>
+<div id="msg"></div>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+let D = {wersja: 1, kampanie: [], kluby: []};
+const NEW = {}; // ścieżka -> base64 nowych plików
+const PREV = {}; // ścieżka -> dataURL podglądu
+function msg(t, bad) { const m = $('msg'); m.textContent = t; m.className = bad ? 'bad' : ''; m.style.display = 'block'; clearTimeout(msg.t); msg.t = setTimeout(() => m.style.display = 'none', bad ? 7000 : 3500); }
+const imgSrc = f => PREV[f] || (f ? 'serwer/' + f + '?t=' + Date.now() % 1e6 : '');
+const kraje = v => String(v || '').split(/[\s,;]+/).map(s => s.trim().toUpperCase()).filter(Boolean);
+const slug = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 30) || 'plik';
+function adFields(a, path) {
+  return `<div class="row">
+    <label>Plik GIF/PNG/JPG <input type="file" accept="image/gif,image/png,image/jpeg,image/webp" data-f="${path}"></label>
+    ${a.plik ? `<span class="hint">${esc(a.plik)}${NEW['serwer/' + a.plik] ? ' <span class="new">(nowy – zapisz)</span>' : ''}</span> <button class="sm" data-clr="${path}">usuń obrazek</button>` : ''}
+  </div>
+  <div class="row">
+    <label>Tekst <input data-k="${path}.tekst" value="${esc(a.tekst)}" maxlength="30" size="22"></label>
+    <label>Tło <input type="color" data-k="${path}.tlo" value="${esc(a.tlo || '#081226')}"></label>
+    <label>Napis <input type="color" data-k="${path}.kolor" value="${esc(a.kolor || '#ffffff')}"></label>
+    <label>Kraje <input data-k="${path}.kraje" data-arr="1" value="${esc((a.kraje || ['*']).join(', '))}" size="14"></label>
+    <label>Od <input type="date" data-k="${path}.od" value="${esc(a.od)}"></label>
+    <label>Do <input type="date" data-k="${path}.do" value="${esc(a.do)}"></label>
+  </div>
+  <div class="led">${tile(a)}</div>`;
+}
+function tile(a) { return a.plik ? `<img src="${esc(imgSrc(a.plik))}" alt="">` : a.tekst ? `<span class="tx" style="background:${esc(a.tlo || '#081226')};color:${esc(a.kolor || '#fff')}">${esc(a.tekst)}</span>` : '<span class="hint">brak obrazka i tekstu</span>'; }
+function render() {
+  $('camps').innerHTML = D.kampanie.map((a, i) => `<div class="card${a.aktywna === false ? ' off' : ''}">
+    <div class="row"><label>Nazwa <input data-k="kampanie.${i}.nazwa" value="${esc(a.nazwa)}" size="24"></label>
+      <label><input type="checkbox" data-k="kampanie.${i}.aktywna" ${a.aktywna === false ? '' : 'checked'}> aktywna</label>
+      <button class="sm" data-up="kampanie.${i}">↑</button><button class="sm bad" data-del="kampanie.${i}">Usuń</button></div>
+    ${adFields(a, 'kampanie.' + i)}</div>`).join('') || '<div class="hint">Brak kampanii.</div>';
+  $('clubs').innerHTML = D.kluby.map((k, i) => `<div class="card${k.aktywny === false ? ' off' : ''}">
+    <div class="row"><label>Nazwa <input data-k="kluby.${i}.nazwa" value="${esc(k.nazwa)}" maxlength="22" size="18"></label>
+      <label>Skrót <input data-k="kluby.${i}.skrot" value="${esc(k.skrot)}" maxlength="3" size="3"></label>
+      <label>Siła <input type="number" min="50" max="99" data-k="kluby.${i}.sila" value="${esc(k.sila || 78)}" style="width:64px"></label>
+      <label>Kraje <input data-k="kluby.${i}.kraje" data-arr="1" value="${esc((k.kraje || ['*']).join(', '))}" size="10"></label>
+      <label><input type="checkbox" data-k="kluby.${i}.aktywny" ${k.aktywny === false ? '' : 'checked'}> aktywny</label>
+      <button class="sm bad" data-del="kluby.${i}">Usuń klub</button></div>
+    <div class="row"><label>Koszulka <input type="color" data-k="kluby.${i}.koszulka" value="${esc(k.koszulka || '#ffffff')}"></label>
+      <label>Spodenki <input type="color" data-k="kluby.${i}.spodenki" value="${esc(k.spodenki || '#d4143a')}"></label>
+      <label>Numery <input type="color" data-k="kluby.${i}.numery" value="${esc(k.numery || '#d4143a')}"></label>
+      <label>Libero <input type="color" data-k="kluby.${i}.libero" value="${esc(k.libero || '#1a1d24')}"></label>
+      <label>Napis na parkiecie <input data-k="kluby.${i}.parkiet" value="${esc(k.parkiet)}" maxlength="18" size="14"></label></div>
+    <details><summary class="hint">Skład (opcjonalnie)</summary><textarea data-sk="${i}">${esc((k.zawodnicy || []).map(p => [p.nr, p.nazwisko, p.pozycja].join('; ')).join('\n'))}</textarea></details>
+    <div class="row" style="margin-top:8px"><b>Sponsorzy</b><button class="sm" data-addsp="${i}">+ Sponsor</button></div>
+    ${(k.sponsorzy || []).map((s, j) => `<div class="sp"><div class="row"><b class="hint">#${j + 1}</b><button class="sm" data-up="kluby.${i}.sponsorzy.${j}">↑</button><button class="sm bad" data-del="kluby.${i}.sponsorzy.${j}">Usuń</button></div>${adFields(s, `kluby.${i}.sponsorzy.${j}`)}</div>`).join('')}
+  </div>`).join('') || '<div class="hint">Brak klubów.</div>';
+  preview();
+}
+const today = () => new Date().toISOString().slice(0, 10);
+const live = (a, cc) => a && a.aktywna !== false && (!a.od || today() >= a.od) && (!a.do || today() <= a.do) && (kraje((a.kraje || ['*']).join(',')).some(c => c === '*' || c === cc) || !(a.kraje || []).length);
+function preview() {
+  const cc = $('pcc').value.trim().toUpperCase(); $('pccv').textContent = cc || '?';
+  const camp = D.kampanie.filter(a => live(a, cc));
+  $('pv0').innerHTML = camp.map(tile).join('') || '<span class="tx" style="background:#081226;color:#fff">SIATKÓWKA 6 NA 6</span><span class="tx" style="background:#ffd84d;color:#111">TWOJA REKLAMA TUTAJ</span>';
+  $('pvK').innerHTML = D.kluby.filter(k => k.aktywny !== false && live({kraje: k.kraje}, cc)).map(k => `<div class="hint" style="margin-top:8px">Gospodarz: <b>${esc(k.nazwa)}</b></div><div class="led">${[...(k.sponsorzy || []).filter(s => live(s, cc)), ...camp].map(tile).join('')}</div>`).join('');
+}
+function getP(path) { return path.split('.').reduce((o, k) => o[k], D); }
+function setP(path, v) { const ks = path.split('.'), last = ks.pop(), o = ks.reduce((o, k) => o[k], D); if (v === '' || v === undefined) delete o[last]; else o[last] = v; }
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.dataset.k) {
+    let v = t.type === 'checkbox' ? (t.checked ? undefined : false) : t.type === 'number' ? +t.value : t.value.trim();
+    if (t.dataset.arr) v = kraje(v); if (Array.isArray(v) && !v.length) v = ['*'];
+    setP(t.dataset.k, v);
+    if (t.type === 'checkbox') return render();
+    const ks = t.dataset.k.split('.'); ks.pop(); const obj = getP(ks.join('.')), box = t.closest('.sp') || t.closest('.card'), led = box && box.querySelector(':scope > .led');
+    if (led && (ks[0] === 'kampanie' || ks.length > 2)) led.innerHTML = tile(obj);
+    preview();
+  } else if (t.dataset.sk !== undefined) {
+    const k = D.kluby[+t.dataset.sk];
+    k.zawodnicy = t.value.split('\n').map(l => l.split(';').map(x => x.trim())).filter(a => a[1]).map(([nr, nazwisko, pozycja]) => ({nr: +nr || 0, nazwisko, pozycja: pozycja || ''}));
+    if (!k.zawodnicy.length) delete k.zawodnicy;
+  } else if (t.dataset.f && t.files[0]) {
+    const f = t.files[0]; if (f.size > 600e3) return msg('Plik za duży (max ~600 KB, zalecane < 200 KB).', true);
+    const ext = (f.name.split('.').pop() || 'gif').toLowerCase().replace('jpeg', 'jpg');
+    const a = getP(t.dataset.f), name = 'gif/' + slug(a.nazwa || a.tekst || f.name.replace(/\.[^.]+$/, '')) + '-' + Date.now().toString(36) + '.' + ext;
+    const rd = new FileReader(); rd.onload = () => { PREV[name] = rd.result; NEW['serwer/' + name] = rd.result.split(',')[1]; a.plik = name; render(); msg('Dodano obrazek – pamiętaj o zapisie.'); }; rd.readAsDataURL(f);
+  }
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.del) { const ks = b.dataset.del.split('.'), i = +ks.pop(), arr = getP(ks.join('.')); if (confirm('Usunąć?')) { arr.splice(i, 1); render(); } }
+  else if (b.dataset.up) { const ks = b.dataset.up.split('.'), i = +ks.pop(), arr = getP(ks.join('.')); if (i > 0) { [arr[i - 1], arr[i]] = [arr[i], arr[i - 1]]; render(); } }
+  else if (b.dataset.clr) { delete getP(b.dataset.clr).plik; render(); }
+  else if (b.dataset.addsp) { const k = D.kluby[+b.dataset.addsp]; (k.sponsorzy = k.sponsorzy || []).push({tekst: 'SPONSOR', kraje: ['*']}); render(); }
+});
+$('addC').onclick = () => { D.kampanie.push({id: 'k' + Date.now().toString(36), nazwa: 'Nowa kampania', kraje: ['PL'], tekst: 'REKLAMA', aktywna: true}); render(); };
+$('addK').onclick = () => { D.kluby.push({id: 'k' + Date.now().toString(36), nazwa: 'Nowy klub', skrot: 'NOW', kraje: ['PL'], sila: 78, koszulka: '#ffffff', spodenki: '#1d4fa3', numery: '#1d4fa3', libero: '#ffc72c', sponsorzy: []}); render(); };
+$('pcc').oninput = preview;
+const out = () => JSON.stringify(Object.assign({}, D, {zmieniono: new Date().toISOString()}), null, 1);
+$('dl').onclick = () => {
+  const dl = (name, href) => { const a = document.createElement('a'); a.href = href; a.download = name; a.click(); };
+  dl('reklamy.json', URL.createObjectURL(new Blob([out()], {type: 'application/json'})));
+  for (const [p, b64] of Object.entries(NEW)) dl(p.split('/').pop(), 'data:application/octet-stream;base64,' + b64);
+  msg('Pobrano. Wgraj reklamy.json do folderu serwer/, a obrazki do serwer/gif/ w repozytorium.');
+};
+for (const k of ['repo', 'branch', 'tok']) { const v = localStorage.getItem('adm-' + k); if (v) $(k).value = v; $(k).onchange = () => localStorage.setItem('adm-' + k, $(k).value.trim()); }
+$('forget').onclick = () => { localStorage.removeItem('adm-tok'); $('tok').value = ''; msg('Token usunięty z tej przeglądarki.'); };
+async function gh(path, body) {
+  const repo = $('repo').value.trim(), tok = $('tok').value.trim(), br = $('branch').value.trim() || 'main';
+  const url = `https://api.github.com/repos/${repo}/contents/${path}`, H = {Authorization: 'Bearer ' + tok, Accept: 'application/vnd.github+json'};
+  let sha; const g = await fetch(url + '?ref=' + br, {headers: H}); if (g.ok) sha = (await g.json()).sha; else if (g.status !== 404) throw new Error(path + ': ' + g.status);
+  const r = await fetch(url, {method: 'PUT', headers: H, body: JSON.stringify({message: 'Panel reklam: ' + path, content: body, branch: br, sha})});
+  if (!r.ok) throw new Error(path + ': ' + r.status + ' ' + ((await r.json().catch(() => ({}))).message || ''));
+}
+$('save').onclick = async () => {
+  if (!$('tok').value.trim()) return msg('Wpisz token GitHub (albo użyj „Pobierz pliki”).', true);
+  localStorage.setItem('adm-tok', $('tok').value.trim());
+  const b = $('save'); b.disabled = true; b.textContent = 'Zapisuję…';
+  try {
+    for (const [p, b64] of Object.entries(NEW)) { await gh(p, b64); delete NEW[p]; }
+    await gh('serwer/reklamy.json', btoa(unescape(encodeURIComponent(out()))));
+    msg('Zapisano! Za 1–2 minuty reklamy będą w grze.'); render();
+  } catch (e) { msg('Błąd zapisu: ' + e.message, true); }
+  b.disabled = false; b.textContent = '☁ Zapisz na GitHub';
+};
+fetch('serwer/reklamy.json?t=' + Date.now()).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(d => { D = Object.assign({wersja: 1, kampanie: [], kluby: []}, d); render(); }).catch(e => { msg('Nie wczytano serwer/reklamy.json (' + e + ') – zaczynasz od pustego.', true); render(); });
+</script>
+</body>
+</html>

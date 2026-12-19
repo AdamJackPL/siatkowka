@@ -1,0 +1,95 @@
+{
+ "wersja": 1,
+ "opis": "Reklamy i kluby z serwera gry Siatkówka 6 na 6. Edytuj w admin.html. Kraje: kody ISO (PL, DE...), '*' = wszystkie.",
+ "kampanie": [
+  {
+   "id": "promo",
+   "nazwa": "Promocja gry",
+   "kraje": [
+    "*"
+   ],
+   "plik": "gif/promo.gif",
+   "tekst": "SIATKÓWKA 6 NA 6",
+   "aktywna": true
+  },
+  {
+   "id": "twoja-pl",
+   "nazwa": "Miejsce na reklamę (PL)",
+   "kraje": [
+    "PL"
+   ],
+   "plik": "gif/twoja-reklama.gif",
+   "tekst": "TWOJA REKLAMA TUTAJ",
+   "tlo": "#ffd84d",
+   "kolor": "#111111",
+   "aktywna": true
+  },
+  {
+   "id": "your-en",
+   "nazwa": "Ad space (EN)",
+   "kraje": [
+    "GB",
+    "US",
+    "CA",
+    "IE"
+   ],
+   "plik": "gif/your-ad.gif",
+   "tekst": "YOUR AD HERE",
+   "tlo": "#ffd84d",
+   "kolor": "#111111",
+   "aktywna": true
+  }
+ ],
+ "kluby": [
+  {
+   "id": "orly",
+   "nazwa": "Orły Przykładowo",
+   "skrot": "ORL",
+   "kraje": [
+    "PL"
+   ],
+   "sila": 79,
+   "koszulka": "#1f3c88",
+   "spodenki": "#ffffff",
+   "numery": "#ffffff",
+   "libero": "#ffc72c",
+   "parkiet": "HALA ORŁÓW",
+   "sponsorzy": [
+    {
+     "plik": "gif/przyklad-piekarnia.gif",
+     "tekst": "PIEKARNIA ZŁOTY KŁOS",
+     "kraje": [
+      "*"
+     ]
+    },
+    {
+     "plik": "gif/przyklad-auto.gif",
+     "tekst": "AUTO SERWIS TURBO",
+     "kraje": [
+      "*"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sokoly",
+   "nazwa": "Sokoły Testowo",
+   "skrot": "SOK",
+   "kraje": [
+    "PL"
+   ],
+   "sila": 76,
+   "koszulka": "#0f7a3a",
+   "spodenki": "#0f7a3a",
+   "numery": "#ffffff",
+   "libero": "#e8e8e8",
+   "sponsorzy": [
+    {
+     "tekst": "SOKOŁY – DO BOJU!",
+     "tlo": "#0f7a3a",
+     "kolor": "#ffffff"
+    }
+   ]
+  }
+ ]
+}

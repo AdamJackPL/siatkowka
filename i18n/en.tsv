@@ -472,3 +472,11 @@
 471	Over the net
 472	Match
 473	set {0} ({1})
+474	📢 Ads from server
+475	country: {0}
+476	campaigns: {0}
+477	clubs: {0}
+478	offline ({0})
+479	offline
+480	🌐 Server club – read only. The squad and sponsors are set by the game administrator.
+481	Server club – it can't be edited or deleted.

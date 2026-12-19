@@ -472,3 +472,11 @@
 471	Überspielt
 472	Spiel
 473	Satz {0} ({1})
+474	📢 Werbung vom Server
+475	Land: {0}
+476	Kampagnen: {0}
+477	Vereine: {0}
+478	offline ({0})
+479	offline
+480	🌐 Verein vom Server – nur lesbar. Kader und Sponsoren legt der Spieladministrator fest.
+481	Verein vom Server – kann nicht geändert oder gelöscht werden.

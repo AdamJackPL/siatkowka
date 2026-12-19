@@ -472,5 +472,13 @@
 "Fatalnie",
 "Przebicie",
 "Mecz",
-"set {0} ({1})"
+"set {0} ({1})",
+"📢 Reklamy z serwera",
+"kraj: {0}",
+"kampanie: {0}",
+"kluby: {0}",
+"offline ({0})",
+"offline",
+"🌐 Klub z serwera – tylko do odczytu. Skład i sponsorów ustawia administrator gry.",
+"Klub z serwera – nie można go zmieniać ani usunąć."
 ]
