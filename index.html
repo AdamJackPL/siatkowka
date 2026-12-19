@@ -12,7 +12,9 @@
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Nunito,system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;touch-action:none;user-select:none;-webkit-user-select:none}
-#wrap{position:relative;width:min(100vw,calc(100vh * 1000 / 560));aspect-ratio:1000/560;background:#0a1020}
+:root{--W:100vw;--H:100vh}
+body.rot{position:fixed;left:0;top:0;transform-origin:0 0}
+#wrap{position:relative;width:min(var(--W),calc(var(--H) * 1000 / 560));aspect-ratio:1000/560;background:#0a1020}
 #gl,#c{position:absolute;inset:0;display:block;width:100%;height:100%}
 #c{cursor:crosshair}
 .ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:clamp(6px,1.4vw,12px);background:#050a14d9;padding:12px;text-align:center;overflow:auto}
@@ -43,7 +45,7 @@ body.playing #pauseBtn{display:block}
 body.playing #sndBtn{display:block}
 #load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;background:#0a1020}
 #rot{display:none;position:fixed;inset:0;background:#070d18;z-index:9;align-items:center;justify-content:center;text-align:center;padding:30px;font-weight:800;font-size:20px;flex-direction:column;gap:14px}
-@media (orientation:portrait) and (pointer:coarse){body.playing #rot{display:flex}}
+@media (orientation:portrait) and (pointer:coarse){body.playing:not(.rot) #rot{display:flex}}
 .ov{touch-action:pan-y}
 select,input,textarea{font:700 14px Nunito,sans-serif;background:#ffffff1a;color:#fff;border:1px solid #ffffff40;border-radius:8px;padding:5px 8px;min-height:36px;user-select:text;-webkit-user-select:text;touch-action:auto}
 select option{background:#0b1424;color:#fff}
@@ -1678,7 +1680,22 @@ const powerAt = () => { const u = (now - chargeT0) / (serveJump ? .95 : serveSho
 
 // ================= wejście =================
 const ov = document.getElementById('c'), ctx = ov.getContext('2d');
-const toLogical = e => { const r = ov.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * 1000, (e.clientY - r.top) / r.height * 560]; };
+const toLogical = e => {
+  if (document.body.classList.contains('rot')) { // ekran obrócony programowo (telefon trzymany pionowo)
+    const w = document.getElementById('wrap'), bx = e.clientY - w.offsetLeft, by = innerWidth - e.clientX - w.offsetTop;
+    return [bx / ov.clientWidth * 1000, by / ov.clientHeight * 560];
+  }
+  const r = ov.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * 1000, (e.clientY - r.top) / r.height * 560];
+};
+// telefon trzymany pionowo (albo z blokadą obrotu): gra obraca się sama i działa poziomo
+function fitRot() {
+  const W = innerWidth, H = innerHeight, rot = matchMedia('(pointer:coarse)').matches && H > W * 1.05;
+  const b = document.body, s = b.style, R = document.documentElement.style;
+  b.classList.toggle('rot', rot);
+  if (rot) { s.width = H + 'px'; s.height = W + 'px'; s.transform = `translateX(${W}px) rotate(90deg)`; R.setProperty('--W', H + 'px'); R.setProperty('--H', W + 'px'); }
+  else { s.width = s.height = s.transform = ''; R.setProperty('--W', '100vw'); R.setProperty('--H', '100vh'); }
+}
+addEventListener('resize', fitRot); addEventListener('orientationchange', () => setTimeout(fitRot, 200)); fitRot();
 const userServing = () => state === 'serve' && serveTeam === 0 && !demo && !paused && srvReady();
 function setAim(sx, sy) {
   const g = unproj(sx, sy), ny = proj(0, 0, 0).y;
@@ -2833,7 +2850,7 @@ function drawOverlay() {
 
 // ================= rozmiar i pętla =================
 function resize() {
-  const r = ov.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+  const r = {width: ov.clientWidth, height: ov.clientHeight}, dpr = Math.min(2, devicePixelRatio || 1);
   ov.width = Math.round(r.width * dpr); ov.height = Math.round(r.height * dpr);
   ctx.setTransform(ov.width / 1000, 0, 0, ov.height / 560, 0, 0);
   renderer.setSize(r.width, r.height, false);
@@ -3163,7 +3180,7 @@ function boot(data) {
   document.getElementById('load').remove();
   requestAnimationFrame(frame);
 }
-window.__dbg = {POSE, runPose, get rigs() { return rigs; }, VOICE, speak, voiceStop, scene, get celeb() { return celeb; }, sfx, audioReset() { ac = null; noiseBuf = null; crowdG = null; voices = null; }, initAudio, get ac() { return ac; }, audioTick, choose: k => pickChoice(k), set atkType(v) { pickAtk(v); }, get atkType() { return atkType; }, set serveShort(v) { serveShort = v; }, get rallyTired() { return rallyTired; }, get state() { return state; }, get score() { return score; }, get sets() { return sets; }, step, tap, press, release, startMatch, opts,
+window.__dbg = {toLogical, POSE, runPose, get rigs() { return rigs; }, VOICE, speak, voiceStop, scene, get celeb() { return celeb; }, sfx, audioReset() { ac = null; noiseBuf = null; crowdG = null; voices = null; }, initAudio, get ac() { return ac; }, audioTick, choose: k => pickChoice(k), set atkType(v) { pickAtk(v); }, get atkType() { return atkType; }, set serveShort(v) { serveShort = v; }, get rallyTired() { return rallyTired; }, get state() { return state; }, get score() { return score; }, get sets() { return sets; }, step, tap, press, release, startMatch, opts,
   get pending() { return pending; }, get blockPlan() { return blockPlan; }, get ball() { return ball; }, get now() { return now; }, get banner() { return banner; },
   get serveInfo() { return serveInfo; }, get lastWinner() { return lastWinner; }, NET, netHost, netJoin, showNetLobby, get REPLAY() { return REPLAY; }, get callout() { return callout; }, get timeout() { return timeout; }, get TO() { return TO; }, get SUBS() { return SUBS; }, get BENCH() { return BENCH; }, askTimeout, openSubs, REC, get ST() { return ST; }, get COMP() { return COMP; }, get MT() { return MT; }, simMatch, statsHTML, showHub, showStats, openTeams, importText, finishMyMatch, standings, get TEAMS() { return TEAMS; }, get teams() { return teams; }, set demo(v) { demo = v; }, get demo() { return demo; }, unproj, proj, render3D, drawOverlay, powerAt, camBase, camNear, get camZoom() { return camZoom; }, camera, renderer};
 window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? null);
