@@ -599,3 +599,55 @@
 598	Schnurrbart
 599	Schnurrbart und Stoppeln
 600	Bart ohne Schnurrbart
+601	Turnierbaum
+602	Format und Teams
+603	ändern ›
+604	Ligaformat
+605	Turnierformat
+606	Anzahl der Teams
+607	Anzahl der Gruppen
+608	Teams pro Gruppe
+609	Spiele
+610	Gruppenspiele
+611	Ein Spiel
+612	Hin- und Rückspiel
+613	jeder gegen jeden einmal
+614	zu Hause und auswärts
+615	K.-o.-Runde (Turnierbaum)
+616	Ohne K.-o.-Runde
+617	Platz 1 gewinnt
+618	{0} pro Gruppe
+619	die Besten der Gruppen
+620	{0} Teams
+621	{0} Teams
+622	‹ Fertig
+623	🎲 Alle automatisch
+624	Dein Team spielt immer.
+625	Limit von {0} Teams – erhöhe die Anzahl oder wähle eines ab.
+626	Ausgewählt:
+627	die übrigen {0} wählt der Computer
+628	ein Spiel
+629	Hin- und Rückspiel
+630	{0} Spieltag
+631	{0} Spieltage
+632	{0} Spieltage
+633	{0} Gruppen à {1}
+634	{0} Gruppen à {1}
+635	{0} Gruppe ({1} Teams)
+636	ohne K.-o.-Runde
+637	Finale
+638	K.-o.-Runde ab dem Halbfinale
+639	K.-o.-Runde ab dem Viertelfinale
+640	K.-o.-Runde ab dem Achtelfinale
+641	Viertelfinale
+642	Achtelfinale
+643	Sechzehntelfinale
+644	K.-o.-Runde
+645	Gruppe {0}
+646	{0} Teams erreichen die K.-o.-Runde ({1} aus jeder Gruppe).
+647	{0} Teams erreichen die K.-o.-Runde (zuerst die Gruppensieger, dann die Besten der folgenden Plätze).
+648	K.-o.-Runde: Der Verlierer scheidet aus, es gibt auch ein Spiel um Platz 3.
+649	Ohne K.-o.-Runde: Der Gruppensieger gewinnt.
+650	Mindestens 3 Teams werden benötigt. Füge sie unter „Teams und Kader“ hinzu.
+651	Gruppen und K.-o.-Runde
+652	Dein Platz: {0}

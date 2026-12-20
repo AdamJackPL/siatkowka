@@ -599,3 +599,55 @@
 598	Moustache
 599	Moustache and stubble
 600	Beard without moustache
+601	Bracket
+602	Format and teams
+603	change ›
+604	League format
+605	Tournament format
+606	Number of teams
+607	Number of groups
+608	Teams per group
+609	Matches
+610	Group matches
+611	Single match
+612	Home and away
+613	everyone plays everyone once
+614	at home and away
+615	Knockout stage (bracket)
+616	No bracket
+617	1st place wins
+618	{0} per group
+619	best from groups
+620	{0} teams
+621	{0} teams
+622	‹ Done
+623	🎲 All automatic
+624	Your team always plays.
+625	Limit of {0} teams – increase the number of teams or deselect one.
+626	Selected:
+627	the computer picks the other {0}
+628	single match
+629	home and away
+630	{0} round
+631	{0} rounds
+632	{0} rounds
+633	{0} groups of {1}
+634	{0} groups of {1}
+635	{0} group ({1} teams)
+636	no bracket
+637	final
+638	bracket from the semi-finals
+639	bracket from the quarter-finals
+640	bracket from the round of 16
+641	Quarter-finals
+642	Round of 16
+643	Round of 32
+644	Knockout round
+645	Group {0}
+646	{0} teams advance to the bracket ({1} from each group).
+647	{0} teams advance to the bracket (group winners first, then the best of the next places).
+648	Bracket: the loser is out, and there is also a 3rd-place match.
+649	No bracket: the group winner wins.
+650	At least 3 teams are needed. Add them in “Teams and rosters”.
+651	groups and bracket
+652	Your place: {0}
