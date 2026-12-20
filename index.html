@@ -125,7 +125,7 @@ body.rot .ov{gap:5px}body.rot #setup .lbl:not(#modeInfo){display:none}body.rot #
 .ad.ph{border:1px dashed #ffffff40;border-radius:6px;display:flex;align-items:center;justify-content:center;font:700 11px Nunito,sans-serif;color:#ffffff66;letter-spacing:.5px}
 .ad.ph::after{content:var(--adtxt,'MIEJSCE NA REKLAMĘ · 320×50')}
 .ad.off{display:none}
-#menu{justify-content:safe center}
+#menu{justify-content:safe center}#appVer{position:absolute;right:max(10px,env(safe-area-inset-right));bottom:max(6px,env(safe-area-inset-bottom));font:600 11px Nunito,sans-serif;color:#ffffff4d;pointer-events:none;letter-spacing:.5px}
 #setup{background:#050a14ee;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
 #setup [hidden]{display:none!important}
 .scard{width:min(900px,97%);background:linear-gradient(170deg,#16243d,#0b1424);border:1px solid #ffffff22;border-radius:22px;padding:clamp(10px,2vh,18px) clamp(12px,2vw,22px);box-shadow:0 18px 50px #000a}
@@ -199,6 +199,7 @@ body.rot .ov{gap:5px}body.rot #setup .lbl:not(#modeInfo){display:none}body.rot #
     <div id="modes"><button data-v="match"><i>🏐</i><b>Szybki mecz</b><small>z komputerem</small></button><button data-v="league"><i>🏆</i><b>Liga</b><small id="subLeague">każdy z każdym</small></button><button data-v="cup"><i>🥇</i><b>Turniej</b><small id="subCup">grupy i finał</small></button><button data-v="online"><i>👥</i><b>Online</b><small>mecz na kod</small></button></div>
     <div class="row small"><button id="teamsBtn">👕 Drużyny i składy</button><button id="setBtn">⚙ Ustawienia</button><button id="helpBtn">❓ Jak grać?</button></div>
     <div class="ad" id="adMenu"></div>
+    <span id="appVer" translate="no">v1.22</span>
   </div>
   <div id="setup" class="ov" hidden>
     <div class="scard">
