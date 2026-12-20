@@ -2,6 +2,8 @@
  "id": "usa_kadra",
  "name": "USA 2026",
  "ab": "USA",
+ "kind": "nat",
+ "cc": "USA",
  "ovr": 88,
  "shirt": "#0a2a66",
  "shorts": "#0a2a66",

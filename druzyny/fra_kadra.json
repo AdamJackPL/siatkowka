@@ -2,6 +2,8 @@
  "id": "fra_kadra",
  "name": "Francja 2026",
  "ab": "FRA",
+ "kind": "nat",
+ "cc": "FRA",
  "ovr": 89,
  "shirt": "#1b2a6b",
  "shorts": "#1b2a6b",

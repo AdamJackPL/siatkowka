@@ -2,6 +2,8 @@
  "id": "jpn_kadra",
  "name": "Japonia 2026",
  "ab": "JPN",
+ "kind": "nat",
+ "cc": "JPN",
  "ovr": 89,
  "shirt": "#d81e3a",
  "shorts": "#d81e3a",

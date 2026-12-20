@@ -2,6 +2,7 @@
  "id": "katowice",
  "name": "GKS Katowice",
  "ab": "GKS",
+ "kind": "club",
  "ovr": 77,
  "shirt": "#00843d",
  "shorts": "#16181d",

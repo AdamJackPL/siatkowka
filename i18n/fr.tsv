@@ -246,10 +246,10 @@
 245	VS
 246	DEDANS
 247	Sur l'attaquant !
-248	Leurre → gauche
-249	Leurre → droite
-250	Leurre → aile
-251	Leurre !
+248	Rapide à gauche
+249	Rapide à droite
+250	Rapide à l'aile
+251	Rapide !
 252	{0} joueurs chargés dans l'effectif de {1}. Vérifie et clique « Enregistrer ».
 253	Chargement de la salle…
 254	WhatsApp
@@ -333,7 +333,7 @@
 332	dehors
 333	dans le filet
 334	dans « Équipes et effectifs », tu changes les noms, numéros, joueurs, couleurs et la force de l'équipe. Tu peux aussi coller un effectif (JSON ou lignes « numéro ; prénom et nom ; poste ») et l'exporter pour tes amis.
-335	leurre
+335	rapide à l'aile
 336	choisis ton équipe, les autres matchs de la journée se jouent tout seuls. La progression est enregistrée automatiquement, tu peux revenir plus tard (« Continuer »).
 337	gagne !
 338	équilibré
@@ -480,3 +480,72 @@
 479	hors ligne
 480	🌐 Club du serveur – lecture seule. L'effectif et les sponsors sont gérés par l'administrateur du jeu.
 481	Club du serveur – impossible de le modifier ou de le supprimer.
+482	Type
+483	Club
+484	Équipe nationale : {0}
+485	🎺 Hymnes avant les matchs des équipes nationales
+486	HYMNE NATIONAL
+487	Hymnes nationaux
+488	Hymnes nationaux : {0} et {1}
+489	Chargement de l'hymne…
+490	(pas d'enregistrement – vérifie internet)
+491	Bienvenue dans la salle ! Place aux hymnes nationaux. Les joueurs s'alignent.
+492	Quelle ambiance ! Nous vous prions de vous lever pour les hymnes nationaux.
+493	De grandes émotions nous attendent ! D'abord, les hymnes nationaux.
+494	Match des équipes nationales ! {0} contre {1}. C'est parti !
+495	Une grande fête du volley ! {0} reçoit {1}.
+496	Les équipes sont prêtes ! {0} contre {1}, émotions garanties !
+497	Bienvenue au match {0} – {1} ! Ça promet un grand spectacle !
+498	Bonsoir ! Salle comble, et devant nous le match {0} – {1} !
+499	C'est parti ! {0} contre {1}, tout peut arriver !
+500	Oui !
+501	C'est le point !
+502	Bravo !
+503	Fantastique !
+504	Incroyable !
+505	Quelle action !
+506	Sensationnel !
+507	Magnifique !
+508	Superbe !
+509	Quel échange ! La salle est en délire !
+510	Action incroyable, le public est debout !
+511	Égalité {0}:{1} !
+512	Égalité {0}:{1} ! Tension dans la salle !
+513	{0}:{1} ! D'énormes émotions dans le money time !
+514	Égalisation ! Tout est à refaire !
+515	Égalité, qui va s'échapper en premier ?
+516	La Pologne est triple championne du monde : en 1974, 2014 et 2018.
+517	La Pologne a remporté l'or olympique à Montréal en 1976 sous la direction de Hubert Wagner.
+518	La capitale de la Pologne est Varsovie, et le volley y est l'un des sports les plus populaires.
+519	Le Brésil a été champion du monde trois fois de suite : en 2002, 2006 et 2010.
+520	Le Brésil compte trois médailles d'or olympiques : Barcelone, Athènes et Rio de Janeiro.
+521	Le Brésil est le plus grand pays d'Amérique du Sud, et sa capitale est Brasília.
+522	Dans les années quatre-vingt-dix, l'Italie a gagné trois championnats du monde de suite.
+523	Malgré de nombreux succès, l'Italie attend toujours l'or olympique en volley masculin.
+524	La capitale de l'Italie est Rome, et la Superlega italienne est l'un des championnats les plus forts du monde.
+525	La France a remporté l'or olympique à Tokyo et l'a conservé à Paris en 2024.
+526	La capitale de la France est Paris, et l'équipe de France est célèbre pour sa défense exceptionnelle.
+527	Les États-Unis ont trois médailles d'or olympiques : Los Angeles, Séoul et Pékin.
+528	Le volley a été inventé en 1895 par William Morgan à Holyoke, aux États-Unis.
+529	Le Japon a remporté l'or olympique à Munich en 1972.
+530	La capitale du Japon est Tokyo, et l'équipe japonaise est célèbre pour son jeu rapide et technique.
+531	La Slovénie a disputé trois finales du championnat d'Europe : en 2015, 2019 et 2021.
+532	La Slovénie compte un peu plus de deux millions d'habitants, et sa capitale est Ljubljana.
+533	L'Argentine a remporté le bronze olympique à Séoul en 1988 et à Tokyo en 2021.
+534	La capitale de l'Argentine est Buenos Aires, pays du tango et des grandes passions sportives.
+535	Sous le nom de Yougoslavie, la Serbie a remporté l'or olympique à Sydney en 2000.
+536	La capitale de la Serbie est Belgrade, au confluent de la Save et du Danube.
+537	L'Allemagne a remporté le bronze mondial en 2014 en Pologne.
+538	La capitale de l'Allemagne est Berlin, et l'équipe allemande est célèbre pour son service puissant.
+539	Le Canada est le deuxième plus grand pays du monde, et sa capitale est Ottawa.
+540	Le Canada a remporté le bronze de la Ligue mondiale en 2017.
+541	Les Pays-Bas ont remporté l'or olympique à Atlanta en 1996.
+542	La capitale des Pays-Bas est Amsterdam, même si le gouvernement siège à La Haye.
+543	Sets · points par set
+544	1 set en {0} pts
+545	{0} sets gagnants, sets en {1} pts
+546	Un 2:0 rapporte 3 points, un 2:1 – 2, et le perdant 1:2 en reçoit 1.
+547	pts
+548	set
+549	sets
+550	sets

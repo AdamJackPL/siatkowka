@@ -2,6 +2,7 @@
  "id": "zawiercie",
  "name": "Warta Zawiercie",
  "ab": "ZAW",
+ "kind": "club",
  "ovr": 89,
  "shirt": "#ffd200",
  "shorts": "#16181d",

@@ -2,6 +2,7 @@
  "id": "gorzow",
  "name": "Stilon Gorzów",
  "ab": "GOR",
+ "kind": "club",
  "ovr": 79,
  "shirt": "#2b6cb0",
  "shorts": "#ffffff",

@@ -246,10 +246,10 @@
 245	VS
 246	DENTRO
 247	Sull'attaccante!
-248	Finta → sinistra
-249	Finta → destra
-250	Finta → ala
-251	Finta!
+248	Veloce a sinistra
+249	Veloce a destra
+250	Veloce all'ala
+251	Veloce!
 252	Caricati {0} giocatori nella rosa di {1}. Controlla e clicca „Salva“.
 253	Caricamento del palazzetto…
 254	WhatsApp
@@ -333,7 +333,7 @@
 332	fuori
 333	in rete
 334	in „Squadre e rose“ cambi nomi, numeri, giocatori, colori e forza della squadra. Puoi anche incollare una rosa (JSON o righe „numero; nome e cognome; ruolo“) ed esportarla per gli amici.
-335	finta
+335	veloce all'ala
 336	scegli la tua squadra, le altre partite della giornata si giocano da sole. I progressi si salvano automaticamente, così puoi tornare più tardi („Continua“).
 337	vince!
 338	equilibrato
@@ -480,3 +480,72 @@
 479	offline
 480	🌐 Club dal server – sola lettura. Rosa e sponsor sono gestiti dall'amministratore del gioco.
 481	Club dal server – non può essere modificato né eliminato.
+482	Tipo
+483	Club
+484	Nazionale: {0}
+485	🎺 Inni prima delle partite delle nazionali
+486	INNO NAZIONALE
+487	Inni nazionali
+488	Inni nazionali: {0} e {1}
+489	Caricamento inno…
+490	(nessuna registrazione – controlla internet)
+491	Benvenuti al palazzetto! Tra poco gli inni nazionali. I giocatori si schierano in fila.
+492	Che atmosfera! Preghiamo tutti di alzarsi, risuonano gli inni nazionali.
+493	Grandi emozioni in arrivo! Prima gli inni nazionali.
+494	Sfida tra nazionali! {0} contro {1}. Si comincia!
+495	Una grande festa della pallavolo! {0} ospita {1}.
+496	Le squadre sono pronte! {0} contro {1}, emozioni garantite!
+497	Benvenuti alla partita {0} – {1}! Si preannuncia un grande spettacolo!
+498	Buonasera! Palazzetto pieno, e ci aspetta la partita {0} – {1}!
+499	Si comincia! {0} contro {1}, può succedere di tutto!
+500	Sì!
+501	Punto!
+502	Bravo!
+503	Fantastico!
+504	Incredibile!
+505	Che azione!
+506	Strepitoso!
+507	Meraviglioso!
+508	Splendido!
+509	Che scambio! Il palazzetto è in delirio!
+510	Azione incredibile, tifosi in piedi!
+511	Parità {0}:{1}!
+512	Parità {0}:{1}! Tensione alle stelle!
+513	{0}:{1}! Grandi emozioni nel finale!
+514	Pareggio! Si riparte da capo!
+515	Siamo in parità, chi scapperà per primo?
+516	La Polonia è tre volte campione del mondo: nel 1974, 2014 e 2018.
+517	La Polonia vinse l'oro olimpico a Montréal nel 1976 sotto la guida di Hubert Wagner.
+518	La capitale della Polonia è Varsavia, e la pallavolo è uno degli sport più popolari del paese.
+519	Il Brasile ha vinto il mondiale tre volte di fila: nel 2002, 2006 e 2010.
+520	Il Brasile ha tre ori olimpici: Barcellona, Atene e Rio de Janeiro.
+521	Il Brasile è il paese più grande del Sud America, e la sua capitale è Brasília.
+522	Negli anni novanta l'Italia vinse tre mondiali di fila.
+523	Nonostante tanti successi, l'Italia aspetta ancora l'oro olimpico nella pallavolo maschile.
+524	La capitale d'Italia è Roma, e la Superlega è uno dei campionati più forti del mondo.
+525	La Francia ha vinto l'oro olimpico a Tokyo e l'ha difeso a Parigi nel 2024.
+526	La capitale della Francia è Parigi, e la squadra francese è famosa per la sua difesa straordinaria.
+527	Gli Stati Uniti hanno tre ori olimpici: Los Angeles, Seul e Pechino.
+528	La pallavolo fu inventata nel 1895 da William Morgan a Holyoke, negli Stati Uniti.
+529	Il Giappone vinse l'oro olimpico a Monaco nel 1972.
+530	La capitale del Giappone è Tokyo, e la squadra giapponese è famosa per il suo gioco veloce e tecnico.
+531	La Slovenia ha giocato tre finali europee: nel 2015, 2019 e 2021.
+532	La Slovenia ha poco più di due milioni di abitanti, e la sua capitale è Lubiana.
+533	L'Argentina ha vinto il bronzo olimpico a Seul nel 1988 e a Tokyo nel 2021.
+534	La capitale dell'Argentina è Buenos Aires, terra del tango e di grandi passioni sportive.
+535	Come Jugoslavia, la Serbia vinse l'oro olimpico a Sydney nel 2000.
+536	La capitale della Serbia è Belgrado, alla confluenza tra Sava e Danubio.
+537	La Germania vinse il bronzo mondiale nel 2014 in Polonia.
+538	La capitale della Germania è Berlino, e la squadra tedesca è famosa per la sua battuta potente.
+539	Il Canada è il secondo paese più grande del mondo, e la sua capitale è Ottawa.
+540	Il Canada vinse il bronzo nella World League nel 2017.
+541	I Paesi Bassi vinsero l'oro olimpico ad Atlanta nel 1996.
+542	La capitale dei Paesi Bassi è Amsterdam, anche se il governo ha sede all'Aia.
+543	Set · punti per set
+544	1 set ai {0} punti
+545	al meglio di {0} set vinti, set ai {1} punti
+546	Il 2:0 vale 3 punti, il 2:1 – 2, e chi perde 1:2 ne prende 1.
+547	pt
+548	set
+549	set
+550	set

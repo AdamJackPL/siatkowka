@@ -2,6 +2,7 @@
  "id": "olsztyn",
  "name": "AZS Olsztyn",
  "ab": "OLS",
+ "kind": "club",
  "ovr": 80,
  "shirt": "#ffffff",
  "shorts": "#00843d",

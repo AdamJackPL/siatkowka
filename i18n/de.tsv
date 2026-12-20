@@ -246,10 +246,10 @@
 245	VS
 246	IM FELD
 247	Auf den Angreifer!
-248	Finte → links
-249	Finte → rechts
-250	Finte → Außen
-251	Finte!
+248	Schnell nach links
+249	Schnell nach rechts
+250	Schnell auf Außen
+251	Schnell!
 252	{0} Spieler in den Kader von {1} geladen. Prüfe und klicke „Speichern“.
 253	Halle wird geladen…
 254	WhatsApp
@@ -333,7 +333,7 @@
 332	ins Aus
 333	ins Netz
 334	unter „Teams & Kader“ änderst du Namen, Nummern, Spieler, Farben und Teamstärke. Du kannst auch einen Kader einfügen (JSON oder Zeilen „Nummer; Vor- und Nachname; Position“) und ihn für Freunde exportieren.
-335	Finte
+335	schnell auf Außen
 336	wähle dein Team, die übrigen Spiele des Spieltags laufen von selbst. Der Fortschritt wird automatisch gespeichert, du kannst später zurückkehren („Weiter“).
 337	gewinnt!
 338	ausgeglichen
@@ -480,3 +480,72 @@
 479	offline
 480	🌐 Verein vom Server – nur lesbar. Kader und Sponsoren legt der Spieladministrator fest.
 481	Verein vom Server – kann nicht geändert oder gelöscht werden.
+482	Art
+483	Verein
+484	Nationalmannschaft: {0}
+485	🎺 Hymnen vor Länderspielen
+486	NATIONALHYMNE
+487	Nationalhymnen
+488	Nationalhymnen: {0} und {1}
+489	Hymne wird geladen…
+490	(keine Aufnahme – Internet prüfen)
+491	Willkommen in der Halle! Gleich erklingen die Nationalhymnen. Die Spieler stellen sich auf.
+492	Was für eine Atmosphäre! Bitte erheben Sie sich für die Nationalhymnen.
+493	Große Emotionen stehen bevor! Zuerst die Nationalhymnen.
+494	Länderspiel! {0} gegen {1}. Los geht's!
+495	Ein Festtag für den Volleyball! {0} empfängt {1}.
+496	Die Teams sind bereit! {0} gegen {1}, Emotionen garantiert!
+497	Willkommen zum Spiel {0} – {1}! Das wird ein großes Spektakel!
+498	Guten Abend! Volle Halle, und vor uns liegt das Spiel {0} – {1}!
+499	Los geht's! {0} gegen {1}, alles ist möglich!
+500	Ja!
+501	Punkt!
+502	Bravo!
+503	Fantastisch!
+504	Unglaublich!
+505	Was für eine Aktion!
+506	Sensationell!
+507	Wunderbar!
+508	Großartig!
+509	Was für ein Ballwechsel! Die Halle tobt!
+510	Unglaubliche Aktion, die Fans stehen!
+511	Gleichstand {0}:{1}!
+512	Gleichstand {0}:{1}! Nerven in der Halle!
+513	{0}:{1}! Riesige Emotionen in der Schlussphase!
+514	Ausgleich! Alles beginnt von vorn!
+515	Gleichstand, wer setzt sich zuerst ab?
+516	Polen ist dreifacher Weltmeister: 1974, 2014 und 2018.
+517	Polen gewann 1976 in Montreal unter Hubert Wagner olympisches Gold.
+518	Die Hauptstadt Polens ist Warschau, und Volleyball gehört dort zu den beliebtesten Sportarten.
+519	Brasilien wurde dreimal in Folge Weltmeister: 2002, 2006 und 2010.
+520	Brasilien hat drei olympische Goldmedaillen: aus Barcelona, Athen und Rio de Janeiro.
+521	Brasilien ist das größte Land Südamerikas, seine Hauptstadt ist Brasília.
+522	In den Neunzigern gewann Italien dreimal in Folge die Weltmeisterschaft.
+523	Trotz vieler Erfolge wartet Italien noch auf olympisches Gold im Männervolleyball.
+524	Die Hauptstadt Italiens ist Rom, und die italienische Superlega ist eine der stärksten Ligen der Welt.
+525	Frankreich gewann olympisches Gold in Tokio und verteidigte es 2024 in Paris.
+526	Die Hauptstadt Frankreichs ist Paris, und das französische Team ist für seine starke Abwehr bekannt.
+527	Die USA haben drei olympische Goldmedaillen: aus Los Angeles, Seoul und Peking.
+528	Volleyball wurde 1895 von William Morgan in Holyoke in den USA erfunden.
+529	Japan gewann 1972 in München olympisches Gold.
+530	Die Hauptstadt Japans ist Tokio, und das japanische Team ist für sein schnelles, technisches Spiel bekannt.
+531	Slowenien stand dreimal im EM-Finale: 2015, 2019 und 2021.
+532	Slowenien hat etwas mehr als zwei Millionen Einwohner, die Hauptstadt ist Ljubljana.
+533	Argentinien gewann olympische Bronze 1988 in Seoul und 2021 in Tokio.
+534	Die Hauptstadt Argentiniens ist Buenos Aires, das Land des Tangos und großer Sportleidenschaft.
+535	Als Jugoslawien gewann Serbien im Jahr 2000 in Sydney olympisches Gold.
+536	Die Hauptstadt Serbiens ist Belgrad, wo die Save in die Donau mündet.
+537	Deutschland gewann 2014 in Polen WM-Bronze.
+538	Die Hauptstadt Deutschlands ist Berlin, und das deutsche Team ist für seinen harten Aufschlag bekannt.
+539	Kanada ist das zweitgrößte Land der Welt, seine Hauptstadt ist Ottawa.
+540	Kanada gewann 2017 Bronze in der Weltliga.
+541	Die Niederlande gewannen 1996 in Atlanta olympisches Gold.
+542	Die Hauptstadt der Niederlande ist Amsterdam, die Regierung sitzt jedoch in Den Haag.
+543	Sätze · Punkte pro Satz
+544	1 Satz bis {0} Pkt
+545	bis {0} Gewinnsätze, Sätze bis {1} Pkt
+546	Ein 2:0 bringt 3 Punkte, ein 2:1 – 2, der 1:2-Verlierer bekommt 1.
+547	Pkt
+548	Satz
+549	Sätze
+550	Sätze

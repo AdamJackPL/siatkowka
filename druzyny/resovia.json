@@ -2,6 +2,7 @@
  "id": "resovia",
  "name": "Asseco Resovia",
  "ab": "RES",
+ "kind": "club",
  "ovr": 86,
  "shirt": "#c8102e",
  "shorts": "#ffffff",

@@ -2,6 +2,8 @@
  "id": "bra_kadra",
  "name": "Brazylia 2026",
  "ab": "BRA",
+ "kind": "nat",
+ "cc": "BRA",
  "ovr": 87,
  "shirt": "#ffd400",
  "shorts": "#1d4fa3",

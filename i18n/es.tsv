@@ -246,10 +246,10 @@
 245	VS
 246	DENTRO
 247	¡Al atacante!
-248	Señuelo → izquierda
-249	Señuelo → derecha
-250	Señuelo → banda
-251	¡Señuelo!
+248	Rápida a la izquierda
+249	Rápida a la derecha
+250	Rápida a la banda
+251	¡Rápida!
 252	Cargados {0} jugadores en la plantilla de {1}. Revisa y pulsa «Guardar».
 253	Cargando el pabellón…
 254	WhatsApp
@@ -333,7 +333,7 @@
 332	fuera
 333	a la red
 334	en «Equipos y plantillas» cambias nombres, números, jugadores, colores y la fuerza del equipo. También puedes pegar una plantilla (JSON o líneas «número; nombre y apellido; posición») y exportarla para tus amigos.
-335	señuelo
+335	rápida a la banda
 336	elige tu equipo y los demás partidos de la jornada se juegan solos. El progreso se guarda automáticamente, así que puedes volver más tarde («Continuar»).
 337	¡gana!
 338	igualado
@@ -480,3 +480,72 @@
 479	sin conexión
 480	🌐 Club del servidor – solo lectura. La plantilla y los patrocinadores los define el administrador del juego.
 481	Club del servidor – no se puede editar ni eliminar.
+482	Tipo
+483	Club
+484	Selección: {0}
+485	🎺 Himnos antes de los partidos de selecciones
+486	HIMNO NACIONAL
+487	Himnos nacionales
+488	Himnos nacionales: {0} y {1}
+489	Cargando himno…
+490	(sin grabación – revisa internet)
+491	¡Bienvenidos al pabellón! Enseguida, los himnos nacionales. Los jugadores forman en fila.
+492	¡Qué ambiente! Rogamos a todos que se pongan de pie para los himnos nacionales.
+493	¡Grandes emociones por delante! Primero, los himnos nacionales.
+494	¡Partido de selecciones! {0} contra {1}. ¡Empezamos!
+495	¡Una gran fiesta del voleibol! {0} recibe a {1}.
+496	¡Las selecciones están listas! {0} contra {1}, ¡emociones garantizadas!
+497	¡Bienvenidos al partido {0} – {1}! ¡Promete ser un gran espectáculo!
+498	¡Buenas noches! Pabellón lleno, y por delante el partido {0} – {1}!
+499	¡Empezamos! {0} contra {1}, ¡todo puede pasar!
+500	¡Sí!
+501	¡Punto!
+502	¡Bravo!
+503	¡Fantástico!
+504	¡Increíble!
+505	¡Qué jugada!
+506	¡Sensacional!
+507	¡Maravilloso!
+508	¡Magnífico!
+509	¡Qué intercambio! ¡El pabellón enloquece!
+510	¡Jugada increíble, la afición en pie!
+511	¡Empate {0}:{1}!
+512	¡Empate {0}:{1}! ¡Nervios en el pabellón!
+513	¡{0}:{1}! ¡Enormes emociones en el final!
+514	¡Igualada! ¡Todo empieza de nuevo!
+515	Hay empate, ¿quién se escapará primero?
+516	Polonia es tres veces campeona del mundo: en 1974, 2014 y 2018.
+517	Polonia ganó el oro olímpico en Montreal en 1976 con Hubert Wagner.
+518	La capital de Polonia es Varsovia, y el voleibol es uno de los deportes más populares del país.
+519	Brasil ganó el mundial tres veces seguidas: en 2002, 2006 y 2010.
+520	Brasil tiene tres oros olímpicos: Barcelona, Atenas y Río de Janeiro.
+521	Brasil es el país más grande de Sudamérica, y su capital es Brasilia.
+522	En los años noventa, Italia ganó tres mundiales seguidos.
+523	A pesar de sus muchos éxitos, Italia sigue esperando el oro olímpico en voleibol masculino.
+524	La capital de Italia es Roma, y la Superlega italiana es una de las ligas más fuertes del mundo.
+525	Francia ganó el oro olímpico en Tokio y lo defendió en París en 2024.
+526	La capital de Francia es París, y el equipo francés es famoso por su gran defensa.
+527	Estados Unidos tiene tres oros olímpicos: Los Ángeles, Seúl y Pekín.
+528	El voleibol lo inventó William Morgan en 1895 en Holyoke, Estados Unidos.
+529	Japón ganó el oro olímpico en Múnich en 1972.
+530	La capital de Japón es Tokio, y el equipo japonés es famoso por su juego rápido y técnico.
+531	Eslovenia jugó tres finales del Campeonato de Europa: en 2015, 2019 y 2021.
+532	Eslovenia tiene algo más de dos millones de habitantes, y su capital es Liubliana.
+533	Argentina ganó el bronce olímpico en Seúl en 1988 y en Tokio en 2021.
+534	La capital de Argentina es Buenos Aires, tierra del tango y de grandes pasiones deportivas.
+535	Como Yugoslavia, Serbia ganó el oro olímpico en Sídney en 2000.
+536	La capital de Serbia es Belgrado, en la confluencia del Sava y el Danubio.
+537	Alemania ganó el bronce mundial en 2014 en Polonia.
+538	La capital de Alemania es Berlín, y el equipo alemán es famoso por su potente saque.
+539	Canadá es el segundo país más grande del mundo, y su capital es Ottawa.
+540	Canadá ganó el bronce de la Liga Mundial en 2017.
+541	Países Bajos ganó el oro olímpico en Atlanta en 1996.
+542	La capital de los Países Bajos es Ámsterdam, aunque el gobierno tiene su sede en La Haya.
+543	Sets · puntos por set
+544	1 set a {0} pts
+545	a {0} sets ganados, sets a {1} pts
+546	Un 2:0 da 3 puntos, un 2:1 – 2, y el perdedor 1:2 recibe 1.
+547	pts
+548	set
+549	sets
+550	sets

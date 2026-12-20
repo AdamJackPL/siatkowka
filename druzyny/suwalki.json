@@ -2,6 +2,7 @@
  "id": "suwalki",
  "name": "Ślepsk Suwałki",
  "ab": "SUW",
+ "kind": "club",
  "ovr": 80,
  "shirt": "#1d3c78",
  "shorts": "#ffffff",

@@ -246,10 +246,10 @@
 245	VS
 246	DENTRO
 247	No atacante!
-248	Finta → esquerda
-249	Finta → direita
-250	Finta → ponta
-251	Finta!
+248	Rápida na esquerda
+249	Rápida na direita
+250	Rápida na ponta
+251	Rápida!
 252	{0} jogadores carregados no elenco de {1}. Confira e clique em “Salvar”.
 253	Carregando o ginásio…
 254	WhatsApp
@@ -333,7 +333,7 @@
 332	para fora
 333	na rede
 334	em “Times e elencos” você muda nomes, números, jogadores, cores e a força do time. Também pode colar um elenco (JSON ou linhas “número; nome e sobrenome; posição”) e exportá-lo para os amigos.
-335	finta
+335	rápida na ponta
 336	escolha seu time, e as outras partidas da rodada se jogam sozinhas. O progresso é salvo automaticamente, então dá para voltar depois (“Continuar”).
 337	vence!
 338	equilibrado
@@ -480,3 +480,72 @@
 479	offline
 480	🌐 Clube do servidor – só leitura. O plantel e os patrocinadores são definidos pelo administrador do jogo.
 481	Clube do servidor – não pode ser editado nem apagado.
+482	Tipo
+483	Clube
+484	Seleção: {0}
+485	🎺 Hinos antes dos jogos de seleções
+486	HINO NACIONAL
+487	Hinos nacionais
+488	Hinos nacionais: {0} e {1}
+489	Carregando hino…
+490	(sem gravação – verifique a internet)
+491	Bem-vindos ao ginásio! Em instantes, os hinos nacionais. Os jogadores se alinham.
+492	Que atmosfera! Pedimos a todos que fiquem de pé para os hinos nacionais.
+493	Grandes emoções pela frente! Primeiro, os hinos nacionais.
+494	Jogo de seleções! {0} contra {1}. Vamos começar!
+495	Uma grande festa do vôlei! {0} recebe {1}.
+496	As seleções estão prontas! {0} contra {1}, emoção garantida!
+497	Bem-vindos ao jogo {0} – {1}! Promete ser um grande espetáculo!
+498	Boa noite! Ginásio lotado, e pela frente o jogo {0} – {1}!
+499	Vamos começar! {0} contra {1}, tudo pode acontecer!
+500	É isso aí!
+501	É ponto!
+502	Bravo!
+503	Fantástico!
+504	Incrível!
+505	Que jogada!
+506	Sensacional!
+507	Maravilhoso!
+508	Espetacular!
+509	Que rali! O ginásio vai à loucura!
+510	Jogada incrível, a torcida está de pé!
+511	Empate {0}:{1}!
+512	Empate {0}:{1}! Nervos à flor da pele!
+513	{0}:{1}! Emoção enorme na reta final!
+514	Empatou! Começa tudo de novo!
+515	Está empatado, quem vai disparar primeiro?
+516	A Polônia é tricampeã mundial: em 1974, 2014 e 2018.
+517	A Polônia ganhou o ouro olímpico em Montreal em 1976, sob o comando de Hubert Wagner.
+518	A capital da Polônia é Varsóvia, e o vôlei é um dos esportes mais populares do país.
+519	O Brasil foi campeão mundial três vezes seguidas: em 2002, 2006 e 2010.
+520	O Brasil tem três ouros olímpicos: Barcelona, Atenas e Rio de Janeiro.
+521	O Brasil é o maior país da América do Sul, e sua capital é Brasília.
+522	Nos anos noventa, a Itália ganhou três mundiais seguidos.
+523	Apesar de muitos sucessos, a Itália ainda espera pelo ouro olímpico no vôlei masculino.
+524	A capital da Itália é Roma, e a Superlega italiana é uma das ligas mais fortes do mundo.
+525	A França ganhou o ouro olímpico em Tóquio e o defendeu em Paris em 2024.
+526	A capital da França é Paris, e a seleção francesa é famosa por sua defesa excepcional.
+527	Os Estados Unidos têm três ouros olímpicos: Los Angeles, Seul e Pequim.
+528	O vôlei foi inventado em 1895 por William Morgan em Holyoke, nos Estados Unidos.
+529	O Japão ganhou o ouro olímpico em Munique em 1972.
+530	A capital do Japão é Tóquio, e a seleção japonesa é famosa pelo jogo rápido e técnico.
+531	A Eslovênia disputou três finais do Campeonato Europeu: em 2015, 2019 e 2021.
+532	A Eslovênia tem pouco mais de dois milhões de habitantes, e sua capital é Liubliana.
+533	A Argentina ganhou o bronze olímpico em Seul em 1988 e em Tóquio em 2021.
+534	A capital da Argentina é Buenos Aires, terra do tango e de grandes paixões esportivas.
+535	Como Iugoslávia, a Sérvia ganhou o ouro olímpico em Sydney em 2000.
+536	A capital da Sérvia é Belgrado, na confluência dos rios Sava e Danúbio.
+537	A Alemanha ganhou o bronze mundial em 2014, na Polônia.
+538	A capital da Alemanha é Berlim, e a seleção alemã é famosa pelo saque potente.
+539	O Canadá é o segundo maior país do mundo, e sua capital é Ottawa.
+540	O Canadá ganhou o bronze da Liga Mundial em 2017.
+541	A Holanda ganhou o ouro olímpico em Atlanta em 1996.
+542	A capital da Holanda é Amsterdã, embora o governo fique em Haia.
+543	Sets · pontos por set
+544	1 set de {0} pts
+545	até {0} sets ganhos, sets de {1} pts
+546	Um 2:0 dá 3 pontos, um 2:1 – 2, e o perdedor 1:2 recebe 1.
+547	pts
+548	set
+549	sets
+550	sets

@@ -2,6 +2,8 @@
  "id": "ita_kadra",
  "name": "Włochy 2026",
  "ab": "ITA",
+ "kind": "nat",
+ "cc": "ITA",
  "ovr": 91,
  "shirt": "#1f5fbf",
  "shorts": "#ffffff",

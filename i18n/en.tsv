@@ -246,10 +246,10 @@
 245	VS
 246	IN
 247	At the attacker!
-248	Decoy → left
-249	Decoy → right
-250	Decoy → wing
-251	Decoy!
+248	Fast set left
+249	Fast set right
+250	Fast set to the wing
+251	Fast set!
 252	Loaded {0} players into the {1} roster. Check and click "Save".
 253	Loading the arena…
 254	WhatsApp
@@ -333,7 +333,7 @@
 332	out
 333	into the net
 334	in "Teams & rosters" you can change names, numbers, players, colours and team strength. You can also paste a roster (JSON or lines "number; first and last name; position") and export it for friends.
-335	decoy
+335	fast set to the wing
 336	choose your team, and the other matches of the round play out by themselves. Progress is saved automatically, so you can come back later ("Continue").
 337	wins!
 338	even
@@ -480,3 +480,72 @@
 479	offline
 480	🌐 Server club – read only. The squad and sponsors are set by the game administrator.
 481	Server club – it can't be edited or deleted.
+482	Type
+483	Club
+484	National team: {0}
+485	🎺 Anthems before national team matches
+486	NATIONAL ANTHEM
+487	National anthems
+488	National anthems: {0} and {1}
+489	Loading anthem…
+490	(no recording – check your internet)
+491	Welcome to the arena! The national anthems are coming up. The players are lining up.
+492	What an atmosphere! Please rise for the national anthems.
+493	Big emotions ahead! First, the national anthems.
+494	A national team clash! {0} against {1}. Here we go!
+495	A great day for volleyball! {0} host {1}.
+496	The teams are ready! {0} versus {1}, emotions guaranteed!
+497	Welcome to {0} – {1}! This promises to be a great show!
+498	Good evening! A packed arena, and ahead of us {0} – {1}!
+499	Here we go! {0} against {1}, anything can happen!
+500	Yes!
+501	That's the point!
+502	Bravo!
+503	Fantastic!
+504	Incredible!
+505	What a play!
+506	Brilliant!
+507	Wonderful!
+508	Superb!
+509	What a rally! The arena is going wild!
+510	Incredible rally, the fans are on their feet!
+511	Tied {0}:{1}!
+512	Tied {0}:{1}! Nerves in the arena!
+513	{0}:{1}! Huge emotions in the closing stage!
+514	All square! It's a new game!
+515	We're level, who will pull away first?
+516	Poland are three-time world champions: in 1974, 2014 and 2018.
+517	Poland won Olympic gold in Montreal in 1976 under Hubert Wagner.
+518	The capital of Poland is Warsaw, and volleyball is one of the most popular sports in the country.
+519	Brazil won the world championship three times in a row: in 2002, 2006 and 2010.
+520	Brazil have three Olympic gold medals: from Barcelona, Athens and Rio de Janeiro.
+521	Brazil is the largest country in South America, and its capital is Brasília.
+522	In the nineties, Italy won three world championships in a row.
+523	Despite many successes, Italy are still waiting for men's Olympic volleyball gold.
+524	The capital of Italy is Rome, and the Italian Superlega is one of the strongest leagues in the world.
+525	France won Olympic gold in Tokyo and defended it in Paris in 2024.
+526	The capital of France is Paris, and the French team is famous for its superb defence.
+527	The United States have three Olympic gold medals: from Los Angeles, Seoul and Beijing.
+528	Volleyball was invented in 1895 by William Morgan in Holyoke, in the United States.
+529	Japan won Olympic gold in Munich in 1972.
+530	The capital of Japan is Tokyo, and the Japanese team is famous for its fast, technical game.
+531	Slovenia reached the European Championship final three times: in 2015, 2019 and 2021.
+532	Slovenia has just over two million inhabitants, and its capital is Ljubljana.
+533	Argentina won Olympic bronze in Seoul in 1988 and in Tokyo in 2021.
+534	The capital of Argentina is Buenos Aires, the land of tango and great sporting passion.
+535	As Yugoslavia, Serbia won Olympic gold in Sydney in 2000.
+536	The capital of Serbia is Belgrade, where the Sava meets the Danube.
+537	Germany won the world championship bronze medal in 2014 in Poland.
+538	The capital of Germany is Berlin, and the German team is famous for its powerful serve.
+539	Canada is the second largest country in the world, and its capital is Ottawa.
+540	Canada won the World League bronze medal in 2017.
+541	The Netherlands won Olympic gold in Atlanta in 1996.
+542	The capital of the Netherlands is Amsterdam, although the government sits in The Hague.
+543	Sets · points per set
+544	1 set to {0} pts
+545	best of: first to {0} sets, sets to {1} pts
+546	A 2:0 win gives 3 points, 2:1 gives 2, and the 1:2 loser gets 1.
+547	pts
+548	set
+549	sets
+550	sets

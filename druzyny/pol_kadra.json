@@ -2,6 +2,8 @@
  "id": "pol_kadra",
  "name": "Polska 2026",
  "ab": "POL",
+ "kind": "nat",
+ "cc": "POL",
  "ovr": 91,
  "shirt": "#f4f4f4",
  "shorts": "#d4143a",
