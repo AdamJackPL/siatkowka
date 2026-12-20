@@ -600,3 +600,4 @@
 599	✂ Recorte do rosto
 600	Arraste os círculos: azuis no centro dos olhos, rosa no centro da boca. Dois dedos: zoom.
 601	Mova o oval para o rosto e ajuste o tamanho com os pontos. O fundo fora do oval não aparecerá no jogador.
+602	Arraste cada ponto para a borda do rosto: testa, bochechas, queixo. Arrastando o centro move todo o recorte. O fundo fora do recorte não aparecerá no jogador.
