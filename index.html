@@ -157,7 +157,7 @@ body.rot .ov{gap:5px}body.rot #setup .lbl:not(#modeInfo){display:none}body.rot #
 .seg button.on small{opacity:.75}
 .lenGrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 #modeInfo{margin:0;opacity:.8;font-size:13px}
-.splay{display:flex;gap:8px}.splay .go{white-space:nowrap;min-width:0}#newComp{flex:0 1 42%;min-width:0;font-size:clamp(13px,1.9vw,16px);line-height:1.15}
+.splay{display:flex;gap:8px}.splay .go{white-space:nowrap;min-width:0;padding:6px 10px;overflow:hidden}#newComp{flex:0 1 42%;min-width:0;font-size:clamp(13px,1.9vw,16px);line-height:1.15}
 .splay .go{flex:1;min-height:clamp(46px,10vh,58px);font-size:clamp(18px,2.4vw,23px);border-radius:14px;box-shadow:0 6px 18px #dc143c55}
 @media (max-width:600px){body:not(.rot) .sgrid{grid-template-columns:1fr}}
 #edRoster input.at{width:44px;padding:4px 2px;text-align:center}
@@ -4133,8 +4133,14 @@ function refreshMenu() {
   $('newComp').hidden = !has; $('newComp').textContent = FRESH ? (m === 'league' ? '‹ Obecna liga' : '‹ Obecny turniej') : (m === 'league' ? 'Nowa liga' : 'Nowy turniej');
   $('modeInfo').innerHTML = m === 'league' ? (live ? `Twoja drużyna: <b>${esc(teamById(saved.my).name)}</b> · ${stageNameOf(saved)} · ${lenTxt(saved.len)}` : `${Math.min(8, TEAMS.length)} drużyn, każdy z każdym. ${lenSets(opts.len) === 5 ? 'Za 3:0 i 3:1 są 3 punkty, za 3:2 – 2, a przegrany 2:3 dostaje 1.' : lenSets(opts.len) === 3 ? 'Za 2:0 są 3 punkty, za 2:1 – 2, a przegrany 1:2 dostaje 1.' : 'Za zwycięstwo są 3 punkty.'}`)
     : m === 'cup' ? (live ? `Twoja drużyna: <b>${esc(teamById(saved.my).name)}</b> · ${stageNameOf(saved)} · ${lenTxt(saved.len)}` : '8 drużyn: dwie grupy po 4, dwie najlepsze z każdej grają w półfinałach, potem finał.') : '';
-  saveOpts();
+  saveOpts(); requestAnimationFrame(fitStart);
 }
+// napis na przycisku startu zawsze mieści się w przycisku (zmniejszamy czcionkę, gdy trzeba)
+function fitStart() {
+  const b = $('start'); if (!b || !b.offsetWidth) return; b.style.fontSize = '';
+  let fs = parseFloat(getComputedStyle(b).fontSize); while (b.scrollWidth > b.clientWidth + 1 && fs > 12) { fs -= 1; b.style.fontSize = fs + 'px'; }
+}
+addEventListener('resize', () => requestAnimationFrame(fitStart));
 const stageNameOf = c => { const o = COMP; COMP = c; const s = stageName(); COMP = o; return s; };
 function startComp(fresh) {
   const m = opts.mode;
