@@ -229,7 +229,7 @@ body.rot .ov{gap:5px}body.rot #setup .lbl:not(#modeInfo){display:none}body.rot #
     <div id="modes"><button data-v="match"><i>🏐</i><b>Szybki mecz</b><small>z komputerem</small></button><button data-v="league"><i>🏆</i><b>Liga</b><small id="subLeague">każdy z każdym</small></button><button data-v="cup"><i>🥇</i><b>Turniej</b><small id="subCup">grupy i drabinka</small></button><button data-v="online"><i>👥</i><b>Online</b><small>mecz na kod</small></button></div>
     <div class="row small"><button id="teamsBtn">👕 Drużyny i składy</button><button id="setBtn">⚙ Ustawienia</button><button id="helpBtn">❓ Jak grać?</button></div>
     <div class="ad" id="adMenu"></div>
-    <span id="appVer" translate="no">v1.38</span>
+    <span id="appVer" translate="no">v1.39</span>
   </div>
   <div id="setup" class="ov" hidden>
     <div class="scard">
@@ -4539,7 +4539,7 @@ function refreshMenu() {
   const tcH = t => `<i class="crest" style="background:${esc(t.shirt)};color:${esc(t.num)};border-color:${esc(t.shorts)}">${esc(t.ab)}</i><span class="tn"><b>${esc(t.name)}</b><small>Siła ${t.ovr}<em class="bar"><u style="width:${Math.round(clamp((t.ovr - 50) / 49, .05, 1) * 100)}%"></u></em></small></span><span class="chev">zmień ▾</span>`;
   $('tcMy').innerHTML = tcH(teamById(opts.my)); $('tcOpp').innerHTML = tcH(teamById(opts.opp));
   $('selOpp').innerHTML = TEAMS.filter(t => t.id !== opts.my).map(t => `<option value="${esc(t.id)}"${t.id === opts.opp ? ' selected' : ''}>${t.srv ? '🌐 ' : ''}${esc(t.name)} (${t.ovr})</option>`).join('');
-  const peek = t => LS.get('siatk-' + t + '-v1', null);
+  const peek = t => { try { return migrateComp(LS.get('siatk-' + t + '-v1', null)); } catch (e) { return null; } };
   for (const [t, id, def] of [['league', 'subLeague', 'każdy z każdym'], ['cup', 'subCup', 'grupy i drabinka']]) { const c = peek(t); $(id).textContent = c && !c.done ? 'Kontynuuj · ' + stageNameOf(c) : def; }
   { const ri = resumeInfo(); $('resumeBtn').hidden = !ri; $('resumeInfo').innerHTML = ri; }
   $('setupT').textContent = {match: 'Szybki mecz', league: 'Liga', cup: 'Turniej'}[opts.mode] || 'Mecz';
