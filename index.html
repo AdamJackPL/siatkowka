@@ -208,7 +208,7 @@ body.rot .ov{gap:5px}body.rot #setup .lbl:not(#modeInfo){display:none}body.rot #
     <div id="modes"><button data-v="match"><i>🏐</i><b>Szybki mecz</b><small>z komputerem</small></button><button data-v="league"><i>🏆</i><b>Liga</b><small id="subLeague">każdy z każdym</small></button><button data-v="cup"><i>🥇</i><b>Turniej</b><small id="subCup">grupy i finał</small></button><button data-v="online"><i>👥</i><b>Online</b><small>mecz na kod</small></button></div>
     <div class="row small"><button id="teamsBtn">👕 Drużyny i składy</button><button id="setBtn">⚙ Ustawienia</button><button id="helpBtn">❓ Jak grać?</button></div>
     <div class="ad" id="adMenu"></div>
-    <span id="appVer" translate="no">v1.35</span>
+    <span id="appVer" translate="no">v1.36</span>
   </div>
   <div id="setup" class="ov" hidden>
     <div class="scard">
@@ -2272,6 +2272,8 @@ function newRally() {
   updateLibero();
   walkIn = !!celeb || walkBack; celeb = null; timeout = null; REC.atk = 0; REC.want = null; CH.last = null; CH.offerUntil = 0; CH.aiAt = 0;
   if (!walkBack) staminaTick();
+  // zapis po każdej akcji: mecz da się dokończyć nawet po zamknięciu aplikacji przez system
+  if (!demo && !walkBack && score[0] + score[1] + sets[0] + sets[1] > 0) saveResume(true);
   formation(serveTeam, true); formation(1 - serveTeam, false);
   walkIn = false;
   const srv = teams[serveTeam].find(p => p.zone === 1);
@@ -4193,8 +4195,8 @@ function startMatch(isDemo, objs, resuming) {
 }
 // ================= przerwany mecz: zapis i wznowienie =================
 const RESUME_KEY = 'siatk-resume-v1';
-function saveResume() {
-  if (REPLAY && !demo) endReplay();
+function saveResume(quiet) {
+  if (REPLAY && !demo) { if (quiet === true) return; endReplay(); }
   if (demo || NET.live || NET.role || overDone || !teams || !MT[0] || state === 'over' || state === 'menu') return;
   const so = state === 'setover';
   const d = {v: 1, t: Date.now(), MT, level: opts.level, len: opts.len, my: opts.my, opp: opts.opp, mode: opts.mode, inComp, compMode: inComp ? opts.mode : null,
