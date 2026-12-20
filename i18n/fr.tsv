@@ -661,8 +661,8 @@
 660	Froide (LED)
 661	Chaude
 662	{0} places
-663	🏟 Salle {0}
-664	🏟 Aréna {0}
+663	🏟 Hala {0}
+664	🏟 Arena {0}
 665	Salle personnalisée
 666	Salle automatique (adaptée à l’équipe)
 667	🏟 Salle
@@ -681,3 +681,20 @@
 680	🎲 Salle au hasard
 681	Automatique
 682	‹ Retour à la salle
+683	Ligues et tournois prêts
+684	Tu joues avec
+685	💾 Enregistrer comme ligue
+686	📦 Pack d’exemple
+687	Téléchargement du pack…
+688	Impossible de télécharger le pack – vérifie Internet.
+689	Ligue des nations
+690	Championnat d’Europe
+691	Ligue des meilleurs – TOP 6
+692	{0} ne joue pas dans cette ligue – tu joues avec {1}. Modifiable dans « Tu joues avec ».
+693	Choisis d’abord au moins 3 équipes.
+694	Enregistré : {0}. Inclus aussi dans l’export du pack.
+695	Terminé : {0} ajoutées, {1} mises à jour, ligues et tournois : {2}.
+696	🏆 {0}
+697	📋 {0}
+698	Ligue imaginaire
+699	Coupe imaginaire

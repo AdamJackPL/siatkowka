@@ -1,0 +1,701 @@
+{
+ "pakiet": {
+  "nazwa": "Przykładowy pakiet – Liga Wymyślona",
+  "gra": "Siatkówka 6 na 6",
+  "wersja": 1,
+  "opis": "Fikcyjne kluby, hale i rozgrywki – wzór do tworzenia własnych pakietów."
+ },
+ "teams": [
+  {
+   "id": "pk_burza",
+   "nazwa": "Burza Jarzębinowo",
+   "skrot": "BUR",
+   "rodzaj": "klub",
+   "sila": 84,
+   "koszulka": "#1b3a8c",
+   "spodenki": "#ffffff",
+   "numery": "#ffffff",
+   "libero": "#ffd84d",
+   "hala": {
+    "nazwa": "Arena Jarzębinowo",
+    "miasto": "Jarzębinowo",
+    "typ": "arena",
+    "pojemnosc": 9800,
+    "krzeselka": "#1b3a8c",
+    "swiatlo": "zimne",
+    "parkiet": {
+     "boisko": "#2f6fdc",
+     "strefa": "#ff8a1f",
+     "pole": "#1b3a8c"
+    }
+   },
+   "zawodnicy": [
+    {
+     "no": 11,
+     "name": "Mateusz Grabowiak",
+     "pos": "R"
+    },
+    {
+     "no": 5,
+     "name": "Piotr Jaworek",
+     "pos": "P"
+    },
+    {
+     "no": 13,
+     "name": "Adrian Jarzębski",
+     "pos": "Ś"
+    },
+    {
+     "no": 21,
+     "name": "Kamil Klonowski",
+     "pos": "A"
+    },
+    {
+     "no": 2,
+     "name": "Kamil Głogowiec",
+     "pos": "P"
+    },
+    {
+     "no": 3,
+     "name": "Adrian Dębiński",
+     "pos": "Ś"
+    },
+    {
+     "no": 18,
+     "name": "Marek Klonowski",
+     "pos": "L"
+    },
+    {
+     "no": 4,
+     "name": "Piotr Akacjusz",
+     "pos": "R"
+    },
+    {
+     "no": 12,
+     "name": "Filip Dębiński",
+     "pos": "P"
+    },
+    {
+     "no": 10,
+     "name": "Michał Dębiński",
+     "pos": "Ś"
+    },
+    {
+     "no": 1,
+     "name": "Krystian Wierzbicki",
+     "pos": "A"
+    }
+   ]
+  },
+  {
+   "id": "pk_iskra",
+   "nazwa": "Iskra Borówkowo",
+   "skrot": "ISK",
+   "rodzaj": "klub",
+   "sila": 82,
+   "koszulka": "#d62828",
+   "spodenki": "#1a1a1a",
+   "numery": "#ffffff",
+   "libero": "#1a1a1a",
+   "hala": {
+    "nazwa": "Hala Iskra",
+    "miasto": "Borówkowo",
+    "typ": "dwa",
+    "pojemnosc": 4200,
+    "krzeselka": "#d62828",
+    "swiatlo": "neutralne",
+    "parkiet": {
+     "boisko": "#e07b2a",
+     "strefa": "#c9601b",
+     "pole": "#3a3f4a"
+    }
+   },
+   "zawodnicy": [
+    {
+     "no": 10,
+     "name": "Kuba Cisowski",
+     "pos": "R"
+    },
+    {
+     "no": 14,
+     "name": "Marek Głogowiec",
+     "pos": "P"
+    },
+    {
+     "no": 5,
+     "name": "Kamil Akacjusz",
+     "pos": "Ś"
+    },
+    {
+     "no": 18,
+     "name": "Piotr Świerkowski",
+     "pos": "A"
+    },
+    {
+     "no": 4,
+     "name": "Kuba Topolak",
+     "pos": "P"
+    },
+    {
+     "no": 19,
+     "name": "Krystian Jarzębski",
+     "pos": "Ś"
+    },
+    {
+     "no": 24,
+     "name": "Szymon Wiązowski",
+     "pos": "L"
+    },
+    {
+     "no": 6,
+     "name": "Dawid Cisowski",
+     "pos": "R"
+    },
+    {
+     "no": 20,
+     "name": "Wojtek Klonowski",
+     "pos": "P"
+    },
+    {
+     "no": 21,
+     "name": "Bartek Klonowski",
+     "pos": "Ś"
+    },
+    {
+     "no": 15,
+     "name": "Kamil Akacjusz",
+     "pos": "A"
+    }
+   ]
+  },
+  {
+   "id": "pk_kometa",
+   "nazwa": "Kometa Słonecznik",
+   "skrot": "KOM",
+   "rodzaj": "klub",
+   "sila": 80,
+   "koszulka": "#ffd400",
+   "spodenki": "#16181d",
+   "numery": "#16181d",
+   "libero": "#16181d",
+   "hala": {
+    "nazwa": "Hala pod Kometą",
+    "miasto": "Słonecznik",
+    "typ": "hala",
+    "pojemnosc": 4800,
+    "krzeselka": "#ffd400",
+    "swiatlo": "zimne",
+    "parkiet": {
+     "boisko": "#f08a24",
+     "strefa": "#e8701a",
+     "pole": "#16181d"
+    }
+   },
+   "zawodnicy": [
+    {
+     "no": 10,
+     "name": "Szymon Wierzbicki",
+     "pos": "R"
+    },
+    {
+     "no": 17,
+     "name": "Oskar Jarzębski",
+     "pos": "P"
+    },
+    {
+     "no": 16,
+     "name": "Piotr Jaworek",
+     "pos": "Ś"
+    },
+    {
+     "no": 11,
+     "name": "Krystian Akacjusz",
+     "pos": "A"
+    },
+    {
+     "no": 15,
+     "name": "Szymon Olchowski",
+     "pos": "P"
+    },
+    {
+     "no": 24,
+     "name": "Igor Świerkowski",
+     "pos": "Ś"
+    },
+    {
+     "no": 3,
+     "name": "Oskar Akacjusz",
+     "pos": "L"
+    },
+    {
+     "no": 4,
+     "name": "Dawid Jaworek",
+     "pos": "R"
+    },
+    {
+     "no": 14,
+     "name": "Kamil Jesionek",
+     "pos": "P"
+    },
+    {
+     "no": 18,
+     "name": "Oskar Jaworek",
+     "pos": "Ś"
+    },
+    {
+     "no": 13,
+     "name": "Piotr Bukowy",
+     "pos": "A"
+    }
+   ]
+  },
+  {
+   "id": "pk_huragan",
+   "nazwa": "Huragan Wrzosowo",
+   "skrot": "HUR",
+   "rodzaj": "klub",
+   "sila": 79,
+   "koszulka": "#7b2d8e",
+   "spodenki": "#ffffff",
+   "numery": "#ffffff",
+   "libero": "#ffffff",
+   "hala": {
+    "nazwa": "Hala Wrzos",
+    "miasto": "Wrzosowo",
+    "typ": "hala",
+    "pojemnosc": 3100,
+    "krzeselka": "#7b2d8e",
+    "swiatlo": "cieple",
+    "parkiet": {
+     "boisko": "#c0874a",
+     "strefa": "#a8723c",
+     "pole": "#5a2368",
+     "deski": true
+    }
+   },
+   "zawodnicy": [
+    {
+     "no": 21,
+     "name": "Marek Topolak",
+     "pos": "R"
+    },
+    {
+     "no": 19,
+     "name": "Piotr Grabowiak",
+     "pos": "P"
+    },
+    {
+     "no": 22,
+     "name": "Wojtek Wierzbicki",
+     "pos": "Ś"
+    },
+    {
+     "no": 15,
+     "name": "Michał Modrzew",
+     "pos": "A"
+    },
+    {
+     "no": 10,
+     "name": "Filip Topolak",
+     "pos": "P"
+    },
+    {
+     "no": 13,
+     "name": "Kamil Lipski",
+     "pos": "Ś"
+    },
+    {
+     "no": 12,
+     "name": "Dawid Modrzew",
+     "pos": "L"
+    },
+    {
+     "no": 1,
+     "name": "Krystian Jesionek",
+     "pos": "R"
+    },
+    {
+     "no": 24,
+     "name": "Tomasz Jarzębski",
+     "pos": "P"
+    },
+    {
+     "no": 6,
+     "name": "Krystian Jesionek",
+     "pos": "Ś"
+    },
+    {
+     "no": 3,
+     "name": "Adrian Cisowski",
+     "pos": "A"
+    }
+   ]
+  },
+  {
+   "id": "pk_tytan",
+   "nazwa": "Tytan Dębowa Rzeka",
+   "skrot": "TYT",
+   "rodzaj": "klub",
+   "sila": 78,
+   "koszulka": "#2a6b3a",
+   "spodenki": "#f2f2f2",
+   "numery": "#f2f2f2",
+   "libero": "#1a1a1a",
+   "hala": {
+    "nazwa": "Hala Dębowa",
+    "miasto": "Dębowa Rzeka",
+    "typ": "sala",
+    "pojemnosc": 1600,
+    "krzeselka": "#2a6b3a",
+    "swiatlo": "cieple",
+    "parkiet": {
+     "boisko": "#c79a5b",
+     "strefa": "#b5864a",
+     "pole": "#2a6b3a",
+     "deski": true
+    }
+   },
+   "zawodnicy": [
+    {
+     "no": 22,
+     "name": "Bartek Jesionek",
+     "pos": "R"
+    },
+    {
+     "no": 13,
+     "name": "Wojtek Brzozowski",
+     "pos": "P"
+    },
+    {
+     "no": 8,
+     "name": "Tomasz Jarzębski",
+     "pos": "Ś"
+    },
+    {
+     "no": 5,
+     "name": "Krystian Cisowski",
+     "pos": "A"
+    },
+    {
+     "no": 3,
+     "name": "Szymon Wierzbicki",
+     "pos": "P"
+    },
+    {
+     "no": 6,
+     "name": "Mateusz Świerkowski",
+     "pos": "Ś"
+    },
+    {
+     "no": 21,
+     "name": "Piotr Wiązowski",
+     "pos": "L"
+    },
+    {
+     "no": 24,
+     "name": "Krystian Modrzew",
+     "pos": "R"
+    },
+    {
+     "no": 17,
+     "name": "Filip Modrzew",
+     "pos": "P"
+    },
+    {
+     "no": 1,
+     "name": "Filip Sosnowiec",
+     "pos": "Ś"
+    },
+    {
+     "no": 16,
+     "name": "Oskar Modrzew",
+     "pos": "A"
+    }
+   ]
+  },
+  {
+   "id": "pk_feniks",
+   "nazwa": "Feniks Modrzewie",
+   "skrot": "FEN",
+   "rodzaj": "klub",
+   "sila": 77,
+   "koszulka": "#ff7a00",
+   "spodenki": "#1e2a44",
+   "numery": "#1e2a44",
+   "libero": "#1e2a44",
+   "hala": {
+    "nazwa": "Hala Feniks",
+    "miasto": "Modrzewie",
+    "typ": "dwa",
+    "pojemnosc": 3600,
+    "krzeselka": "#ff7a00",
+    "swiatlo": "neutralne",
+    "parkiet": {
+     "boisko": "#2a8a4a",
+     "strefa": "#1f6e3a",
+     "pole": "#1e2a44"
+    }
+   },
+   "zawodnicy": [
+    {
+     "no": 2,
+     "name": "Tomasz Głogowiec",
+     "pos": "R"
+    },
+    {
+     "no": 7,
+     "name": "Marek Cisowski",
+     "pos": "P"
+    },
+    {
+     "no": 3,
+     "name": "Jan Jaworek",
+     "pos": "Ś"
+    },
+    {
+     "no": 23,
+     "name": "Kuba Świerkowski",
+     "pos": "A"
+    },
+    {
+     "no": 15,
+     "name": "Filip Wierzbicki",
+     "pos": "P"
+    },
+    {
+     "no": 6,
+     "name": "Paweł Cisowski",
+     "pos": "Ś"
+    },
+    {
+     "no": 4,
+     "name": "Igor Topolak",
+     "pos": "L"
+    },
+    {
+     "no": 11,
+     "name": "Marek Sosnowiec",
+     "pos": "R"
+    },
+    {
+     "no": 24,
+     "name": "Oskar Wiązowski",
+     "pos": "P"
+    },
+    {
+     "no": 16,
+     "name": "Oskar Topolak",
+     "pos": "Ś"
+    },
+    {
+     "no": 1,
+     "name": "Wojtek Jaworek",
+     "pos": "A"
+    }
+   ]
+  },
+  {
+   "id": "pk_sztorm",
+   "nazwa": "Sztorm Nadmorze",
+   "skrot": "SZT",
+   "rodzaj": "klub",
+   "sila": 76,
+   "koszulka": "#0e6f8f",
+   "spodenki": "#ffffff",
+   "numery": "#ffffff",
+   "libero": "#ffffff",
+   "hala": {
+    "nazwa": "Hala Latarnia",
+    "miasto": "Nadmorze",
+    "typ": "hala",
+    "pojemnosc": 2700,
+    "krzeselka": "#0e6f8f",
+    "swiatlo": "zimne",
+    "parkiet": {
+     "boisko": "#2f6fdc",
+     "strefa": "#1f56b8",
+     "pole": "#0b4a60"
+    }
+   },
+   "zawodnicy": [
+    {
+     "no": 5,
+     "name": "Tomasz Głogowiec",
+     "pos": "R"
+    },
+    {
+     "no": 4,
+     "name": "Jan Kalinowy",
+     "pos": "P"
+    },
+    {
+     "no": 11,
+     "name": "Wojtek Jaworek",
+     "pos": "Ś"
+    },
+    {
+     "no": 9,
+     "name": "Paweł Kalinowy",
+     "pos": "A"
+    },
+    {
+     "no": 16,
+     "name": "Igor Lipski",
+     "pos": "P"
+    },
+    {
+     "no": 6,
+     "name": "Igor Klonowski",
+     "pos": "Ś"
+    },
+    {
+     "no": 17,
+     "name": "Krystian Głogowiec",
+     "pos": "L"
+    },
+    {
+     "no": 1,
+     "name": "Mateusz Olchowski",
+     "pos": "R"
+    },
+    {
+     "no": 7,
+     "name": "Michał Świerkowski",
+     "pos": "P"
+    },
+    {
+     "no": 21,
+     "name": "Kuba Klonowski",
+     "pos": "Ś"
+    },
+    {
+     "no": 19,
+     "name": "Filip Klonowski",
+     "pos": "A"
+    }
+   ]
+  },
+  {
+   "id": "pk_orlik",
+   "nazwa": "Orlik Podgórze Wielkie",
+   "skrot": "ORL",
+   "rodzaj": "klub",
+   "sila": 75,
+   "koszulka": "#f4f4f4",
+   "spodenki": "#b3202a",
+   "numery": "#b3202a",
+   "libero": "#b3202a",
+   "hala": {
+    "nazwa": "Sala OSiR Podgórze",
+    "miasto": "Podgórze Wielkie",
+    "typ": "sala",
+    "pojemnosc": 1200,
+    "krzeselka": "#b3202a",
+    "swiatlo": "neutralne",
+    "parkiet": {
+     "boisko": "#d9822b",
+     "strefa": "#c06a1d",
+     "pole": "#3d4659"
+    }
+   },
+   "zawodnicy": [
+    {
+     "no": 7,
+     "name": "Igor Wiązowski",
+     "pos": "R"
+    },
+    {
+     "no": 17,
+     "name": "Igor Cisowski",
+     "pos": "P"
+    },
+    {
+     "no": 16,
+     "name": "Kamil Klonowski",
+     "pos": "Ś"
+    },
+    {
+     "no": 12,
+     "name": "Marek Klonowski",
+     "pos": "A"
+    },
+    {
+     "no": 1,
+     "name": "Oskar Grabowiak",
+     "pos": "P"
+    },
+    {
+     "no": 20,
+     "name": "Szymon Grabowiak",
+     "pos": "Ś"
+    },
+    {
+     "no": 9,
+     "name": "Oskar Świerkowski",
+     "pos": "L"
+    },
+    {
+     "no": 22,
+     "name": "Jan Topolak",
+     "pos": "R"
+    },
+    {
+     "no": 18,
+     "name": "Igor Jaworek",
+     "pos": "P"
+    },
+    {
+     "no": 4,
+     "name": "Marek Modrzew",
+     "pos": "Ś"
+    },
+    {
+     "no": 21,
+     "name": "Kuba Topolak",
+     "pos": "A"
+    }
+   ]
+  }
+ ],
+ "ligi": [
+  {
+   "id": "pk_liga",
+   "nazwa": "Liga Wymyślona",
+   "typ": "liga",
+   "druzyny": [
+    "pk_burza",
+    "pk_iskra",
+    "pk_kometa",
+    "pk_huragan",
+    "pk_tytan",
+    "pk_feniks",
+    "pk_sztorm",
+    "pk_orlik"
+   ],
+   "format": {
+    "mecze": 2
+   }
+  },
+  {
+   "id": "pk_puchar",
+   "nazwa": "Puchar Wymyślony",
+   "typ": "turniej",
+   "druzyny": [
+    "pk_burza",
+    "pk_iskra",
+    "pk_kometa",
+    "pk_huragan",
+    "pk_tytan",
+    "pk_feniks",
+    "pk_sztorm",
+    "pk_orlik"
+   ],
+   "format": {
+    "grupy": 2,
+    "wGrupie": 4,
+    "drabinka": 4,
+    "meczeWGrupie": 1
+   }
+  }
+ ]
+}

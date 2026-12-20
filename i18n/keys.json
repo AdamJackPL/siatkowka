@@ -681,5 +681,22 @@
 "👁 Podgląd hali",
 "🎲 Losuj halę",
 "Automatyczna",
-"‹ Wróć do edycji hali"
+"‹ Wróć do edycji hali",
+"Gotowe ligi i turnieje",
+"Grasz jako",
+"💾 Zapisz jako ligę",
+"📦 Przykładowy pakiet",
+"Pobieram pakiet…",
+"Nie mogę pobrać pakietu – sprawdź internet.",
+"Liga Narodów",
+"Mistrzostwa Europy",
+"Liga mistrzów świata – TOP 6",
+"{0} nie gra w tej lidze – grasz jako {1}. Możesz to zmienić w polu „Grasz jako”.",
+"Wybierz najpierw co najmniej 3 drużyny.",
+"Zapisano: {0}. Trafi też do eksportu pakietu.",
+"Gotowe: dodano {0}, zaktualizowano {1}, ligi i turnieje: {2}.",
+"🏆 {0}",
+"📋 {0}",
+"Liga Wymyślona",
+"Puchar Wymyślony"
 ]

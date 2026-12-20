@@ -661,8 +661,8 @@
 660	Cool (LED)
 661	Warm
 662	{0} seats
-663	🏟 {0} Hall
-664	🏟 {0} Arena
+663	🏟 Hala {0}
+664	🏟 Arena {0}
 665	Custom arena
 666	Automatic arena (matched to the team)
 667	🏟 Arena
@@ -681,3 +681,20 @@
 680	🎲 Random arena
 681	Automatic
 682	‹ Back to arena editing
+683	Ready-made leagues and tournaments
+684	You play as
+685	💾 Save as league
+686	📦 Sample pack
+687	Downloading pack…
+688	Can’t download the pack – check your internet.
+689	Nations League
+690	European Championship
+691	World champions league – TOP 6
+692	{0} is not in this league – you play as {1}. You can change it in “You play as”.
+693	First pick at least 3 teams.
+694	Saved: {0}. It will also be included in the pack export.
+695	Done: added {0}, updated {1}, leagues and tournaments: {2}.
+696	🏆 {0}
+697	📋 {0}
+698	Imaginary League
+699	Imaginary Cup

@@ -661,7 +661,7 @@
 660	Fria (LED)
 661	Quente
 662	{0} lugares
-663	🏟 Ginásio {0}
+663	🏟 Hala {0}
 664	🏟 Arena {0}
 665	Ginásio próprio
 666	Ginásio automático (de acordo com a equipe)
@@ -681,3 +681,20 @@
 680	🎲 Ginásio aleatório
 681	Automático
 682	‹ Voltar ao ginásio
+683	Ligas e torneios prontos
+684	Você joga com
+685	💾 Salvar como liga
+686	📦 Pacote de exemplo
+687	Baixando pacote…
+688	Não foi possível baixar o pacote – verifique a internet.
+689	Liga das Nações
+690	Campeonato Europeu
+691	Liga dos melhores – TOP 6
+692	{0} não joga nesta liga – você joga com {1}. Altere em “Você joga com”.
+693	Escolha primeiro pelo menos 3 equipes.
+694	Salvo: {0}. Também entrará na exportação do pacote.
+695	Pronto: adicionadas {0}, atualizadas {1}, ligas e torneios: {2}.
+696	🏆 {0}
+697	📋 {0}
+698	Liga Imaginária
+699	Copa Imaginária

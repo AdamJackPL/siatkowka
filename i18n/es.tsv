@@ -661,7 +661,7 @@
 660	Fría (LED)
 661	Cálida
 662	{0} asientos
-663	🏟 Pabellón {0}
+663	🏟 Hala {0}
 664	🏟 Arena {0}
 665	Pabellón propio
 666	Pabellón automático (según el equipo)
@@ -681,3 +681,20 @@
 680	🎲 Pabellón aleatorio
 681	Automático
 682	‹ Volver al pabellón
+683	Ligas y torneos listos
+684	Juegas con
+685	💾 Guardar como liga
+686	📦 Paquete de ejemplo
+687	Descargando paquete…
+688	No se puede descargar el paquete: revisa internet.
+689	Liga de Naciones
+690	Campeonato de Europa
+691	Liga de los mejores – TOP 6
+692	{0} no juega en esta liga: juegas con {1}. Cámbialo en «Juegas con».
+693	Elige primero al menos 3 equipos.
+694	Guardado: {0}. También se incluirá al exportar el paquete.
+695	Listo: añadidos {0}, actualizados {1}, ligas y torneos: {2}.
+696	🏆 {0}
+697	📋 {0}
+698	Liga Imaginaria
+699	Copa Imaginaria

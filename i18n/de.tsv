@@ -661,7 +661,7 @@
 660	Kalt (LED)
 661	Warm
 662	{0} Plätze
-663	🏟 Halle {0}
+663	🏟 Hala {0}
 664	🏟 Arena {0}
 665	Eigene Halle
 666	Automatische Halle (passend zum Team)
@@ -681,3 +681,20 @@
 680	🎲 Halle auslosen
 681	Automatisch
 682	‹ Zurück zur Halle
+683	Fertige Ligen und Turniere
+684	Du spielst als
+685	💾 Als Liga speichern
+686	📦 Beispielpaket
+687	Paket wird geladen…
+688	Paket kann nicht geladen werden – Internet prüfen.
+689	Nations League
+690	Europameisterschaft
+691	Liga der Weltbesten – TOP 6
+692	{0} spielt nicht in dieser Liga – du spielst als {1}. Ändern unter „Du spielst als“.
+693	Wähle zuerst mindestens 3 Teams.
+694	Gespeichert: {0}. Wird auch im Paket-Export enthalten sein.
+695	Fertig: {0} hinzugefügt, {1} aktualisiert, Ligen und Turniere: {2}.
+696	🏆 {0}
+697	📋 {0}
+698	Fantasieliga
+699	Fantasiepokal
