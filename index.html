@@ -264,7 +264,7 @@ body.hallPrev #teams{display:none!important}
     <div id="daily"></div>
     <div class="row small"><button id="teamsBtn">👕 Drużyny i składy</button><button id="cabBtn">🏆 Gablota</button><button id="setBtn">⚙ Ustawienia</button><button id="helpBtn">❓ Jak grać?</button></div>
     <div class="ad" id="adMenu"></div>
-    <span id="appVer" translate="no">v1.57</span>
+    <span id="appVer" translate="no">v1.58</span>
   </div>
   <div id="setup" class="ov" hidden>
     <div class="scard">
@@ -2561,6 +2561,8 @@ function doPass(P, q) {
   const d = hd(pl, b);
   if (ball.kind === 'serve') { ball.recBy = pl; stAdd(pl, 'rec'); }
   if (q >= 0 && d <= 1.4 && shank(P, q, d)) return;
+  // piłka leci prosto w zawodnika, a przyjęcie się nie udało: nie przelatuje „przez” niego, tylko odbija się od rąk/ciała
+  if (q < 0 && d <= .75 && ball.kind !== 'pass' && ball.kind !== 'set' && shank(P, q, d, true)) return;
   if (q < 0 || d > 1.4) { pl.anim = 'dive'; pl.animT = now; sfx('squeak', pl.x); if (P.user || d > 1.4) floatTxt(pl, d > 1.4 ? 'Nie sięgnął' : 'Pudło'); return; }
   pl.anim = d > .8 ? 'dive' : 'pass'; pl.animT = now;
   if (P.user) q = clamp(q + aD(pl, 'rec'), 0, 1);
@@ -2584,8 +2586,9 @@ function doPass(P, q) {
   planNext();
 }
 // mocna piłka prosto w zawodnika: odbija się od ciała i leci w niekontrolowanym kierunku
-function shank(P, q, d) {
+function shank(P, q, d, force = false) {
   const pl = P.pl, t = P.team, b = ballPos(), k = ball.kind;
+  if (force) return deflect(P, k);
   if (k !== 'attack' && !(k === 'serve' && !ball.float)) return false;
   const spd = Math.hypot(ball.v0.x, ball.v0.z), lim = k === 'serve' ? 18 : 14;
   if (window.__shk) window.__shk.push([k, Math.round(spd)]);
@@ -2603,6 +2606,22 @@ function shank(P, q, d) {
   launch(b, {x: w.x, y: BR, z: w.z}, T, t, kind);
   if (kind === 'shank') { ball.ck = k; ball.shankFrom = k; }
   floatTxt(pl, pick(['Prosto w zawodnika!', 'Odbita od ciała!', 'Nie opanował piłki!']));
+  sfx('dig', b.x); shake = .15;
+  planNext();
+  return true;
+}
+// nieudane przyjęcie piłki lecącej prosto w zawodnika: odbija się w bok (często w trybuny), za siebie albo w górę
+function deflect(P, k) {
+  const pl = P.pl, t = P.team, b = ballPos(), r = Math.random(), sd = Math.sign(b.x - pl.x) || (Math.random() < .5 ? -1 : 1);
+  pl.anim = 'pass'; pl.animT = now; ball.lastToucher = pl;
+  const lx = toL(t, b), sdL = Math.sign(lx.x - toL(t, pl).x) || sd;
+  let w, T, y = BR;
+  if (r < .55) { w = toW(t, sdL * (6.5 + Math.random() * 3.5), lx.z + rnd() * 2.5); T = .55 + Math.random() * .25; y = 1.2 + Math.random(); }
+  else if (r < .8) { w = toW(t, lx.x + rnd() * 3, 10.5 + Math.random() * 3); T = .6 + Math.random() * .25; y = 1 + Math.random(); }
+  else { w = toW(t, lx.x + rnd() * 2.5, clamp(lx.z + rnd() * 2, 1, 8.5)); T = 1.3 + Math.random() * .4; }
+  launch(b, {x: w.x, y, z: w.z}, T, t, 'shank');
+  ball.ck = k; ball.shankFrom = k;
+  floatTxt(pl, pick(['Odbita od ciała!', 'Nie opanował piłki!', 'Piłka odbita w bok!']));
   sfx('dig', b.x); shake = .15;
   planNext();
   return true;
@@ -2789,6 +2808,10 @@ function processPending() {
   const W = winF();
   if (P.type === 'pass') {
     if (P.tap != null && now >= Math.max(P.tap, P.tC)) { pending = null; doPass(P, timingQ(Math.abs(P.tap - P.tC))); }
+    else if (P.tap == null && now >= P.tC + .05 && (ball.kind === 'attack' || (ball.kind === 'serve' && !ball.float)) && hd(P.pl, posAt(P.tC - ball.t0)) <= .7) {
+      // bez reakcji, a piłka leci prosto w zawodnika – odbija się od niego (zwykle w bok, w trybuny)
+      pending = null; if (ball.kind === 'serve') { ball.recBy = P.pl; stAdd(P.pl, 'rec'); } deflect(P, ball.kind);
+    }
     else if (P.tap == null && now >= P.tC + .2 * W) { pending = null; P.pl.anim = 'dive'; P.pl.animT = now; if (ball.kind === 'serve') { ball.recBy = P.pl; stAdd(P.pl, 'rec'); } }
   } else if (P.type === 'attack') {
     if (P.tap != null && now >= Math.max(P.tap, P.tC)) { pending = null; const ty = P.remote ? NET.rAtk : atkType; doAttack(P, {q: timingQ(Math.abs(P.tap - P.tC)), target: P.tapPos, type: ty, tip: ty === 'T'}); }
