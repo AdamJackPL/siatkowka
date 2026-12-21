@@ -1031,3 +1031,17 @@
 1030	Ace! {0}'s float serve fooled the receivers!
 1031	{0} scores from the serve! The ball danced in the air.
 1032	A floating serve from {0} – impossible to receive!
+1033	🤖 Online practice with a bot
+1034	Good connection
+1035	Average connection
+1036	Poor connection (lag spikes)
+1037	Play the bot
+1038	Starting the bot…
+1039	The bot didn't start. Try again.
+1040	BOT PRACTICE
+1041	The other player left the game
+1042	No connection to the other player
+1043	Game paused – waiting for them to return (# s)
+1044	Game paused – reconnecting (# s)
+1045	The other player didn't come back to the match.
+1046	The other player left the match or lost their internet connection.
