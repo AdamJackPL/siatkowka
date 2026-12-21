@@ -264,7 +264,7 @@ body.hallPrev #teams{display:none!important}
     <div id="daily"></div>
     <div class="row small"><button id="teamsBtn">👕 Drużyny i składy</button><button id="cabBtn">🏆 Gablota</button><button id="setBtn">⚙ Ustawienia</button><button id="helpBtn">❓ Jak grać?</button></div>
     <div class="ad" id="adMenu"></div>
-    <span id="appVer" translate="no">v1.54</span>
+    <span id="appVer" translate="no">v1.55</span>
   </div>
   <div id="setup" class="ov" hidden>
     <div class="scard">
@@ -413,7 +413,7 @@ const SETS = {
   L: {x: -3.6, z: .75, h: 3.3, T: 1.25, label: 'Lewe'},
   M: {x: .3,  z: .55, h: 3.2, T: .5,  label: 'Krótka'},
   R: {x: 3.6, z: .8,  h: 3.3, T: 1.0, label: 'Prawe'},
-  P: {x: -.6, z: 3.3, h: 3.25, T: .9, label: 'Pipe'},
+  P: {x: -.6, z: 1.15, h: 3.3, T: .95, label: 'Pipe'},
   X: {x: -3.6, z: .75, h: 3.0, T: .85, label: 'Szybka na skrzydło'},
   D: {label: 'Kiwka rozgr.'},
 };
@@ -2382,7 +2382,7 @@ function setGoal(p, tx, tz, spd = 5) {
 // i wyskok „w dal” do przodu, z lądowaniem przed linią, tak jak w prawdziwej siatkówce
 function pipeAppr(p, t, w, tC, jh = 1.0) {
   const c = toL(t, w), x = clamp(c.x, -4, 4);
-  const mid = c.z + .25, tk = Math.max(3.2, mid + .65), ld = Math.max(.9, mid - .65);
+  const mid = Math.max(.75, c.z + .2), tk = Math.max(3.2, mid + .8), ld = Math.max(.4, tk - (tk - mid) / .75);
   const a = toW(t, x + .15, tk), b = toW(t, x - .05, ld);
   p.appr = {ax: a.x, az: a.z, bx: b.x, bz: b.z, tJ: tC - .42, tL: tC + .42};
   p.gx = a.x; p.gz = a.z; p.spd = 6.5; p.jumpPeak = tC; p.jumpH = jh;
@@ -2476,7 +2476,7 @@ function planNext() {
   const tw = {x: cp.x, z: cp.z};
   if (type === 'attack') {
     const left = Math.max(.15, tC - now - .12);
-    if (!isFront(pl) && ball.kind === 'set' && toL(team, tw).z > 2.3) pipeAppr(pl, team, tw, tC);
+    if (!isFront(pl) && ball.kind === 'set' && toL(team, tw).z > .9) pipeAppr(pl, team, tw, tC);
     else {
       pl.gx = tw.x; pl.gz = tw.z + (team === 0 ? .25 : -.25); pl.spd = clamp(hd(pl, tw) / left, 3, 8);
       pl.jumpPeak = tC; pl.jumpH = .95;
@@ -3701,7 +3701,7 @@ function movePl(p, dt) {
   const A = p.appr;
   if (A && now > A.tL + .05) { p.appr = null; if (A.after) [p.gx, p.gz, p.spd] = A.after; else { p.gx = A.bx; p.gz = A.bz; } }
   else if (A && now >= A.tJ) { // lot do przodu w wyskoku
-    const k = clamp((now - A.tJ) / (A.tL - A.tJ), 0, 1), e = k * k * (3 - 2 * k) * .7 + k * .3;
+    const k = clamp((now - A.tJ) / (A.tL - A.tJ), 0, 1), e = 1 - (1 - k) * (1 - k); // mocne wybicie w przód: do uderzenia (połowa lotu) pokonuje 3/4 dystansu
     const nx = A.ax + (A.bx - A.ax) * e, nz = A.az + (A.bz - A.az) * e;
     p.vx = (nx - p.x) / dt; p.vz = (nz - p.z) / dt; p.vel = Math.hypot(p.vx, p.vz);
     p.x = nx; p.z = nz; p.gx = A.bx; p.gz = A.bz;
