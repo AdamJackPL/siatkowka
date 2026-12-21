@@ -264,7 +264,7 @@ body.hallPrev #teams{display:none!important}
     <div id="daily"></div>
     <div class="row small"><button id="teamsBtn">👕 Drużyny i składy</button><button id="cabBtn">🏆 Gablota</button><button id="setBtn">⚙ Ustawienia</button><button id="helpBtn">❓ Jak grać?</button></div>
     <div class="ad" id="adMenu"></div>
-    <span id="appVer" translate="no">v1.52</span>
+    <span id="appVer" translate="no">v1.53</span>
   </div>
   <div id="setup" class="ov" hidden>
     <div class="scard">
@@ -5049,10 +5049,11 @@ function render3D(dt) {
       // piłka tuż nad głową (np. wyrzut przy zagrywce): kierunek byłby przypadkowy, więc patrzymy na siatkę
       const near = Math.hypot(ball.x - p.x, ball.z - p.z) < .35 || (serveInfo && serveInfo.srv === p && (state === 'toss' || p.anim === 'swing' && sinceA < 1));
       const want = Math.atan2(ball.x - p.x, ball.z - p.z);
-      tgtYaw = near ? base : base + clamp(((want - base + Math.PI * 3) % (Math.PI * 2)) - Math.PI, -1.3, 1.3);
+      tgtYaw = near ? base : base + clamp(Math.atan2(Math.sin(want - base), Math.cos(want - base)), -1.3, 1.3);
     }
-    const dy = ((tgtYaw - r.yaw + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
-    r.yaw += dy * (1 - Math.exp(-dt * 8));
+    // najkrótszy obrót; kąt trzymany w zakresie −π…π (po bieganiu w kółko na rozgrzewce nie narasta i postać nie wiruje)
+    const d0 = tgtYaw - r.yaw, dy = Math.atan2(Math.sin(d0), Math.cos(d0));
+    r.yaw += dy * (1 - Math.exp(-dt * 8)); r.yaw = Math.atan2(Math.sin(r.yaw), Math.cos(r.yaw));
     r.g.rotation.y = r.yaw;
   });
   // strefa zmian: zmieniony środkowy albo libero
@@ -5120,8 +5121,8 @@ function benchTick(dt) {
     else if (lost) P = now - stateT < 1.6 && (streak.team === 1 - t && streak.n >= 3) ? POSE.head : POSE.hips;
     if (window.__coachOv) P = window.__coachOv(t) || P;
     c.g.position.x += (x - c.g.position.x) * Math.min(1, dt * 3); c.g.position.z += (z - c.g.position.z) * Math.min(1, dt * 3); c.g.position.y = 0;
-    const want = Math.atan2(face.x - c.g.position.x, face.z - c.g.position.z), dy = ((want - c.yaw + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
-    c.yaw += dy * Math.min(1, dt * 5); c.g.rotation.y = c.yaw;
+    const want = Math.atan2(face.x - c.g.position.x, face.z - c.g.position.z), dy = Math.atan2(Math.sin(want - c.yaw), Math.cos(want - c.yaw));
+    c.yaw += dy * Math.min(1, dt * 5); c.yaw = Math.atan2(Math.sin(c.yaw), Math.cos(c.yaw)); c.g.rotation.y = c.yaw;
     applyPose(c, P, dt);
   }
 }
