@@ -288,7 +288,7 @@ input,textarea,select{scroll-margin-top:56px}
     <div id="daily"></div>
     <div class="row small"><button id="teamsBtn">👕 Drużyny i składy</button><button id="hallsBtn">🏟 Hale</button><button id="cabBtn">🏆 Gablota</button><button id="setBtn">⚙ Ustawienia</button><button id="helpBtn">❓ Jak grać?</button></div>
     <div class="ad" id="adMenu"></div>
-    <span id="appVer" translate="no">v1.68</span>
+    <span id="appVer" translate="no">v1.69</span>
   </div>
   <div id="setup" class="ov" hidden>
     <div class="scard">
@@ -481,6 +481,7 @@ const LS = {
 };
 // bot do treningu online (ukryta ramka): nic nie zapisuje w pamięci telefonu
 const SIM = /[?&]netbot=1/.test(location.search) ? Object.fromEntries(new URLSearchParams(location.search)) : null;
+const NOREND = /[?&]norender=1/.test(location.search); // tylko do testów: logika gry bez grafiki
 if (SIM) { LS.set = (k, v) => { MEM[lsK(k)] = v; }; LS.del = k => { delete MEM[lsK(k)]; }; }
 // ================= wersje językowe =================
 // Gra powstaje po polsku; tłumaczenie działa na tym, co widać: tekst na ekranach (DOM), napisy na kanwie, okna dialogowe i komentarz głosowy.
@@ -1825,7 +1826,8 @@ function netMsg(m) {
   } else {
     if (m.t === 'err') { netClose(); netStatus(m.msg, true); }
     else if (m.t === 'start') guestStart(m);
-    else if (m.t === 's') { NET.buf.push(m); if (NET.buf.length > 90) NET.buf.splice(0, 30); const d = performance.now() / 1000 - m.hr; if (NET.off == null || d < NET.off) NET.off = d; NET.offT = performance.now(); }
+    else if (m.t === 's') { const pv = NET.buf[NET.buf.length - 1]; if (pv && m.n > pv.n && m.hr > pv.hr) NET.rate = clamp((m.n - pv.n) / (m.hr - pv.hr), .05, 1.5); // tempo czasu gry u gospodarza (zwolnienia!)
+      NET.buf.push(m); if (NET.buf.length > 90) NET.buf.splice(0, 30); const d = performance.now() / 1000 - m.hr; if (NET.off == null || d < NET.off) NET.off = d; NET.offT = performance.now(); }
     else if (m.t === 'over') { ST = {teams: [m.ST.teams[1], m.ST.teams[0]], sets: m.ST.sets.map(s => [s[1], s[0]])}; sets = [m.sets[1], m.sets[0]]; score = [m.score[1], m.score[0]]; setTimeout(showOver, 600); }
   }
 }
@@ -1869,6 +1871,16 @@ function netInput(m) {
     S.tapT = S.tossEnd + clamp(+m.dt || 0, -1, 1);
   }
 }
+// tuż przed odbiciem gościa, gdy jego decyzja jeszcze nie dotarła: łagodne zwolnienie zamiast stopklatki (opóźnienie sieci się „rozpływa”)
+function netSoft() {
+  if (NET.role !== 'host' || !NET.live) return 1;
+  const P = pending, B = blockPlan, S = serveInfo, lead = clamp((NET.ping || 150) / 1000 * .9 + .08, .12, .35);
+  const near = tE => tE - now < lead && tE - now > -0.01;
+  if (state === 'rally' && P && P.remote && P.type !== 'set' && P.tap == null && !P.missed && near(P.tC)) return .45;
+  if (state === 'rally' && B && B.remote && B.tap == null && !B.missed && near(B.tA)) return .45;
+  if (state === 'toss' && S && S.remote && S.tapT == null && !S.missed && near(S.tossEnd)) return .45;
+  return 1;
+}
 // symulacja stoi, dopóki gość nie zdecyduje o swoim odbiciu
 function netHold() {
   if (NET.role !== 'host' || !NET.live) return false;
@@ -1880,6 +1892,7 @@ function netHold() {
   return h;
 }
 function netHoldTick(dt) {
+  if (!NET.holdT) NET.holdN = (NET.holdN || 0) + 1; NET.holdSum = (NET.holdSum || 0) + dt; NET.holdMax = Math.max(NET.holdMax || 0, NET.holdT + dt);
   NET.holdT += dt;
   // gość nie odpowiada: po krótkim czasie (zależnym od pingu) traktuj jak spóźnienie, żeby piłka nie wisiała w powietrzu
   if (NET.holdT > clamp(.45 + (NET.ping || 150) / 1000 * 1.5, .7, 1.5)) {
@@ -1989,8 +2002,14 @@ function guestFrame() {
   const myEv = (pending && pending.user && pending.type !== 'set' && pending.tap == null) || (blockPlan && blockPlan.user && blockPlan.tap == null) || (serveInfo && serveInfo.user && serveInfo.tapT == null && s0.st === 'toss');
   const pn = performance.now(), rdt = Math.min(.1, (pn - (NET.lastGF || pn)) / 1000); NET.lastGF = pn;
   let nn = s1 ? s0.n + (s1.n - s0.n) * f : s0.n + Math.min(.1, Math.max(0, rr - s0.hr)) * (s0.st === 'rally' ? .85 : 1);
-  if (myEv) nn = Math.max(nn, Math.min(now + rdt, s0.n + .45)); // własny zegar gościa (stan od gospodarza stoi)
-  now = nn < now && nn > now - 1 ? now : nn;
+  const evT = !myEv ? 0 : pending && pending.user && pending.tap == null && pending.type !== 'set' ? pending.tC : blockPlan && blockPlan.user && blockPlan.tap == null ? blockPlan.tA : serveInfo ? serveInfo.tossEnd : 0;
+  // przed chwilą odbicia – w tempie gospodarza (z jego zwolnieniem); po niej – normalnie, żeby szybko minęło okno i poszło „nie odebrał”
+  if (myEv) nn = Math.max(nn, Math.min(now + rdt * (now >= evT ? 1 : (NET.rate || 1)), s0.n + .45)); // własny zegar gościa (w tempie gospodarza, gdy jego stan stoi)
+  if (nn < now && nn > now - 1) { if (!NET.gFrzC && window.__netDbg) (NET.gDbg = NET.gDbg || []).push({ev: !!myEv, ahead: +(now - nn).toFixed(3), s1: !!s1, bl: B.length, age: +(rr - B[B.length - 1].hr).toFixed(3), n0: s0.n, nl: B[B.length - 1].n}); NET.gFrz = (NET.gFrz || 0) + rdt; NET.gFrzC = (NET.gFrzC || 0) + rdt; } // obraz gościa stoi (czeka, aż gospodarz dogoni)
+  else if (NET.gFrzC) { (NET.gFrzL = NET.gFrzL || []).push(+NET.gFrzC.toFixed(2) + (s0.st[0])); NET.gFrzC = 0; }
+  // zegar gościa wyprzedził stan od gospodarza (np. po jego krótkim czekaniu): zamiast stopklatki – lekkie zwolnienie, aż się zrównają
+  if (nn < now && nn > now - 1) { const ld = B[B.length - 1]; if (!myEv && now - nn < .6) { now = Math.min(now + rdt * (NET.rate || 1) * .3, ld.n + .45); NET.gSlow = (NET.gSlow || 0) + rdt; } }
+  else now = nn;
   for (const s of [s0, s1]) if (s && !s._q) { s._q = 1; for (const e of s.fx) NET.evq.push(['fx', e]); for (const e of s.fl) NET.evq.push(['fl', e]); if (s.bn) NET.evq.push(['bn', s.bn]); if (s.co) NET.evq.push(['co', s.co]); }
   NET.evq = NET.evq.filter(([k, e]) => {
     const t = k === 'fx' ? e[2] : k === 'fl' ? e.t0 : e.at;
@@ -2075,7 +2094,7 @@ function netTick(t) {
 // ---- trening online z botem: bot-gospodarz w niewidocznej ramce, „sieć” przez postMessage z opóźnieniem i wahaniami ----
 function simConn(win, lat) {
   const H = {}, c = {open: false, sim: true, q: 0, on(e, f) { (H[e] = H[e] || []).push(f); }, emit(e, d) { (H[e] || []).forEach(f => f(d)); },
-    send(d) { if (!c.open) return; const spike = lat >= 200 && Math.random() < .015 ? 300 + Math.random() * 700 : 0;
+    send(d) { if (!c.open) return; const spike = lat >= 200 && Math.random() < .004 ? 150 + Math.random() * 300 : 0;
       const at = Math.max(c.q, performance.now() + lat / 2 + Math.random() * lat * .4 + spike); c.q = at; // kolejność zachowana jak w niezawodnym kanale
       setTimeout(() => { try { win.postMessage({__sim: 1, d}, '*'); } catch (e) {} }, at - performance.now()); },
     close() { if (!c.open) return; c.open = false; c.emit('close'); }};
@@ -5592,17 +5611,17 @@ function frame(t) {
   if (NET.role === 'guest' && NET.live) guestFrame();
   else if (REPLAY) replayFrame(real);
   else if (!paused && state !== 'menu' && !(NET.live && NET.stall)) {
-    acc += real * timeScale();
+    acc += real * timeScale() * netSoft();
     while (acc >= STEP) {
       if (netHold()) { netHoldTick(STEP); acc -= STEP; continue; }
-      NET.holdT = 0; NET.cap = true; step(STEP); NET.cap = false; acc -= STEP;
+      if (NET.holdT) (NET.holdL = NET.holdL || []).push(+NET.holdT.toFixed(2)); NET.holdT = 0; NET.cap = true; step(STEP); NET.cap = false; acc -= STEP;
     }
     if (REC.want && now - REC.want.t > .9) startReplay();
   }
   if (ANTH && state !== 'anthem') { anthStopSrc(.2); ANTH = null; }
   recTick();
   if (overAt && performance.now() > overAt && !REPLAY) { overAt = 0; showOver(); }
-  if (!SIM) { render3D(paused ? 0 : real); drawOverlay(); audioTick(); }
+  if (!SIM && !NOREND) { render3D(paused ? 0 : real); drawOverlay(); audioTick(); }
   netTick(t);
   requestAnimationFrame(frame);
 }
