@@ -960,3 +960,22 @@
 959	Arcs
 960	Floor sponsors
 961	e.g. COMPANY, SHOP (empty = as on boards, “-” = none)
+962	🏟 Arenas
+963	Arenas
+964	Home team
+965	🌐 Server club – the arena can only be viewed.
+966	💡 Stands and lighting
+967	🏐 Floor
+968	📣 Floor advertising
+969	Sponsors (up to 4, comma-separated)
+970	e.g. COMPANY, SHOP
+971	Empty – same ads as on the boards. Type “-” for a floor without ads.
+972	Save arena
+973	👁 Preview
+974	🎲 Random
+975	Arena saved
+976	📁 Company logo from file
+977	Remove logo
+978	The logo will be scaled down and placed on the floor (alternating with sponsor names).
+979	Logo added – save the arena.
+980	Cannot read this file – choose a PNG, JPG or SVG image.

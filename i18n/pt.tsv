@@ -960,3 +960,22 @@
 959	Arcos
 960	Patrocinadores no piso
 961	ex. EMPRESA, LOJA (vazio = como placards, «-» = nenhum)
+962	🏟 Pavilhões
+963	Pavilhões
+964	Anfitrião
+965	🌐 Clube do servidor – o pavilhão só pode ser visto.
+966	💡 Bancadas e luz
+967	🏐 Piso
+968	📣 Publicidade no piso
+969	Patrocinadores (até 4, separados por vírgulas)
+970	ex. EMPRESA, LOJA
+971	Vazio – a mesma publicidade dos placards. Escreve «-» para um piso sem publicidade.
+972	Guardar pavilhão
+973	👁 Pré-visualizar
+974	🎲 Aleatório
+975	Pavilhão guardado
+976	📁 Logótipo da empresa a partir de ficheiro
+977	Remover logótipo
+978	O logótipo será reduzido e colocado no piso (alternando com os patrocinadores).
+979	Logótipo adicionado – guarda o pavilhão.
+980	Não consigo ler este ficheiro – escolhe uma imagem PNG, JPG ou SVG.

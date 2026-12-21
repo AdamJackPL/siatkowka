@@ -960,3 +960,22 @@
 959	Arcos
 960	Patrocinadores en la pista
 961	p. ej. EMPRESA, TIENDA (vacío = como vallas, «-» = ninguno)
+962	🏟 Pabellones
+963	Pabellones
+964	Local
+965	🌐 Club del servidor: el pabellón solo se puede ver.
+966	💡 Grada e iluminación
+967	🏐 Pista
+968	📣 Publicidad en la pista
+969	Patrocinadores (hasta 4, separados por comas)
+970	p. ej. EMPRESA, TIENDA
+971	Vacío: la misma publicidad que en las vallas. Escribe «-» para una pista sin publicidad.
+972	Guardar pabellón
+973	👁 Vista previa
+974	🎲 Aleatorio
+975	Pabellón guardado
+976	📁 Logo de empresa desde archivo
+977	Quitar logo
+978	El logo se reducirá y se colocará en la pista (alternando con los patrocinadores).
+979	Logo añadido: guarda el pabellón.
+980	No puedo leer este archivo: elige una imagen PNG, JPG o SVG.

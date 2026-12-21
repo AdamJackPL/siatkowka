@@ -960,3 +960,22 @@
 959	Arcs
 960	Sponsors au sol
 961	ex. ENTREPRISE, MAGASIN (vide = comme panneaux, « - » = aucun)
+962	🏟 Salles
+963	Salles
+964	Hôte
+965	🌐 Club du serveur – la salle ne peut être que consultée.
+966	💡 Tribunes et éclairage
+967	🏐 Sol
+968	📣 Publicité au sol
+969	Sponsors (4 max, séparés par des virgules)
+970	ex. ENTREPRISE, MAGASIN
+971	Vide – mêmes publicités que sur les panneaux. Tapez « - » pour un sol sans publicité.
+972	Enregistrer la salle
+973	👁 Aperçu
+974	🎲 Aléatoire
+975	Salle enregistrée
+976	📁 Logo d’entreprise depuis un fichier
+977	Supprimer le logo
+978	Le logo sera réduit et placé au sol (en alternance avec les sponsors).
+979	Logo ajouté – enregistrez la salle.
+980	Impossible de lire ce fichier – choisissez une image PNG, JPG ou SVG.

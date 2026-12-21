@@ -960,3 +960,22 @@
 959	Bögen
 960	Sponsoren auf dem Boden
 961	z. B. FIRMA, SHOP (leer = wie Banden, „-” = keine)
+962	🏟 Hallen
+963	Hallen
+964	Gastgeber
+965	🌐 Server-Klub – die Halle kann nur angesehen werden.
+966	💡 Tribünen und Licht
+967	🏐 Boden
+968	📣 Bodenwerbung
+969	Sponsoren (bis 4, mit Komma)
+970	z. B. FIRMA, SHOP
+971	Leer – dieselbe Werbung wie auf den Banden. „-” = Boden ohne Werbung.
+972	Halle speichern
+973	👁 Vorschau
+974	🎲 Zufall
+975	Halle gespeichert
+976	📁 Firmenlogo aus Datei
+977	Logo entfernen
+978	Das Logo wird verkleinert und auf den Boden gesetzt (abwechselnd mit Sponsornamen).
+979	Logo hinzugefügt – Halle speichern.
+980	Datei nicht lesbar – wähle ein PNG-, JPG- oder SVG-Bild.
