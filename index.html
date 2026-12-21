@@ -264,7 +264,7 @@ body.hallPrev #teams{display:none!important}
     <div id="daily"></div>
     <div class="row small"><button id="teamsBtn">👕 Drużyny i składy</button><button id="cabBtn">🏆 Gablota</button><button id="setBtn">⚙ Ustawienia</button><button id="helpBtn">❓ Jak grać?</button></div>
     <div class="ad" id="adMenu"></div>
-    <span id="appVer" translate="no">v1.53</span>
+    <span id="appVer" translate="no">v1.54</span>
   </div>
   <div id="setup" class="ov" hidden>
     <div class="scard">
@@ -2374,7 +2374,18 @@ function computeEvents() {
 const toL = (t, w) => { const a = toW(t, 0, 0), b = toW(t, 1, 0), c = toW(t, 0, 1); const ex = {x: b.x - a.x, z: b.z - a.z}, ez = {x: c.x - a.x, z: c.z - a.z}; return {x: (w.x - a.x) * ex.x + (w.z - a.z) * ex.z, z: (w.x - a.x) * ez.x + (w.z - a.z) * ez.z}; };
 function setGoal(p, tx, tz, spd = 5) {
   tz = Math.max(.25, tz);
-  const w = toW(p.t, tx, tz); p.gx = w.x; p.gz = w.z; p.spd = spd;
+  const w = toW(p.t, tx, tz);
+  if (p.appr && now >= p.appr.tJ) { p.appr.after = [w.x, w.z, spd]; return; } // w powietrzu – nowy cel dopiero po wylądowaniu
+  p.appr = null; p.gx = w.x; p.gz = w.z; p.spd = spd;
+}
+// pipe: atak z drugiej linii – czekanie w głębi, dynamiczny rozbieg (sprint), wybicie zza linii 3 m
+// i wyskok „w dal” do przodu, z lądowaniem przed linią, tak jak w prawdziwej siatkówce
+function pipeAppr(p, t, w, tC, jh = 1.0) {
+  const c = toL(t, w), x = clamp(c.x, -4, 4);
+  const mid = c.z + .25, tk = Math.max(3.2, mid + .65), ld = Math.max(.9, mid - .65);
+  const a = toW(t, x + .15, tk), b = toW(t, x - .05, ld);
+  p.appr = {ax: a.x, az: a.z, bx: b.x, bz: b.z, tJ: tC - .42, tL: tC + .42};
+  p.gx = a.x; p.gz = a.z; p.spd = 6.5; p.jumpPeak = tC; p.jumpH = jh;
 }
 let walkIn = false, celeb = null;
 function place(p, tx, tz) {
@@ -2465,8 +2476,11 @@ function planNext() {
   const tw = {x: cp.x, z: cp.z};
   if (type === 'attack') {
     const left = Math.max(.15, tC - now - .12);
-    pl.gx = tw.x; pl.gz = tw.z + (team === 0 ? .25 : -.25); pl.spd = clamp(hd(pl, tw) / left, 3, 8);
-    pl.jumpPeak = tC; pl.jumpH = .95;
+    if (!isFront(pl) && ball.kind === 'set' && toL(team, tw).z > 2.3) pipeAppr(pl, team, tw, tC);
+    else {
+      pl.gx = tw.x; pl.gz = tw.z + (team === 0 ? .25 : -.25); pl.spd = clamp(hd(pl, tw) / left, 3, 8);
+      pl.jumpPeak = tC; pl.jumpH = .95;
+    }
   } else {
     const back = team === 0 ? .15 : -.15;
     pl.gx = tw.x; pl.gz = tw.z + back; pl.spd = type === 'set' ? 7 : ball.kind === 'attack' ? (P.user ? 4.3 : 3.6) : 6.4;
@@ -2645,6 +2659,7 @@ function offMoves(t, setter, att, w, T, ch, o) {
     if (k === 'P' && Math.random() < .4) continue;
     const sp = SETS[k] || SETS.L, peak = tPk + (k === 'M' ? -.3 : k === 'P' ? .12 : .04) + Math.random() * .1;
     const tw = toW(t, sp.x + rnd() * .3, Math.max(.45, sp.z) + (k === 'P' ? .2 : .15));
+    if (k === 'P') { pipeAppr(p, t, toW(t, sp.x + rnd() * .3, sp.z), peak, .9); p.decoy = peak; continue; }
     p.gx = tw.x; p.gz = tw.z; p.spd = clamp(hd(p, tw) / Math.max(.3, peak - now - .1), 2, 7.5);
     p.jumpPeak = peak; p.jumpH = .85; p.decoy = peak;
   }
@@ -3059,7 +3074,7 @@ function warmStart() {
   const sd = t => t === 0 ? 1 : -1;
   WARM = {t0: now, ph: 'jog', balls: Array.from({length: 10}, () => ({on: false})), reps: [], user: WARMSET === 0, hit: 0, n: 0, msg: '', next: {}, res: null, flash: null};
   state = 'warm'; stateT = now; banner = {t: '', sub: '', until: 0}; document.getElementById('serveT').hidden = true;
-  for (const t of [0, 1]) teams[t].forEach((p, i) => { p.x = (i - 2.5) * 1.2; p.z = sd(t) * (5 + (i % 2)); p.gx = p.x; p.gz = p.z; p.y = 0; p.vx = p.vz = 0; p.spd = 3; p.anim = 'ready'; p.animT = -9; p.jumpPeak = -9; p.jumpH = 0; });
+  for (const t of [0, 1]) teams[t].forEach((p, i) => { p.x = (i - 2.5) * 1.2; p.z = sd(t) * (5 + (i % 2)); p.gx = p.x; p.gz = p.z; p.y = 0; p.vx = p.vz = 0; p.spd = 3; p.anim = 'ready'; p.animT = -9; p.jumpPeak = -9; p.appr = null; p.jumpH = 0; });
   crowdTo(.12, 1);
   say('', 3, 1, pick(['Zawodnicy wychodzą na rozgrzewkę. Za chwilę zobaczymy ich przy siatce.', 'Trwa rozgrzewka. Obie drużyny szykują się do meczu.', 'Czas na rozgrzewkę! Najpierw bieg, potem piłka.']));
 }
@@ -3187,7 +3202,7 @@ function warmEnd() {
   if (!WARM) return;
   if (!WARM.res) warmResult();
   WARM = null; if (WBM) WBM.forEach(m => m.visible = false);
-  for (const T of teams) for (const p of T) { p.spd = 5; p.anim = 'ready'; p.animT = -9; p.jumpPeak = -9; p.jumpH = 0; p.goBack = 0; }
+  for (const T of teams) for (const p of T) { p.spd = 5; p.anim = 'ready'; p.animT = -9; p.jumpPeak = -9; p.appr = null; p.jumpH = 0; p.goBack = 0; }
   if (anthWanted()) { newRally(); anthStart(); return; }
   crowdTo(.35, 1);
   walkBack = true; newRally(); walkBack = false;
@@ -3683,6 +3698,21 @@ function setMuted(m) {
 // ================= symulacja =================
 let shake = 0, netShake = 0;
 function movePl(p, dt) {
+  const A = p.appr;
+  if (A && now > A.tL + .05) { p.appr = null; if (A.after) [p.gx, p.gz, p.spd] = A.after; else { p.gx = A.bx; p.gz = A.bz; } }
+  else if (A && now >= A.tJ) { // lot do przodu w wyskoku
+    const k = clamp((now - A.tJ) / (A.tL - A.tJ), 0, 1), e = k * k * (3 - 2 * k) * .7 + k * .3;
+    const nx = A.ax + (A.bx - A.ax) * e, nz = A.az + (A.bz - A.az) * e;
+    p.vx = (nx - p.x) / dt; p.vz = (nz - p.z) / dt; p.vel = Math.hypot(p.vx, p.vz);
+    p.x = nx; p.z = nz; p.gx = A.bx; p.gz = A.bz;
+    const kk = (now - p.jumpPeak) / .42; p.y = Math.abs(kk) < 1 ? p.jumpH * (1 - kk * kk) : 0;
+    return;
+  } else if (A) { // czeka w głębi, potem sprint, przyspieszając w ostatnich krokach
+    const d = Math.hypot(A.ax - p.x, A.az - p.z), left = A.tJ - now;
+    const vNeed = d / Math.max(.05, left);
+    p.gx = A.ax; p.gz = A.az;
+    p.spd = vNeed < 4.2 && left > .75 ? Math.max(.4, vNeed * .35) : Math.min(8.5, Math.max(vNeed, 4.2 + (1 - clamp(left / .75, 0, 1)) * 2.6));
+  }
   const dx = p.gx - p.x, dz = p.gz - p.z, d = Math.hypot(dx, dz);
   const s = p.spd * dt;
   p.vel = Math.min(d, s) / dt;
