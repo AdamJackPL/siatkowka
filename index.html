@@ -157,7 +157,7 @@ body.rot .ov{gap:5px}body.rot #setup .lbl:not(#modeInfo){display:none}body.rot #
 .langRow select{min-width:140px}
 .adInfo{font-size:12.5px;opacity:.8;margin:8px 2px 0;text-align:left}
 .pick.hl{margin:4px 0;flex-wrap:wrap}.pick.hl label{gap:4px}
-#hlBack{position:fixed;left:12px;top:12px;z-index:60}
+#hlBack{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:60;background:#dc143c;font-weight:800;box-shadow:0 4px 16px #0008}
 body.hallPrev #teams{display:none!important}
 #halls .hlGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px;width:min(980px,100%)}
 #halls .hlCard{margin:0;padding:10px 12px}#halls .hlCard h3{margin:0 0 8px;font-size:16px}
@@ -288,7 +288,7 @@ input,textarea,select{scroll-margin-top:56px}
     <div id="daily"></div>
     <div class="row small"><button id="teamsBtn">👕 Drużyny i składy</button><button id="hallsBtn">🏟 Hale</button><button id="cabBtn">🏆 Gablota</button><button id="setBtn">⚙ Ustawienia</button><button id="helpBtn">❓ Jak grać?</button></div>
     <div class="ad" id="adMenu"></div>
-    <span id="appVer" translate="no">v1.62</span>
+    <span id="appVer" translate="no">v1.63</span>
   </div>
   <div id="setup" class="ov" hidden>
     <div class="scard">
@@ -3971,9 +3971,10 @@ function logoConvert(file) {
     // naklejki sponsorów w strefie wolnej: za liniami końcowymi i wzdłuż linii bocznych (poza strefą zmian i ławkami)
     const ads = (H.fads || []).filter(a => a && (a.t || a.img));
     if (ads.length) {
-      const stick = (cx, cz, wm, hm, rot, a) => { g.save(); g.translate(X(cx), Z(cz)); g.rotate(rot); g.globalAlpha = .92;
-        g.fillStyle = a.bg || '#ffffff'; g.fillRect(-wm * PPM / 2, -hm * PPM / 2, wm * PPM, hm * PPM);
-        if (a.img) { const im = logoImg(a.img); if (im) { const bw = wm * .92 * PPM, bh = hm * .84 * PPM, k = Math.min(bw / im.width, bh / im.height); g.globalAlpha = 1; g.drawImage(im, -im.width * k / 2, -im.height * k / 2, im.width * k, im.height * k); } g.restore(); return; }
+      const stick = (cx, cz, wm, hm, rot, a) => { g.save(); g.translate(X(cx), Z(cz)); g.rotate(rot);
+        // logo: w swoim kształcie i proporcjach, bez tła (przezroczystość z pliku zostaje), w polu do 3,8 × 1,7 m
+        if (a.img) { const im = logoImg(a.img); if (im) { const bw = Math.max(wm, 3.4) * PPM, bh = 1.7 * PPM, k = Math.min(bw / im.width, bh / im.height); g.globalAlpha = .95; g.drawImage(im, -im.width * k / 2, -im.height * k / 2, im.width * k, im.height * k); } g.restore(); return; }
+        g.globalAlpha = .92; g.fillStyle = a.bg || '#ffffff'; g.fillRect(-wm * PPM / 2, -hm * PPM / 2, wm * PPM, hm * PPM);
         g.fillStyle = a.fg || '#111111'; g.font = `${hm * .55 * PPM}px "Disp", sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(a.t, 0, hm * .04 * PPM, wm * .9 * PPM); g.restore(); };
       let k = 0; const nx = () => ads[k++ % ads.length];
       for (const s of [-1, 1]) for (const x of [-2.4, 2.4]) stick(x, s * (HL + 2.3), 3.6, .95, s > 0 ? 0 : Math.PI, nx());
@@ -4257,6 +4258,7 @@ let hallSig = '', hallCur = null, LED_ITEMS = [], ledAcc = 0;
 function hallFill(H, team) { if (H.fill) return H.fill; const imp = (typeof COMP !== 'undefined' && COMP && !COMP.done && COMP.stage === 'ko') || (team && isNat(team)) ? .2 : 0;
   return clamp(({sala: .9, hala: .8, dwa: .72, arena: .62})[H.typ] + Math.random() * .2 + imp, .3, 1); }
 function setHall(team) {
+  if (window.__hlPrevT) team = window.__hlPrevT; // podgląd hali z edytora: mecz w tle nie podmienia hali
   if (team) { const H0 = hallOf(team); if (buildArena(H0)) { fanMeshes[0].sig = ''; } if (fanMeshes[0].setFill && fanMeshes[0].fillFor !== team.id + H0.typ) { fanMeshes[0].fillFor = team.id + H0.typ; fanMeshes[0].setFill(hallFill(H0, team) * gfxFill()); } }
   if (team && fanMeshes[0].paint) { const guest = (MT[0] === team ? MT[1] : MT[0]) || DEFAULT_TEAMS[1]; const fs = team.id + '|' + team.shirt + team.shorts + '|' + guest.id + guest.shirt + guest.shorts + LANG;
     if (fs !== fanMeshes[0].sig) { fanMeshes[0].sig = fs; fanMeshes[0].paint(team, guest); fanMeshes[0].flags(team); } }
@@ -6151,7 +6153,7 @@ function hlPreview(on) {
   document.body.classList.toggle('hallPrev', on); $('hlBack').hidden = !on;
   const t = {...teamById(hlId), floor: $('hl_floor').value.trim() || undefined, hall: edHall || undefined};
   window.__hlPrevT = on ? t : null;
-  if (on) { window.__camOvSave = window.__camOv; window.__camOv = {p: [0, 3.2, 12.5], l: [0, 4.2, -24], f: 62}; setHall(t); }
+  if (on) { window.__camOvSave = window.__camOv; window.__camOv = {p: [0, 8.5, 15.5], l: [0, .3, -3.5], f: 58}; setHall(t); }
   else { window.__camOv = window.__camOvSave; setHall(MT[0] && MT[0].id ? MT[0] : teamById(opts.my)); }
 }
 function edIOShow() { const bx = $('edIOBox'); bx.hidden = false; $('edIO').textContent = 'Zamknij import'; requestAnimationFrame(() => bx.scrollIntoView({behavior: 'smooth', block: 'start'})); }
