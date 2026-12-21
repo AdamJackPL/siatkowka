@@ -732,3 +732,65 @@
 731	{0} digs & receptions
 732	🏅 {0}: {1} ({2})
 733	🏅 MVP: {0}
+734	Career
+735	club coach
+736	Season {0}
+737	💼 Coach career
+738	‹ Menu
+739	Pick a club. The board sets a season goal and you lead the team for years: matches, player development, transfers and budget.
+740	Season
+741	Short
+742	one match vs each
+743	Full
+744	Match length and difficulty are taken from your last game settings.
+745	📋 Office
+746	👥 Squad
+747	🔁 Transfers
+748	📜 History
+749	🎯 Board goal
+750	💰 Budget
+751	⭐ Reputation
+752	📅 Season
+753	Polish League {0}
+754	strength {0}
+755	Title challenge (1st–2nd place)
+756	Podium (places 1–3)
+757	Avoid relegation (place {0} or higher)
+758	Place {0} or higher
+759	▶ Continue season
+760	▶ Start season {0}
+761	🔁 Transfer window
+762	Before the season starts you can buy and sell players.
+763	#
+764	Player
+765	Age
+766	Rating
+767	Value
+768	Price
+769	Sell
+770	Buy
+771	The first 7 are the starting six and libero, below are subs. Young players improve, after thirty they decline. A sold player is replaced by a youth player.
+772	The transfer window is open only between seasons.
+773	Who does he replace in the squad?
+774	Budget: {0}
+775	{0}k PLN
+776	{0}M PLN
+777	End career
+778	History will appear after the first season.
+779	Place
+780	Goal
+781	Champion
+782	New career
+783	Your time at {0} is over
+784	Season summary ›
+785	The board is happy – goal “{0}” achieved.
+786	Goal “{0}” not achieved.
+787	Season income: {0}.
+788	The board expects improvement next season.
+789	Final warning – another poor season means the sack!
+790	The board sacks the coach after three poor seasons in a row.
+791	🏆 Champions!
+792	{0} retires – youth player {1} ({2}) joins
+793	Signed {0}. {1} leaves.
+794	End the career? Progress will be lost (trophies stay in the cabinet).
+795	 · career
