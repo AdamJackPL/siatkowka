@@ -264,7 +264,7 @@ body.hallPrev #teams{display:none!important}
     <div id="daily"></div>
     <div class="row small"><button id="teamsBtn">👕 Drużyny i składy</button><button id="cabBtn">🏆 Gablota</button><button id="setBtn">⚙ Ustawienia</button><button id="helpBtn">❓ Jak grać?</button></div>
     <div class="ad" id="adMenu"></div>
-    <span id="appVer" translate="no">v1.55</span>
+    <span id="appVer" translate="no">v1.56</span>
   </div>
   <div id="setup" class="ov" hidden>
     <div class="scard">
@@ -1794,7 +1794,7 @@ function netInput(m) {
     if (!(B && B.remote && evId(B.tA) === m.id && B.tap == null && !B.missed)) return;
     if (m.k === 'miss') { B.missed = true; return; }
     B.tap = B.tA + clamp(+m.dt || 0, -1, 1);
-    for (const p of B.blockers) p.jumpPeak = Math.max(now + .05, B.tap + .12);
+    for (const p of B.blockers) p.jumpPeak = Math.max(now + .05, B.tap + BLK_LEAD);
   } else if (m.w === 'toss') {
     if (!(state === 'toss' && S && S.remote && evId(S.tossEnd) === m.id && S.tapT == null && !S.missed)) return;
     if (m.k === 'miss') { S.missed = true; return; }
@@ -1977,7 +1977,7 @@ function guestTap(sx, sy) {
     guestSendTap('attack', P._id, now - P.tC, {pos: pos && {x: mx(pos.x), z: mx(pos.z)}});
     return;
   }
-  if (B && B.user && B.tap == null && now >= B.tA - .7) { guestSendTap('block', B._id, now - B.tA); return; }
+  if (B && B.user && B.tap == null && now >= B.tA - .85) { guestSendTap('block', B._id, now - B.tA); return; }
   if (P && P.user && P.type === 'pass' && P.tap == null && now >= P.tC - .62 * W) guestSendTap('pass', P._id, now - P.tC);
 }
 function showChoicesList(list) {
@@ -2549,6 +2549,8 @@ function planBlock(D, aw, T, play) {
 }
 
 // ================= wykonanie zagrań =================
+// blok: idealne dotknięcie chwilę PRZED uderzeniem rywala – wyskok trwa, więc ręce są najwyżej dokładnie w chwili ataku
+const BLK_LEAD = .16;
 function timingQ(d) {
   d /= winF();
   return d < .06 ? 1 : d < .13 ? .78 : d < .22 ? .5 : .22;
@@ -2719,7 +2721,7 @@ function doAttack(P, o) {
   if (type === 'O') {
     const near = blockUp ? bp.blockers.filter(p => Math.abs(p.x - b.x) < 1.7) : [];
     if (near.length) {
-      const bq0 = bp.user ? (bp.tap != null ? timingQ(Math.abs(bp.tap - bp.tA)) : 0) : bp.q;
+      const bq0 = bp.user ? (bp.tap != null ? timingQ(Math.abs(bp.tap - bp.tA + BLK_LEAD)) : 0) : bp.q;
       const pS = (.06 + .42 * q - bq0 * .15) * (read ? .4 : 1), r = Math.random();
       if (r < pS) { tool = true; tg = toW(opp, side * 4.1, 6 + Math.random() * 2); er = .2; }
       else if (r < pS + (1 - pS) * .45) { tg = toW(opp, side * (5.2 + Math.random()), 4 + Math.random() * 4); er = .2; }
@@ -2753,7 +2755,7 @@ function doAttack(P, o) {
   const c = netCross();
   if (tool && c && c.y > NET_H && !ball.ev) { ball.ev = {t: ball.t0 + c.tau, type: 'tool', x: c.x, y: c.y, by: opp}; pending = null; return; }
   if (bp && bp.team === opp && c && c.y > NET_H && !ball.ev) {
-    const bq = bp.user ? (bp.tap != null ? timingQ(Math.abs(bp.tap - bp.tA)) : .12) : bp.q;
+    const bq = bp.user ? (bp.tap != null ? timingQ(Math.abs(bp.tap - bp.tA + BLK_LEAD)) : .12) : bp.q;
     const top = NET_H + .05 + bq * .5;
     if (c.y < top && Math.random() < (.3 + bq * .55) * bm) for (const p of bp.blockers) {
       if (Math.abs(p.x - c.x) < .48 && Math.abs(p.z) < 1.1) {
@@ -3437,9 +3439,9 @@ function tap(sx, sy) {
     pending.tapPos = sx != null && sy < proj(0, 0, 0).y ? {x: clamp((g || {x: 0}).x, -4.4, 4.4), z: clamp(g ? g.z : -8.5, -8.6, -.8)} : null;
     return;
   }
-  if (LU(blockPlan) && blockPlan.tap == null && now >= blockPlan.tA - .7) {
+  if (LU(blockPlan) && blockPlan.tap == null && now >= blockPlan.tA - .85) {
     blockPlan.tap = now;
-    for (const p of blockPlan.blockers) p.jumpPeak = now + .12;
+    for (const p of blockPlan.blockers) p.jumpPeak = now + BLK_LEAD;
     return;
   }
   if (LU(pending) && pending.type === 'pass' && pending.tap == null && now >= pending.tC - .62 * W) pending.tap = now;
@@ -3768,7 +3770,7 @@ function timeScale0() {
   if (state === 'toss' && serveInfo?.user && now > serveInfo.tossEnd - .5 * W) return .6;
   if (pending && pending.user && pending.type !== 'set' && now > pending.tC - .65 * W && ball.kind === 'attack') return .5;
   if (pending && pending.user && pending.type === 'attack' && now > pending.tC - .6 * W) return .55;
-  if (blockPlan && blockPlan.user && now > blockPlan.tA - .55) return .55;
+  if (blockPlan && blockPlan.user && now > blockPlan.tA - .7) return .55;
   return .9;
 }
 
@@ -5234,9 +5236,9 @@ function drawCues() {
       hint = atkType === 'T' ? 'KIWKA! Dotknij miejsca tuż za siatką rywala' : atkType === 'O' ? 'OBICIE! Dotknij teraz (celujesz w rękę blokującego)' : `ATAK (${ATK[atkType]})! Dotknij miejsca na boisku rywala`;
     } else if (P.tap == null) hint = `Przygotuj atak: ${ATK[atkType]} (zmień z prawej)`;
   }
-  if (LU(blockPlan) && blockPlan.tap == null && now >= blockPlan.tA - .7) {
+  if (LU(blockPlan) && blockPlan.tap == null && now >= blockPlan.tA - .85) {
     const b0 = blockPlan.blockers[0], hp = proj(b0.x, 2.7, b0.z);
-    ring(hp.x, hp.y, blockPlan.tA - now, .8);
+    ring(hp.x, hp.y, blockPlan.tA - BLK_LEAD - now, .8);
     hint = 'BLOK! Dotknij w chwili ataku rywala';
   }
 }
