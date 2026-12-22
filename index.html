@@ -288,7 +288,7 @@ input,textarea,select{scroll-margin-top:56px}
     <div id="daily"></div>
     <div class="row small"><button id="teamsBtn">👕 Drużyny i składy</button><button id="hallsBtn">🏟 Hale</button><button id="cabBtn">🏆 Gablota</button><button id="setBtn">⚙ Ustawienia</button><button id="helpBtn">❓ Jak grać?</button></div>
     <div class="ad" id="adMenu"></div>
-    <span id="appVer" translate="no">v1.71</span>
+    <span id="appVer" translate="no">v1.72</span>
   </div>
   <div id="setup" class="ov" hidden>
     <div class="scard">
@@ -3328,13 +3328,13 @@ function introPose(p, t, r) {
   const hf = I.hf.filter(h => (h.a === p || h.b === p) && now - h.t < .5).pop();
   if (p.vel > .7) {
     const P = runPose(r, r.phase, p.vel, p.vel < 3 ? 'walk' : 'run');
-    if (hf) { const k = sideArm(r, p, hf.a === p ? hf.b : hf.a); P.sx = [...P.sx]; P.ex = [...P.ex]; P.sz = [...P.sz]; P.sx[k] = -2.3; P.ex[k] = -.2; P.sz[k] = k ? .25 : -.25; }
+    if (hf) { const k = sideArm(r, p, hf.a === p ? hf.b : hf.a); P.sx = [...P.sx]; P.ex = [...P.ex]; P.sz = [...P.sz]; P.sx[k] = -1.35; P.ex[k] = -.3; P.sz[k] = k ? .15 : -.15; }
     return {pose: P, free: true};
   }
   if (p.iph === 9) return {pose: POSE.huddle, face: I.cen[t], y: Math.max(0, Math.sin(now * 7.5 + t)) * .16};
   const fc = toW(t, 2, introZ(p.ik)); // szpaler: twarzą do przejścia
-  if (hf) { const q = hf.a === p ? hf.b : hf.a, k = sideArm(r, p, q), P = clone(POSE.stand); P.sx[k] = -2.45; P.ex[k] = -.25; P.sz[k] = k ? .3 : -.3; return {pose: P, face: {x: q.x, z: q.z}}; }
-  if (p === cur && p.iph >= 3 && now - p.iarr < 1) return {pose: POSE.cheer, face: {x: p.x, z: 0}};
+  if (hf) { const q = hf.a === p ? hf.b : hf.a, k = sideArm(r, p, q), P = clone(POSE.stand); P.sx[k] = -1.4; P.ex[k] = -.3; P.sz[k] = k ? .15 : -.15; return {pose: P, face: {x: q.x, z: q.z}}; }
+  if (p === cur && p.iph >= 3 && now - p.iarr < 1.2) return {pose: clapPose(now * 9, true), face: {x: p.x, z: 0}};
   if (p.iph >= 3) return {pose: cur && cur.t === t && cur.iph < 3 ? clapPose(now * 9 + p.num, true) : POSE.stand, face: fc};
   return {pose: POSE.stand, face: {x: p.x, z: 0}};
 }
@@ -3627,7 +3627,7 @@ function drawWarm() {
 }
 
 // ================= radość i smutek po punkcie =================
-const LOSER_MOODS = ['hips', 'head', 'down', 'clap', 'hips', 'down'];
+const LOSER_MOODS = ['hips', 'sad', 'down', 'clap', 'hips', 'down'];
 function planCeleb(team, big) {
   const ps = teams[team], lt = ball.lastToucher;
   const styles = big ? ['pile'] : ['huddle', 'highfive', 'plane', 'roar', 'huddle', 'highfive'];
@@ -4888,7 +4888,7 @@ function sampleClip(c, t) {
   // biodra z nagrania (nogi X Bota) przeliczone na dłuższe nogi tej postaci
   const hy = MIX.bones[0].pos.y; MIX.HC.y = (MIX.HC.y - hy) * MIX.legU / MIX.ULY + hy - MIX.ULY + MIX.legU;
 }
-const _cv = new T3.Vector3(), _cq = new T3.Quaternion(); let CLAV_UP = .45;
+const _cv = new T3.Vector3(), _cq = new T3.Quaternion(); let CLAV_UP = 0;
 function mixPose(r, P, dt) {
   if (!MIX.clav) { MIX.clav = MIX.bones.map(() => -1); if (MIX.bi.RightShoulder != null) MIX.clav[MIX.bi.RightShoulder] = 0; if (MIX.bi.LeftShoulder != null) MIX.clav[MIX.bi.LeftShoulder] = 1; }
   const X = r.mx, cs = X.cs, want = P.clip || null;
@@ -5024,7 +5024,7 @@ const POSE = {
   approach: {lean: .6, hx: [-.85, -.85], kx: [1.25, 1.25], sx: [.95, .95], sz: [-.1, .1], ex: [0, 0]},
   dive: {lean: 1.25, hx: [-.25, .35], kx: [.45, .25], sx: [-1.6, -1.6], sz: [.22, -.22], ex: [0, 0], drop: .45},
   toss: {lean: -.08, hx: [-.15, -.15], kx: [.3, .3], sx: [-2.9, -2.6], sz: [-.1, .45], ex: [0, -1.7]},
-  cheer: {lean: -.05, hx: [-.1, -.1], kx: [.2, .2], sx: [-2.9, -2.9], sz: [-.55, .55], ex: [-.2, -.2]},
+  cheer: {lean: -.08, hx: [-.12, -.12], kx: [.25, .25], sx: [-.95, -.95], sz: [-.45, .45], ex: [-1.95, -1.95]}, // pięści przy klatce (bez rąk nad głową)
   sad: {lean: .35, hx: [-.1, -.1], kx: [.2, .2], sx: [.1, .1], sz: [-.05, .05], ex: [-.1, -.1]},
   down: {lean: .55, hx: [-.25, -.25], kx: [.35, .35], sx: [.05, .05], sz: [-.02, .02], ex: [-.05, -.05]},
   hips: {lean: .12, hx: [-.08, -.08], kx: [.15, .15], sx: [.45, .45], sz: [-.85, .85], ex: [-1.9, -1.9]},
@@ -5032,7 +5032,7 @@ const POSE = {
   huddle: {lean: .5, hx: [-.4, -.4], kx: [.6, .6], sx: [-1.45, -1.45], sz: [-1.05, 1.05], ex: [-.35, -.35]},
   roar: {lean: -.28, hx: [-.55, -.55], kx: [.95, .95], sx: [-.55, -.55], sz: [-.95, .95], ex: [-2.25, -2.25]},
   anthem: {lean: .02, hx: [-.04, -.04], kx: [.06, .06], sx: [-.6, .08], sz: [-.05, .06], ex: [-1.9, -.12], sy: [1.2, 0], ey: [-.8, 0]},
-  kneel: {lean: -.38, hx: [0, 0], kx: [1.6, 1.6], sx: [-2.85, -2.85], sz: [-.65, .65], ex: [-.15, -.15]},
+  kneel: {lean: -.38, hx: [0, 0], kx: [1.6, 1.6], sx: [-.95, -.95], sz: [-.5, .5], ex: [-1.95, -1.95]},
 };
 const clone = P => ({lean: P.lean, hx: [...P.hx], kx: [...P.kx], sx: [...P.sx], sz: [...P.sz], ex: [...P.ex], drop: P.drop || 0, hz: P.hz ? [...P.hz] : [0, 0]});
 function clapPose(ph, eager) {
@@ -5041,7 +5041,7 @@ function clapPose(ph, eager) {
 }
 function fistPump(ph, k) {
   const P = clone(POSE.stand); P.kx = [.35, .35]; P.hx = [-.2, -.2];
-  P.sx[k] = -2.55 + .55 * Math.abs(Math.sin(ph)); P.sz[k] = k ? .25 : -.25; P.ex[k] = -.7;
+  P.sx[k] = -1.05 + .35 * Math.abs(Math.sin(ph)); P.sz[k] = k ? .3 : -.3; P.ex[k] = -1.9;
   P.sx[1 - k] = -.4; P.ex[1 - k] = -1.2;
   return P;
 }
@@ -5064,8 +5064,8 @@ function celebPose(p, r, i) {
   if (c.style === 'plane' && sc && moving) { const P = runPose(r, r.phase, p.vel); P.sx = [0, 0]; P.sz = [-1.5, 1.5]; P.ex = [0, 0]; P.lean = .25; return {pose: P}; }
   if (c.style === 'pile' && sc && tau > .55) return {pose: POSE.kneel, face: {x: p.x, z: p.t === 0 ? 20 : -20}};
   if (MIX && state === 'over' && !moving && i % 3 === 1 && tau > 1.5) return {pose: {...POSE.stand, clip: 'Hip_Hop_Dancing'}, face: {x: p.x, z: p.t === 0 ? 20 : -20}};
-  if (moving) { const P = runPose(r, r.phase, p.vel); if (tau < 1.2 && i % 2) { P.sx[i % 2] = -2.7; P.ex[i % 2] = -.3; } return {pose: P}; }
-  const CC = MIX && MIX.clips.Cheer, cheer = (face) => ({...celebClip('Cheer', (tau * 30 + i * 9) % 30), face});
+  if (moving) { const P = runPose(r, r.phase, p.vel); if (tau < 1.2 && i % 2) { P.sx[i % 2] = -1.1; P.ex[i % 2] = -1.9; } return {pose: P}; }
+  const CC = null, cheer = (face) => ({...celebClip('Cheer', (tau * 30 + i * 9) % 30), face});
   switch (c.style) {
     case 'huddle': return {pose: POSE.huddle, face: c.cen, y: tau > .7 ? Math.max(0, Math.sin(now * 7.5)) * .2 : 0};
     case 'pile': return CC ? cheer(c.cen) : {pose: POSE.cheer, face: c.cen, y: Math.abs(Math.sin(now * 7 + i * 1.3)) * .3};
@@ -5077,7 +5077,7 @@ function celebPose(p, r, i) {
       if (!HF.has(p)) { HF.set(p, now); if (!HF.has(q)) HF.set(q, now); }
       const ht = now - HF.get(p);
       if (CC) return ht < 1 ? {...celebClip('HighFiveR', ht * 30), face: q} : {...celebClip(i % 2 ? 'Cheer' : 'Roar', (ht - 1) * 30), face: q};
-      if (ht < .45) { const P = clone(POSE.cheer); P.sx[1 - k] = -.3; P.sz[k] = k ? -.35 : .35; return {pose: P, face: q, y: Math.sin(Math.PI * ht / .45) * .32}; }
+      if (ht < .45) { const P = clone(POSE.stand); P.sx[k] = -1.4; P.ex[k] = -.35; P.sz[k] = k ? -.2 : .2; return {pose: P, face: q, y: Math.sin(Math.PI * ht / .45) * .32}; }
       return {pose: fistPump(now * 8 + i, k), face: q};
     }
     case 'plane': if (CC) return sc ? {...celebClip('Roar', tau * 30), face: {x: p.x, z: p.t === 0 ? 20 : -20}} : cheer(c.scorer);
