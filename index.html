@@ -293,7 +293,7 @@ input,textarea,select{scroll-margin-top:56px}
     <div id="daily"></div>
     <div class="row small"><button id="teamsBtn">👕 Drużyny i składy</button><button id="hallsBtn">🏟 Hale</button><button id="cabBtn">🏆 Gablota</button><button id="setBtn">⚙ Ustawienia</button><button id="helpBtn">❓ Jak grać?</button></div>
     <div class="ad" id="adMenu"></div>
-    <span id="appVer" translate="no">v1.91</span>
+    <span id="appVer" translate="no">v1.92</span>
   </div>
   <div id="setup" class="ov" hidden>
     <div class="scard">
@@ -1896,9 +1896,9 @@ function netSoft() {
   if (NET.role !== 'host' || !NET.live) return 1;
   const P = pending, B = blockPlan, S = serveInfo, lead = clamp((NET.ping || 150) / 1000 * .9 + .08, .12, .35);
   const near = tE => tE - now < lead && tE - now > -0.01;
-  if (state === 'rally' && P && P.remote && P.type !== 'set' && P.tap == null && !P.missed && near(P.tC)) return .45;
-  if (state === 'rally' && B && B.remote && B.tap == null && !B.missed && near(B.tA)) return .45;
-  if (state === 'toss' && S && S.remote && S.tapT == null && !S.missed && near(S.tossEnd)) return .45;
+  if (state === 'rally' && P && P.remote && P.type !== 'set' && P.tap == null && !P.missed && near(P.tC)) return .5;
+  if (state === 'rally' && B && B.remote && B.tap == null && !B.missed && near(B.tA)) return .5;
+  if (state === 'toss' && S && S.remote && S.tapT == null && !S.missed && near(S.tossEnd)) return .5;
   return 1;
 }
 // symulacja stoi, dopóki gość nie zdecyduje o swoim odbiciu
@@ -2030,15 +2030,16 @@ function guestFrame() {
   else if (NET.gFrzC) { (NET.gFrzL = NET.gFrzL || []).push(+NET.gFrzC.toFixed(2) + (s0.st[0])); NET.gFrzC = 0; }
   // zegar gościa wyprzedził stan od gospodarza (np. po jego krótkim czekaniu): zamiast stopklatki – lekkie zwolnienie, aż się zrównają
   let s0x = s0, s1x = s1, fx = f;
-  if (nn < now && nn > now - 1) { const ld = B[B.length - 1]; if (!myEv && now - nn < .6) {
+  if (nn < now && nn > now - 1) { const ld = B[B.length - 1]; if (now - nn < .6) {
     // zegar gościa wyprzedził bufor (np. po czekaniu na jego odbicie): gramy dalej w normalnym tempie na najświeższych danych,
     // a zwalniamy dopiero wtedy, gdy zabraknie danych od gospodarza (wcześniej: zwolnienie do 30% – widoczne „zacięcie” przy ataku)
-    const want = now + rdt * (NET.rate || 1) * .9, cap = ld.n + .1; // 0,9: powoli wracamy do bufora
-    const tn = want <= cap ? want : Math.max(now + rdt * .3, Math.min(want, cap));
+    // im mniej danych w zapasie, tym wolniej (płynne hamowanie zamiast stopklatki); 0,9: powoli wracamy do bufora
+    const cap = ld.n + (myEv ? .45 : .12), kq = clamp((cap - now) / .2, myEv ? .5 : .25, .9), want = now + rdt * (NET.rate || 1) * .9;
+    const tn = now + rdt * (NET.rate || 1) * kq;
     if (tn < want - 1e-4) { NET.gSlow = (NET.gSlow || 0) + rdt; NET.gSlC = (NET.gSlC || 0) + rdt; } else if (NET.gSlC) { (NET.gSlL = NET.gSlL || []).push(+NET.gSlC.toFixed(2)); NET.gSlC = 0; }
-    now = Math.min(tn, ld.n + .45);
+    now = Math.max(now, Math.min(tn, ld.n + .45)); // nigdy wstecz
     let j = B.length - 1; while (j > 0 && B[j].n > now) j--; s0x = B[j]; s1x = B[j + 1]; fx = s1x ? clamp((now - s0x.n) / Math.max(1e-3, s1x.n - s0x.n), 0, 1) : 0;
-  } }
+  } else now = nn; } // za daleko z przodu: wróć do strumienia
   else now = nn;
   for (const s of [s0, s1]) if (s && !s._q) { s._q = 1; for (const e of s.fx) NET.evq.push(['fx', e]); for (const e of s.fl) NET.evq.push(['fl', e]); if (s.bn) NET.evq.push(['bn', s.bn]); if (s.co) NET.evq.push(['co', s.co]); }
   NET.evq = NET.evq.filter(([k, e]) => {
@@ -5999,7 +6000,7 @@ function frame(t) {
   if (NET.role === 'guest' && NET.live) guestFrame();
   else if (REPLAY) replayFrame(real);
   else if (!paused && state !== 'menu' && !(NET.live && NET.stall)) {
-    acc += real * timeScale() * netSoft();
+    { const ts = timeScale(), so = netSoft(); acc += real * (so < 1 ? Math.min(ts, so) : ts); } // online: zwolnienie na czas łącza nie mnoży się ze zwolnieniem przy odbiciu (było ~25% tempa – „zatrzymanie” przy zagrywce)
     while (acc >= STEP) {
       if (netHold()) { netHoldTick(STEP); acc -= STEP; continue; }
       if (NET.holdT) (NET.holdL = NET.holdL || []).push(+NET.holdT.toFixed(2)); NET.holdT = 0; NET.cap = true; step(STEP); NET.cap = false; acc -= STEP;
