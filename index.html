@@ -288,7 +288,7 @@ input,textarea,select{scroll-margin-top:56px}
     <div id="daily"></div>
     <div class="row small"><button id="teamsBtn">👕 Drużyny i składy</button><button id="hallsBtn">🏟 Hale</button><button id="cabBtn">🏆 Gablota</button><button id="setBtn">⚙ Ustawienia</button><button id="helpBtn">❓ Jak grać?</button></div>
     <div class="ad" id="adMenu"></div>
-    <span id="appVer" translate="no">v1.79</span>
+    <span id="appVer" translate="no">v1.80</span>
   </div>
   <div id="setup" class="ov" hidden>
     <div class="scard">
@@ -2380,7 +2380,7 @@ function chAfterAward() {
   if (!L.pre) return;
   const loser = 1 - L.calledTeam;
   if (CH.left[loser] <= 0) return;
-  CH.offerUntil = now + (loser === 0 ? 6.5 : 2.2); // gracz: więcej czasu na decyzję
+  CH.offerUntil = now + (loser === 0 ? 4 : 2.2);
   if (L.wrong || loser === 0) REC.want = null; // bez powtórki, gdy decyzja może być sprawdzana
   if (loser === 1 && Math.random() < (L.wrong ? .75 : .05)) CH.aiAt = now + .9 + Math.random() * .6;
 }
@@ -3104,7 +3104,7 @@ function award(team, why) {
 function newRally(quiet = false) { // quiet: rozgrzewka/hymny zaraz przejmą scenę – nie zapowiadamy serwującego
   ball.dead = false; ball.ev = null; ball.intended = null; ball.lastToucher = null; ball.atk = ball.blk = ball.server = ball.recBy = ball.ck = null; ball.free = false; ball.float = false; rallyTired = null;
   updateLibero();
-  walkIn = !!celeb || walkBack; celeb = null; timeout = null; REC.atk = 0; REC.want = null; CH.last = null; CH.offerUntil = 0; CH.aiAt = 0;
+  walkIn = !!celeb || walkBack; celeb = null; timeout = null; REC.atk = 0; REC.want = null; CH.last = null; CH.offerUntil = 0; CH.aiAt = 0; document.getElementById('chBtn').hidden = true; // nowa akcja: przycisk challenge znika
   if (!walkBack) staminaTick();
   // zapis po każdej akcji: mecz da się dokończyć nawet po zamknięciu aplikacji przez system
   if (!demo && !walkBack && score[0] + score[1] + sets[0] + sets[1] > 0) saveResume(true);
@@ -6645,7 +6645,15 @@ document.getElementById('pauseBtn').onclick = togglePause;
 document.getElementById('sndBtn').onclick = () => { initAudio(); setMuted(!muted); };
 setMuted(muted);
 addEventListener('pagehide', saveResume);
-addEventListener('visibilitychange', () => { if (document.hidden) saveResume(); if (document.hidden && !demo && !paused && state !== 'over') togglePause(); if (!document.hidden && state !== 'menu' && !demo) keepAwake(true); });
+// wyjście do innej aplikacji: cisza (dźwięki gry, hymn, komentator), po powrocie dźwięk wraca
+function bgAudio(hidden) {
+  try { if (ac) { if (hidden) ac.suspend(); else ac.resume(); } } catch (e) {}
+  if (hidden) try { voiceStop(); } catch (e) {}
+}
+document.addEventListener('pause', () => bgAudio(true)); document.addEventListener('resume', () => bgAudio(false)); // Capacitor (Android)
+try { const AP = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App; if (AP && AP.addListener) AP.addListener('appStateChange', s => bgAudio(!s.isActive)); } catch (e) {}
+addEventListener('pagehide', () => bgAudio(true));
+addEventListener('visibilitychange', () => { bgAudio(document.hidden); if (document.hidden) saveResume(); if (document.hidden && !demo && !paused && state !== 'over') togglePause(); if (!document.hidden && state !== 'menu' && !demo) keepAwake(true); });
 // ekran nie gaśnie w trakcie meczu (przeglądarka: Wake Lock; Android: flaga w aplikacji)
 let wakeLock = null;
 async function keepAwake(on) {
