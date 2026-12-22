@@ -293,7 +293,7 @@ input,textarea,select{scroll-margin-top:56px}
     <div id="daily"></div>
     <div class="row small"><button id="teamsBtn">👕 Drużyny i składy</button><button id="hallsBtn">🏟 Hale</button><button id="cabBtn">🏆 Gablota</button><button id="setBtn">⚙ Ustawienia</button><button id="helpBtn">❓ Jak grać?</button></div>
     <div class="ad" id="adMenu"></div>
-    <span id="appVer" translate="no">v1.90</span>
+    <span id="appVer" translate="no">v1.91</span>
   </div>
   <div id="setup" class="ov" hidden>
     <div class="scard">
@@ -1961,6 +1961,7 @@ function applySnap(s0, s1, f, mir) {
   for (let t = 0; t < 2; t++) for (let j = 0; j < 6; j++) {
     const a = s0.pl[T(t)][j], b = s1 ? s1.pl[T(t)][j] : a, p = teams[t][j];
     p.x = M(L(a[0], b[0])); p.z = M(L(a[1], b[1])); p.y = L(a[2], b[2]); p.vel = a[3]; p.vx = M(a[4]); p.vz = M(a[5]);
+    if (!s1 && mir) { const ex = clamp(now - s0.n, 0, .1); p.x += p.vx * ex; p.z += p.vz * ex; } // chwilowy brak danych: krótka ekstrapolacja zamiast stopklatki
     p.anim = ANIMS[a[6]] || 'ready'; p.animT = a[7]; p.jumpPeak = a[8]; p.jumpH = a[9]; p.lib = !!a[10]; p.zone = a[11]; if (a[12]) p.num = a[12];
   }
   const pl = ix => ix ? teams[T(ix[0])][ix[1]] : null;
@@ -2028,7 +2029,16 @@ function guestFrame() {
   if (nn < now && nn > now - 1) { if (!NET.gFrzC && window.__netDbg) (NET.gDbg = NET.gDbg || []).push({ev: !!myEv, ahead: +(now - nn).toFixed(3), s1: !!s1, bl: B.length, age: +(rr - B[B.length - 1].hr).toFixed(3), n0: s0.n, nl: B[B.length - 1].n}); NET.gFrz = (NET.gFrz || 0) + rdt; NET.gFrzC = (NET.gFrzC || 0) + rdt; } // obraz gościa stoi (czeka, aż gospodarz dogoni)
   else if (NET.gFrzC) { (NET.gFrzL = NET.gFrzL || []).push(+NET.gFrzC.toFixed(2) + (s0.st[0])); NET.gFrzC = 0; }
   // zegar gościa wyprzedził stan od gospodarza (np. po jego krótkim czekaniu): zamiast stopklatki – lekkie zwolnienie, aż się zrównają
-  if (nn < now && nn > now - 1) { const ld = B[B.length - 1]; if (!myEv && now - nn < .6) { now = Math.min(now + rdt * (NET.rate || 1) * .3, ld.n + .45); NET.gSlow = (NET.gSlow || 0) + rdt; } }
+  let s0x = s0, s1x = s1, fx = f;
+  if (nn < now && nn > now - 1) { const ld = B[B.length - 1]; if (!myEv && now - nn < .6) {
+    // zegar gościa wyprzedził bufor (np. po czekaniu na jego odbicie): gramy dalej w normalnym tempie na najświeższych danych,
+    // a zwalniamy dopiero wtedy, gdy zabraknie danych od gospodarza (wcześniej: zwolnienie do 30% – widoczne „zacięcie” przy ataku)
+    const want = now + rdt * (NET.rate || 1) * .9, cap = ld.n + .1; // 0,9: powoli wracamy do bufora
+    const tn = want <= cap ? want : Math.max(now + rdt * .3, Math.min(want, cap));
+    if (tn < want - 1e-4) { NET.gSlow = (NET.gSlow || 0) + rdt; NET.gSlC = (NET.gSlC || 0) + rdt; } else if (NET.gSlC) { (NET.gSlL = NET.gSlL || []).push(+NET.gSlC.toFixed(2)); NET.gSlC = 0; }
+    now = Math.min(tn, ld.n + .45);
+    let j = B.length - 1; while (j > 0 && B[j].n > now) j--; s0x = B[j]; s1x = B[j + 1]; fx = s1x ? clamp((now - s0x.n) / Math.max(1e-3, s1x.n - s0x.n), 0, 1) : 0;
+  } }
   else now = nn;
   for (const s of [s0, s1]) if (s && !s._q) { s._q = 1; for (const e of s.fx) NET.evq.push(['fx', e]); for (const e of s.fl) NET.evq.push(['fl', e]); if (s.bn) NET.evq.push(['bn', s.bn]); if (s.co) NET.evq.push(['co', s.co]); }
   NET.evq = NET.evq.filter(([k, e]) => {
@@ -2042,8 +2052,8 @@ function guestFrame() {
   });
   const prevState = state;
   NET.srvReady = !!s0.sr;
-  applySnap(s0, s1, f, true);
-  const pe = s0.pe;
+  applySnap(s0x, s1x, fx, true);
+  const pe = s0x.pe;
   if (pe && pending.user && pe.ty === 'set' && pe.so && NET.optsKey !== pending._id) { NET.optsKey = pending._id; userChoice = null; showChoicesList(pe.so); }
   if (!(pending && pending.user && pending.type === 'set') && !chEl.hidden) hideChoices();
   const myServe = state === 'serve' && serveTeam === 0;
@@ -2060,7 +2070,7 @@ function guestMisses() {
   const miss = (w, id) => { NET.sent[w + id] = -1; netSend({t: 'in', k: 'miss', w, id}); };
   if (P && P.user && P.type === 'pass' && P.tap == null && now >= P.tC + .2 * W) { miss('pass', P._id); P.pl.anim = 'dive'; P.pl.animT = now; }
   if (P && P.user && P.type === 'attack' && P.tap == null && now >= P.tC + .12 * W) miss('attack', P._id);
-  if (B && B.user && B.tap == null && now >= B.tA + .15) miss('block', B._id);
+  if (B && B.user && B.tap == null && now >= B.tA + .02) miss('block', B._id); // od razu po chwili bloku: gospodarz nie czeka na spóźnione tapnięcie (zacięcie przy ataku rywala)
   if (state === 'toss' && S && S.user && S.tapT == null && now >= S.tossEnd + .22 * W) miss('toss', S._id);
 }
 function guestPress(sx, sy) {
