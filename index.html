@@ -117,7 +117,7 @@ button.backTop{position:sticky;top:0;align-self:flex-start;z-index:6;flex:none;m
 .leads{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:4px 14px}
 .tabs button,.small button,button.small{min-height:36px;padding:4px 12px}
 .sets{margin:0 0 4px;font-weight:800}
-#edRoster input.no{width:58px}#edRoster input.pn{width:100%}
+#edRoster input.no{width:58px}#edRoster input.pn{width:auto;min-width:15.5em}.edScr{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;padding-bottom:6px}.edScr::-webkit-scrollbar{height:8px}.edScr::-webkit-scrollbar-thumb{background:#ffffff55;border-radius:4px}#edRoster{width:max-content;min-width:100%}
 label.btn{font:800 clamp(13px,1.8vw,16px) Nunito,sans-serif;border-radius:10px;padding:8px 14px;min-height:36px;cursor:pointer;background:#ffffff1f;display:inline-flex;align-items:center}
 .mvp{font-weight:800;color:var(--gold);margin:0}
 #mgr{position:absolute;top:calc(1.5% + 52px);right:1%;display:flex;flex-direction:column;gap:6px;align-items:flex-end}
@@ -289,7 +289,7 @@ input,textarea,select{scroll-margin-top:56px}
     <div id="daily"></div>
     <div class="row small"><button id="teamsBtn">👕 Drużyny i składy</button><button id="hallsBtn">🏟 Hale</button><button id="cabBtn">🏆 Gablota</button><button id="setBtn">⚙ Ustawienia</button><button id="helpBtn">❓ Jak grać?</button></div>
     <div class="ad" id="adMenu"></div>
-    <span id="appVer" translate="no">v1.81</span>
+    <span id="appVer" translate="no">v1.82</span>
   </div>
   <div id="setup" class="ov" hidden>
     <div class="scard">
@@ -398,7 +398,7 @@ input,textarea,select{scroll-margin-top:56px}
       <div class="pick"><label>Nazwa <input id="edName" maxlength="22" size="14"></label><label>Skrót <input id="edAb" maxlength="3" size="3"></label><label>Rodzaj <select id="edKind"></select></label><label>Siła <input id="edOvr" type="range" min="50" max="99"><b id="edOvrV"></b></label></div>
       <div class="pick" style="margin:6px 0"><label>Koszulka <input type="color" id="ed_shirt"></label><label>Spodenki <input type="color" id="ed_shorts"></label><label>Numery <input type="color" id="ed_num"></label><label>Libero <input type="color" id="ed_lib"></label></div>
       <div id="edSrv" class="srvNote" hidden>🌐 Klub z serwera – tylko do odczytu. Skład i sponsorów ustawia administrator gry.</div>
-      <table class="st" id="edRoster"></table>
+      <div class="edScr"><table class="st" id="edRoster"></table></div>
     </div>
     <div class="row"><button class="go" id="edSave">Zapisz</button><button id="edHallB">🏟 Hala</button><button id="edIO">Import / eksport</button><button id="edReset">Domyślne drużyny</button><button id="edBack">Wróć</button></div>
     <div class="panel" id="edIOBox" hidden>
