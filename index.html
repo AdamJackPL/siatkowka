@@ -288,7 +288,7 @@ input,textarea,select{scroll-margin-top:56px}
     <div id="daily"></div>
     <div class="row small"><button id="teamsBtn">👕 Drużyny i składy</button><button id="hallsBtn">🏟 Hale</button><button id="cabBtn">🏆 Gablota</button><button id="setBtn">⚙ Ustawienia</button><button id="helpBtn">❓ Jak grać?</button></div>
     <div class="ad" id="adMenu"></div>
-    <span id="appVer" translate="no">v1.76</span>
+    <span id="appVer" translate="no">v1.77</span>
   </div>
   <div id="setup" class="ov" hidden>
     <div class="scard">
@@ -2819,6 +2819,7 @@ function doSet(P) {
   if (!Object.keys(o).length) { doAttack({pl, team: t}, {q: .3, tip: true}); return; }
   let ch = isUser(t) ? (t === 0 ? userChoice : NET.rChoice) : null;
   if (!ch || !o[ch]) ch = aiChoose(o, err);
+  if (!isUser(t)) { if (P.forceD && o.D && err < 1.6) ch = 'D'; else if (ch === 'D') ch = o.L ? 'L' : o.R ? 'R' : ch; } // kiwka komputera tylko z wyskoku
   const fb = o.L ? 'L' : o.R ? 'R' : ch;
   if (err > 2.2 && (ch === 'M' || ch === 'P' || ch === 'X')) ch = fb;
   if (err > 1.2 && (ch === 'M' || ch === 'X')) ch = fb;
@@ -2897,18 +2898,21 @@ function doAttack(P, o) {
     if (o.target && !forced) {
       const lt = toW(opp, o.target.x, o.target.z);
       lx = clamp(lt.x, -4, 4) + rnd() * (1 - q) * 1.6; lz = clamp(lt.z, .9, 3.6) + rnd() * (1 - q) * 1.2;
+    } else if (o.dump) { // kiwka rozgrywającego: szybko tuż za blok albo zaskakujące przerzucenie w głęboki róg
+      if (Math.random() < .3) { lx = (Math.random() < .5 ? -1 : 1) * (3 + Math.random() * .9); lz = 6.8 + Math.random() * 1.5; }
+      else { lx = toW(opp, b.x, b.z).x + rnd() * 1.4; lz = .7 + Math.random() * 1.3; }
     } else { lx = rnd() * 3.6; lz = 1.2 + Math.random() * (forced ? 4 : 2.4); }
     const w = toW(opp, clamp(lx, -4.4, 4.4), Math.max(.6, lz));
-    let Tt = o.dump ? .85 : 1.0;
+    let Tt = o.dump ? (lz > 5 ? .95 : .55) : 1.0;
     if (!forced) for (let i = 0; i < 12; i++) { const c = crossFor(b, {x: w.x, y: BR, z: w.z}, Tt); if (!c || c.y > NET_H + .22) break; Tt *= 1.08; }
     launch(b, {x: w.x, y: BR, z: w.z}, Tt, t, 'tip'); sfx('tip', b.x);
-    ball.digMod = forced ? .2 : read ? .32 : o.dump ? -.3 * q : (blockUp && bp.blockers.length > 1 ? -.2 : -.08) * q;
+    ball.digMod = forced ? .2 : read ? .32 : o.dump ? -.42 * q : (blockUp && bp.blockers.length > 1 ? -.2 : -.08) * q;
     if (P.user || t === 0 || o.dump) floatTxt(pl, o.dump ? 'Kiwka rozgrywającego!' : forced ? 'Przebicie' : 'Kiwka');
     blockPlan = null;
     planNext(); return;
   }
   const sgn = opp === 0 ? 1 : -1;
-  const lax = toW(opp, b.x, b.z).x, side = Math.sign(lax) || 1;
+  const lax = toW(opp, b.x, b.z).x, side = o.target && type === 'O' ? Math.sign(toW(opp, o.target.x, o.target.z).x - lax * .3) || 1 : Math.sign(lax) || 1;
   let tg = null, bm = 1, tool = false, er = (1 - q) * 1.8, v = 11 + 9 * q;
   if (type === 'O') {
     const near = blockUp ? bp.blockers.filter(p => Math.abs(p.x - b.x) < 1.7) : [];
@@ -2916,9 +2920,9 @@ function doAttack(P, o) {
       const bq0 = bp.user ? (bp.tap != null ? timingQ(Math.abs(bp.tap - bp.tA + BLK_LEAD)) : 0) : bp.q;
       const pS = (.06 + .42 * q - bq0 * .15) * (read ? .4 : 1), r = Math.random();
       if (r < pS) { tool = true; tg = toW(opp, side * 4.1, 6 + Math.random() * 2); er = .2; }
-      else if (r < pS + (1 - pS) * .45) { tg = toW(opp, side * (5.2 + Math.random()), 4 + Math.random() * 4); er = .2; }
+      else if (r < pS + (1 - pS) * .3) { tg = toW(opp, side * (4.65 + Math.random() * .5), 5 + Math.random() * 3); er = .15; }
       else bm = 1.3;
-    } else { tg = toW(opp, side * 3.9, 5.5 + Math.random() * 2.5); er += .5; }
+    } else if (!o.target) { tg = toW(opp, side * 3.6, 5.5 + Math.random() * 2.5); er += .3; }
   } else if (type === 'P') { v = 8 + 4.5 * q; er = (1 - q) * 1.0; bm = .45; }
   if (read && type === 'S') bm = 1.3;
   if (!tg) tg = o.target ? {x: o.target.x, z: o.target.z} : autoTarget(opp, (type === 'P' ? 6 : 3) + opts.level * 3);
@@ -2958,9 +2962,19 @@ function doAttack(P, o) {
   }
   planNext();
 }
+// rozgrywający w pierwszej linii często wystawia z wyskoku – wtedy kiwka (też z wyskoku) jest zaskoczeniem
+function setterJump(P) {
+  P.jd = true; const pl = P.pl;
+  if (pl.role !== 'S' || pl.y > .05) return;
+  const o = isFront(pl) ? attackOptions(P.team, pl) : {}; // z drugiej linii też wystawia z wyskoku, ale bez kiwki
+  let dump = false;
+  if (P.user) dump = (P.team === 0 ? userChoice : NET.rChoice) === 'D' && !!o.D;
+  else { dump = !!o.D && Math.random() < .08 + lvl(P.team).att * .06; P.forceD = dump; }
+  if (dump || Math.random() < .5) { pl.jumpPeak = P.tC + .03; pl.jumpH = dump ? .62 : .48; }
+}
 function processPending() {
   const P = pending;
-  if (P.type === 'set') { if (now >= P.tC) { pending = null; doSet(P); } return; }
+  if (P.type === 'set') { if (!P.jd && now > P.tC - .5) setterJump(P); if (now >= P.tC) { pending = null; doSet(P); } return; }
   if (!P.user) {
     if (now >= P.tC) {
       pending = null;
@@ -2987,7 +3001,7 @@ function processPending() {
     }
     else if (P.tap == null && now >= P.tC + .2 * W) { pending = null; P.pl.anim = 'dive'; P.pl.animT = now; if (ball.kind === 'serve') { ball.recBy = P.pl; stAdd(P.pl, 'rec'); } }
   } else if (P.type === 'attack') {
-    if (P.tap != null && now >= Math.max(P.tap, P.tC)) { pending = null; const ty = P.remote ? NET.rAtk : atkType; doAttack(P, {q: timingQ(Math.abs(P.tap - P.tC)), target: P.tapPos, type: ty, tip: ty === 'T'}); }
+    if (P.tap != null && now >= Math.max(P.tap, P.tC)) { pending = null; const ty = P.remote ? NET.rAtk : atkType; doAttack(P, {q: timingQ(Math.abs(P.tap - P.tC)), target: P.tapPos, type: ty, tip: ty === 'T'}); if (!P.remote && ty === 'O') pickAtk('S'); } // obicie wybiera się na jedną akcję
     else if (P.tap == null && now >= P.tC + .12 * W) { pending = null; doAttack(P, {q: .3, tip: true}); }
   }
 }
@@ -3014,10 +3028,14 @@ function processEvent() {
     const bt = e.by, r = Math.random(); ball.blk = e.blocker;
     sfx('block', e.x); shake = .3; netHit(e.x, NET_H - .12, Math.sign(ball.z || 1), .08);
     floatTxtAt('BLOK!', e.x, 3.4, 0);
-    if (r < .42 + e.q * .2) {
+    const pK = .25 + e.q * .15; // blok punktowy rzadziej (v1.77); część odbić wraca wolniej i da się je wyciągnąć asekuracją
+    if (r < pK) {
       const w = toW(hitter, rnd() * 3.5, .8 + Math.random() * 2.6);
-      launch({x: e.x, y: e.y, z: dirBack * .2}, {x: w.x, y: BR, z: w.z}, .42, bt, 'block');
-    } else if (r < .87) {
+      launch({x: e.x, y: e.y, z: dirBack * .2}, {x: w.x, y: BR, z: w.z}, .45, bt, 'block');
+    } else if (r < pK + .22) { // odbite od bloku, ale wysoko i wolniej – do asekuracji atakujących
+      const w = toW(hitter, rnd() * 2.6, 1.6 + Math.random() * 2);
+      launch({x: e.x, y: e.y, z: dirBack * .2}, {x: w.x, y: 1, z: w.z}, 1.05, bt, 'block');
+    } else if (r < .88) {
       const w = toW(bt, rnd() * 2.5, 2.2 + Math.random() * 3);
       launch({x: e.x, y: e.y, z: -dirBack * .2}, {x: w.x, y: 1, z: w.z}, 1.15, bt, 'block');
     } else {
