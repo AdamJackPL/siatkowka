@@ -288,7 +288,7 @@ input,textarea,select{scroll-margin-top:56px}
     <div id="daily"></div>
     <div class="row small"><button id="teamsBtn">👕 Drużyny i składy</button><button id="hallsBtn">🏟 Hale</button><button id="cabBtn">🏆 Gablota</button><button id="setBtn">⚙ Ustawienia</button><button id="helpBtn">❓ Jak grać?</button></div>
     <div class="ad" id="adMenu"></div>
-    <span id="appVer" translate="no">v1.77</span>
+    <span id="appVer" translate="no">v1.78</span>
   </div>
   <div id="setup" class="ov" hidden>
     <div class="scard">
@@ -2505,7 +2505,7 @@ function posAt(tau) {
 const ballPos = () => ({x: ball.x, y: ball.y, z: ball.z});
 // g > G: rotacja górna (topspin) – piłka leci szybko i płasko, a potem mocniej opada
 function launch(from, to, T, team, kind, g = G) {
-  ball.held = null; ball.free = false; ball.pw = 0;
+  ball.held = null; ball.free = false; ball.pw = 0; ball.stuff = false;
   ball.p0 = {...from}; ball.t0 = now; ball.g = g;
   ball.v0 = {x: (to.x - from.x) / T, z: (to.z - from.z) / T, y: (to.y - from.y + .5 * g * T * T) / T};
   ball.kind = kind; ball.T = T; ball.digMod = 0;
@@ -2616,6 +2616,7 @@ function rotate(t) { for (const p of teams[t]) p.zone = p.zone === 1 ? 6 : p.zon
 function planNext() {
   pending = null; hideChoices();
   if (ball.dead || ball.free || state !== 'rally') return;
+  if (ball.kind === 'block' && ball.stuff) return; // blok w podłogę – nikt nie zdąży
   const lt = ball.lastTeam, tc = ball.touches;
   let team, type, h;
   const sideAt = hh => { const tt = tauAt(hh); return tt == null ? null : (posAt(tt).z > 0 ? 0 : 1); };
@@ -3028,11 +3029,12 @@ function processEvent() {
     const bt = e.by, r = Math.random(); ball.blk = e.blocker;
     sfx('block', e.x); shake = .3; netHit(e.x, NET_H - .12, Math.sign(ball.z || 1), .08);
     floatTxtAt('BLOK!', e.x, 3.4, 0);
-    const pK = .25 + e.q * .15; // blok punktowy rzadziej (v1.77); część odbić wraca wolniej i da się je wyciągnąć asekuracją
-    if (r < pK) {
-      const w = toW(hitter, rnd() * 3.5, .8 + Math.random() * 2.6);
-      launch({x: e.x, y: e.y, z: dirBack * .2}, {x: w.x, y: BR, z: w.z}, .45, bt, 'block');
-    } else if (r < pK + .22) { // odbite od bloku, ale wysoko i wolniej – do asekuracji atakujących
+    const pK = .42 + e.q * .2;
+    if (r < pK) { // blok „w podłogę”: piłka pionowo w dół tuż przy siatce – w ok. 90% nie do obrony
+      const w = toW(hitter, clamp(toW(hitter, e.x, 0).x + rnd() * 1.2, -4.2, 4.2), .45 + Math.random() * 1.5);
+      launch({x: e.x, y: e.y, z: dirBack * .2}, {x: w.x, y: BR, z: w.z}, .32, bt, 'block');
+      ball.stuff = Math.random() < .9; ball.digMod = -.35;
+    } else if (r < pK + .22 * (1 - e.q)) { // odbite od bloku, ale wysoko i wolniej – do asekuracji atakujących
       const w = toW(hitter, rnd() * 2.6, 1.6 + Math.random() * 2);
       launch({x: e.x, y: e.y, z: dirBack * .2}, {x: w.x, y: 1, z: w.z}, 1.05, bt, 'block');
     } else if (r < .88) {
