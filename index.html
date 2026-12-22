@@ -293,7 +293,7 @@ input,textarea,select{scroll-margin-top:56px}
     <div id="daily"></div>
     <div class="row small"><button id="teamsBtn">👕 Drużyny i składy</button><button id="hallsBtn">🏟 Hale</button><button id="cabBtn">🏆 Gablota</button><button id="setBtn">⚙ Ustawienia</button><button id="helpBtn">❓ Jak grać?</button></div>
     <div class="ad" id="adMenu"></div>
-    <span id="appVer" translate="no">v1.93</span>
+    <span id="appVer" translate="no">v1.94</span>
   </div>
   <div id="setup" class="ov" hidden>
     <div class="scard">
@@ -2643,9 +2643,17 @@ function place(p, tx, tz) {
   if (!walkIn) { p.x = p.gx; p.z = p.gz; p.y = 0; }
 }
 const srvReady = () => { if (NET.role === 'guest' && NET.live) return !!NET.srvReady; const s = ball.held; return !s || Math.hypot(s.x - s.gx, s.z - s.gz) < .12; };
+// zmiana libero (v1.94): środkowy schodzący do drugiej linii zbiega do strefy zmian, a libero wbiega na jego miejsce (i odwrotnie)
+const LIBSW = [null, null], libZone = t => ({x: 5.4, z: t === 0 ? 5.8 : -5.8}); // strefa zmian libero: przy ławce, między linią ataku a końcową
 function updateLibero() {
-  for (const t of [0, 1]) for (const p of teams[t])
-    p.lib = p.role === 'MB' && !isFront(p) && !(serveTeam === t && p.zone === 1);
+  for (const t of [0, 1]) for (const p of teams[t]) {
+    const want = p.role === 'MB' && !isFront(p) && !(serveTeam === t && p.zone === 1);
+    if (p.lib !== want && p.lib != null && !demo && state !== 'menu' && (walkIn || walkBack)) {
+      LIBSW[t] = {t0: now, x0: p.x, z0: p.z}; // schodzący biegnie z boiska do strefy zmian
+      const z = libZone(t); p.x = z.x; p.z = z.z; p.y = 0; // wchodzący startuje ze strefy zmian
+    }
+    p.lib = want;
+  }
 }
 function formation(t, serving) {
   const ps = teams[t];
@@ -3189,8 +3197,7 @@ function award(team, why) {
 }
 function newRally(quiet = false) { // quiet: rozgrzewka/hymny zaraz przejmą scenę – nie zapowiadamy serwującego
   ball.dead = false; ball.ev = null; ball.intended = null; ball.lastToucher = null; ball.atk = ball.blk = ball.server = ball.recBy = ball.ck = null; ball.free = false; ball.float = false; rallyTired = null;
-  updateLibero();
-  walkIn = !!celeb || walkBack; celeb = null; timeout = null; REC.atk = 0; REC.want = null; CH.last = null; CH.offerUntil = 0; CH.aiAt = 0; document.getElementById('chBtn').hidden = true; // nowa akcja: przycisk challenge znika
+  walkIn = !!celeb || walkBack; updateLibero(); celeb = null; timeout = null; REC.atk = 0; REC.want = null; CH.last = null; CH.offerUntil = 0; CH.aiAt = 0; document.getElementById('chBtn').hidden = true; // nowa akcja: przycisk challenge znika
   if (!walkBack) staminaTick();
   // zapis po każdej akcji: mecz da się dokończyć nawet po zamknięciu aplikacji przez system
   if (!demo && !walkBack && score[0] + score[1] + sets[0] + sets[1] > 0) saveResume(true);
@@ -5795,6 +5802,13 @@ function render3D(dt) {
     const r = bench[t], k = kit(t), onLib = teams[t].find(p => p.lib);
     setKit(r, k, !onLib, onLib ? onLib.num : k.libNo); applyLook(r, lookFor(t, onLib ? onLib.num : k.libNo)); rigH(r, onLib ? hByNo(t, onLib.num) : plH(k, 6));
     r.g.position.set(6.75, 0, t === 0 ? 6.6 : -6.6); r.g.rotation.y = -Math.PI / 2 + (t === 0 ? -.4 : .4);
+    const SW = LIBSW[t];
+    if (SW) { // schodzący zawodnik biegnie z boiska do strefy zmian
+      const ex = 6.75, ez = t === 0 ? 6.6 : -6.6, d = Math.hypot(ex - SW.x0, ez - SW.z0), dur = Math.max(.6, d / 4.2), u = (now - SW.t0) / dur;
+      if (u >= 1 || u < 0) LIBSW[t] = null;
+      else { const e = u * u * (3 - 2 * u); r.g.position.set(SW.x0 + (ex - SW.x0) * e, 0, SW.z0 + (ez - SW.z0) * e); r.yaw = r.g.rotation.y = Math.atan2(ex - SW.x0, ez - SW.z0);
+        r.phase = (r.phase || 0) + dt * 4.2 * r.st.cad; applyPose(r, runPose(r, r.phase, 4.2, 'run'), dt); continue; }
+    }
     const bw = celebrating && lastWinner === t;
     const dance = MIX && bw && state === 'over';
     applyPose(r, dance ? {...POSE.stand, clip: 'Hip_Hop_Dancing'} : bw ? (state === 'point' ? clapPose(now * 9, true) : POSE.cheer) : celebrating ? POSE.hips : POSE.stand, dt);
