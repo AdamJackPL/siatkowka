@@ -293,7 +293,7 @@ input,textarea,select{scroll-margin-top:56px}
     <div id="daily"></div>
     <div class="row small"><button id="teamsBtn">👕 Drużyny i składy</button><button id="hallsBtn">🏟 Hale</button><button id="cabBtn">🏆 Gablota</button><button id="setBtn">⚙ Ustawienia</button><button id="helpBtn">❓ Jak grać?</button></div>
     <div class="ad" id="adMenu"></div>
-    <span id="appVer" translate="no">v1.89</span>
+    <span id="appVer" translate="no">v1.90</span>
   </div>
   <div id="setup" class="ov" hidden>
     <div class="scard">
@@ -447,7 +447,7 @@ input,textarea,select{scroll-margin-top:56px}
 {
 if (!window.THREE) { document.getElementById('load').textContent = 'Nie udało się wczytać grafiki 3D. Odśwież stronę.'; throw new Error('no three'); }
 // ================= stałe =================
-const G = 9.81, NET_H = 2.43, BR = 0.105, HW = 4.5, HL = 9;
+const G = 9.81, NET_H = 2.43, BR = 0.105, HW = 4.5, HL = 9, BV = .16; // BV: promień piłki na ekranie (do sędziowania linii: to, co widać)
 const LV = [
   {pass: .52, dig: .26, att: .42, blk: .22, srv: .35, win: 1.7},
   {pass: .64, dig: .4, att: .62, blk: .44, srv: .6, win: 1.0},
@@ -2348,11 +2348,12 @@ function chJudge(b, truthTeam, truthWhy) {
   // zwraca decyzję sędziego (czasem błędną) i zapamiętuje prawdę do ewentualnej weryfikacji
   CH.last = null;
   if (demo || NET.live) return [truthTeam, truthWhy];
-  const mx = HW + BR - Math.abs(b.x), mz = HL + BR - Math.abs(b.z);
+  const mx = HW + BV - Math.abs(b.x), mz = HL + BV - Math.abs(b.z);
   const edge = Math.min(Math.abs(mx), Math.abs(mz)), inC = mx >= 0 && mz >= 0;
   let calledTeam = truthTeam, calledWhy = truthWhy, kind = null; const F = window.__chForce;
   if (ball.kind === 'tool' && !inC) { kind = 'touch'; if (CH.on && (F || Math.random() < .22)) { calledTeam = 1 - truthTeam; calledWhy = 'Aut'; } }
-  else if (edge < (F ? 9 : .22)) { kind = 'line'; if (CH.on && (F || edge < .1 && Math.random() < .3)) { calledTeam = 1 - truthTeam; calledWhy = inC ? 'Aut' : 'Piłka w boisku'; } }
+  else if (edge < (F ? 9 : 1.5)) { kind = 'line'; // challenge możliwy przy każdej piłce blisko linii (do 1,5 m), sędzia myli się tylko przy samej linii
+    if (CH.on && (F || edge < .1 && Math.random() < .3)) { calledTeam = 1 - truthTeam; calledWhy = inC ? 'Aut' : 'Piłka w boisku'; } }
   if (kind) CH.last = {kind, x: b.x, z: b.z, inC, edge, onX: Math.abs(mx) < Math.abs(mz), truthTeam, truthWhy, calledTeam, calledWhy, wrong: calledTeam !== truthTeam};
   return [calledTeam, calledWhy];
 }
@@ -2414,14 +2415,14 @@ function drawChallenge() {
   ctx.fillText(`${kit(R.t).name} · ${L.kind === 'touch' ? 'sprawdzamy dotknięcie bloku' : 'sprawdzamy, czy piłka była w boisku'}`, 500, 134);
   if (L.kind === 'line') {
     // widok z góry na miejsce upadku piłki (jak Hawk-Eye), skala ~ 900 px/m
-    const k = 900, cx = 500, cy = 300, ax = L.onX ? 'x' : 'z';
-    const line = (L.onX ? HW : HL) * Math.sign(ax === 'x' ? L.x : L.z), pos = ax === 'x' ? L.x : L.z;
+    const ax = L.onX ? 'x' : 'z', line = (L.onX ? HW : HL) * Math.sign(ax === 'x' ? L.x : L.z), pos = ax === 'x' ? L.x : L.z;
+    const k = Math.min(900, 190 / Math.max(.01, Math.abs(pos - line) + BV)), cx = 500, cy = 300, lw = Math.max(6, .05 * k); // skala dopasowana do odległości od linii
     const d = (pos - line) * k * Math.sign(line); // >0: na zewnątrz
     ctx.save(); ctx.beginPath(); ctx.rect(250, 160, 500, 270); ctx.clip();
     ctx.fillStyle = '#e8873a'; ctx.fillRect(250, 160, 500, 270); // boisko
-    ctx.fillStyle = '#2d6fd1'; ctx.fillRect(cx + 25, 160, 400, 270); // poza boiskiem
-    ctx.fillStyle = '#fff'; ctx.fillRect(cx - 25, 160, 50, 270); // linia 5 cm (należy do boiska)
-    const show = Math.min(1, tt / 1.6), bx = cx + 25 + d, r = BR * k;
+    ctx.fillStyle = '#2d6fd1'; ctx.fillRect(cx + lw / 2, 160, 400, 270); // poza boiskiem
+    ctx.fillStyle = '#fff'; ctx.fillRect(cx - lw / 2, 160, lw, 270); // linia 5 cm (należy do boiska)
+    const show = Math.min(1, tt / 1.6), bx = cx + lw / 2 + d, r = BV * k;
     ctx.globalAlpha = show; ctx.fillStyle = '#ffd400'; ctx.strokeStyle = '#1d4fa3'; ctx.lineWidth = 6;
     ctx.beginPath(); ctx.ellipse(bx, cy, r, r * .85, 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.globalAlpha = 1;
     ctx.restore();
@@ -3075,7 +3076,7 @@ function processEvent() {
 }
 function land() {
   // dokładny punkt upadku (piłka między klatkami przelatuje nawet 30–40 cm – stąd błędne „auty” przy linii)
-  const tl = ball.p0 ? tauAt(BR) : null;
+  const tl = ball.p0 ? tauAt(BV) : null; // moment, w którym widoczna piłka dotyka parkietu
   if (tl != null && tl <= now - ball.t0 + .001) { const q = posAt(tl); ball.x = q.x; ball.z = q.z; }
   const b = ballPos(), tau = now - ball.t0;
   const vy = ball.v0.y - (ball.g || G) * tau;
@@ -3086,8 +3087,8 @@ function land() {
   if (ball.dead) return award(1 - ball.lastTeam, 'Piłka w siatce');
   const pre = chSnapshot(), call = (t, w) => { const [ct, cw] = chJudge(b, t, w); if (CH.last) CH.last.pre = pre; award(ct, cw); if (CH.last) chAfterAward(); };
   if (ball.kind === 'tool') return call(1 - ball.lastTeam, 'Obicie bloku!');
-  if (ball.kind === 'shank' && (!(Math.abs(b.x) <= HW + BR && Math.abs(b.z) <= HL + BR) || (b.z > 0 ? 0 : 1) === ball.lastTeam)) return award(1 - ball.lastTeam, ball.shankFrom === 'serve' ? 'As serwisowy!' : 'Odbita od zawodnika');
-  const inC = Math.abs(b.x) <= HW + BR && Math.abs(b.z) <= HL + BR;
+  if (ball.kind === 'shank' && (!(Math.abs(b.x) <= HW + BV && Math.abs(b.z) <= HL + BV) || (b.z > 0 ? 0 : 1) === ball.lastTeam)) return award(1 - ball.lastTeam, ball.shankFrom === 'serve' ? 'As serwisowy!' : 'Odbita od zawodnika');
+  const inC = Math.abs(b.x) <= HW + BV && Math.abs(b.z) <= HL + BV;
   const side = b.z > 0 ? 0 : 1;
   if (!inC) return call(1 - ball.lastTeam, 'Aut');
   let why = 'Piłka w boisku';
