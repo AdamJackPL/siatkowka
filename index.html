@@ -288,7 +288,7 @@ input,textarea,select{scroll-margin-top:56px}
     <div id="daily"></div>
     <div class="row small"><button id="teamsBtn">👕 Drużyny i składy</button><button id="hallsBtn">🏟 Hale</button><button id="cabBtn">🏆 Gablota</button><button id="setBtn">⚙ Ustawienia</button><button id="helpBtn">❓ Jak grać?</button></div>
     <div class="ad" id="adMenu"></div>
-    <span id="appVer" translate="no">v1.73</span>
+    <span id="appVer" translate="no">v1.74</span>
   </div>
   <div id="setup" class="ov" hidden>
     <div class="scard">
@@ -3334,8 +3334,10 @@ function introPose(p, t, r) {
   if (p.iph === 9) return {pose: POSE.huddle, face: I.cen[t], y: Math.max(0, Math.sin(now * 7.5 + t)) * .16};
   const fc = toW(t, 2, introZ(p.ik)); // szpaler: twarzą do przejścia
   if (hf) { const q = hf.a === p ? hf.b : hf.a, k = sideArm(r, p, q), P = clone(POSE.stand); P.sx[k] = -1.4; P.ex[k] = -.3; P.sz[k] = k ? .15 : -.15; return {pose: P, face: {x: q.x, z: q.z}}; }
-  if (p === cur && p.iph >= 3 && now - p.iarr < 1.2) return {pose: clapPose(now * 9, true), face: {x: p.x, z: 0}};
-  if (p.iph >= 3) return {pose: cur && cur.t === t && cur.iph < 3 ? clapPose(now * 9 + p.num, true) : POSE.stand, face: fc};
+  // ręka wyciągnięta tylko wtedy, gdy podbiega kolega (jeszcze bez piątki z tym zawodnikiem)
+  if (p.iph >= 3 && cur && cur !== p && cur.t === t && cur.iph === 2 && !(cur.ihf && cur.ihf.has(p)) && Math.hypot(cur.x - p.x, cur.z - p.z) < 2.6) {
+    const k = sideArm(r, p, cur), P = clone(POSE.stand); P.sx[k] = -1.25; P.ex[k] = -.3; P.sz[k] = k ? .15 : -.15; return {pose: P, face: {x: cur.x, z: cur.z}}; }
+  if (p.iph >= 3) return {pose: POSE.stand, face: fc};
   return {pose: POSE.stand, face: {x: p.x, z: 0}};
 }
 function introCam(dt) {
@@ -4811,6 +4813,7 @@ function mixBody(g, M, geo) {
   MIX.bones.forEach((d, i) => { const b = new T3.Bone(); b.name = d.n; b.position.copy(d.pos); b.quaternion.copy(d.q); (d.p >= 0 ? X.b[d.p] : X.g).add(b); X.b.push(b); });
   g.updateMatrixWorld(true);
   const skel = new T3.Skeleton(X.b);
+  if (MIX.bi.Head != null) X.b[MIX.bi.Head].scale.set(HEAD_SX, 1, HEAD_SZ); // węższa twarz (model bazowy ma szeroką, „pucołowatą” głowę)
   M.sockS = std('#fff', {roughness: .8, skinning: true});
   M.shirt.side = M.shorts.side = T3.DoubleSide;
   const mats = [M.skin, M.shirt, M.shorts, M.sockS, SHOE_S, PADM_S];
@@ -4824,10 +4827,11 @@ function mixBody(g, M, geo) {
     M.iris.onBeforeCompile = sh => { Object.assign(sh.uniforms, IU);
       sh.vertexShader = 'varying vec2 vIp;\n' + sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>\n  vIp = vec2(abs(position.x) - ${MIX.eye[0].toFixed(3)}, position.y - ${MIX.eye[1].toFixed(3)});`);
       sh.fragmentShader = 'uniform vec3 irisC;\nvarying vec2 vIp;\n' + sh.fragmentShader.replace('vec4 diffuseColor = vec4( diffuse, opacity );',
-        `float r = length(vIp) / 1.55;
+        `float r = length(vIp) / 1.3;
   vec3 ic = mix(irisC * 1.25, irisC * .55, smoothstep(.3, .74, r));
   vec3 c = mix(vec3(.02), ic, smoothstep(.27, .33, r));
-  c = mix(c, vec3(.1), smoothstep(.66, .74, r)); c = mix(c, vec3(.92, .9, .87), smoothstep(.76, .84, r));
+  c = mix(c, vec3(.1), smoothstep(.66, .74, r)); c = mix(c, vec3(.86, .82, .78), smoothstep(.76, .84, r));
+  c *= mix(1., .45, smoothstep(.1, 1.1, vIp.y / 1.3)); // cień górnej powieki
   vec4 diffuseColor = vec4( c, opacity );`); };
     mats.push(SCL_S, M.iris, M.hairS);
     if (MIX.G.morphAttributes.position) { M.skin.morphTargets = M.hairS.morphTargets = true; }
@@ -4846,6 +4850,9 @@ function mixBody(g, M, geo) {
   float ring = smoothstep(1.7, 2.4, ax) * (1. - smoothstep(2.9, 3.7, ax)) * smoothstep(-2.6, -1.8, d) * (1. - smoothstep(.6, 1.4, d));
   float ba = bMode < 1.5 ? .48 * (.6 + .4 * fract(sin(dot(floor(vBp * 9.), vec2(12.9898, 78.233))) * 43758.5453)) : bMode < 2.5 ? .97 : bMode < 3.5 ? .97 * max(mus, max(chin, ring)) : bMode < 4.5 ? .97 * mus : bMode < 5.5 ? max(.97 * mus, .42) : .97 * (1. - mus);
   float gr = fract(sin(dot(floor(vBp * 11.), vec2(12.9898, 78.233))) * 43758.5453); if (bMode > 1.5) ba *= .86 + .14 * gr;
+  float hn = fract(sin(dot(floor(vBp * 26.), vec2(39.346, 11.135))) * 24634.6345);
+  float dl = 3.5 + max(0., ax - 3.2) * .5; ba *= 1. - smoothstep(dl - 1.4, dl - .3 * hn, d) * smoothstep(2.6, 3.4, ax); // górna linia brody na policzkach rozmyta (wąsy zostają)
+  ba *= (bMode > 1.5 ? .82 : 1.) * (.78 + .22 * hn);
   if (ba < .02) discard;
   vec4 diffuseColor = vec4( diffuse, opacity * ba );`); }; }
     M.brow = std('#2a1d14', {roughness: .9, skinning: true, morphTargets: !!MIX.G.morphAttributes.position});
@@ -4862,7 +4869,8 @@ function mixBody(g, M, geo) {
   float yy = d + ${(MIX.my || 0).toFixed(3)}, eu = (ax - ${MIX.eye[0].toFixed(2)}) / 2.45, ev = (yy - ${MIX.eye[1].toFixed(2)} + .1) / 1.3, er = sqrt(eu * eu + ev * ev);
   float lash = lineA * smoothstep(.78, .9, er) * (1. - smoothstep(.98, 1.18 + .3 * max(0., eu), er)) * smoothstep(-.35, .35, ev + .25 * eu) * step(${(MIX.eye[2] - 4.5).toFixed(2)}, vBp.z);
   float blush = blushA * exp(-(pow(ax - ${(MIX.eye[0] + 1.6).toFixed(2)}, 2.) + pow(yy - ${(MIX.eye[1] - 5.2).toFixed(2)}, 2.) * 1.3) / 7.) * step(10., vBp.z);
-  vec3 sk = mix( diffuse, blushC, blush );
+  float sock = smoothstep(2.4, .9, er) * (1. - smoothstep(.75, 1.05, er)) * 0. + exp(-pow(er - 1.05, 2.) / .12) * smoothstep(-.6, .5, ev) * step(10., vBp.z);
+  vec3 sk = mix( diffuse * vec3(.97, .9, .85), blushC, blush ) * (1. - .22 * sock); // oczodół: cień pod łukiem brwiowym
   vec4 diffuseColor = vec4( mix( mix( mix( mix( sk, lipC, vFx.y ), browC, vFx.x ), musC, mus ), vec3(.05, .035, .03), lash ), opacity );`); }; }
     mats.push(M.beard, MIX.G.attributes.fx ? M.skin : M.brow);
     M.soleS = std('#2a2f3a', {roughness: .75, skinning: true}); M.soleS.side = T3.DoubleSide; mats.push(M.soleS); }
@@ -4890,7 +4898,7 @@ function sampleClip(c, t) {
   // biodra z nagrania (nogi X Bota) przeliczone na dłuższe nogi tej postaci
   const hy = MIX.bones[0].pos.y; MIX.HC.y = (MIX.HC.y - hy) * MIX.legU / MIX.ULY + hy - MIX.ULY + MIX.legU;
 }
-const _cv = new T3.Vector3(), _cq = new T3.Quaternion(); let CLAV_UP = 0;
+const _cv = new T3.Vector3(), _cq = new T3.Quaternion(); let CLAV_UP = 0, HEAD_SX = .91, HEAD_SZ = .97;
 function mixPose(r, P, dt) {
   if (!MIX.clav) { MIX.clav = MIX.bones.map(() => -1); if (MIX.bi.RightShoulder != null) MIX.clav[MIX.bi.RightShoulder] = 0; if (MIX.bi.LeftShoulder != null) MIX.clav[MIX.bi.LeftShoulder] = 1; }
   const X = r.mx, cs = X.cs, want = P.clip || null;
