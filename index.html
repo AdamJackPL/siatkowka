@@ -288,7 +288,7 @@ input,textarea,select{scroll-margin-top:56px}
     <div id="daily"></div>
     <div class="row small"><button id="teamsBtn">👕 Drużyny i składy</button><button id="hallsBtn">🏟 Hale</button><button id="cabBtn">🏆 Gablota</button><button id="setBtn">⚙ Ustawienia</button><button id="helpBtn">❓ Jak grać?</button></div>
     <div class="ad" id="adMenu"></div>
-    <span id="appVer" translate="no">v1.74</span>
+    <span id="appVer" translate="no">v1.75</span>
   </div>
   <div id="setup" class="ov" hidden>
     <div class="scard">
@@ -4871,7 +4871,7 @@ function mixBody(g, M, geo) {
   float blush = blushA * exp(-(pow(ax - ${(MIX.eye[0] + 1.6).toFixed(2)}, 2.) + pow(yy - ${(MIX.eye[1] - 5.2).toFixed(2)}, 2.) * 1.3) / 7.) * step(10., vBp.z);
   float sock = smoothstep(2.4, .9, er) * (1. - smoothstep(.75, 1.05, er)) * 0. + exp(-pow(er - 1.05, 2.) / .12) * smoothstep(-.6, .5, ev) * step(10., vBp.z);
   vec3 sk = mix( diffuse * vec3(.97, .9, .85), blushC, blush ) * (1. - .22 * sock); // oczodół: cień pod łukiem brwiowym
-  vec4 diffuseColor = vec4( mix( mix( mix( mix( sk, lipC, vFx.y ), browC, vFx.x ), musC, mus ), vec3(.05, .035, .03), lash ), opacity );`); }; }
+  vec4 diffuseColor = vec4( mix( mix( mix( mix( sk, lipC, smoothstep(.08, .55, vFx.y) ), browC, vFx.x ), musC, mus ), vec3(.05, .035, .03), lash ), opacity );`); }; }
     mats.push(M.beard, MIX.G.attributes.fx ? M.skin : M.brow);
     M.soleS = std('#2a2f3a', {roughness: .75, skinning: true}); M.soleS.side = T3.DoubleSide; mats.push(M.soleS); }
   const m = new T3.SkinnedMesh(geo || MIX.G, mats); X.mesh = m;
@@ -5362,7 +5362,7 @@ function applyLook(r, L) {
   M.hairS.color.copy(C(L.hc)); M.hair.color.copy(C(L.hc)); if (M.hairV) M.hairV.color.copy(C(L.hc)); if (HAIR_SKIN[L.h]) M.hairS.color.copy(C(L.s)).lerp(C(L.hc), HAIR_SKIN[L.h]);
   if (M.brow) M.brow.color.copy(C(L.hc)).multiplyScalar(.85);
   if (M.skinU) { M.skinU.browC.value.copy(C(L.s)).lerp(C(L.hc), .86); const lum = C(L.s).r * .3 + C(L.s).g * .59 + C(L.s).b * .11, dk = clamp((.55 - lum) / .45, 0, 1);
-    M.skinU.lipC.value.copy(C(L.s)).lerp(C(r.fem ? '#b23a48' : '#9c4a40'), r.fem ? .62 - .3 * dk : .4 - .2 * dk); if (dk > 0) M.skinU.lipC.value.lerp(C('#4a2222'), .35 * dk);
+    M.skinU.lipC.value.copy(C(L.s)).lerp(C(r.fem ? '#b8333f' : '#a83c36'), r.fem ? .85 - .3 * dk : .72 - .25 * dk); if (dk > 0) M.skinU.lipC.value.lerp(C('#5a2424'), .35 * dk); // wyraźnie czerwone wargi
     M.skinU.lineA.value = r.fem ? .9 : .4; M.skinU.blushA.value = r.fem ? .12 * (1 - dk) : 0; if (r.fem) M.skinU.browC.value.copy(C(L.s)).lerp(C(L.hc), .72); M.skinU.musC.value.copy(C(L.hc)); M.skinU.musA.value = L.b >= 3 && L.b <= 5 ? .93 : 0; }
   if (M.irisU) M.irisU.irisC.value.copy(C(LOOK_EYE[L.e] || LOOK_EYE.br));
   if (M.beard) { M.beard.color.copy(C(L.hc)); M.beard.visible = L.b > 0; M.beard.opacity = 1; if (M.beardU) M.beardU.bMode.value = L.b; }
