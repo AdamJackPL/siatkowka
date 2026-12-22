@@ -289,7 +289,7 @@ input,textarea,select{scroll-margin-top:56px}
     <div id="daily"></div>
     <div class="row small"><button id="teamsBtn">👕 Drużyny i składy</button><button id="hallsBtn">🏟 Hale</button><button id="cabBtn">🏆 Gablota</button><button id="setBtn">⚙ Ustawienia</button><button id="helpBtn">❓ Jak grać?</button></div>
     <div class="ad" id="adMenu"></div>
-    <span id="appVer" translate="no">v1.84</span>
+    <span id="appVer" translate="no">v1.85</span>
   </div>
   <div id="setup" class="ov" hidden>
     <div class="scard">
@@ -3070,6 +3070,9 @@ function processEvent() {
   }
 }
 function land() {
+  // dokładny punkt upadku (piłka między klatkami przelatuje nawet 30–40 cm – stąd błędne „auty” przy linii)
+  const tl = ball.p0 ? tauAt(BR) : null;
+  if (tl != null && tl <= now - ball.t0 + .001) { const q = posAt(tl); ball.x = q.x; ball.z = q.z; }
   const b = ballPos(), tau = now - ball.t0;
   const vy = ball.v0.y - (ball.g || G) * tau;
   ball.free = true; ball.fv = {x: ball.v0.x * .55, y: -vy * .5, z: ball.v0.z * .55};
@@ -4810,9 +4813,10 @@ function femGeo() {
         return n ? [ex / n, ey / n] : [4.9, 197.9]; })());
       const wJ = 1 - ss(185, 194, y), front = ss(13, 18, z);
       // v1.84: wyraźnie kobieca twarz – wąska żuchwa i drobna broda, wysokie kości policzkowe, mały nos, pełne usta, duże oczy
-      const vS = 1 - ss(197, 186, y) * 0 - .1 * (1 - ss(186, 197, y)); // V: dolna część twarzy węższa
-      let nx = x * (1 - .19 * wJ) * vS, ny = y + .8 * wJ * front, nz = z - .8 * wJ * ss(16, 20, z);
+      const vS = 1 - .05 * (1 - ss(186, 197, y)); // V: dolna część twarzy węższa
+      let nx = x * (1 - .15 * wJ) * vS, ny = y + .8 * wJ * front, nz = z - .8 * wJ * ss(16, 20, z);
       nx += sx * .35 * gs(y - 194.5, 1.6) * gs(ax - 5.2, 1.4) * ss(12, 16, z); nz += .35 * gs(y - 194.5, 1.6) * gs(ax - 5.2, 1.6) * ss(12, 16, z); // kości policzkowe
+      { const ch = gs(y - 191.5, 2.2) * gs(ax - 5.4, 1.8) * ss(10, 15, z); nx += sx * .32 * ch; nz += .3 * ch; } // pełniejsze, młodzieńcze policzki
       nz -= .9 * gs(y - 200.3, 1.4) * ss(15, 19, z);                                                   // łuki brwiowe
       ny += .15 * gs(y - 200, 1.3) * (1 - ss(1.5, 4.5, ax)) * front;                                    // bez marszczenia brwi
       nz -= .95 * gs(y - 193, 1.6) * (1 - ss(1.5, 3, ax)) * ss(20, 22.5, z);                            // nos
@@ -4827,10 +4831,10 @@ function femGeo() {
     }
     if (y < 60 || y > 175) continue;
     const m = 1 - ss(26, 34, ax); if (m <= 0) continue;
-    const bw = gs(ax - 9.5, 6) * gs(y - 149, 6.5) * ss(6, 15, z);           // biust
-    const ww = gs(y - 121, 9) * m, hw = gs(y - 93, 10) * (1 - ss(30, 38, ax));  // talia, biodra
-    const nx = x * (1 - .11 * ww + .075 * hw) + sx * .6 * bw;
-    const nz = 5 + (z - 5) * (1 - .08 * ww) + 4.2 * bw - (z < -2 ? 1.6 * hw : 0);
+    const bw = gs(ax - 9.5, 6) * gs(y - 149, 6.5) * ss(6, 15, z) * 1.15;           // biust
+    const ww = gs(y - 121, 9) * m, hw = gs(y - 93, 11) * (1 - ss(30, 38, ax)), tw = gs(y - 78, 9) * (1 - ss(22, 30, ax));  // talia, biodra
+    const nx = x * (1 - .12 * ww + .13 * hw + .06 * tw) + sx * .6 * bw;
+    const nz = 5 + (z - 5) * (1 - .08 * ww + .05 * tw) + 4.2 * bw - (z < -2 ? 2.6 * hw : 0);
     const ny = y - 1.2 * bw;
     if (Math.abs(nx - x) + Math.abs(ny - y) + Math.abs(nz - z) > 1e-3) { P[v * 3] = nx; P[v * 3 + 1] = ny; P[v * 3 + 2] = nz; moved[v] = 1; }
   }
@@ -4865,7 +4869,7 @@ function mixBody(g, M, geo) {
   g.updateMatrixWorld(true);
   const skel = new T3.Skeleton(X.b);
   const fmH = !!geo && geo === FEM_G;
-  if (MIX.bi.Head != null) X.b[MIX.bi.Head].scale.set(fmH ? HEAD_SX * .93 : HEAD_SX, fmH ? .97 : 1, fmH ? HEAD_SZ * .95 : HEAD_SZ); // węższa twarz (model bazowy ma szeroką, „pucołowatą” głowę)
+  if (MIX.bi.Head != null) X.b[MIX.bi.Head].scale.set(fmH ? HEAD_SX * .97 : HEAD_SX, fmH ? .97 : 1, fmH ? HEAD_SZ * .97 : HEAD_SZ); // węższa twarz (model bazowy ma szeroką, „pucołowatą” głowę)
   M.sockS = std('#fff', {roughness: .8, skinning: true});
   M.shirt.side = M.shorts.side = T3.DoubleSide;
   const mats = [M.skin, M.shirt, M.shorts, M.sockS, SHOE_S, PADM_S];
@@ -5001,7 +5005,7 @@ function makeRig(skin, hair, build = {}) {
   const g = new T3.Group();
   // wzrost i budowa: siatkarze są wysocy, część niższa i drobniejsza
   const fem = build.fem != null ? build.fem : FEM && !build.coach && !build.male;
-  const hgt = (build.h || 1.04 + R(1) * .1) * (fem ? .935 : 1), wide = fem ? .9 + R(2) * .07 : .94 + R(2) * .12;
+  const hgt = (build.h || 1.04 + R(1) * .1) * (fem ? .935 : 1), wide = fem ? .98 + R(2) * .07 : .94 + R(2) * .12;
   g.scale.set(hgt * wide, hgt, hgt * wide);
   const bone = (parent, x, y, z = 0) => { const b = new T3.Bone(); b.position.set(x, y, z); parent.add(b); return b; };
   const hips = bone(g, 0, 0), torso = bone(hips, 0, 0);
@@ -5873,9 +5877,9 @@ function frame(t) {
 // ================= mecz i menu =================
 function setRigFem(r, fem) {
   if (!r || !r.mx || !MIX || r.fem === fem) return;
-  r.mx.mesh.geometry = fem ? femGeo() : MIX.G; const k = fem ? .935 : 1 / .935; r.g.scale.set(r.g.scale.x * k * k, r.g.scale.y * k, r.g.scale.z * k * k); r.fem = fem; r.lookObj = null;
+  r.mx.mesh.geometry = fem ? femGeo() : MIX.G; const k = fem ? .935 : 1 / .935; r.g.scale.set(r.g.scale.x * k * (fem ? 1.05 : 1 / 1.05), r.g.scale.y * k, r.g.scale.z * k * (fem ? 1.05 : 1 / 1.05)); r.fem = fem; r.lookObj = null;
   // kobieca twarz: węższa i delikatniejsza głowa (kość Head; włosy skalują się razem z nią)
-  const hb = r.mx.mesh.skeleton && MIX.bi.Head != null ? r.mx.mesh.skeleton.bones[MIX.bi.Head] : null; if (hb) hb.scale.set(fem ? HEAD_SX * .93 : HEAD_SX, fem ? .97 : 1, fem ? HEAD_SZ * .95 : HEAD_SZ);
+  const hb = r.mx.mesh.skeleton && MIX.bi.Head != null ? r.mx.mesh.skeleton.bones[MIX.bi.Head] : null; if (hb) hb.scale.set(fem ? HEAD_SX * .97 : HEAD_SX, fem ? .97 : 1, fem ? HEAD_SZ * .97 : HEAD_SZ);
 }
 function femAll(fem) { FEMR = fem; for (const r of [...rigs[0], ...rigs[1], ...bench, ...subR[0], ...subR[1]]) setRigFem(r, fem); }
 function startMatch(isDemo, objs, resuming) {
