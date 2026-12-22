@@ -288,7 +288,7 @@ input,textarea,select{scroll-margin-top:56px}
     <div id="daily"></div>
     <div class="row small"><button id="teamsBtn">👕 Drużyny i składy</button><button id="hallsBtn">🏟 Hale</button><button id="cabBtn">🏆 Gablota</button><button id="setBtn">⚙ Ustawienia</button><button id="helpBtn">❓ Jak grać?</button></div>
     <div class="ad" id="adMenu"></div>
-    <span id="appVer" translate="no">v1.72</span>
+    <span id="appVer" translate="no">v1.73</span>
   </div>
   <div id="setup" class="ov" hidden>
     <div class="scard">
@@ -3428,6 +3428,8 @@ function wbTick(b, dt) {
   else { b.fv.y -= G * dt; b.x += b.fv.x * dt; b.y += b.fv.y * dt; b.z += b.fv.z * dt; if (b.y < BR) { b.y = BR; b.fv.y = Math.abs(b.fv.y) * .4; b.fv.x *= .8; b.fv.z *= .8; } }
   if (now > b.hideAt) b.on = false;
 }
+// rozgrzewka liczy pozycje w układzie hali (świata); setGoal przyjmuje układ drużyny
+const wGoal = (p, wx, wz, spd) => { const l = toW(p.t, wx, wz); setGoal(p, l.x, l.z, spd); };
 function warmStart() {
   const sd = t => t === 0 ? 1 : -1;
   WARM = {t0: now, ph: 'jog', balls: Array.from({length: 10}, () => ({on: false})), reps: [], user: WARMSET === 0, hit: 0, n: 0, msg: '', next: {}, res: null, flash: null};
@@ -3461,7 +3463,7 @@ function warmTick(dt) {
     if (tt >= nt && tt < 35) { W.next[t] = tt + (t === 0 ? 3.1 : 2.6); warmServe(t); }
   }
   for (const r of W.reps) if (r.kind !== 'pair') warmRepTick(r);
-  for (const t of [0, 1]) for (const p of teams[t]) if (p.goBack && now > p.goBack) { p.goBack = 0; if (ph === 'hit') setGoal(p, sd(t) * -3.9, sd(t) * (4.6 + Math.random() * 1.8), 3); }
+  for (const t of [0, 1]) for (const p of teams[t]) if (p.goBack && now > p.goBack) { p.goBack = 0; if (ph === 'hit') wGoal(p, sd(t) * -3.9, sd(t) * (4.6 + Math.random() * 1.8), 3); }
   if (ph === 'end' && !W.res) warmResult();
   if (tt > WARM_LEN) warmEnd();
 }
@@ -3472,17 +3474,17 @@ function warmPhaseStart(ph) {
     if (ph === 'pairs') {
       // trzy pary na każdej połowie, odbicia sposobem górnym i dolnym
       for (let k = 0; k < 3; k++) { const A = T[k * 2], B = T[k * 2 + 1], x = -3 + k * 3;
-        setGoal(A, x, sd(t) * 1.8, 3); setGoal(B, x, sd(t) * 6.4, 3);
+        wGoal(A, x, sd(t) * 1.8, 3); wGoal(B, x, sd(t) * 6.4, 3);
         W.reps.push({kind: 'pair', A, B, b: W.balls[t * 3 + k], nt: now + 1.4 + k * .35, who: 0, n: 0}); }
     } else if (ph === 'hit') {
       const S = T.find(p => p.role === 'S' && !p.lib) || T[0];
-      setGoal(S, sd(t) * .8, sd(t) * .75, 3);
-      T.filter(p => p !== S).forEach((p, i) => p.lib ? setGoal(p, sd(t) * 1.5, sd(t) * 7.5, 3) : setGoal(p, sd(t) * -3.9, sd(t) * (4.3 + i * .7), 3));
+      wGoal(S, sd(t) * .8, sd(t) * .75, 3);
+      T.filter(p => p !== S).forEach((p, i) => p.lib ? wGoal(p, sd(t) * 1.5, sd(t) * 7.5, 3) : wGoal(p, sd(t) * -3.9, sd(t) * (4.3 + i * .7), 3));
       W.setter = W.setter || {}; W.setter[t] = S; W.q = W.q || {}; W.q[t] = T.filter(p => p !== S && !p.lib);
     } else if (ph === 'serve') {
-      T.forEach((p, i) => setGoal(p, (i - 2.5) * 1.35, sd(t) * 10.1, 5)); W.q = W.q || {}; W.q[t] = T.filter(p => !p.lib);
+      T.forEach((p, i) => wGoal(p, (i - 2.5) * 1.35, sd(t) * 10.1, 5)); W.q = W.q || {}; W.q[t] = T.filter(p => !p.lib);
     } else if (ph === 'end') {
-      T.forEach((p, i) => setGoal(p, (i - 2.5) * 1.05, sd(t) * 8.4, 2.5));
+      T.forEach((p, i) => wGoal(p, (i - 2.5) * 1.05, sd(t) * 8.4, 2.5));
     }
   }
   if (ph === 'hit') say('', 2.5, 1, W.user ? 'Teraz atak z wystawy. Dotknij boiska rywala, gdy pierścień się zamyka!' : 'Teraz atak z wystawy przy siatce.');
@@ -3502,7 +3504,7 @@ function warmSpike(t) {
   const tC = now + 1.15, hx = sd * -3.0, hz = sd * .95;
   b.snd = false; wbThrow(b, {x: S.x, y: 2.3, z: S.z}, {x: hx, y: 3.05, z: hz}, 1.15); b.hideAt = now + 9;
   S.anim = 'set'; S.animT = now; sfx('set', S.x);
-  setGoal(a, sd * -3.7, sd * 4.1, 3);
+  wGoal(a, sd * -3.7, sd * 4.1, 3);
   W.reps.push({kind: 'spike', t, a, b, tC, hx, hz, start: now + .3, user: t === 0 && W.user, tap: null, aim: null, done: false});
 }
 function warmServe(t) {
@@ -3518,7 +3520,7 @@ function warmRepTick(r) {
   const W = WARM, sd = r.t === 0 ? 1 : -1, win = winF();
   if (r.kind === 'spike') {
     const a = r.a;
-    if (now >= r.start && !r.run) { r.run = true; setGoal(a, r.hx + sd * .1, r.hz + sd * .35, 4.4); a.jumpPeak = r.tC; a.jumpH = .95; }
+    if (now >= r.start && !r.run) { r.run = true; wGoal(a, r.hx + sd * .1, r.hz + sd * .35, 4.4); a.jumpPeak = r.tC; a.jumpH = .95; }
   }
   const late = now >= r.tC + .22 * win, ready = r.user ? (r.tap != null && now >= Math.max(r.tap, r.tC)) || late : now >= r.tC;
   if (!ready) return;
