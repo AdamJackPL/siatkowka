@@ -255,6 +255,9 @@ input,textarea,select{scroll-margin-top:56px}
 #teams .panel{overflow-x:auto;flex:none}
 #resumeBtn{display:flex;align-items:center;gap:14px;background:linear-gradient(90deg,#1f9d55,#137a3e);border:2px solid #7dffb0;border-radius:14px;padding:8px 18px;min-height:46px;animation:rsp 2s infinite}
 #resumeBtn[hidden]{display:none}
+@media (max-height:520px){#menu{gap:4px;padding:6px 12px}#menu h1{font-size:26px;line-height:1;margin:0}#menu .tag{font-size:10px;margin-top:-2px}#sexSw button{min-height:30px;padding:3px 12px;font-size:14px}
+#resumeBtn{min-height:34px;padding:4px 14px}#resumeBtn span{font-size:16px}#modes{margin:0}#modes button{min-height:21vh;padding:6px 4px;gap:0}#modes i{font-size:min(5.2vw,7vh)}#modes b{font-size:clamp(15px,2.2vw,20px)}
+#menu .row.small button{min-height:32px;padding:4px 10px}#daily{font-size:13px}#menu .ad{margin-top:2px}}
 #resumeBtn span{font:clamp(16px,2.2vw,20px) 'Disp',sans-serif;font-weight:400}
 #resumeBtn small{font-size:13px;opacity:.9}
 @keyframes rsp{50%{box-shadow:0 0 0 6px #7dffb033}}
@@ -289,7 +292,7 @@ input,textarea,select{scroll-margin-top:56px}
     <div id="daily"></div>
     <div class="row small"><button id="teamsBtn">👕 Drużyny i składy</button><button id="hallsBtn">🏟 Hale</button><button id="cabBtn">🏆 Gablota</button><button id="setBtn">⚙ Ustawienia</button><button id="helpBtn">❓ Jak grać?</button></div>
     <div class="ad" id="adMenu"></div>
-    <span id="appVer" translate="no">v1.87</span>
+    <span id="appVer" translate="no">v1.88</span>
   </div>
   <div id="setup" class="ov" hidden>
     <div class="scard">
