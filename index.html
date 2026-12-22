@@ -293,7 +293,7 @@ input,textarea,select{scroll-margin-top:56px}
     <div id="daily"></div>
     <div class="row small"><button id="teamsBtn">👕 Drużyny i składy</button><button id="hallsBtn">🏟 Hale</button><button id="cabBtn">🏆 Gablota</button><button id="setBtn">⚙ Ustawienia</button><button id="helpBtn">❓ Jak grać?</button></div>
     <div class="ad" id="adMenu"></div>
-    <span id="appVer" translate="no">v1.92</span>
+    <span id="appVer" translate="no">v1.93</span>
   </div>
   <div id="setup" class="ov" hidden>
     <div class="scard">
@@ -1933,7 +1933,7 @@ function makeSnap() {
     b: {x: r3(B.x), y: r3(B.y), z: r3(B.z), p0: B.p0 && [r3(B.p0.x), r3(B.p0.y), r3(B.p0.z)], v0: B.v0 && [r3(B.v0.x), r3(B.v0.y), r3(B.v0.z)], t0: r3(B.t0), g: B.g && B.g !== G ? r3(B.g) : undefined, h: pIdx(B.held), f: B.free ? 1 : 0, k: B.kind, fl: B.float ? 1 : 0, lt: B.lastTeam, tc: B.touches},
     pe: P ? {tm: P.team, ty: P.type, i: teams[P.team].indexOf(P.pl), tC: P.tC, u: P.user ? 1 : 0, r: P.remote ? 1 : 0, tp: P.tap != null ? 1 : 0, cp: P.cp ? [r3(P.cp.x), r3(P.cp.y || 0), r3(P.cp.z)] : null} : null,
     bp: BP ? {tm: BP.team, bl: BP.blockers.map(p => teams[BP.team].indexOf(p)), tA: BP.tA, u: BP.user ? 1 : 0, r: BP.remote ? 1 : 0, tp: BP.tap != null ? 1 : 0} : null,
-    si: S ? {s: pIdx(S.srv), te: S.tossEnd, u: S.user ? 1 : 0, r: S.remote ? 1 : 0, tp: S.tapT != null ? 1 : 0, tg: [r3(S.target.x), r3(S.target.z)], pw: r3(S.power), j: S.jump ? 1 : 0} : null,
+    si: S ? {s: pIdx(S.srv), te: S.tossEnd, u: S.user ? 1 : 0, r: S.remote ? 1 : 0, tp: S.tapT != null ? 1 : 0, tg: [r3(S.target.x), r3(S.target.z)], pw: r3(S.power), j: S.jump ? 1 : 0, sh: S.short ? 1 : 0} : null,
     ce: c ? {tm: c.team, sy: c.style, t0: c.t0, sc: pIdx(c.scorer), cen: [r3(c.cen.x), r3(c.cen.z)], mo: c.mood, pa: [...c.partner].map(([a, b]) => [...pIdx(a), ...pIdx(b)]), sd: c.side} : null,
     to: timeout ? {tm: timeout.team, c: timeout.cen.map(q => [r3(q.x), r3(q.z)])} : null};
 }
@@ -1987,7 +1987,7 @@ function applySnap(s0, s1, f, mir) {
   const si = s0.si;
   if (si) {
     const id = evId(si.te);
-    serveInfo = {srv: pl(si.s), tossEnd: si.te, user: own(si), remote: false, _id: id, tapT: mir ? (NET.sent['toss' + id] != null ? NET.sent['toss' + id] : null) : (si.tp ? 1 : null), target: {x: M(si.tg[0]), z: M(si.tg[1])}, power: si.pw, jump: !!si.j};
+    serveInfo = {srv: pl(si.s), tossEnd: si.te, user: own(si), remote: false, _id: id, tapT: mir ? (NET.sent['toss' + id] != null ? NET.sent['toss' + id] : null) : (si.tp ? 1 : null), target: {x: M(si.tg[0]), z: M(si.tg[1])}, power: si.pw, jump: !!si.j, short: !!si.sh};
   } else serveInfo = null;
   const ce = s0.ce;
   if (ce) {
@@ -1999,7 +1999,7 @@ function applySnap(s0, s1, f, mir) {
 // ---------- gość ----------
 function guestStart(m) {
   keepAwake(true);
-  NET.live = true; NET.buf = []; NET.off = null; NET.sent = {}; NET.overShown = false; NET.optsKey = ''; NET.evq = []; overDone = false;
+  NET.live = true; NET.buf = []; NET.off = null; NET.pred = null; NET.sent = {}; NET.overShown = false; NET.optsKey = ''; NET.evq = []; overDone = false;
   opts.len = lenNorm(m.len); opts.level = m.level; inComp = false; paused = false;
   MT = [m.MT[1], m.MT[0]]; femAll(!!m.fem);
   showOnly(null); initAudio();
@@ -2030,11 +2030,12 @@ function guestFrame() {
   else if (NET.gFrzC) { (NET.gFrzL = NET.gFrzL || []).push(+NET.gFrzC.toFixed(2) + (s0.st[0])); NET.gFrzC = 0; }
   // zegar gościa wyprzedził stan od gospodarza (np. po jego krótkim czekaniu): zamiast stopklatki – lekkie zwolnienie, aż się zrównają
   let s0x = s0, s1x = s1, fx = f;
-  if (nn < now && nn > now - 1) { const ld = B[B.length - 1]; if (now - nn < .6) {
+  const pWait = NET.pred && !NET.pred.off && now >= NET.pred.t0 - .05;
+  if ((nn < now || pWait && nn < now + rdt * .55) && nn > now - 1) { const ld = B[B.length - 1]; if (now - nn < .6) {
     // zegar gościa wyprzedził bufor (np. po czekaniu na jego odbicie): gramy dalej w normalnym tempie na najświeższych danych,
     // a zwalniamy dopiero wtedy, gdy zabraknie danych od gospodarza (wcześniej: zwolnienie do 30% – widoczne „zacięcie” przy ataku)
     // im mniej danych w zapasie, tym wolniej (płynne hamowanie zamiast stopklatki); 0,9: powoli wracamy do bufora
-    const cap = ld.n + (myEv ? .45 : .12), kq = clamp((cap - now) / .2, myEv ? .5 : .25, .9), want = now + rdt * (NET.rate || 1) * .9;
+    const pw = NET.pred && !NET.pred.off, cap = ld.n + (myEv || pw ? .45 : NET.pred ? .3 : .16), kq = pw ? (NET.pred.kind === 'attack' ? .4 : .55) : clamp((cap - now) / .08, myEv ? .5 : .3, .9), want = now + rdt * (NET.rate || 1) * .9;
     const tn = now + rdt * (NET.rate || 1) * kq;
     if (tn < want - 1e-4) { NET.gSlow = (NET.gSlow || 0) + rdt; NET.gSlC = (NET.gSlC || 0) + rdt; } else if (NET.gSlC) { (NET.gSlL = NET.gSlL || []).push(+NET.gSlC.toFixed(2)); NET.gSlC = 0; }
     now = Math.max(now, Math.min(tn, ld.n + .45)); // nigdy wstecz
@@ -2053,7 +2054,7 @@ function guestFrame() {
   });
   const prevState = state;
   NET.srvReady = !!s0.sr;
-  applySnap(s0x, s1x, fx, true);
+  applySnap(s0x, s1x, fx, true); guestPredApply();
   const pe = s0x.pe;
   if (pe && pending.user && pe.ty === 'set' && pe.so && NET.optsKey !== pending._id) { NET.optsKey = pending._id; userChoice = null; showChoicesList(pe.so); }
   if (!(pending && pending.user && pending.type === 'set') && !chEl.hidden) hideChoices();
@@ -2061,6 +2062,50 @@ function guestFrame() {
   if (document.getElementById('serveT').hidden === myServe) document.getElementById('serveT').hidden = !myServe;
   if (prevState === 'toss' && state !== 'toss') charging = false;
   guestMisses();
+}
+// przewidywanie zagrywki u gościa (v1.93): zamiast czekać na odpowiedź gospodarza (stopklatka ~ czas łącza w obie strony),
+// piłka od razu leci po przewidywanym torze (jak w serveHit, bez losowego rozrzutu); gdy przyjdzie prawdziwy tor – płynne przejście
+function guestPredServe(S, tap) {
+  if (!ball.p0 || ball.kind !== 'toss') return;
+  const th = Math.max(tap, S.tossEnd), b = posAt(th - ball.t0), tq = timingQ(Math.abs(tap - S.tossEnd)), power = S.power, jump = S.jump, short = S.short;
+  const over = Math.max(0, power - PW_HI);
+  const pf = short || over > .02 ? 0 : clamp((tq - .8) / .2, 0, 1) * clamp((power - .5) / .22, 0, 1);
+  const v = (jump ? 13.5 + 8 * power : short ? 7.5 + 3 * power : 9.5 + 4.5 * power) + pf * (jump ? 11 : 2.5);
+  const g = jump ? G * (1.15 + .8 * pf) : G, tg = {x: S.target.x, y: BR, z: S.target.z};
+  let T = Math.hypot(tg.x - b.x, tg.z - b.z) / v;
+  const stp = 1.05 - .025 * pf, clr = .12 - .05 * pf;
+  for (let i = 0; i < 50; i++) { const c = crossFor(b, tg, T, g); if (!c || c.y > NET_H + clr) break; T *= stp; }
+  NET.pred = {t0: th, oldT0: ball.t0, oldK: 'toss', kind: 'serve', maxTau: 9, anim: 'swing', p0: b, g, srv: S.srv, v0: {x: (tg.x - b.x) / T, z: (tg.z - b.z) / T, y: (tg.y - b.y + .5 * g * T * T) / T}, off: null};
+}
+// atak gościa: krótki początek lotu (do 0,1 s) po przewidywanym torze – zanim gospodarz rozstrzygnie blok
+function guestPredAttack(P, tap, pos) {
+  if (!ball.p0 || ball.kind !== 'set') return;
+  const th = Math.max(tap, P.tC), b = posAt(th - ball.t0), q = timingQ(Math.abs(tap - P.tC)), tip = atkType === 'T';
+  const pf = tip ? 0 : clamp((q - .78) / .22, 0, 1), v = tip ? 6 : 11 + 9 * q + 14 * pf, g = tip ? G : G * (1 + .25 * q + .95 * pf);
+  const tg = pos ? {x: pos.x, y: BR, z: pos.z} : {x: b.x * .4, y: BR, z: -6};
+  let T = Math.max(.22, Math.hypot(tg.x - b.x, tg.z - b.z) / v);
+  for (let i = 0; i < 60; i++) { const c = crossFor(b, tg, T, g); if (!c || c.y > NET_H + .16 - .07 * pf) break; T *= 1.07 - .045 * pf; }
+  NET.pred = {t0: th, oldT0: ball.t0, oldK: 'set', kind: 'attack', maxTau: .1, p0: b, g, srv: P.pl, anim: 'spike', v0: {x: (tg.x - b.x) / T, z: (tg.z - b.z) / T, y: (tg.y - b.y + .5 * g * T * T) / T}, off: null};
+}
+function predPos(P, tau) { return {x: P.p0.x + P.v0.x * tau, y: P.p0.y + P.v0.y * tau - .5 * P.g * tau * tau, z: P.p0.z + P.v0.z * tau}; }
+// po applySnap: piłka na przewidywanym torze, a po nadejściu prawdziwego – łagodne przejście (0,3 s)
+function guestPredApply() {
+  const P = NET.pred; if (!P) return;
+  const pt = () => Math.min(now - P.t0, P.maxTau);
+  if (ball.t0 === P.oldT0 && ball.kind === P.oldK) { // gospodarz jeszcze nie odpowiedział
+    if (now < P.t0) return;
+    if (now - P.t0 > .9) { NET.pred = null; return; }
+    const q = predPos(P, pt()); ball.x = q.x; ball.y = Math.max(BR, q.y); ball.z = q.z; ball.kind = P.kind;
+    if (P.srv) { P.srv.anim = P.anim; P.srv.animT = P.t0; }
+    return;
+  }
+  if (!P.off) { // pierwsza klatka prawdziwego toru: zapamiętaj różnicę
+    if (!ball.p0 || ball.held || ball.free) { NET.pred = null; return; }
+    const q = predPos(P, pt()); P.off = {x: q.x - ball.x, y: q.y - ball.y, z: q.z - ball.z, t: now};
+  }
+  const k = 1 - (now - P.off.t) / .3;
+  if (k <= 0) { NET.pred = null; return; }
+  ball.x += P.off.x * k; ball.y = Math.max(BR, ball.y + P.off.y * k); ball.z += P.off.z * k;
 }
 function guestSendTap(w, id, dt, extra) {
   NET.sent[w + id] = now;
@@ -2081,7 +2126,7 @@ function guestPress(sx, sy) {
     charging = true; chargeT0 = now; NET.chargeR = performance.now(); return;
   }
   const S = serveInfo;
-  if (state === 'toss' && S && S.user) { if (S.tapT == null && now >= S.tossEnd - .6 * winF()) guestSendTap('toss', S._id, now - S.tossEnd); return; }
+  if (state === 'toss' && S && S.user) { if (S.tapT == null && now >= S.tossEnd - .6 * winF()) { guestSendTap('toss', S._id, now - S.tossEnd); guestPredServe(S, now); } return; }
   guestTap(sx, sy);
 }
 function guestRelease() {
@@ -2098,7 +2143,7 @@ function guestTap(sx, sy) {
   if (P && P.user && P.type === 'attack' && P.tap == null && now >= P.tC - .55 * W) {
     const g = sx == null ? null : unproj(sx, sy);
     const pos = sx != null && sy < proj(0, 0, 0).y ? {x: clamp((g || {x: 0}).x, -4.4, 4.4), z: clamp(g ? g.z : -8.5, -8.6, -.8)} : null;
-    guestSendTap('attack', P._id, now - P.tC, {pos: pos && {x: mx(pos.x), z: mx(pos.z)}});
+    guestSendTap('attack', P._id, now - P.tC, {pos: pos && {x: mx(pos.x), z: mx(pos.z)}}); guestPredAttack(P, now, pos);
     return;
   }
   if (B && B.user && B.tap == null && now >= B.tA - .85) { guestSendTap('block', B._id, now - B.tA); return; }
