@@ -223,7 +223,10 @@ input,textarea,select{scroll-margin-top:56px}
 .seg button.on{background:#fff;color:#0b1424;box-shadow:0 2px 8px #0006}
 .seg button.on small{opacity:.75}
 .lenGrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-#modeInfo{margin:0;opacity:.8;font-size:13px}
+#levels{grid-template-columns:repeat(4,1fr)} /* 4 poziomy w jednym rzędzie (Ekspert nie spada niżej) */
+#levels button{padding:4px 2px;min-width:0}#levels button small{font-size:10px;line-height:1.05}
+#modeInfo{margin:6px 4px 0;opacity:.8;font-size:13px;text-align:left} /* opis trybu w lewej kolumnie – prawa mieści się bez przewijania */
+@media (max-height:420px){#setup.ov{padding:6px}#setup .scard{padding:8px 14px}#setup .seg button{min-height:38px}#setup .sopts{gap:5px}#setup .shead{margin-bottom:4px}#setup .shead h2{font-size:26px}#setup .back{min-height:32px}}
 .gtabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 18px}.gtabs>div{min-width:0;overflow-x:auto}.gtabs table.st th,.gtabs table.st td{padding:3px 4px}.gtabs table.st .nm{max-width:9.5em;overflow:hidden;text-overflow:ellipsis}
 .brk{display:flex;gap:14px;overflow-x:auto;align-items:stretch;padding-bottom:6px}
 .bc{display:flex;flex-direction:column;gap:4px;min-width:150px}.bb{flex:1;display:flex;flex-direction:column;justify-content:space-around;gap:8px}
@@ -326,12 +329,12 @@ input,textarea,select{scroll-margin-top:56px}
           <label id="myL" class="tcard"><span class="cap">Twoja drużyna</span><div class="tc" id="tcMy"></div><select id="selMy"></select></label>
           <div class="vs" id="vsMark">VS</div>
           <label id="oppL" class="tcard"><span class="cap">Rywal</span><div class="tc" id="tcOpp"></div><select id="selOpp"></select></label>
+          <div class="lbl" id="modeInfo"></div>
         </div>
         <div class="sopts">
           <div class="opt"><span class="cap">Poziom</span><div class="seg" id="levels"><button data-v="0">Łatwy<small>na start</small></button><button data-v="1" class="on">Średni<small>wyrównany</small></button><button data-v="2">Trudny<small>dla wprawionych</small></button><button data-v="3">Ekspert<small>wyzwanie</small></button></div></div>
           <div class="opt" id="lensRow"><span class="cap" id="lensLbl">Sety · punkty w secie</span><div class="lenGrid"><div class="seg" id="setsSeg"><button data-v="1" class="on">1<small>set</small></button><button data-v="3">3<small>sety</small></button><button data-v="5">5<small>setów</small></button></div><div class="seg" id="ptsSeg"><button data-v="15" class="on">15<small>pkt</small></button><button data-v="21">21<small>pkt</small></button><button data-v="25">25<small>pkt</small></button></div></div></div>
           <div class="opt" id="fmtRow" hidden><span class="cap">Format i drużyny</span><button id="fmtBtn" class="fmtB"><span id="fmtTxt"></span><span class="chev">zmień ›</span></button></div>
-          <div class="lbl" id="modeInfo"></div>
           <div class="splay"><button class="go" id="start">▶ Graj</button><button id="newComp" hidden>Nowa liga</button></div>
         </div>
       </div>
