@@ -2606,8 +2606,8 @@ function drawChallenge() {
     const k = Math.min(900, 190 / Math.max(.01, Math.abs(pos - line) + BV)), cx = 500, cy = 300, lw = Math.max(6, .05 * k); // skala dopasowana do odległości od linii
     const d = (pos - line) * k * Math.sign(line); // >0: na zewnątrz
     ctx.save(); ctx.beginPath(); ctx.rect(250, 160, 500, 270); ctx.clip();
-    ctx.fillStyle = '#e8873a'; ctx.fillRect(250, 160, 500, 270); // boisko
-    ctx.fillStyle = '#2d6fd1'; ctx.fillRect(cx + lw / 2, 160, 400, 270); // poza boiskiem
+    ctx.fillStyle = HALL_COL.court; ctx.fillRect(250, 160, 500, 270); // boisko (kolory parkietu bieżącej hali)
+    ctx.fillStyle = HALL_COL.out; ctx.fillRect(cx + lw / 2, 160, 400, 270); // poza boiskiem
     ctx.fillStyle = '#fff'; ctx.fillRect(cx - lw / 2, 160, lw, 270); // linia 5 cm (należy do boiska)
     const show = Math.min(1, tt / 1.6), bx = cx + lw / 2 + d, r = BV * k;
     ctx.globalAlpha = show; ctx.fillStyle = '#ffd400'; ctx.strokeStyle = '#1d4fa3'; ctx.lineWidth = 6;
@@ -5185,7 +5185,7 @@ function hallTick() {
 }
 // bandy LED
 const ledTex = canvasTex(2048, 64, (g, w, h) => drawLed(g, w, h, hallFor(DEFAULT_TEAMS[0]).led), true);
-let hallSig = '', hallCur = null, LED_ITEMS = [], ledAcc = 0;
+let hallSig = '', hallCur = null, LED_ITEMS = [], ledAcc = 0, HALL_COL = {court: '#d9611c', out: '#1652a0'};
 // frekwencja: mała sala zwykle pełna, w dużej arenie część krzesełek u góry zostaje pusta; finały i mecze reprezentacji – komplet
 function hallFill(H, team) { if (H.fill) return H.fill; const imp = (typeof COMP !== 'undefined' && COMP && !COMP.done && COMP.stage === 'ko') || (team && isNat(team)) ? .2 : 0;
   return clamp(({sala: .9, hala: .8, dwa: .72, arena: .62})[H.typ] + Math.random() * .2 + imp, .3, 1); }
@@ -5200,6 +5200,7 @@ function setHall(team) {
   hallCur = team && team.id; const H = hallFor(team), sig = JSON.stringify(H); if (sig === hallSig) return; hallSig = sig;
   const c = ledTex.image; LED_ITEMS = H.led; LED_ANIM = drawLed(c.getContext('2d'), c.width, c.height, H.led); ledTex.needsUpdate = true;
   if (FLOOR.tex) { const f = FLOOR.tex.image; FLOOR.draw(f.getContext('2d'), f.width, f.height, H.floor, {...H.H, fads: H.fads}); FLOOR.tex.needsUpdate = true; }
+  HALL_COL = {court: (H.H && H.H.court) || '#d9611c', out: (H.H && H.H.out) || '#1652a0'};
   applyHallLight(H.H);
 }
 // strażnik parkietu: Android przy braku pamięci potrafi wyczyścić płótno 2D (parkiet robi się czarny, bez linii) –
