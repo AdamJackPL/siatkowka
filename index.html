@@ -316,7 +316,7 @@ input,textarea,select{scroll-margin-top:56px}
     <div id="daily"></div>
     <div class="row small"><button id="teamsBtn">👕 Drużyny i składy</button><button id="hallsBtn">🏟 Hale</button><button id="cabBtn">🏆 Gablota</button><button id="setBtn">⚙ Ustawienia</button><button id="helpBtn">❓ Jak grać?</button></div>
     <div class="ad" id="adMenu"></div>
-    <span id="appVer" translate="no">v2.05</span>
+    <span id="appVer" translate="no">v2.06</span>
   </div>
   <div id="setup" class="ov" hidden>
     <div class="scard">
@@ -2791,7 +2791,7 @@ function formation(t, serving) {
     const f = isFront(p);
     if (p.role === 'S') place(p, ...(f ? [ZX[p.zone] * .6 + .6, .9] : ({1: [3.7, 4.1], 6: [.9, 3.6], 5: [-1.8, 3.6]})[p.zone]));
     else if (p.role === 'MB') place(p, ZX[p.zone], .9);
-    else place(p, ...(f ? [ZX[p.zone] * 1.05, 1.5] : [ZX[p.zone] * 1.2 || .8, 8.6]));
+    else place(p, ...(f ? [ZX[p.zone] * 1.05, 1.5] : [(ZX[p.zone] || 3) * 1.45, 8.2])); // atakujący z drugiej linii stoi z boku, za przyjmującymi – nie przyjmuje
   }
 }
 function sysGoal(p, phase) {
@@ -2842,6 +2842,13 @@ function planNext() {
   } else {
     const blk = ball.kind === 'tip' && ball.lastTeam !== team && ball.tipBlk && ball.tipBlk.length ? ball.tipBlk : null;
     pl = nearest(blk ? ps.filter(p => !blk.includes(p)) : ps, cp, ball.lastTeam === team ? ball.lastToucher : null, true);
+    // zagrywkę przyjmują tylko przyjmujący i libero – atakujący i rozgrywający są „schowani”;
+    // inny zawodnik (np. środkowy przy krótkiej zagrywce) tylko gdy jest wyraźnie bliżej
+    if (ball.kind === 'serve') {
+      const rec = ps.filter(p => p.role === 'OH' || p.lib || (p.role === 'MB' && !isFront(p))), r = rec.length ? nearest(rec, cp, null, true) : null;
+      const alt = nearest(ps.filter(p => p.role !== 'OP' && p.role !== 'S'), cp, null, true);
+      if (r) pl = alt && hd(alt, cp) < hd(r, cp) - 3 ? alt : r;
+    }
   }
   if (!pl) return;
   // „Wolna!”: łatwa piłka od rywala – blokujący odchodzą od siatki, środkowy szykuje się do szybkiej
