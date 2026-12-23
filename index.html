@@ -309,7 +309,7 @@ input,textarea,select{scroll-margin-top:56px}
     <div id="daily"></div>
     <div class="row small"><button id="teamsBtn">👕 Drużyny i składy</button><button id="hallsBtn">🏟 Hale</button><button id="cabBtn">🏆 Gablota</button><button id="setBtn">⚙ Ustawienia</button><button id="helpBtn">❓ Jak grać?</button></div>
     <div class="ad" id="adMenu"></div>
-    <span id="appVer" translate="no">v2.00</span>
+    <span id="appVer" translate="no">v2.01</span>
   </div>
   <div id="setup" class="ov" hidden>
     <div class="scard">
@@ -391,7 +391,7 @@ input,textarea,select{scroll-margin-top:56px}
       <div class="pick"><label>Rok założenia <input id="clYear" type="number" min="1850" max="2100" inputmode="numeric" style="width:84px"></label><label>Przydomek <input id="clNick" maxlength="30" size="16" placeholder="np. Jurajscy Rycerze"></label></div>
       <div class="pick"><label>Rywal derbowy <select id="clRival"></select></label><label>Kapitan <select id="clCap"></select></label></div>
       <label class="clTa">O klubie i mieście <textarea id="clDesc" maxlength="400" rows="2" placeholder="Kilka zdań – komentator przeczyta je w trakcie meczu"></textarea></label>
-      <label class="clTa">Ciekawostki dla komentatora – każda w osobnej linii <textarea id="clFacts" maxlength="1500" rows="4" placeholder="Hala mieści 3 tysiące kibiców.&#10;Klub wychował dwóch reprezentantów kraju."></textarea></label>
+      <label class="clTa">Ciekawostki dla komentatora – każda w osobnej linii <textarea id="clFacts" maxlength="3500" rows="4" placeholder="Hala mieści 3 tysiące kibiców.&#10;Klub wychował dwóch reprezentantów kraju."></textarea></label>
       <div class="lbl clAuto" id="clAuto"></div>
     </div>
     <div class="row"><button class="go" id="clOk">Gotowe</button><button id="clCancel">Anuluj</button></div>
@@ -1060,7 +1060,7 @@ function normTeam(o, fallbackId) {
   // miasto klubu (z mapy) i karta klubu dla komentatora
   const ci = o.city || o.miasto; if (ci && typeof ci === 'object' && isFinite(+ci.la) && isFinite(+ci.lo) && ci.n) t.city = {n: String(ci.n).slice(0, 40), la: +(+ci.la).toFixed(3), lo: +(+ci.lo).toFixed(3), cc: /^[A-Z]{2}$/.test(ci.cc || '') ? ci.cc : '', reg: String(ci.reg || '').slice(0, 40), pop: Math.max(0, Math.round(+ci.pop || 0)), rv: String(ci.rv || '').slice(0, 30), ...(ci.cap ? {cap: 1} : {})};
   const cb = o.club || o.klub; if (cb && typeof cb === 'object') { const c = {}; if (+cb.y >= 1800 && +cb.y <= 2100) c.y = Math.round(+cb.y); if (cb.nick) c.nick = String(cb.nick).slice(0, 30); if (cb.desc) c.desc = String(cb.desc).slice(0, 400);
-    const fs = (Array.isArray(cb.facts) ? cb.facts : []).map(f => String(f).trim().slice(0, 200)).filter(Boolean).slice(0, 12); if (fs.length) c.facts = fs; if (cb.rival) c.rival = String(cb.rival); if (+cb.cap) c.cap = +cb.cap; if (Object.keys(c).length) t.club = c; }
+    const fs = (Array.isArray(cb.facts) ? cb.facts : []).map(f => String(f).trim().slice(0, 200)).filter(Boolean).slice(0, 20); if (fs.length) c.facts = fs; if (cb.rival) c.rival = String(cb.rival); if (+cb.cap) c.cap = +cb.cap; if (Object.keys(c).length) t.club = c; }
   const lgb = String(o.logoB || ''); if (/^data:image\/(png|jpeg|webp);base64,/.test(lgb) && lgb.length < 300000) t.logoB = lgb;
   if (Array.isArray(o.lbp) && o.lbp.length === 2 && o.lbp.every(v => isFinite(+v))) t.lbp = [clamp(+o.lbp[0], 118, 174), clamp(+o.lbp[1], .5, 2)];
   const aw = o.away || o.wyjazdowy; if (aw && typeof aw === 'object') { const ap = String(aw.pat || '').toLowerCase();
