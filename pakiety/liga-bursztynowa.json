@@ -1,0 +1,699 @@
+{
+ "pakiet": {
+  "nazwa": "Liga Bursztynowa",
+  "gra": "Spike Six",
+  "wersja": 1,
+  "opis": "8 fikcyjnych klubów znad morza, liga i puchar."
+ },
+ "teams": [
+  {
+   "id": "pkb_fal",
+   "nazwa": "Fala Bursztynowo",
+   "skrot": "FAL",
+   "rodzaj": "klub",
+   "sila": 88,
+   "koszulka": "#0f5c8c",
+   "spodenki": "#ffffff",
+   "numery": "#ffffff",
+   "libero": "#ffd84d",
+   "hala": {
+    "nazwa": "Arena Bursztynowo",
+    "miasto": "Bursztynowo",
+    "typ": "arena",
+    "pojemnosc": 7200,
+    "krzeselka": "#0f5c8c",
+    "swiatlo": "ciepłe",
+    "parkiet": {
+     "boisko": "#2f8fdc",
+     "strefa": "#f5b041",
+     "pole": "#0f5c8c"
+    }
+   },
+   "zawodnicy": [
+    {
+     "no": 18,
+     "name": "Maciej Dębowski",
+     "pos": "R"
+    },
+    {
+     "no": 15,
+     "name": "Damian Topolewicz",
+     "pos": "P"
+    },
+    {
+     "no": 23,
+     "name": "Norbert Wiatriak",
+     "pos": "Ś"
+    },
+    {
+     "no": 17,
+     "name": "Oskar Morelała",
+     "pos": "A"
+    },
+    {
+     "no": 19,
+     "name": "Norbert Potokewicz",
+     "pos": "P"
+    },
+    {
+     "no": 7,
+     "name": "Damian Burszik",
+     "pos": "Ś"
+    },
+    {
+     "no": 6,
+     "name": "Igor Krukiak",
+     "pos": "L"
+    },
+    {
+     "no": 21,
+     "name": "Adam Klonowicz",
+     "pos": "R"
+    },
+    {
+     "no": 16,
+     "name": "Maciej Brzegiński",
+     "pos": "P"
+    },
+    {
+     "no": 11,
+     "name": "Mateusz Halnyek",
+     "pos": "Ś"
+    },
+    {
+     "no": 10,
+     "name": "Marcel Kalinański",
+     "pos": "A"
+    }
+   ]
+  },
+  {
+   "id": "pkb_mew",
+   "nazwa": "Mewa Zatokowo",
+   "skrot": "MEW",
+   "rodzaj": "klub",
+   "sila": 81,
+   "koszulka": "#ffffff",
+   "spodenki": "#1b2a4a",
+   "numery": "#1b2a4a",
+   "libero": "#ffd84d",
+   "hala": {
+    "nazwa": "Hala Zatokowo",
+    "miasto": "Zatokowo",
+    "typ": "hala",
+    "pojemnosc": 3800,
+    "krzeselka": "#ffffff",
+    "swiatlo": "zimne",
+    "parkiet": {
+     "boisko": "#d9611c",
+     "strefa": "#1652a0",
+     "pole": "#1b2a4a"
+    }
+   },
+   "zawodnicy": [
+    {
+     "no": 22,
+     "name": "Kamil Kalinik",
+     "pos": "R"
+    },
+    {
+     "no": 3,
+     "name": "Mikołaj Grabowski",
+     "pos": "P"
+    },
+    {
+     "no": 15,
+     "name": "Dawid Olchacz",
+     "pos": "Ś"
+    },
+    {
+     "no": 21,
+     "name": "Damian Orzechacz",
+     "pos": "A"
+    },
+    {
+     "no": 9,
+     "name": "Igor Grabiak",
+     "pos": "P"
+    },
+    {
+     "no": 14,
+     "name": "Marcel Jesioniak",
+     "pos": "Ś"
+    },
+    {
+     "no": 18,
+     "name": "Łukasz Bukowacz",
+     "pos": "L"
+    },
+    {
+     "no": 23,
+     "name": "Oskar Lipnowicz",
+     "pos": "R"
+    },
+    {
+     "no": 20,
+     "name": "Karol Głógański",
+     "pos": "P"
+    },
+    {
+     "no": 6,
+     "name": "Karol Modrzański",
+     "pos": "Ś"
+    },
+    {
+     "no": 13,
+     "name": "Radosław Burszacz",
+     "pos": "A"
+    }
+   ]
+  },
+  {
+   "id": "pkb_sto",
+   "nazwa": "Sztorm Wydmy",
+   "skrot": "STO",
+   "rodzaj": "klub",
+   "sila": 83,
+   "koszulka": "#2b2b2b",
+   "spodenki": "#ffd84d",
+   "numery": "#ffd84d",
+   "libero": "#ffd84d",
+   "hala": {
+    "nazwa": "Hala Wydmy",
+    "miasto": "Wydmy",
+    "typ": "hala",
+    "pojemnosc": 4200,
+    "krzeselka": "#2b2b2b",
+    "swiatlo": "zimne",
+    "parkiet": {
+     "boisko": "#3a7bd5",
+     "strefa": "#ffd84d",
+     "pole": "#2b2b2b"
+    }
+   },
+   "zawodnicy": [
+    {
+     "no": 5,
+     "name": "Łukasz Głógewicz",
+     "pos": "R"
+    },
+    {
+     "no": 8,
+     "name": "Krystian Bukowowski",
+     "pos": "P"
+    },
+    {
+     "no": 4,
+     "name": "Adam Sadowek",
+     "pos": "Ś"
+    },
+    {
+     "no": 1,
+     "name": "Kamil Malinowicz",
+     "pos": "A"
+    },
+    {
+     "no": 2,
+     "name": "Hubert Grabek",
+     "pos": "P"
+    },
+    {
+     "no": 15,
+     "name": "Oskar Morelowicz",
+     "pos": "Ś"
+    },
+    {
+     "no": 16,
+     "name": "Bartosz Świerkowski",
+     "pos": "L"
+    },
+    {
+     "no": 6,
+     "name": "Maciej Brzozek",
+     "pos": "R"
+    },
+    {
+     "no": 7,
+     "name": "Radosław Leszczyniak",
+     "pos": "P"
+    },
+    {
+     "no": 23,
+     "name": "Szymon Potokiński",
+     "pos": "Ś"
+    },
+    {
+     "no": 9,
+     "name": "Igor Lipnowski",
+     "pos": "A"
+    }
+   ]
+  },
+  {
+   "id": "pkb_lat",
+   "nazwa": "Latarnia Przylądek",
+   "skrot": "LAT",
+   "rodzaj": "klub",
+   "sila": 86,
+   "koszulka": "#c0392b",
+   "spodenki": "#ffffff",
+   "numery": "#ffffff",
+   "libero": "#ffd84d",
+   "hala": {
+    "nazwa": "Arena Przylądek",
+    "miasto": "Przylądek",
+    "typ": "arena",
+    "pojemnosc": 9100,
+    "krzeselka": "#c0392b",
+    "swiatlo": "neutralne",
+    "parkiet": {
+     "boisko": "#2f6fdc",
+     "strefa": "#c0392b",
+     "pole": "#13294b"
+    }
+   },
+   "zawodnicy": [
+    {
+     "no": 21,
+     "name": "Hubert Wierzbacz",
+     "pos": "R"
+    },
+    {
+     "no": 8,
+     "name": "Wojciech Brzozański",
+     "pos": "P"
+    },
+    {
+     "no": 1,
+     "name": "Jakub Kalinowicz",
+     "pos": "Ś"
+    },
+    {
+     "no": 20,
+     "name": "Piotr Głógewicz",
+     "pos": "A"
+    },
+    {
+     "no": 12,
+     "name": "Patryk Szronek",
+     "pos": "P"
+    },
+    {
+     "no": 24,
+     "name": "Norbert Bukowała",
+     "pos": "Ś"
+    },
+    {
+     "no": 15,
+     "name": "Bartosz Modrzacz",
+     "pos": "L"
+    },
+    {
+     "no": 5,
+     "name": "Bartosz Olchowski",
+     "pos": "R"
+    },
+    {
+     "no": 16,
+     "name": "Jakub Mewański",
+     "pos": "P"
+    },
+    {
+     "no": 14,
+     "name": "Łukasz Morelański",
+     "pos": "Ś"
+    },
+    {
+     "no": 10,
+     "name": "Kamil Turniała",
+     "pos": "A"
+    }
+   ]
+  },
+  {
+   "id": "pkb_zag",
+   "nazwa": "Żagiel Mierzeja",
+   "skrot": "ZAG",
+   "rodzaj": "klub",
+   "sila": 78,
+   "koszulka": "#16a085",
+   "spodenki": "#ffffff",
+   "numery": "#ffffff",
+   "libero": "#ffd84d",
+   "hala": {
+    "nazwa": "Hala Mierzeja",
+    "miasto": "Mierzeja",
+    "typ": "hala",
+    "pojemnosc": 3100,
+    "krzeselka": "#16a085",
+    "swiatlo": "neutralne",
+    "parkiet": {
+     "boisko": "#1abc9c",
+     "strefa": "#f39c12",
+     "pole": "#0e6655"
+    }
+   },
+   "zawodnicy": [
+    {
+     "no": 6,
+     "name": "Kacper Grabowski",
+     "pos": "R"
+    },
+    {
+     "no": 3,
+     "name": "Jakub Sadowała",
+     "pos": "P"
+    },
+    {
+     "no": 5,
+     "name": "Hubert Krukiak",
+     "pos": "Ś"
+    },
+    {
+     "no": 8,
+     "name": "Mateusz Orzechiński",
+     "pos": "A"
+    },
+    {
+     "no": 16,
+     "name": "Damian Świerkewicz",
+     "pos": "P"
+    },
+    {
+     "no": 18,
+     "name": "Wiktor Jarzębewicz",
+     "pos": "Ś"
+    },
+    {
+     "no": 23,
+     "name": "Patryk Kamykiński",
+     "pos": "L"
+    },
+    {
+     "no": 9,
+     "name": "Filip Falowicz",
+     "pos": "R"
+    },
+    {
+     "no": 7,
+     "name": "Wojciech Halnyiak",
+     "pos": "P"
+    },
+    {
+     "no": 15,
+     "name": "Wojciech Grabała",
+     "pos": "Ś"
+    },
+    {
+     "no": 4,
+     "name": "Bartosz Czereśnański",
+     "pos": "A"
+    }
+   ]
+  },
+  {
+   "id": "pkb_kot",
+   "nazwa": "Kotwica Portowo",
+   "skrot": "KOT",
+   "rodzaj": "klub",
+   "sila": 84,
+   "koszulka": "#1b3a8c",
+   "spodenki": "#ffd84d",
+   "numery": "#ffd84d",
+   "libero": "#ffd84d",
+   "hala": {
+    "nazwa": "Hala Portowo",
+    "miasto": "Portowo",
+    "typ": "hala",
+    "pojemnosc": 5200,
+    "krzeselka": "#1b3a8c",
+    "swiatlo": "zimne",
+    "parkiet": {
+     "boisko": "#2f6fdc",
+     "strefa": "#ff8a1f",
+     "pole": "#1b3a8c"
+    }
+   },
+   "zawodnicy": [
+    {
+     "no": 20,
+     "name": "Piotr Wiatriński",
+     "pos": "R"
+    },
+    {
+     "no": 21,
+     "name": "Sebastian Jaworewicz",
+     "pos": "P"
+    },
+    {
+     "no": 3,
+     "name": "Damian Żurawiiński",
+     "pos": "Ś"
+    },
+    {
+     "no": 16,
+     "name": "Tomasz Zatokowski",
+     "pos": "A"
+    },
+    {
+     "no": 22,
+     "name": "Tomasz Sadowiak",
+     "pos": "P"
+    },
+    {
+     "no": 10,
+     "name": "Adam Wydmowicz",
+     "pos": "Ś"
+    },
+    {
+     "no": 11,
+     "name": "Krystian Potokacz",
+     "pos": "L"
+    },
+    {
+     "no": 5,
+     "name": "Norbert Halnyiak",
+     "pos": "R"
+    },
+    {
+     "no": 24,
+     "name": "Damian Lipnowski",
+     "pos": "P"
+    },
+    {
+     "no": 2,
+     "name": "Wiktor Sosnański",
+     "pos": "Ś"
+    },
+    {
+     "no": 8,
+     "name": "Krystian Sadowiński",
+     "pos": "A"
+    }
+   ]
+  },
+  {
+   "id": "pkb_bry",
+   "nazwa": "Bryza Klifowo",
+   "skrot": "BRY",
+   "rodzaj": "klub",
+   "sila": 76,
+   "koszulka": "#5dade2",
+   "spodenki": "#13294b",
+   "numery": "#13294b",
+   "libero": "#ffd84d",
+   "hala": {
+    "nazwa": "Hala Klifowo",
+    "miasto": "Klifowo",
+    "typ": "hala",
+    "pojemnosc": 2600,
+    "krzeselka": "#5dade2",
+    "swiatlo": "neutralne",
+    "parkiet": {
+     "boisko": "#d9611c",
+     "strefa": "#5dade2",
+     "pole": "#13294b"
+    }
+   },
+   "zawodnicy": [
+    {
+     "no": 23,
+     "name": "Adam Modrzała",
+     "pos": "R"
+    },
+    {
+     "no": 19,
+     "name": "Marcel Kalinowski",
+     "pos": "P"
+    },
+    {
+     "no": 15,
+     "name": "Kacper Potokała",
+     "pos": "Ś"
+    },
+    {
+     "no": 22,
+     "name": "Kamil Bursziński",
+     "pos": "A"
+    },
+    {
+     "no": 21,
+     "name": "Igor Brzozowicz",
+     "pos": "P"
+    },
+    {
+     "no": 18,
+     "name": "Radosław Falewicz",
+     "pos": "Ś"
+    },
+    {
+     "no": 3,
+     "name": "Marcel Żurawiała",
+     "pos": "L"
+    },
+    {
+     "no": 17,
+     "name": "Krystian Kloniński",
+     "pos": "R"
+    },
+    {
+     "no": 1,
+     "name": "Oskar Leszczynek",
+     "pos": "P"
+    },
+    {
+     "no": 5,
+     "name": "Wiktor Strumykek",
+     "pos": "Ś"
+    },
+    {
+     "no": 10,
+     "name": "Jakub Jesionacz",
+     "pos": "A"
+    }
+   ]
+  },
+  {
+   "id": "pkb_ryb",
+   "nazwa": "Rybitwa Mewiny",
+   "skrot": "RYB",
+   "rodzaj": "klub",
+   "sila": 79,
+   "koszulka": "#8e44ad",
+   "spodenki": "#ffffff",
+   "numery": "#ffffff",
+   "libero": "#ffd84d",
+   "hala": {
+    "nazwa": "Hala Mewiny",
+    "miasto": "Mewiny",
+    "typ": "hala",
+    "pojemnosc": 2900,
+    "krzeselka": "#8e44ad",
+    "swiatlo": "neutralne",
+    "parkiet": {
+     "boisko": "#6c3483",
+     "strefa": "#f4d03f",
+     "pole": "#2e1b3a"
+    }
+   },
+   "zawodnicy": [
+    {
+     "no": 11,
+     "name": "Marcel Sosnała",
+     "pos": "R"
+    },
+    {
+     "no": 7,
+     "name": "Szymon Malinek",
+     "pos": "P"
+    },
+    {
+     "no": 5,
+     "name": "Oskar Sadowacz",
+     "pos": "Ś"
+    },
+    {
+     "no": 22,
+     "name": "Patryk Falała",
+     "pos": "A"
+    },
+    {
+     "no": 16,
+     "name": "Maciej Wrzosowicz",
+     "pos": "P"
+    },
+    {
+     "no": 12,
+     "name": "Szymon Wrzosowski",
+     "pos": "Ś"
+    },
+    {
+     "no": 2,
+     "name": "Tomasz Jaworański",
+     "pos": "L"
+    },
+    {
+     "no": 3,
+     "name": "Patryk Turniiak",
+     "pos": "R"
+    },
+    {
+     "no": 9,
+     "name": "Konrad Malinowicz",
+     "pos": "P"
+    },
+    {
+     "no": 14,
+     "name": "Adam Topolowicz",
+     "pos": "Ś"
+    },
+    {
+     "no": 17,
+     "name": "Maciej Wierzbacz",
+     "pos": "A"
+    }
+   ]
+  }
+ ],
+ "ligi": [
+  {
+   "id": "pkb_liga",
+   "nazwa": "Liga Bursztynowa",
+   "typ": "liga",
+   "druzyny": [
+    "pkb_fal",
+    "pkb_mew",
+    "pkb_sto",
+    "pkb_lat",
+    "pkb_zag",
+    "pkb_kot",
+    "pkb_bry",
+    "pkb_ryb"
+   ],
+   "format": {
+    "mecze": 2
+   }
+  },
+  {
+   "id": "pkb_puchar",
+   "nazwa": "Puchar Wybrzeża",
+   "typ": "turniej",
+   "druzyny": [
+    "pkb_fal",
+    "pkb_mew",
+    "pkb_sto",
+    "pkb_lat",
+    "pkb_zag",
+    "pkb_kot",
+    "pkb_bry",
+    "pkb_ryb"
+   ],
+   "format": {
+    "grupy": 2,
+    "wGrupie": 4,
+    "drabinka": 4,
+    "meczeWGrupie": 1
+   }
+  }
+ ]
+}

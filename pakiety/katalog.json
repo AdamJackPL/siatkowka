@@ -1,0 +1,32 @@
+{
+ "wersja": 1,
+ "pakiety": [
+  {
+   "id": "pkg",
+   "plik": "liga-gorska-kobiet.json",
+   "nazwa": "Liga Górska (kobiety)",
+   "opis": "8 fikcyjnych kobiecych klubów z gór, liga i puchar.",
+   "druzyn": 8,
+   "kobiety": true,
+   "data": "2026-12-23"
+  },
+  {
+   "id": "pkb",
+   "plik": "liga-bursztynowa.json",
+   "nazwa": "Liga Bursztynowa",
+   "opis": "8 fikcyjnych klubów znad morza, liga i puchar.",
+   "druzyn": 8,
+   "kobiety": false,
+   "data": "2026-12-23"
+  },
+  {
+   "id": "pk",
+   "plik": "przyklad.json",
+   "nazwa": "Liga Wymyślona",
+   "opis": "Przykładowy pakiet – 8 fikcyjnych klubów, liga i puchar.",
+   "druzyn": 8,
+   "kobiety": false,
+   "data": "2026-11-01"
+  }
+ ]
+}

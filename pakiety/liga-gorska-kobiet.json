@@ -1,0 +1,699 @@
+{
+ "pakiet": {
+  "nazwa": "Liga Górska (kobiety)",
+  "gra": "Spike Six",
+  "wersja": 1,
+  "opis": "8 fikcyjnych kobiecych klubów z gór, liga i puchar."
+ },
+ "teams": [
+  {
+   "id": "pkg_tur",
+   "nazwa": "Turnia Halne",
+   "skrot": "TUR",
+   "rodzaj": "klub",
+   "sila": 87,
+   "koszulka": "#7d3c98",
+   "spodenki": "#ffffff",
+   "numery": "#ffffff",
+   "libero": "#ffd84d",
+   "hala": {
+    "nazwa": "Arena Halne",
+    "miasto": "Halne",
+    "typ": "arena",
+    "pojemnosc": 6800,
+    "krzeselka": "#7d3c98",
+    "swiatlo": "ciepłe",
+    "parkiet": {
+     "boisko": "#9b59b6",
+     "strefa": "#f1c40f",
+     "pole": "#4a235a"
+    }
+   },
+   "zawodnicy": [
+    {
+     "no": 3,
+     "name": "Agata Malinała",
+     "pos": "R"
+    },
+    {
+     "no": 1,
+     "name": "Klaudia Kalinowicz",
+     "pos": "P"
+    },
+    {
+     "no": 19,
+     "name": "Alicja Grabowska",
+     "pos": "Ś"
+    },
+    {
+     "no": 10,
+     "name": "Agata Wydmacz",
+     "pos": "A"
+    },
+    {
+     "no": 14,
+     "name": "Julia Mewacz",
+     "pos": "P"
+    },
+    {
+     "no": 13,
+     "name": "Weronika Krukek",
+     "pos": "Ś"
+    },
+    {
+     "no": 17,
+     "name": "Julia Jaworowicz",
+     "pos": "L"
+    },
+    {
+     "no": 12,
+     "name": "Dominika Dębowicz",
+     "pos": "R"
+    },
+    {
+     "no": 5,
+     "name": "Patrycja Jarzębowicz",
+     "pos": "P"
+    },
+    {
+     "no": 18,
+     "name": "Hanna Jarzębowicz",
+     "pos": "Ś"
+    },
+    {
+     "no": 4,
+     "name": "Alicja Wrzosowicz",
+     "pos": "A"
+    }
+   ]
+  },
+  {
+   "id": "pkg_sza",
+   "nazwa": "Szarotka Wierchy",
+   "skrot": "SZA",
+   "rodzaj": "klub",
+   "sila": 82,
+   "koszulka": "#ffffff",
+   "spodenki": "#1e8449",
+   "numery": "#1e8449",
+   "libero": "#ffd84d",
+   "hala": {
+    "nazwa": "Hala Wierchy",
+    "miasto": "Wierchy",
+    "typ": "hala",
+    "pojemnosc": 3500,
+    "krzeselka": "#ffffff",
+    "swiatlo": "ciepłe",
+    "parkiet": {
+     "boisko": "#27ae60",
+     "strefa": "#f5f5f5",
+     "pole": "#145a32"
+    }
+   },
+   "zawodnicy": [
+    {
+     "no": 6,
+     "name": "Maja Falek",
+     "pos": "R"
+    },
+    {
+     "no": 23,
+     "name": "Amelia Sosnowska",
+     "pos": "P"
+    },
+    {
+     "no": 16,
+     "name": "Maja Strumykiak",
+     "pos": "Ś"
+    },
+    {
+     "no": 19,
+     "name": "Gabriela Malinowicz",
+     "pos": "A"
+    },
+    {
+     "no": 15,
+     "name": "Amelia Halnyińska",
+     "pos": "P"
+    },
+    {
+     "no": 24,
+     "name": "Magdalena Jarzębańska",
+     "pos": "Ś"
+    },
+    {
+     "no": 21,
+     "name": "Magdalena Topolała",
+     "pos": "L"
+    },
+    {
+     "no": 18,
+     "name": "Anna Jesionańska",
+     "pos": "R"
+    },
+    {
+     "no": 11,
+     "name": "Weronika Olchowicz",
+     "pos": "P"
+    },
+    {
+     "no": 22,
+     "name": "Ewelina Sosnała",
+     "pos": "Ś"
+    },
+    {
+     "no": 14,
+     "name": "Anna Żurawiik",
+     "pos": "A"
+    }
+   ]
+  },
+  {
+   "id": "pkg_koz",
+   "nazwa": "Kozica Przełęcz",
+   "skrot": "KOZ",
+   "rodzaj": "klub",
+   "sila": 80,
+   "koszulka": "#a04000",
+   "spodenki": "#ffffff",
+   "numery": "#ffffff",
+   "libero": "#ffd84d",
+   "hala": {
+    "nazwa": "Hala Przełęcz",
+    "miasto": "Przełęcz",
+    "typ": "hala",
+    "pojemnosc": 3000,
+    "krzeselka": "#a04000",
+    "swiatlo": "neutralne",
+    "parkiet": {
+     "boisko": "#d35400",
+     "strefa": "#2e86c1",
+     "pole": "#6e2c00"
+    }
+   },
+   "zawodnicy": [
+    {
+     "no": 19,
+     "name": "Ewelina Kaliniak",
+     "pos": "R"
+    },
+    {
+     "no": 4,
+     "name": "Klaudia Krukik",
+     "pos": "P"
+    },
+    {
+     "no": 13,
+     "name": "Agata Modrzińska",
+     "pos": "Ś"
+    },
+    {
+     "no": 6,
+     "name": "Dominika Bukowała",
+     "pos": "A"
+    },
+    {
+     "no": 15,
+     "name": "Gabriela Jaworowska",
+     "pos": "P"
+    },
+    {
+     "no": 2,
+     "name": "Dominika Brzegik",
+     "pos": "Ś"
+    },
+    {
+     "no": 24,
+     "name": "Dominika Brzegańska",
+     "pos": "L"
+    },
+    {
+     "no": 14,
+     "name": "Magdalena Modrzowska",
+     "pos": "R"
+    },
+    {
+     "no": 22,
+     "name": "Nikola Falewicz",
+     "pos": "P"
+    },
+    {
+     "no": 1,
+     "name": "Wiktoria Wiatrik",
+     "pos": "Ś"
+    },
+    {
+     "no": 3,
+     "name": "Amelia Klonańska",
+     "pos": "A"
+    }
+   ]
+  },
+  {
+   "id": "pkg_law",
+   "nazwa": "Lawina Śnieżne",
+   "skrot": "LAW",
+   "rodzaj": "klub",
+   "sila": 85,
+   "koszulka": "#d6eaf8",
+   "spodenki": "#1b4f72",
+   "numery": "#1b4f72",
+   "libero": "#ffd84d",
+   "hala": {
+    "nazwa": "Arena Śnieżne",
+    "miasto": "Śnieżne",
+    "typ": "arena",
+    "pojemnosc": 8400,
+    "krzeselka": "#d6eaf8",
+    "swiatlo": "ciepłe",
+    "parkiet": {
+     "boisko": "#5dade2",
+     "strefa": "#1b4f72",
+     "pole": "#d6eaf8"
+    }
+   },
+   "zawodnicy": [
+    {
+     "no": 6,
+     "name": "Hanna Strumykacz",
+     "pos": "R"
+    },
+    {
+     "no": 1,
+     "name": "Magdalena Szronowicz",
+     "pos": "P"
+    },
+    {
+     "no": 15,
+     "name": "Amelia Krukańska",
+     "pos": "Ś"
+    },
+    {
+     "no": 11,
+     "name": "Iga Grabewicz",
+     "pos": "A"
+    },
+    {
+     "no": 14,
+     "name": "Ewelina Szronacz",
+     "pos": "P"
+    },
+    {
+     "no": 24,
+     "name": "Iga Cisowska",
+     "pos": "Ś"
+    },
+    {
+     "no": 20,
+     "name": "Amelia Szronik",
+     "pos": "L"
+    },
+    {
+     "no": 3,
+     "name": "Laura Klonik",
+     "pos": "R"
+    },
+    {
+     "no": 8,
+     "name": "Agata Kamykańska",
+     "pos": "P"
+    },
+    {
+     "no": 9,
+     "name": "Agata Żurawiacz",
+     "pos": "Ś"
+    },
+    {
+     "no": 5,
+     "name": "Dominika Brzozacz",
+     "pos": "A"
+    }
+   ]
+  },
+  {
+   "id": "pkg_pot",
+   "nazwa": "Potok Smrekowo",
+   "skrot": "POT",
+   "rodzaj": "klub",
+   "sila": 77,
+   "koszulka": "#117864",
+   "spodenki": "#ffffff",
+   "numery": "#ffffff",
+   "libero": "#ffd84d",
+   "hala": {
+    "nazwa": "Hala Smrekowo",
+    "miasto": "Smrekowo",
+    "typ": "hala",
+    "pojemnosc": 2700,
+    "krzeselka": "#117864",
+    "swiatlo": "neutralne",
+    "parkiet": {
+     "boisko": "#16a085",
+     "strefa": "#f39c12",
+     "pole": "#0b5345"
+    }
+   },
+   "zawodnicy": [
+    {
+     "no": 1,
+     "name": "Barbara Wiatrik",
+     "pos": "R"
+    },
+    {
+     "no": 6,
+     "name": "Hanna Falik",
+     "pos": "P"
+    },
+    {
+     "no": 21,
+     "name": "Ewelina Leszczynowska",
+     "pos": "Ś"
+    },
+    {
+     "no": 15,
+     "name": "Justyna Krukała",
+     "pos": "A"
+    },
+    {
+     "no": 14,
+     "name": "Marta Grabała",
+     "pos": "P"
+    },
+    {
+     "no": 3,
+     "name": "Natalia Sadowańska",
+     "pos": "Ś"
+    },
+    {
+     "no": 20,
+     "name": "Julia Wrzosacz",
+     "pos": "L"
+    },
+    {
+     "no": 9,
+     "name": "Martyna Topolańska",
+     "pos": "R"
+    },
+    {
+     "no": 16,
+     "name": "Justyna Żurawiewicz",
+     "pos": "P"
+    },
+    {
+     "no": 10,
+     "name": "Zuzanna Jaworacz",
+     "pos": "Ś"
+    },
+    {
+     "no": 12,
+     "name": "Zuzanna Zatokik",
+     "pos": "A"
+    }
+   ]
+  },
+  {
+   "id": "pkg_hal",
+   "nazwa": "Halny Graniowo",
+   "skrot": "HAL",
+   "rodzaj": "klub",
+   "sila": 83,
+   "koszulka": "#c0392b",
+   "spodenki": "#2b2b2b",
+   "numery": "#ffffff",
+   "libero": "#ffd84d",
+   "hala": {
+    "nazwa": "Hala Graniowo",
+    "miasto": "Graniowo",
+    "typ": "hala",
+    "pojemnosc": 4100,
+    "krzeselka": "#c0392b",
+    "swiatlo": "ciepłe",
+    "parkiet": {
+     "boisko": "#e74c3c",
+     "strefa": "#2b2b2b",
+     "pole": "#641e16"
+    }
+   },
+   "zawodnicy": [
+    {
+     "no": 18,
+     "name": "Gabriela Brzegowska",
+     "pos": "R"
+    },
+    {
+     "no": 9,
+     "name": "Agata Świerkała",
+     "pos": "P"
+    },
+    {
+     "no": 3,
+     "name": "Weronika Jaworańska",
+     "pos": "Ś"
+    },
+    {
+     "no": 13,
+     "name": "Patrycja Sosnek",
+     "pos": "A"
+    },
+    {
+     "no": 7,
+     "name": "Aleksandra Świerkała",
+     "pos": "P"
+    },
+    {
+     "no": 23,
+     "name": "Gabriela Sadowowska",
+     "pos": "Ś"
+    },
+    {
+     "no": 5,
+     "name": "Maja Głógińska",
+     "pos": "L"
+    },
+    {
+     "no": 17,
+     "name": "Wiktoria Brzozowicz",
+     "pos": "R"
+    },
+    {
+     "no": 12,
+     "name": "Oliwia Modrzewicz",
+     "pos": "P"
+    },
+    {
+     "no": 2,
+     "name": "Marta Mewacz",
+     "pos": "Ś"
+    },
+    {
+     "no": 10,
+     "name": "Alicja Jarzębańska",
+     "pos": "A"
+    }
+   ]
+  },
+  {
+   "id": "pkg_lim",
+   "nazwa": "Limba Kosówka",
+   "skrot": "LIM",
+   "rodzaj": "klub",
+   "sila": 75,
+   "koszulka": "#2b2b2b",
+   "spodenki": "#f4d03f",
+   "numery": "#f4d03f",
+   "libero": "#ffd84d",
+   "hala": {
+    "nazwa": "Hala Kosówka",
+    "miasto": "Kosówka",
+    "typ": "hala",
+    "pojemnosc": 2400,
+    "krzeselka": "#2b2b2b",
+    "swiatlo": "neutralne",
+    "parkiet": {
+     "boisko": "#3a7bd5",
+     "strefa": "#f4d03f",
+     "pole": "#1c2833"
+    }
+   },
+   "zawodnicy": [
+    {
+     "no": 23,
+     "name": "Laura Wierzbańska",
+     "pos": "R"
+    },
+    {
+     "no": 21,
+     "name": "Weronika Orzechowicz",
+     "pos": "P"
+    },
+    {
+     "no": 20,
+     "name": "Marta Krukiak",
+     "pos": "Ś"
+    },
+    {
+     "no": 6,
+     "name": "Iga Halnyowska",
+     "pos": "A"
+    },
+    {
+     "no": 2,
+     "name": "Julia Grabewicz",
+     "pos": "P"
+    },
+    {
+     "no": 4,
+     "name": "Zofia Modrzewicz",
+     "pos": "Ś"
+    },
+    {
+     "no": 24,
+     "name": "Karolina Jesionek",
+     "pos": "L"
+    },
+    {
+     "no": 1,
+     "name": "Ewelina Wrzosowicz",
+     "pos": "R"
+    },
+    {
+     "no": 5,
+     "name": "Zofia Wiatrowicz",
+     "pos": "P"
+    },
+    {
+     "no": 10,
+     "name": "Magdalena Strumykińska",
+     "pos": "Ś"
+    },
+    {
+     "no": 11,
+     "name": "Martyna Kalinik",
+     "pos": "A"
+    }
+   ]
+  },
+  {
+   "id": "pkg_kro",
+   "nazwa": "Krokus Polany",
+   "skrot": "KRO",
+   "rodzaj": "klub",
+   "sila": 79,
+   "koszulka": "#e8a3d8",
+   "spodenki": "#4a235a",
+   "numery": "#4a235a",
+   "libero": "#ffd84d",
+   "hala": {
+    "nazwa": "Hala Polany",
+    "miasto": "Polany",
+    "typ": "hala",
+    "pojemnosc": 3300,
+    "krzeselka": "#e8a3d8",
+    "swiatlo": "neutralne",
+    "parkiet": {
+     "boisko": "#d98cc0",
+     "strefa": "#7d3c98",
+     "pole": "#4a235a"
+    }
+   },
+   "zawodnicy": [
+    {
+     "no": 10,
+     "name": "Patrycja Czereśnek",
+     "pos": "R"
+    },
+    {
+     "no": 15,
+     "name": "Dominika Wiatrewicz",
+     "pos": "P"
+    },
+    {
+     "no": 22,
+     "name": "Karolina Wrzosacz",
+     "pos": "Ś"
+    },
+    {
+     "no": 21,
+     "name": "Iga Krukiak",
+     "pos": "A"
+    },
+    {
+     "no": 5,
+     "name": "Wiktoria Strumykała",
+     "pos": "P"
+    },
+    {
+     "no": 12,
+     "name": "Martyna Cisowicz",
+     "pos": "Ś"
+    },
+    {
+     "no": 13,
+     "name": "Ewelina Sadowińska",
+     "pos": "L"
+    },
+    {
+     "no": 24,
+     "name": "Natalia Wrzosiak",
+     "pos": "R"
+    },
+    {
+     "no": 2,
+     "name": "Wiktoria Orzechała",
+     "pos": "P"
+    },
+    {
+     "no": 8,
+     "name": "Wiktoria Dębacz",
+     "pos": "Ś"
+    },
+    {
+     "no": 7,
+     "name": "Laura Jarzębowicz",
+     "pos": "A"
+    }
+   ]
+  }
+ ],
+ "ligi": [
+  {
+   "id": "pkg_liga",
+   "nazwa": "Liga Górska",
+   "typ": "liga",
+   "druzyny": [
+    "pkg_tur",
+    "pkg_sza",
+    "pkg_koz",
+    "pkg_law",
+    "pkg_pot",
+    "pkg_hal",
+    "pkg_lim",
+    "pkg_kro"
+   ],
+   "format": {
+    "mecze": 2
+   }
+  },
+  {
+   "id": "pkg_puchar",
+   "nazwa": "Puchar Szczytów",
+   "typ": "turniej",
+   "druzyny": [
+    "pkg_tur",
+    "pkg_sza",
+    "pkg_koz",
+    "pkg_law",
+    "pkg_pot",
+    "pkg_hal",
+    "pkg_lim",
+    "pkg_kro"
+   ],
+   "format": {
+    "grupy": 2,
+    "wGrupie": 4,
+    "drabinka": 4,
+    "meczeWGrupie": 1
+   }
+  }
+ ]
+}
