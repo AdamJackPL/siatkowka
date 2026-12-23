@@ -249,12 +249,13 @@ input,textarea,select{scroll-margin-top:56px}
 #edRoster input.at{width:44px;padding:4px 2px;text-align:center}
 #edRoster input.hg{width:52px;padding:4px 2px;text-align:center}
 #edRoster input.at.key{background:#ffd84d26;border-color:#ffd84d88}
-#clubDlg{z-index:40;background:#050a14f7}.clubP{width:min(760px,96vw);text-align:left}.clTa{display:flex;flex-direction:column;gap:3px;margin:6px 0;font-size:13px}.clTa textarea{width:100%;box-sizing:border-box;background:#0d1626;color:#fff;border:1px solid #ffffff30;border-radius:8px;padding:6px;font:inherit;font-size:13px;resize:vertical}.clAuto{font-size:12px;opacity:.75;text-align:left}
+#clubDlg{z-index:40;background:#050a14f7}.clubP{width:min(760px,100%);box-sizing:border-box;text-align:left}.clTa{display:flex;flex-direction:column;gap:3px;margin:6px 0;font-size:13px}.clTa textarea{width:100%;box-sizing:border-box;background:#0d1626;color:#fff;border:1px solid #ffffff30;border-radius:8px;padding:6px;font:inherit;font-size:13px;resize:vertical}.clAuto{font-size:12px;opacity:.75;text-align:left}
 #mapDlg{z-index:45;padding:0;background:#0a1628;justify-content:flex-start;overflow:hidden;touch-action:none}#mapCv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
 .mapTop{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:min(420px,60vw);z-index:2}#mapQ{width:100%;box-sizing:border-box;padding:8px 12px;border-radius:10px;border:1px solid #ffffff40;background:#0d1626ee;color:#fff;font-size:15px}
 #mapSug{background:#0d1626f5;border-radius:10px;overflow:hidden;margin-top:2px}#mapSug button{display:block;width:100%;text-align:left;border-radius:0;min-height:0;padding:7px 12px;font-size:14px;background:none;border-bottom:1px solid #ffffff14}#mapSug small{opacity:.6;margin-left:6px}
 .mapZ{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:4px;z-index:2}.mapZ button{min-width:42px;min-height:40px;padding:0;font-size:22px}.mapZ button.small{font-size:18px}
-.mapBot{position:absolute;left:8px;right:8px;bottom:8px;display:flex;gap:8px;align-items:center;background:#0d1626ee;border-radius:12px;padding:6px 10px;z-index:2;flex-wrap:wrap}#mapInfo{flex:1 1 200px;text-align:left;font-size:13.5px}#mapName{flex:1 1 140px;padding:7px 10px;border-radius:8px;border:1px solid #ffd84d;background:#0a1220;color:#fff;font-size:15px}
+.mapBot{position:absolute;left:8px;right:8px;bottom:8px;display:flex;gap:8px;align-items:center;background:#0d1626ee;border-radius:12px;padding:6px 10px;z-index:2;flex-wrap:wrap}#mapInfo{flex:1 1 200px;text-align:left;font-size:13.5px}
+#mapSug{max-height:calc(100% - 60px);overflow:auto}#mapDlg.kb .mapZ,#mapDlg.kb #mapInfo{display:none}#mapDlg.kbQ .mapBot{display:none}#mapDlg.kbN .mapTop{display:none}#mapDlg.kbN .mapBot{top:4px;bottom:auto}#mapDlg.kb #mapSug{max-height:calc(var(--vvh,300px) - 56px)}#mapName{flex:1 1 140px;padding:7px 10px;border-radius:8px;border:1px solid #ffd84d;background:#0a1220;color:#fff;font-size:15px}
 #lookDlg,#kitDlg{z-index:40;background:#050a14f7;justify-content:flex-start}#kitDlg h1{margin:0}#lookDlg h1{margin:0}.lkWrap{display:flex;gap:14px;justify-content:center;align-items:flex-start;max-width:100%;min-height:0;flex:1 1 auto}
 .lkCtl{overflow:auto;max-height:100%;padding-right:4px}
 #lkCv{flex:none;width:240px;height:280px;border-radius:14px;background:#132036;touch-action:none;cursor:grab;display:block}
@@ -308,7 +309,7 @@ input,textarea,select{scroll-margin-top:56px}
     <div id="daily"></div>
     <div class="row small"><button id="teamsBtn">👕 Drużyny i składy</button><button id="hallsBtn">🏟 Hale</button><button id="cabBtn">🏆 Gablota</button><button id="setBtn">⚙ Ustawienia</button><button id="helpBtn">❓ Jak grać?</button></div>
     <div class="ad" id="adMenu"></div>
-    <span id="appVer" translate="no">v1.99</span>
+    <span id="appVer" translate="no">v2.00</span>
   </div>
   <div id="setup" class="ov" hidden>
     <div class="scard">
@@ -4087,8 +4088,14 @@ function fitRot() {
   const b = document.body, s = b.style, R = document.documentElement.style, neg = rot && ROT_G < 0;
   b.classList.toggle('rot', rot); b.classList.toggle('rotN', neg);
   if (rot) { s.width = H + 'px'; s.height = W + 'px'; s.transform = neg ? `translateY(${H}px) rotate(-90deg)` : `translateX(${W}px) rotate(90deg)`; R.setProperty('--W', H + 'px'); R.setProperty('--H', W + 'px'); }
-  else { s.width = s.height = s.transform = ''; R.setProperty('--W', W + 'px'); R.setProperty('--H', Math.round(vv ? Math.min(vv.height, H) : H) + 'px'); }
+  else { s.width = s.height = s.transform = ''; R.setProperty('--W', W + 'px');
+    // klawiatura ekranowa: nie zmniejszamy całej gry (wysokość sprzed otwarcia klawiatury), przeglądarka sama przesunie widok do pola
+    const a = document.activeElement, typing = a && (a.tagName === 'TEXTAREA' || a.tagName === 'INPUT' && !/^(range|checkbox|color|file|button|radio)$/.test(a.type));
+    let h = Math.round(vv ? Math.min(vv.height, H) : H); if (typing && FIT_H && h < FIT_H * .85) h = FIT_H; else FIT_H = h;
+    R.setProperty('--H', h + 'px'); }
 }
+let FIT_H = 0;
+addEventListener('focusout', () => setTimeout(fitRot, 300));
 addEventListener('resize', fitRot); addEventListener('orientationchange', () => setTimeout(fitRot, 200)); fitRot();
 if (window.visualViewport) visualViewport.addEventListener('resize', fitRot);
 // Android w przeglądarce: pełny ekran + poziom (chowa pasek adresu, telefon sam wybiera stronę obrotu)
@@ -6917,6 +6924,14 @@ function mapWire() {
   cv.addEventListener('wheel', e => { e.preventDefault(); const r = cv.getBoundingClientRect(); mapZoom(e.deltaY < 0 ? 1.25 : .8, e.clientX - r.left, e.clientY - r.top); }, {passive: false});
   $('mapIn').onclick = () => mapZoom(1.6); $('mapOut').onclick = () => mapZoom(1 / 1.6); $('mapPL').onclick = () => mapView('pl'); $('mapW').onclick = () => mapView('world');
   $('mapQ').oninput = mapSearch;
+  // klawiatura telefonu zasłania pół ekranu: zostawiamy tylko pole, w którym się pisze (u góry)
+  const kb = () => { const D = $('mapDlg'), vh = window.visualViewport ? visualViewport.height : innerHeight, a = document.activeElement, on = vh < Math.min(360, D.clientHeight * .8) || (a && (a.id === 'mapQ' || a.id === 'mapName') && vh < 420);
+    D.style.setProperty('--vvh', vh + 'px'); D.classList.toggle('kb', on); D.classList.toggle('kbQ', on && a && a.id === 'mapQ'); D.classList.toggle('kbN', on && a && a.id === 'mapName'); const st = D.style; if (on) { const v = window.visualViewport; st.position = 'fixed'; st.left = (v ? v.offsetLeft : 0) + 'px'; st.top = (v ? v.offsetTop : 0) + 'px'; st.width = (v ? v.width : innerWidth) + 'px'; st.height = vh + 'px'; st.right = st.bottom = 'auto'; }
+    else st.position = st.left = st.top = st.width = st.height = st.right = st.bottom = ''; mapReq(); };
+  for (const id of ['mapQ', 'mapName']) { $(id).addEventListener('focus', () => setTimeout(kb, 250)); $(id).addEventListener('blur', () => setTimeout(kb, 250)); }
+  if (window.visualViewport) { visualViewport.addEventListener('resize', kb); visualViewport.addEventListener('scroll', kb); } addEventListener('resize', kb);
+  $('mapQ').addEventListener('keydown', e => { if (e.key === 'Enter' && MP.sug && MP.sug.length) { e.preventDefault(); $('mapSug').querySelector('button').click(); } });
+  $('mapName').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('mapName').blur(); if (!$('mapOk').disabled) $('mapOk').click(); } });
   $('mapSug').onclick = e => { const b = e.target.closest('button[data-i]'); if (!b) return; const c = MP.sug[+b.dataset.i];
     MP.sel = {n: c.n, la: c.la, lo: c.lo, cc: c.cc, reg: c.reg, pop: c.pop, rv: c.rv, cap: c.cap}; $('mapSug').innerHTML = ''; $('mapQ').value = ''; $('mapQ').blur(); mapSelUI(); mapView('city', c); };
   $('mapName').oninput = () => { if (MP.sel && MP.sel.custom) { MP.sel.n = $('mapName').value.trim(); mapSelUI(); mapReq(); } };
