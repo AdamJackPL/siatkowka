@@ -4967,6 +4967,7 @@ const fanMeshes = [{sig: ''}];
 const JUMBO = {tex: null, sig: ''};
 const ARENA = {g: null, sig: '', lampM: null, ringM: null};
 // układy trybun: rzędy boczne (x = ±(xs + r·dx)) i za boiskiem (z = −(zb + r·dx)), wysokość rzędu y0 + dy·(r+1)
+const STAND_EXT = 5;
 const ARENA_LAYOUT = {
   sala: {tiers: [{xs: 10.2, zb: 14.2, dx: .8, dy: .4, y0: 0, n: 6, nb: 4, zTo: 12.5}], wallX: 15.5, wallZ: -19.5, roof: 14, jumbo: [0, 5.6, -19.3, .55], fog: [34, 60], hemi: .5, walls: '#3d4659'},
   hala: {tiers: [{xs: 10.6, zb: 15.2, dx: .78, dy: .5, y0: 0, n: 17, nb: 13, zTo: 19}], wallX: 25.5, wallZ: -28.5, roof: 16, jumbo: [0, 10.6, -25.9, 1], fog: [40, 78], hemi: .38, walls: '#1d2a44'},
@@ -5011,7 +5012,7 @@ function buildArena(H) {
   const conc = std('#151c2c', {roughness: .95}), seatC = new T3.Color(H.seats);
   const boxes = [], seatBoxes = [], spots = [];
   const box = (w, h, d, x, y, z) => boxes.push([w, h, d, x, y, z]);
-  for (const T of L.tiers) {
+  for (const T0 of L.tiers) { const T = {...T0, zTo: T0.zTo + STAND_EXT}; // trybuny boczne sięgają też za linię końcową gospodarzy (hymny, prezentacja)
     const step = T.step || .62, hang = T.y0 > 0;
     for (let r = 0; r < T.n; r++) {
       const top = T.y0 + T.dy * (r + 1), x = T.xs + r * T.dx, zb = T.zb + Math.min(r, T.nb - 1) * T.dx, zEnd = T.zTo, len = zEnd + zb, hh = hang ? top - T.y0 + 1.2 : top;
