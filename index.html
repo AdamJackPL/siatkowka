@@ -3583,6 +3583,7 @@ function hype(team, why) {
 // ================= hymny przed meczem reprezentacji =================
 // nagrania: domena publiczna (US Navy Band), pobierane z serwera gry; bez pliku ceremonia odbywa się bez muzyki
 let ANTH_ON = LS.get('siatk-anthem', true), ANTH = null;
+const ANTH_X = 3.3;
 const ANTH_BUF = {}, ANTH_MAX = 45, ANTH_HAS = 'POL BRA ITA FRA USA SLO ARG SRB GER CAN NED'.split(' ');
 const anthUrl = cc => (window.__anthBase || SRV_BASE + 'hymny/') + cc + '.mp3';
 // zapas: oryginał z Wikimedia Commons (gdy na serwerze gry nie ma pliku)
@@ -3603,7 +3604,8 @@ function anthStart() {
   ANTH = {order, k: -1, ph: 'intro', t0: anthClock(), buf: [null, null], src: null, g: null};
   order.forEach((t, i) => anthLoad(natCode(MT[t])).then(b => { if (ANTH) ANTH.buf[i] = b || 0; }));
   state = 'anthem'; stateT = now; banner = {t: '', sub: '', until: 0}; document.getElementById('serveT').hidden = true;
-  for (const t of [0, 1]) teams[t].forEach((p, i) => { const x = (i - 2.5) * 1.05; setGoal(p, x, 8.2, 3); p.x = p.gx; p.z = p.gz; p.y = 0; p.vx = p.vz = 0; });
+  // szereg wzdłuż linii bocznej (obie drużyny po tej samej stronie, twarzą do kamery) – w tle trybuna boczna
+  for (const t of [0, 1]) teams[t].forEach((p, i) => { setGoal(p, t === 0 ? ANTH_X : -ANTH_X, 1.5 + i * 1.05, 3); p.x = p.gx; p.z = p.gz; p.y = 0; p.vx = p.vz = 0; });
   crowdTo(.06, 1);
   say(`Hymny narodowe: ${kit(1).name} i ${kit(0).name}`, 3, 2, pick([`Witamy w hali! Za chwilę hymny narodowe. Zawodnicy ustawiają się w szeregu.`, `Piękna atmosfera! Prosimy wszystkich o powstanie, zabrzmią hymny narodowe.`, `Wielkie emocje przed nami! Najpierw hymny narodowe.`]));
 }
@@ -3649,11 +3651,11 @@ function anthEnd() {
 function anthCam(dt) {
   const A = ANTH, tt = anthT();
   let p, l, f = 38;
-  if (A.ph === 'intro' || A.k < 0) { const u = Math.min(1, tt / 3.2); p = [-2 + u * 4, 7.5 - u * 1.5, 14 - u * 2]; l = [0, .6, 0]; f = 44; }
-  else {
+  if (A.ph === 'intro' || A.k < 0) { const u = Math.min(1, tt / 3.2); p = [-9 + u * 3, 6 - u * 1.5, 5 - u * 3]; l = [ANTH_X, .8, 0]; f = 44; }
+  else { // kamera jedzie wzdłuż szeregu po stronie boiska, w tle trybuna boczna
     const t = A.order[A.k], sd = t === 0 ? 1 : -1, u = A.ph === 'play' ? clamp(tt / Math.max(4, A.dur), 0, 1) : A.ph === 'clap' ? 1 : 0;
-    const x = (-3.4 + u * 6.8) * sd;
-    p = [x + 1.2 * sd, 1.8, sd * 4.3]; l = [x - .4 * sd, 1.5, sd * 8.2]; f = 38;
+    const z = (1.2 + u * 5.8) * sd;
+    p = [ANTH_X - 4.4, 1.8, z - 1.3 * sd]; l = [ANTH_X + 1, 1.5, z + .5 * sd]; f = 38;
   }
   const C0 = A.cam || (A.cam = {p: [...p], l: [...l]}), k = 1 - Math.exp(-dt * 2.2);
   for (let i = 0; i < 3; i++) { C0.p[i] += (p[i] - C0.p[i]) * k; C0.l[i] += (l[i] - C0.l[i]) * k; }
@@ -6205,7 +6207,7 @@ function render3D(dt) {
     else if (state === 'serve' && ball.held === p) pose = POSE.hold;
     else pose = POSE.ready;
     if (state === 'timeout' && timeout && p.vel < .8) { pose = POSE.stand; face = timeout.cen[t]; }
-    if (state === 'anthem') { pose = ANTH && ANTH.k >= 0 && ANTH.order[ANTH.k] === t && ANTH.ph === 'play' ? POSE.anthem : POSE.stand; face = {x: p.x, z: 0}; }
+    if (state === 'anthem') { pose = ANTH && ANTH.k >= 0 && ANTH.order[ANTH.k] === t && ANTH.ph === 'play' ? POSE.anthem : POSE.stand; face = {x: p.x - 20, z: p.z}; }
     // atak: nagrana animacja ścięcia (rozbieg, wyskok, uderzenie, lądowanie) zsynchronizowana z wyskokiem w grze
     if (MIX && MIX.clips.Spike && !celebrating && (isAttacker || (p.anim === 'spike' && sinceA < 1.3)) && p.jumpH >= .85) {
       const rel = now - p.jumpPeak;
