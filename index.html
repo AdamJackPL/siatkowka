@@ -2673,7 +2673,7 @@ function launch(from, to, T, team, kind, g = G) {
   ball.held = null; ball.free = false; ball.pw = 0; ball.stuff = false;
   ball.p0 = {...from}; ball.t0 = now; ball.g = g;
   ball.v0 = {x: (to.x - from.x) / T, z: (to.z - from.z) / T, y: (to.y - from.y + .5 * g * T * T) / T};
-  ball.kind = kind; ball.T = T; ball.digMod = 0;
+  ball.kind = kind; ball.T = T; ball.digMod = 0; ball.over = false; ball.freeB = false;
   if (kind !== 'netfall' && kind !== 'toss') ball.ck = kind;
   if (kind !== 'serve') ball.float = false;
   if (team != null) {
@@ -2795,6 +2795,7 @@ function planNext() {
   const sideAt = hh => { const tt = tauAt(hh); return tt == null ? null : (posAt(tt).z > 0 ? 0 : 1); };
   if (ball.kind === 'serve') { team = 1 - lt; type = 'pass'; }
   else if (ball.kind === 'set' && ball.intended) { team = lt; type = 'attack'; }
+  else if (ball.kind === 'pass' && ball.over && sideAt(2.6) === 1 - lt) { team = 1 - lt; type = 'attack'; }
   else if (ball.kind === 'pass' && sideAt(2.4) === lt) { team = lt; type = tc >= 2 ? 'attack' : 'set'; }
   else { const sd = sideAt(1.0); if (sd == null) return; team = sd; type = 'pass'; }
   h = type === 'set' ? 2.4 : type === 'attack' ? (ball.kind === 'set' ? ball.setH : 2.6) : (ball.kind === 'attack' ? .75 : .9);
@@ -2806,7 +2807,7 @@ function planNext() {
   const ps = teams[team];
   if (type === 'attack') {
     pl = ball.intended && ball.intended.t === team ? ball.intended : null;
-    if (!pl) pl = nearest(ps, cp, ball.lastToucher);
+    if (!pl) pl = nearest(ball.over ? ps.filter(isFront) : ps, cp, ball.lastToucher);
   } else if (type === 'set') {
     pl = ps.find(p => p.role === 'S');
     if (pl === ball.lastToucher) pl = ps.find(p => p.role === 'OP' && p !== ball.lastToucher) || nearest(ps, cp, ball.lastToucher);
@@ -2815,6 +2816,12 @@ function planNext() {
     pl = nearest(blk ? ps.filter(p => !blk.includes(p)) : ps, cp, ball.lastTeam === team ? ball.lastToucher : null, true);
   }
   if (!pl) return;
+  // „Wolna!”: łatwa piłka od rywala – blokujący odchodzą od siatki, środkowy szykuje się do szybkiej
+  if (type === 'pass' && team !== lt && (ball.freeB || ball.kind === 'pass' || ball.kind === 'shank') && !ball.over) {
+    ball.digMod = Math.max(ball.digMod, .25);
+    for (const p of ps) if (p !== pl && isFront(p) && !p.lib) setGoal(p, ZX[p.zone] < 0 ? -2.2 : ZX[p.zone] > 0 ? 2.2 : 0, 3.2, 5.5);
+    if (!demo || Math.random() < .5) floatTxt(pl, 'Wolna!');
+  }
   const P = {team, type, pl, tC, cp, user: isUser(team), remote: NET.live && team === 1, tap: null, tapPos: null, leave: false};
   if (!P.user && type === 'pass') {
     const tl = tauAt(BR), lp = tl != null ? posAt(tl) : cp;
@@ -2927,6 +2934,12 @@ function doPass(P, q) {
   if (q < .22 && Math.random() < .5) {
     tx = (Math.random() < .5 ? -1 : 1) * (3 + Math.random() * 5); tz = Math.random() < .15 ? -2 - Math.random() * 4 : 2 + Math.random() * 7;
   } else { tx = 1.2 + rnd() * (1 - q) * 3.2; tz = Math.max(.6, 1.5 + rnd() * (1 - q) * 2.2); }
+  // piłka przechodząca: za mocne przyjęcie/obrona leci prosto nad siatką – rywal z pierwszej linii zbija ją z powietrza
+  if (q < .3 && (ball.kind === 'serve' || ball.kind === 'attack') && Math.random() < .09 && !NET.live) {
+    const w2 = toW(1 - t, clamp(b.x * (t === 0 ? 1 : -1) + rnd() * 1.2, -3.5, 3.5), 1.1 + Math.random() * .9);
+    ball.lastToucher = pl; launch(b, {x: w2.x, y: BR, z: w2.z}, 1.55 + Math.random() * .15, t, 'pass'); ball.over = true; sfx('pass', b.x);
+    if (t === 0 && !demo) floatTxt(pl, 'Przechodząca!'); planNext(); return;
+  }
   const w = toW(t, tx, tz);
   const T = 1.15 + (1 - q) * .3 + Math.min(.4, hd(b, w) / 25);
   ball.lastToucher = pl;
@@ -3055,7 +3068,7 @@ function autoTarget(opp, tries) {
   return best;
 }
 function doAttack(P, o) {
-  const pl = P.pl, t = P.team, b = ballPos(), opp = 1 - t;
+  const pl = P.pl, t = P.team, b = ballPos(), opp = 1 - t, ovp = ball.kind === 'pass' && ball.over;
   const d = hd(pl, b);
   if (!o.dump) { pl.anim = 'spike'; pl.animT = now; }
   let q = o.q, type = o.tip ? 'T' : (o.type || 'S'), forced = false;
@@ -3082,7 +3095,7 @@ function doAttack(P, o) {
     // dobrze trafiona kiwka mija blok szybko i krótko (płaski lot tuż nad rękami)
     let Tt = o.dump ? (lz > 5 ? .95 : .55) : forced ? 1.0 : 1.0 - .25 * q;
     if (!forced) for (let i = 0; i < 12; i++) { const c = crossFor(b, {x: w.x, y: BR, z: w.z}, Tt); if (!c || c.y > NET_H + .22) break; Tt *= 1.08; }
-    launch(b, {x: w.x, y: BR, z: w.z}, Tt, t, 'tip'); sfx('tip', b.x);
+    launch(b, {x: w.x, y: BR, z: w.z}, Tt, t, 'tip'); sfx('tip', b.x); ball.freeB = forced;
     // blokujący są w powietrzu / lądują tyłem do kiwki – nie zdążą się odwrócić; piłkę może podjąć tylko asekuracja
     ball.tipBlk = blockUp && !forced ? bp.blockers.slice() : [];
     ball.digMod = forced ? .2 : read ? .32 : o.dump ? -.42 * q : (blockUp && bp.blockers.length > 1 ? -.2 : -.08) * q;
@@ -3131,6 +3144,7 @@ function doAttack(P, o) {
   if (type === 'P') { let gap = 9; for (const p of teams[opp]) gap = Math.min(gap, hd(p, tg)); ball.digMod = (read ? .3 : .14) - clamp(gap / 3, 0, 1) * .3; }
   // mocny, dobrze wystawiony atak w większości akcji kończy się punktem (w siatkówce mężczyzn ok. 50% skuteczności)
   else if (!tool) ball.digMod = read ? .1 : -(.2 + .28 * pf) * q;
+  if (ovp) { ball.digMod = -.6; if (!demo) floatTxtAt('Zbita przechodząca!', b.x, 3.6, b.z * .5); }
   sfx(type === 'P' ? 'serve' : 'spike', b.x); shake = type === 'P' ? .1 : .25 + .2 * pf;
   if (P.user) floatTxt(pl, type === 'P' && q >= .7 ? 'Plas!' : qLabel(q));
   blockPlan = null;
@@ -3302,6 +3316,8 @@ function newRally(quiet = false) { // quiet: rozgrzewka/hymny zaraz przejmą sce
   state = 'serve'; stateT = now; charging = false; chargeP = 0;
   aim = toW(1 - serveTeam, 0, serveShort && serveTeam === 0 ? 2.2 : 6.5);
   document.getElementById('serveT').hidden = !(serveTeam === 0 && !demo);
+  // podpowiedź dla zagrywającego: kto u rywala przyjmuje najsłabiej
+  if (serveTeam === 0 && !demo && !walkBack) { const wk = weakRec(1); if (wk) setTimeout(() => { if (state === 'serve' && serveTeam === 0) floatTxt(wk, 'Słabe przyjęcie'); }, 600); }
   if (!demo && !quiet) say(`Zagrywka: ${srv.num} ${sur(srv)} (${kit(serveTeam).ab})`, 2.4, 0, Math.random() < .5 ? `Zagrywa ${sur(srv)}.` : pick([`${sur(srv)} w polu zagrywki.`, `Serwuje ${sur(srv)}.`, `Do zagrywki ${sur(srv)}.`]));
 }
 
@@ -4069,10 +4085,18 @@ function serveHit(tq, power) {
   if (user) floatTxt(srv, power > PW_HI + .03 ? 'Za mocno!' : short && tq >= .78 ? 'Skrót!' : tq >= 1 && power > .6 ? 'Bomba!' : qLabel(tq));
   planNext();
 }
+// przyjmujący zagrywkę (bez rozgrywającego i środkowych z pierwszej linii)
+const receivers = t => teams[t].filter(p => p.role !== 'S' && !(p.role === 'MB' && isFront(p)));
+function weakRec(t) { const rs = receivers(t); if (rs.length < 2) return null; const v = rs.map(p => [p, aRaw(p, 'rec') + (p.st ?? 1) * .05]).sort((a, b) => a[1] - b[1]);
+  return v[1][1] - v[0][1] > .02 ? v[0][0] : null; }
 function aiServe() {
   const srv = ball.held, opp = 1 - srv.t, r = Math.random(), short = r < .08, jump = !short && r < .5;
   let w = short ? toW(opp, rnd() * 3.3, 1.2 + Math.random() * 1.8) : toW(opp, rnd() * 3.6, 2 + Math.random() * 6.3);
-  const tired = !short && Math.random() < .3 && teams[opp].find(p => p.role === 'OH' && isFront(p));
+  // zagrywka taktyczna: w najsłabszego przyjmującego albo w „szew” między dwóch zawodników
+  const r2 = Math.random(), wk = weakRec(opp), rs = receivers(opp);
+  if (!short && wk && r2 < .3) w = {x: wk.x + rnd() * .6, z: wk.z + rnd() * .6};
+  else if (!short && r2 < .55 && rs.length > 1) { const a = pick(rs), b2 = rs.filter(p => p !== a).sort((p, q) => hd(p, a) - hd(q, a))[0]; w = {x: (a.x + b2.x) / 2 + rnd() * .3, z: (a.z + b2.z) / 2 + rnd() * .3}; }
+  const tired = !short && r2 >= .55 && Math.random() < .3 && teams[opp].find(p => p.role === 'OH' && isFront(p));
   if (tired) w = {x: tired.x + rnd() * .5, z: tired.z + rnd() * .5};
   doServe(w, jump, clamp(.7 + rnd() * .1 + opts.level * .015, .3, .835), false, short);
 }
@@ -7412,7 +7436,7 @@ function boot(data) {
   document.getElementById('load').remove();
   requestAnimationFrame(frame);
 }
-window.__dbg = {stats: () => ST, hook: (n, f) => { if (n === 'pass') { const o = doPass; doPass = f(o); return () => doPass = o; } }, g: () => ({serveTeam, score: score.slice(), state}), sc: (a, b) => { score = [a, b]; state = "rally"; }, mt: () => MT, clav: v => CLAV_UP = v, compT: (c, on) => { COMP = c; inComp = on; }, clubs: () => CLUB_TEAMS.map(c => c.id), K: () => K, hallX: id => { const t = TEAMS.find(x => x.id === id); return {logo: !!hallOf(hallSrc(t)).logo, fads: hallFor(hallSrc(t)).fads.map(a => a.img ? "IMG" : a.t), cur: hallCur}; }, floorPng: () => FLOOR.tex.image.toDataURL("image/jpeg", .7), hallI: () => { const H = hallFor(MT[0]); return {logo: !!hallOf(MT[0]).logo, th: Object.keys(MT[0].hall || {}), fads: H.fads.map(a => a.t || "IMG"), cur: hallCur}; }, hallT: o => setHall({...MT[0], hall: {...(MT[0].hall || {}), ...o}}), lk: (L, yaw, full) => { LP.L = normLook(L); if (yaw != null) LP.yaw = yaw; if (full != null) LP.full = full; lkUI(); }, TUT, get WARM() { return WARM; }, warmEnd, get warmBonus() { return warmBonus; }, showOver, startTutorial, car: {get K() { return K; }, carSeasonEnd, carCompDone, carLeagueDone, carStartSeason, openCareer}, cab: {cabMatch, cabHTML, cabGet, seasonAwards}, hall: {setHall, hallOf, autoHall, buildArena, normHall}, cmp: {setOpts: (m, cf) => { opts.mode = m; opts.cf = cf; }, newComp, myMatch, curRound, isKO, recordResult, simMatch, mKey, advanceComp, hubTable, hubFixtures, hubBracket, cfText, normCf, CF_DEF, migrateComp, roundRobin, stageNameOf, saveComp, showHub, get COMP() { return COMP; }, set COMP(v) { COMP = v; }}, get ANTH() { return ANTH; }, anthSkip, natFact, NAT_FACTS, isNat, natCode, SRV, AD_CC, srvApply, srvFetch, CH, chAsk, netHit, NETW, get REPLAY() { return REPLAY; }, get state2() { return state; }, toLogical, POSE, runPose, get rigs() { return rigs; }, VOICE, speak, voiceStop, scene, get celeb() { return celeb; }, sfx, audioReset() { ac = null; noiseBuf = null; crowdG = null; voices = null; }, initAudio, get ac() { return ac; }, audioTick, choose: k => pickChoice(k), set atkType(v) { pickAtk(v); }, get atkType() { return atkType; }, set serveShort(v) { serveShort = v; }, get rallyTired() { return rallyTired; }, get state() { return state; }, get score() { return score; }, get sets() { return sets; }, step, tap, press, release, startMatch, opts,
+window.__dbg = {stats: () => ST, hook: (n, f) => { const nm = n === 'pass' ? 'doPass' : n; if (!/^[a-zA-Z]+$/.test(nm)) return; const o = eval(nm), w = f(o); eval(nm + ' = w'); return () => eval(nm + ' = o'); }, g: () => ({serveTeam, score: score.slice(), state}), sc: (a, b) => { score = [a, b]; state = "rally"; }, mt: () => MT, clav: v => CLAV_UP = v, compT: (c, on) => { COMP = c; inComp = on; }, clubs: () => CLUB_TEAMS.map(c => c.id), K: () => K, hallX: id => { const t = TEAMS.find(x => x.id === id); return {logo: !!hallOf(hallSrc(t)).logo, fads: hallFor(hallSrc(t)).fads.map(a => a.img ? "IMG" : a.t), cur: hallCur}; }, floorPng: () => FLOOR.tex.image.toDataURL("image/jpeg", .7), hallI: () => { const H = hallFor(MT[0]); return {logo: !!hallOf(MT[0]).logo, th: Object.keys(MT[0].hall || {}), fads: H.fads.map(a => a.t || "IMG"), cur: hallCur}; }, hallT: o => setHall({...MT[0], hall: {...(MT[0].hall || {}), ...o}}), lk: (L, yaw, full) => { LP.L = normLook(L); if (yaw != null) LP.yaw = yaw; if (full != null) LP.full = full; lkUI(); }, TUT, get WARM() { return WARM; }, warmEnd, get warmBonus() { return warmBonus; }, showOver, startTutorial, car: {get K() { return K; }, carSeasonEnd, carCompDone, carLeagueDone, carStartSeason, openCareer}, cab: {cabMatch, cabHTML, cabGet, seasonAwards}, hall: {setHall, hallOf, autoHall, buildArena, normHall}, cmp: {setOpts: (m, cf) => { opts.mode = m; opts.cf = cf; }, newComp, myMatch, curRound, isKO, recordResult, simMatch, mKey, advanceComp, hubTable, hubFixtures, hubBracket, cfText, normCf, CF_DEF, migrateComp, roundRobin, stageNameOf, saveComp, showHub, get COMP() { return COMP; }, set COMP(v) { COMP = v; }}, get ANTH() { return ANTH; }, anthSkip, natFact, NAT_FACTS, isNat, natCode, SRV, AD_CC, srvApply, srvFetch, CH, chAsk, netHit, NETW, get REPLAY() { return REPLAY; }, get state2() { return state; }, toLogical, POSE, runPose, get rigs() { return rigs; }, VOICE, speak, voiceStop, scene, get celeb() { return celeb; }, sfx, audioReset() { ac = null; noiseBuf = null; crowdG = null; voices = null; }, initAudio, get ac() { return ac; }, audioTick, choose: k => pickChoice(k), set atkType(v) { pickAtk(v); }, get atkType() { return atkType; }, set serveShort(v) { serveShort = v; }, get rallyTired() { return rallyTired; }, get state() { return state; }, get score() { return score; }, get sets() { return sets; }, step, tap, press, release, startMatch, opts,
   get pending() { return pending; }, get blockPlan() { return blockPlan; }, get ball() { return ball; }, get now() { return now; }, get banner() { return banner; },
   get serveInfo() { return serveInfo; }, get lastWinner() { return lastWinner; }, NET, netHost, netJoin, showNetLobby, get REPLAY() { return REPLAY; }, get callout() { return callout; }, get timeout() { return timeout; }, get TO() { return TO; }, get SUBS() { return SUBS; }, get BENCH() { return BENCH; }, askTimeout, openSubs, REC, get ST() { return ST; }, get COMP() { return COMP; }, get MT() { return MT; }, simMatch, statsHTML, showHub, showStats, openTeams, importText, finishMyMatch, standings, get TEAMS() { return TEAMS; }, get teams() { return teams; }, set demo(v) { demo = v; }, get demo() { return demo; }, unproj, proj, render3D, drawOverlay, powerAt, camBase, camNear, get camZoom() { return camZoom; }, camera, renderer};
 window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? null);
