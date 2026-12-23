@@ -4704,11 +4704,13 @@ function step(dt) {
   if (state === 'setover' && now - stateT > (demo ? 3.2 : 9) && !chHold()) { document.getElementById('setTV').hidden = true; score = [0, 0]; setNo++; setBase(); toReq = null; resetSetMgmt(); streak = {team: -1, n: 0}; for (const T of teams) for (const p of T) p.st = Math.min(1, (p.st ?? 1) + .25); newRally(); }
 }
 // tempo gry: bazowe przyspieszone o ok. 6% (v1.12) + wybór w Ustawieniach (spokojne / normalne / szybkie)
-const PACES = [[.92, 'Spokojne'], [1, 'Normalne'], [1.1, 'Szybkie +10%'], [1.2, 'Bardzo szybkie +20%']];
+// „Normalne” jest o 10% szybsze niż dawne tempo (dawne normalne to teraz „Spokojne”)
+const PACES = [[1, 'Spokojne'], [1.1, 'Normalne'], [1.21, 'Szybkie +10%'], [1.32, 'Bardzo szybkie +20%']];
 let PACE = LS.get('siatk-pace', 1); if (!PACES[PACE]) PACE = 1;
 // samouczek (v1.47): krótki set z łatwym rywalem; gra zatrzymuje się przy pierwszym wystąpieniu każdego elementu
 const TUT = {on: false, card: null, seen: {}, prev: null};
 function timeScale() { if (TUT.card) return 0; return timeScale0() * (NET.live ? 1 : PACES[PACE][0]) * (TUT.on ? .8 : 1); }
+
 function timeScale0() {
   if (demo) return .95;
   const W = winF();
