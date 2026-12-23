@@ -1252,3 +1252,7 @@
 1251	Cartellino rosso
 1252	Cartellino rosso! L’arbitro non ne può più: punto agli avversari.
 1253	Seconda sanzione della partita, stavolta rossa: punto di penalità.
+1254	Veloce +10%
+1255	Molto veloce +20%
+1256	Cambio: {0} – {1} {2} per {3} {4}. Il numero di giocatori di nome {5} non cambia 😄
+1257	Cambio tra due giocatori con lo stesso cognome. Il numero di giocatori di nome {0} in campo non cambia.

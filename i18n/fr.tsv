@@ -1252,3 +1252,7 @@
 1251	Carton rouge
 1252	Carton rouge ! L’arbitre en a assez – point pour l’adversaire.
 1253	Deuxième sanction du match, rouge cette fois – point de pénalité.
+1254	Rapide +10%
+1255	Très rapide +20%
+1256	Changement : {0} – {1} {2} pour {3} {4}. Le nombre de joueurs nommés {5} ne change pas 😄
+1257	Changement entre deux joueurs du même nom. Le nombre de joueurs nommés {0} sur le terrain ne change pas.

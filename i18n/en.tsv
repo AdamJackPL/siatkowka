@@ -1252,3 +1252,7 @@
 1251	Red card
 1252	A red card! The referee has had enough – a point to the opponents.
 1253	A second sanction in the match, and this time it is red – a penalty point.
+1254	Fast +10%
+1255	Very fast +20%
+1256	Substitution: {0} – {1} {2} for {3} {4}. The number of players named {5} on court stays the same 😄
+1257	A substitution between two players with the same surname. The number of players named {0} on court stays the same.

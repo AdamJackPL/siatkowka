@@ -1252,3 +1252,7 @@
 1251	Tarjeta roja
 1252	¡Tarjeta roja! El árbitro no aguanta más: punto para el rival.
 1253	Segunda sanción del partido y esta vez roja: punto de penalización.
+1254	Rápido +10%
+1255	Muy rápido +20%
+1256	Cambio: {0} – {1} {2} por {3} {4}. El número de jugadores apellidados {5} no cambia 😄
+1257	Cambio entre dos jugadores con el mismo apellido. El número de jugadores apellidados {0} en la pista no cambia.
