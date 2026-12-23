@@ -1266,3 +1266,11 @@
 1265	L’entraîneur {0} rassemble l’équipe.
 1266	L’entraîneur {0} a quelque chose à dire à ses joueurs.
 1267	{0} dessine quelque chose sur le tableau.
+1268	📹 Challenge · {0} · {1} s
+1269	dernier du set
+1270	il en reste 2
+1271	Décision maintenue · {0} : il reste 1 challenge dans ce set
+1272	Décision maintenue · {0} : plus de challenge dans ce set
+1273	La décision est maintenue. {0} a utilisé ses deux challenges dans ce set.
+1274	Challenges restants :
+1275	les petits carrés jaunes 📹 à côté de l’abréviation de l’équipe près du score. Chaque challenge perdu en retire un ; après deux challenges perdus, plus de vérification jusqu’à la fin du set. Chaque nouveau set redonne deux challenges.

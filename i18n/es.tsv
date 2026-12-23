@@ -1266,3 +1266,11 @@
 1265	El entrenador {0} reúne al equipo.
 1266	El entrenador {0} tiene algo que decir a sus jugadores.
 1267	{0} dibuja algo en la pizarra.
+1268	📹 Challenge · {0} · {1} s
+1269	último del set
+1270	quedan 2
+1271	Se mantiene la decisión · {0}: queda 1 challenge en este set
+1272	Se mantiene la decisión · {0}: sin challenges en este set
+1273	Se mantiene la decisión. {0} ya ha usado los dos challenges de este set.
+1274	Challenges restantes:
+1275	los cuadraditos amarillos 📹 junto a la abreviatura del equipo en el marcador. Cada challenge fallido gasta uno; tras dos fallidos no se puede pedir revisión hasta el final del set. En cada set nuevo vuelve a haber dos.

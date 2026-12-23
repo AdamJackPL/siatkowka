@@ -1266,3 +1266,11 @@
 1265	Trainer {0} versammelt das Team.
 1266	Trainer {0} hat seinen Spielern etwas zu sagen.
 1267	{0} zeichnet etwas auf die Taktiktafel.
+1268	📹 Challenge · {0} · {1} s
+1269	letzte im Satz
+1270	noch 2
+1271	Entscheidung bleibt · {0}: noch 1 Challenge in diesem Satz
+1272	Entscheidung bleibt · {0}: keine Challenges mehr in diesem Satz
+1273	Die Entscheidung bleibt. {0} hat beide Challenges in diesem Satz verbraucht.
+1274	Verbleibende Challenges:
+1275	die gelben 📹-Kästchen neben dem Teamkürzel beim Spielstand. Jede erfolglose Challenge kostet eine; nach zwei erfolglosen gibt es bis zum Satzende keine Überprüfung mehr. In jedem neuen Satz gibt es wieder zwei.

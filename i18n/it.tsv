@@ -1266,3 +1266,11 @@
 1265	L’allenatore {0} raduna la squadra.
 1266	L’allenatore {0} ha qualcosa da dire ai giocatori.
 1267	{0} disegna qualcosa sulla lavagna.
+1268	📹 Challenge · {0} · {1} s
+1269	ultimo del set
+1270	ne restano 2
+1271	Decisione confermata · {0}: resta 1 challenge in questo set
+1272	Decisione confermata · {0}: nessun challenge rimasto in questo set
+1273	Decisione confermata. {0} ha già usato entrambi i challenge in questo set.
+1274	Challenge rimasti:
+1275	i quadratini gialli 📹 accanto alla sigla della squadra vicino al punteggio. Ogni challenge sbagliato ne toglie uno; dopo due sbagliati non si può più chiedere la verifica fino alla fine del set. In ogni nuovo set tornano due.

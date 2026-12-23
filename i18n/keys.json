@@ -1266,5 +1266,13 @@
 "Na ławce {0} trener {1}.",
 "Trener {0} zbiera zespół.",
 "Trener {0} ma coś do powiedzenia swoim zawodnikom.",
-"{0} rysuje coś na tablicy."
+"{0} rysuje coś na tablicy.",
+"📹 Challenge · {0} · {1} s",
+"ostatni w secie",
+"zostały 2",
+"Decyzja utrzymana · {0}: został 1 challenge w tym secie",
+"Decyzja utrzymana · {0}: koniec challenge'ów w tym secie",
+"Decyzja sędziego utrzymana. Drużyna {0} wykorzystała już oba challenge w tym secie.",
+"Ile challenge'ów zostało:",
+"żółte kwadraciki 📹 obok skrótu drużyny przy wyniku. Każdy nietrafiony challenge zabiera jeden; po dwóch nietrafionych do końca seta nie można już prosić o weryfikację. W nowym secie znów są dwa."
 ]

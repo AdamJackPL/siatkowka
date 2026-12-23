@@ -1266,3 +1266,11 @@
 1265	Coach {0} gathers the team.
 1266	Coach {0} has something to tell the players.
 1267	{0} draws something on the board.
+1268	📹 Challenge · {0} · {1} s
+1269	last in this set
+1270	2 left
+1271	Decision stands · {0}: 1 challenge left in this set
+1272	Decision stands · {0}: no challenges left in this set
+1273	The referee’s decision stands. {0} have used both challenges in this set.
+1274	Challenges left:
+1275	the yellow 📹 squares next to the team’s abbreviation by the score. Each unsuccessful challenge uses one up; after two unsuccessful ones you cannot ask for a review until the end of the set. Each new set starts with two again.
