@@ -6212,7 +6212,7 @@ function render3D(dt) {
   netGroup.position.z = netShake * Math.sin(now * 40) * .025;
   netWave(dt);
   ledTex.offset.x = (ledTex.offset.x + dt * .05) % 1;
-  if (LED_ANIM && (ledAcc += dt) > .066) { ledAcc = 0; const c = ledTex.image; drawLed(c.getContext('2d'), c.width, c.height, LED_ITEMS); ledTex.needsUpdate = true; }
+  if (LED_ANIM && (ledAcc += dt) > [.066, .2, .1, .066][gq()]) { // bandy LED: rzadziej na słabszej grafice (każde odświeżenie to wysłanie tekstury do GPU) ledAcc = 0; const c = ledTex.image; drawLed(c.getContext('2d'), c.width, c.height, LED_ITEMS); ledTex.needsUpdate = true; }
   const P = pending, celebrating = state === 'point' || state === 'setover' || state === 'over';
   for (const t of [0, 1]) teams[t].forEach((p, i) => {
     const r = rigs[t][i], k = kit(t);
