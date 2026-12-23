@@ -1220,5 +1220,10 @@
 "krótki rozbieg i uderzenie bez rotacji – piłka „pływa” jak przy flocie, ale leci szybciej. Pewniejszy niż zagrywka z wyskoku, groźniejszy niż zwykły flot.",
 "Zmiana na zagrywkę: {0} – wchodzi {1} {2}",
 "Zmiana na zagrywkę. {0} wchodzi specjalnie, żeby zagrywać.",
-"{0}: wraca {1} {2}"
+"{0}: wraca {1} {2}",
+"Błąd ustawienia",
+"Błąd ustawienia!",
+"Błąd ustawienia! Zawodnicy pomylili kolejność w przyjęciu.",
+"Drugi sędzia gwiżdże błąd ustawienia – punkt bez gry.",
+"Zamieszanie w przyjęciu – zła kolejność zawodników, błąd ustawienia."
 ]
