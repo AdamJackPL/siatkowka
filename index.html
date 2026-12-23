@@ -316,7 +316,7 @@ input,textarea,select{scroll-margin-top:56px}
     <div id="daily"></div>
     <div class="row small"><button id="teamsBtn">👕 Drużyny i składy</button><button id="hallsBtn">🏟 Hale</button><button id="cabBtn">🏆 Gablota</button><button id="setBtn">⚙ Ustawienia</button><button id="helpBtn">❓ Jak grać?</button></div>
     <div class="ad" id="adMenu"></div>
-    <span id="appVer" translate="no">v2.08</span>
+    <span id="appVer" translate="no">v2.09</span>
   </div>
   <div id="setup" class="ov" hidden>
     <div class="scard">
@@ -2776,7 +2776,10 @@ function formation(t, serving) {
   if (serving) {
     for (const p of ps) {
       if (p.zone === 1) place(p, 2.4, 10.6);
-      else place(p, ZX[p.zone] * .95, isFront(p) ? 1.0 : 6.2);
+      // przepisy od 2025: zagrywająca drużyna może od razu stać na docelowych pozycjach (przyjmujący lewe skrzydło, środkowy środek,
+      // atakujący/rozgrywający prawe; w obronie: libero w 5, przyjmujący w 6 – do pipe'a, atakujący/rozgrywający w 1)
+      else if (isFront(p)) place(p, p.role === 'OH' ? -3 : p.role === 'MB' ? 0 : 3, 1.0);
+      else place(p, p.role === 'MB' || p.lib ? -3 : p.role === 'OH' ? 0 : 3, p.role === 'OH' ? 7.2 : 6.4);
     }
     return;
   }
@@ -2790,8 +2793,9 @@ function formation(t, serving) {
     if (passers.includes(p)) continue;
     const f = isFront(p);
     if (p.role === 'S') place(p, ...(f ? [ZX[p.zone] * .6 + .6, .9] : ({1: [3.7, 4.1], 6: [.9, 3.6], 5: [-1.8, 3.6]})[p.zone]));
-    else if (p.role === 'MB') place(p, ZX[p.zone], .9);
-    else if (f) place(p, ZX[p.zone] * 1.05, 1.5);
+    // atakujący i środkowy z pierwszej linii nie stoją pod siatką, tylko przy linii 3 m – mają rozbieg do ataku
+    else if (p.role === 'MB') place(p, ZX[p.zone] * .8, 3.2);
+    else if (f) place(p, ZX[p.zone] * 1.05, 3.0);
     else { // atakujący z drugiej linii: przy linii końcowej, schowany za plecami przyjmującego ze swojej strony – nie przyjmuje
       const sx = ZX[p.zone] || 3, sl = slots.slice(0, passers.length).sort((a, b) => Math.abs(a[0] - sx) - Math.abs(b[0] - sx))[0] || [sx, 6.1];
       place(p, sl[0] + Math.sign(sx) * .35, 8.6); }
