@@ -1243,3 +1243,12 @@
 1242	Double changement : {0} – entrée de {1} {2} et {3} {4}
 1243	Double changement pour {0}. Trois attaquants au filet.
 1244	{0} : retour du passeur et de l’attaquant titulaires
+1245	🟨 Carton jaune : {0} – {1}
+1246	Carton jaune pour {0} pour {1}.
+1247	🟥 Carton rouge : {0} – point pour l’adversaire
+1248	Carton rouge ! {0} perd un point.
+1249	contestation
+1250	retard de jeu
+1251	Carton rouge
+1252	Carton rouge ! L’arbitre en a assez – point pour l’adversaire.
+1253	Deuxième sanction du match, rouge cette fois – point de pénalité.

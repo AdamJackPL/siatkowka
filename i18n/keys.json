@@ -1243,5 +1243,14 @@
 "BEZ DOTKNIĘCIA – AUT",
 "Podwójna zmiana: {0} – wchodzą {1} {2} i {3} {4}",
 "Podwójna zmiana w drużynie {0}. Trzech atakujących przy siatce.",
-"{0}: wracają podstawowi – rozgrywający i atakujący"
+"{0}: wracają podstawowi – rozgrywający i atakujący",
+"🟨 Żółta kartka: {0} – {1}",
+"Żółta kartka dla drużyny {0} za {1}.",
+"🟥 Czerwona kartka: {0} – punkt dla rywala",
+"Czerwona kartka! Drużyna {0} traci punkt.",
+"protest",
+"opóźnianie gry",
+"Czerwona kartka",
+"Czerwona kartka! Sędzia nie wytrzymał – punkt dla rywali.",
+"Druga kara w meczu i tym razem czerwona – punkt karny."
 ]
