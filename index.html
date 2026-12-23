@@ -3744,7 +3744,8 @@ function introTick() {
   }
   if (I.end) { if (now - I.t0 > 3.2) introEnd(); return; }
   const cur = I.k >= 0 ? I.list[I.k][1] : null;
-  if (I.k < 0 ? now - I.t0 >= 2.6 : (cur.iph >= 3 && now - cur.iarr > (cur.t === 0 ? 1.1 : .75)) || now - I.t0 > 6) {
+  const talk = voiceOK() && (VOICE.busy || VOICE.q.length) && now - I.t0 < 6; // lektor kończy nazwisko
+  if (I.k < 0 ? now - I.t0 >= 2.6 && !talk : (cur.iph >= 3 && now - cur.iarr > (cur.t === 0 ? 1.1 : .75) && !talk) || now - I.t0 > 6) {
     if (I.k + 1 < I.list.length) introNext();
   }
 }
@@ -4725,7 +4726,7 @@ const PACES = [[1, 'Spokojne'], [1.1, 'Normalne'], [1.21, 'Szybkie +10%'], [1.32
 let PACE = LS.get('siatk-pace', 1); if (!PACES[PACE]) PACE = 1;
 // samouczek (v1.47): krótki set z łatwym rywalem; gra zatrzymuje się przy pierwszym wystąpieniu każdego elementu
 const TUT = {on: false, card: null, seen: {}, prev: null};
-function timeScale() { if (TUT.card) return 0; const pc = NET.live ? 1 : PACES[PACE][0], t0 = timeScale0();
+function timeScale() { if (TUT.card) return 0; const pc = NET.live || state === 'intro' || state === 'anthem' ? 1 : PACES[PACE][0], t0 = timeScale0();
   // w szybszym tempie słabsze też spowolnienie przy własnym zagraniu – mniej czasu na decyzję przy ataku, bloku i przyjęciu
   const sm = t0 < .8 ? t0 + (1 - t0) * clamp((pc - 1) / .32, 0, 1) * .4 : t0;
   return sm * pc * (TUT.on ? .8 : 1); }
