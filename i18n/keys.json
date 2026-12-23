@@ -1274,5 +1274,14 @@
 "Decyzja utrzymana · {0}: koniec challenge'ów w tym secie",
 "Decyzja sędziego utrzymana. Drużyna {0} wykorzystała już oba challenge w tym secie.",
 "Ile challenge'ów zostało:",
-"żółte kwadraciki 📹 obok skrótu drużyny przy wyniku. Każdy nietrafiony challenge zabiera jeden; po dwóch nietrafionych do końca seta nie można już prosić o weryfikację. W nowym secie znów są dwa."
+"żółte kwadraciki 📹 obok skrótu drużyny przy wyniku. Każdy nietrafiony challenge zabiera jeden; po dwóch nietrafionych do końca seta nie można już prosić o weryfikację. W nowym secie znów są dwa.",
+"Trenerka",
+"Asystentka",
+"Drużynę {0} prowadzi trenerka {1}, asystentką jest {2}.",
+"Drużynę {0} prowadzi trenerka {1}, asystentem jest {2}.",
+"Drużynę {0} prowadzi trener {1}, asystentką jest {2}.",
+"Drużynę {0} prowadzi trenerka {1}.",
+"Na ławce {0} trenerka {1}.",
+"Trenerka {0} zbiera zespół.",
+"Trenerka {0} ma coś do powiedzenia drużynie."
 ]

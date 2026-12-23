@@ -1274,3 +1274,12 @@
 1273	Die Entscheidung bleibt. {0} hat beide Challenges in diesem Satz verbraucht.
 1274	Verbleibende Challenges:
 1275	die gelben 📹-Kästchen neben dem Teamkürzel beim Spielstand. Jede erfolglose Challenge kostet eine; nach zwei erfolglosen gibt es bis zum Satzende keine Überprüfung mehr. In jedem neuen Satz gibt es wieder zwei.
+1276	Trainerin
+1277	Co-Trainerin
+1278	{0} wird von Trainerin {1} betreut, Co-Trainerin ist {2}.
+1279	{0} wird von Trainerin {1} betreut, Co-Trainer ist {2}.
+1280	{0} wird von {1} trainiert, Co-Trainerin ist {2}.
+1281	{0} wird von Trainerin {1} betreut.
+1282	Auf der Bank von {0}: Trainerin {1}.
+1283	Trainerin {0} versammelt das Team.
+1284	Trainerin {0} hat dem Team etwas zu sagen.
