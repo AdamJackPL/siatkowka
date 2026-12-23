@@ -1979,7 +1979,7 @@ function netStart() {
   showOnly(null);
   document.body.classList.add('online');
   startMatch(false, [a, b]);
-  netSend({t: 'start', MT: MT.map(t => ({...t, logo: t.logo && t.logo.length > 90000 ? undefined : t.logo, logoB: t.logoB && t.logoB.length > 90000 ? undefined : t.logoB})), len: opts.len, level: opts.level, fem: FEM});
+  netSend({t: 'start', MT: MT.map(t => ({...t, logo: t.logo && t.logo.length > 90000 ? undefined : t.logo, logoB: t.logoB && t.logoB.length > 90000 ? undefined : t.logoB})), len: opts.len, level: opts.level, fem: FEM, pace: (NET.pace = PACES[PACE][0])});
 }
 function netInput(m) {
   if (m.k === 'choice') { NET.rChoice = m.v; return; }
@@ -2119,6 +2119,7 @@ function guestStart(m) {
   keepAwake(true);
   NET.live = true; NET.buf = []; NET.off = null; NET.pred = null; NET.sent = {}; NET.overShown = false; NET.optsKey = ''; NET.evq = []; overDone = false;
   opts.len = lenNorm(m.len); opts.level = m.level; inComp = false; paused = false;
+  NET.pace = clamp(+m.pace || 1, 1, 1.32); // tempo gry gospodarza (obie strony muszą liczyć czas tak samo)
   MT = [m.MT[1], m.MT[0]]; femAll(!!m.fem);
   showOnly(null); initAudio();
   document.body.classList.add('online', 'playing');
@@ -4728,7 +4729,7 @@ const PACES = [[1, 'Spokojne'], [1.1, 'Normalne'], [1.21, 'Szybkie +10%'], [1.32
 let PACE = LS.get('siatk-pace', 1); if (!PACES[PACE]) PACE = 1;
 // samouczek (v1.47): krótki set z łatwym rywalem; gra zatrzymuje się przy pierwszym wystąpieniu każdego elementu
 const TUT = {on: false, card: null, seen: {}, prev: null};
-function timeScale() { if (TUT.card) return 0; const pc = NET.live || state === 'intro' || state === 'anthem' ? 1 : PACES[PACE][0], t0 = timeScale0();
+function timeScale() { if (TUT.card) return 0; const pc = state === 'intro' || state === 'anthem' ? 1 : NET.live ? NET.pace || 1 : PACES[PACE][0], t0 = timeScale0();
   // w szybszym tempie słabsze też spowolnienie przy własnym zagraniu – mniej czasu na decyzję przy ataku, bloku i przyjęciu
   const sm = t0 < .8 ? t0 + (1 - t0) * clamp((pc - 1) / .32, 0, 1) * .4 : t0;
   return sm * pc * (TUT.on ? .8 : 1); }
