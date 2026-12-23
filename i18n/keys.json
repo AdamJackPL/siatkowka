@@ -1240,5 +1240,8 @@
 "Wystawia atakujący",
 "Wystawia przyjmujący",
 "Wystawia środkowy",
-"BEZ DOTKNIĘCIA – AUT"
+"BEZ DOTKNIĘCIA – AUT",
+"Podwójna zmiana: {0} – wchodzą {1} {2} i {3} {4}",
+"Podwójna zmiana w drużynie {0}. Trzech atakujących przy siatce.",
+"{0}: wracają podstawowi – rozgrywający i atakujący"
 ]

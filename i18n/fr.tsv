@@ -1240,3 +1240,6 @@
 1239	Le réceptionneur passe
 1240	Le central passe
 1241	PAS DE TOUCHE – FAUTE
+1242	Double changement : {0} – entrée de {1} {2} et {3} {4}
+1243	Double changement pour {0}. Trois attaquants au filet.
+1244	{0} : retour du passeur et de l’attaquant titulaires
