@@ -5072,7 +5072,7 @@ function buildArena(H) {
   // kibice: najpierw dolne rzędy i środek trybun, potem wyżej (puste krzesełka zostają u góry i w narożnikach)
   spots.forEach(p => p.pr = p[4] * .5 + Math.abs(p[5] ? p[0] / 3 : p[2] / 3) * .35 + Math.random() * 3.2);
   spots.sort((a, b) => a.pr - b.pr);
-  const n = spots.length;
+  const n = spots.length, ALL = spots.slice(); // ALL: kolejność według ważności; spots: kolejność rysowania (pierwsze `shown`)
   const IM = (g, mat) => { const m = new T3.InstancedMesh(g, mat, n); m.instanceMatrix.setUsage(T3.DynamicDrawUsage); m.userData.shared = 1; G.add(m); return m; };
   const body = IM(FAN.torsoG, new T3.MeshStandardMaterial({roughness: .85})), head = IM(FAN.headG, new T3.MeshStandardMaterial({roughness: .75})), hair = IM(FAN.hairG, new T3.MeshStandardMaterial({roughness: .9}));
   const armL = IM(FAN.armG, new T3.MeshStandardMaterial({roughness: .85})), armR = IM(FAN.armG, armL.material); armR.userData.sharedMat = 1;
@@ -5082,7 +5082,8 @@ function buildArena(H) {
   const fu = spots.map(() => Math.random()), fv = spots.map(() => Math.random()), side = new Uint8Array(n);
   const neutral = ['#2b2b2b', '#3b5ba5', '#e8e8e8', '#5a6472', '#7a2e3a', '#2f5d50'];
   // kibice gospodarza (ok. 2/3), gości (ok. 1/5) i reszta „cywilnie”; sektor gości: prawa część trybuny za boiskiem
-  const paint = (host, guest) => {
+  let lastPaint = null;
+  const paint = (host, guest) => { lastPaint = [host, guest];
     const hc = [host.shirt, host.shirt, host.shorts, host.shirt], gc = [guest.shirt, guest.shirt, guest.shorts];
     spots.forEach((p, i) => {
       const away = p[5] === 1 && p[0] > -3 ? .75 : .07, u = fu[i]; let c;
@@ -5118,9 +5119,17 @@ function buildArena(H) {
     }
     for (const m of [body, head, hair, armL, armR]) m.instanceMatrix.needsUpdate = true;
   };
-  const setFill = f => { shown = Math.max(1, Math.round(n * clamp(f, .05, 1))); for (const m of [body, head, hair, armL, armR]) m.count = shown; pose(0, 0); };
+  // with4 = false: trybuna za kamerą (za linią gospodarzy) bez kibiców – oszczędność na słabych telefonach w trakcie gry
+  let fillF = 1, fill4 = true;
+  const setFill = (f = fillF, with4 = fill4) => { fillF = f; fill4 = with4; const k = clamp(f, .05, 1);
+    const main = ALL.filter(p => p[5] !== 2), st4 = ALL.filter(p => p[5] === 2), a = main.slice(0, Math.round(main.length * k)), b = with4 ? st4.slice(0, Math.round(st4.length * k)) : [];
+    const on = new Set([...a, ...b]); spots.length = 0; spots.push(...a, ...b, ...ALL.filter(p => !on.has(p)));
+    shown = Math.max(1, a.length + b.length); for (const m of [body, head, hair, armL, armR]) m.count = shown;
+    if (lastPaint) paint(...lastPaint); pose(0, 0); };
+  const want4 = () => gq() > 1 || state === 'anthem' || state === 'intro' || state === 'over' || state === 'menu';
+  const tick4 = () => { const w = want4(); if (w !== fill4) setFill(fillF, w); };
   pose(0, 0);
-  Object.assign(fanMeshes[0], {pose, spots, paint, setFill, sig: '', was: false});
+  Object.assign(fanMeshes[0], {pose, spots, paint, setFill, tick4, shownN: () => shown, sig: '', was: false});
   // flagi na dolnej trybunie
   const T0 = L.tiers[0], rx = r => T0.xs + r * T0.dx, ry = r => T0.dy * (r + 1);
   for (const [s, r, z, big] of [[-1, 1, -4, 1], [1, 1, 3, 1], [-1, 3, 8, 0], [1, 4, -9, 0]]) {
@@ -6328,6 +6337,7 @@ function render3D(dt) {
   // kibice skaczą przy punkcie dla Polski
   const f = fanMeshes[0];
   const jump = celebrating && lastWinner >= 0 && now - stateT < 2.4;
+  if (f.tick4) f.tick4();
   if (jump) { f.pose(now, 1, MT[lastWinner] && MT[lastWinner].id === hallCur ? 0 : 1); f.was = true; } else if (f.was) { f.pose(now, 0); f.was = false; }
   hallTick();
   renderer.render(scene, camera);
@@ -7728,7 +7738,7 @@ function boot(data) {
   document.getElementById('load').remove();
   requestAnimationFrame(frame);
 }
-window.__dbg = {gfx: () => [GFX, GFX_AUTO, gq(), PRX.cur, PRX.slow, (renderer.info.render.frame)], ds: (t, s, b, w) => doSub(t, s, b, w), bench: () => BENCH, gc: (t, w) => giveCard(t, w), chj: (b, t, w) => chJudge(b, t, w), jo: () => JOUST, setPaused: v => { paused = v; }, tm: () => teams.map(T => T.map(p => [p.role + (p.lib ? "L" : ""), p.zone, +p.x.toFixed(1), +p.z.toFixed(1)])), ref: () => extra.ref, refS: (w, t) => refSignal(w, t), hook: (n, f) => { const nm = n === 'pass' ? 'doPass' : n; if (!/^[a-zA-Z]+$/.test(nm)) return; const o = eval(nm), w = f(o); eval(nm + ' = w'); return () => eval(nm + ' = o'); }, g: () => ({serveTeam, score: score.slice(), state}), sc: (a, b) => { score = [a, b]; state = "rally"; }, mt: () => MT, clav: v => CLAV_UP = v, compT: (c, on) => { COMP = c; inComp = on; }, clubs: () => CLUB_TEAMS.map(c => c.id), K: () => K, hallX: id => { const t = TEAMS.find(x => x.id === id); return {logo: !!hallOf(hallSrc(t)).logo, fads: hallFor(hallSrc(t)).fads.map(a => a.img ? "IMG" : a.t), cur: hallCur}; }, floorPng: () => FLOOR.tex.image.toDataURL("image/jpeg", .7), hallI: () => { const H = hallFor(MT[0]); return {logo: !!hallOf(MT[0]).logo, th: Object.keys(MT[0].hall || {}), fads: H.fads.map(a => a.t || "IMG"), cur: hallCur}; }, hallT: o => setHall({...MT[0], hall: {...(MT[0].hall || {}), ...o}}), lk: (L, yaw, full) => { LP.L = normLook(L); if (yaw != null) LP.yaw = yaw; if (full != null) LP.full = full; lkUI(); }, TUT, get WARM() { return WARM; }, warmEnd, get warmBonus() { return warmBonus; }, showOver, startTutorial, car: {get K() { return K; }, carSeasonEnd, carCompDone, carLeagueDone, carStartSeason, openCareer}, cab: {cabMatch, cabHTML, cabGet, seasonAwards}, hall: {setHall, hallOf, autoHall, buildArena, normHall}, cmp: {setOpts: (m, cf) => { opts.mode = m; opts.cf = cf; }, newComp, myMatch, curRound, isKO, recordResult, simMatch, mKey, advanceComp, hubTable, hubFixtures, hubBracket, cfText, normCf, CF_DEF, migrateComp, roundRobin, stageNameOf, saveComp, showHub, get COMP() { return COMP; }, set COMP(v) { COMP = v; }}, get ANTH() { return ANTH; }, anthSkip, natFact, NAT_FACTS, isNat, natCode, SRV, AD_CC, srvApply, srvFetch, CH, chAsk, netHit, NETW, get REPLAY() { return REPLAY; }, get state2() { return state; }, toLogical, POSE, runPose, get rigs() { return rigs; }, VOICE, speak, voiceStop, scene, get celeb() { return celeb; }, sfx, audioReset() { ac = null; noiseBuf = null; crowdG = null; voices = null; }, initAudio, get ac() { return ac; }, audioTick, choose: k => pickChoice(k), set atkType(v) { pickAtk(v); }, get atkType() { return atkType; }, set serveShort(v) { serveShort = v; }, get rallyTired() { return rallyTired; }, get state() { return state; }, get score() { return score; }, get sets() { return sets; }, step, tap, press, release, startMatch, opts,
+window.__dbg = {fans: () => [fanMeshes[0].spots.length, fanMeshes[0].shownN(), state], gfx: () => [GFX, GFX_AUTO, gq(), PRX.cur, PRX.slow, (renderer.info.render.frame)], ds: (t, s, b, w) => doSub(t, s, b, w), bench: () => BENCH, gc: (t, w) => giveCard(t, w), chj: (b, t, w) => chJudge(b, t, w), jo: () => JOUST, setPaused: v => { paused = v; }, tm: () => teams.map(T => T.map(p => [p.role + (p.lib ? "L" : ""), p.zone, +p.x.toFixed(1), +p.z.toFixed(1)])), ref: () => extra.ref, refS: (w, t) => refSignal(w, t), hook: (n, f) => { const nm = n === 'pass' ? 'doPass' : n; if (!/^[a-zA-Z]+$/.test(nm)) return; const o = eval(nm), w = f(o); eval(nm + ' = w'); return () => eval(nm + ' = o'); }, g: () => ({serveTeam, score: score.slice(), state}), sc: (a, b) => { score = [a, b]; state = "rally"; }, mt: () => MT, clav: v => CLAV_UP = v, compT: (c, on) => { COMP = c; inComp = on; }, clubs: () => CLUB_TEAMS.map(c => c.id), K: () => K, hallX: id => { const t = TEAMS.find(x => x.id === id); return {logo: !!hallOf(hallSrc(t)).logo, fads: hallFor(hallSrc(t)).fads.map(a => a.img ? "IMG" : a.t), cur: hallCur}; }, floorPng: () => FLOOR.tex.image.toDataURL("image/jpeg", .7), hallI: () => { const H = hallFor(MT[0]); return {logo: !!hallOf(MT[0]).logo, th: Object.keys(MT[0].hall || {}), fads: H.fads.map(a => a.t || "IMG"), cur: hallCur}; }, hallT: o => setHall({...MT[0], hall: {...(MT[0].hall || {}), ...o}}), lk: (L, yaw, full) => { LP.L = normLook(L); if (yaw != null) LP.yaw = yaw; if (full != null) LP.full = full; lkUI(); }, TUT, get WARM() { return WARM; }, warmEnd, get warmBonus() { return warmBonus; }, showOver, startTutorial, car: {get K() { return K; }, carSeasonEnd, carCompDone, carLeagueDone, carStartSeason, openCareer}, cab: {cabMatch, cabHTML, cabGet, seasonAwards}, hall: {setHall, hallOf, autoHall, buildArena, normHall}, cmp: {setOpts: (m, cf) => { opts.mode = m; opts.cf = cf; }, newComp, myMatch, curRound, isKO, recordResult, simMatch, mKey, advanceComp, hubTable, hubFixtures, hubBracket, cfText, normCf, CF_DEF, migrateComp, roundRobin, stageNameOf, saveComp, showHub, get COMP() { return COMP; }, set COMP(v) { COMP = v; }}, get ANTH() { return ANTH; }, anthSkip, natFact, NAT_FACTS, isNat, natCode, SRV, AD_CC, srvApply, srvFetch, CH, chAsk, netHit, NETW, get REPLAY() { return REPLAY; }, get state2() { return state; }, toLogical, POSE, runPose, get rigs() { return rigs; }, VOICE, speak, voiceStop, scene, get celeb() { return celeb; }, sfx, audioReset() { ac = null; noiseBuf = null; crowdG = null; voices = null; }, initAudio, get ac() { return ac; }, audioTick, choose: k => pickChoice(k), set atkType(v) { pickAtk(v); }, get atkType() { return atkType; }, set serveShort(v) { serveShort = v; }, get rallyTired() { return rallyTired; }, get state() { return state; }, get score() { return score; }, get sets() { return sets; }, step, tap, press, release, startMatch, opts,
   get pending() { return pending; }, get blockPlan() { return blockPlan; }, get ball() { return ball; }, get now() { return now; }, get banner() { return banner; },
   get serveInfo() { return serveInfo; }, get lastWinner() { return lastWinner; }, NET, netHost, netJoin, showNetLobby, get REPLAY() { return REPLAY; }, get callout() { return callout; }, get timeout() { return timeout; }, get TO() { return TO; }, get SUBS() { return SUBS; }, get BENCH() { return BENCH; }, askTimeout, openSubs, REC, get ST() { return ST; }, get COMP() { return COMP; }, get MT() { return MT; }, simMatch, statsHTML, showHub, showStats, openTeams, importText, finishMyMatch, standings, get TEAMS() { return TEAMS; }, get teams() { return teams; }, set demo(v) { demo = v; }, get demo() { return demo; }, unproj, proj, render3D, drawOverlay, powerAt, camBase, camNear, get camZoom() { return camZoom; }, camera, renderer};
 window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? null);
