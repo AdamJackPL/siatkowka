@@ -7278,10 +7278,14 @@ function importText(txt) {
   edRoster(rosterFrom(rows));
   edMsg(`Wczytano ${Math.min(7, rows.length)} zawodników do składu ${teamById(edId).name}. Sprawdź i kliknij „Zapisz”.`);
 }
-function exportTxt(all) {
-  const strip = t => ({id: t.id, name: t.name, ab: t.ab, kind: isNat(t) ? 'nat' : 'club', ...(natCode(t) ? {cc: natCode(t)} : {}), ovr: t.ovr, shirt: t.shirt, shorts: t.shorts, num: t.num, lib: t.lib,
+// drużyna do eksportu / przekazania: wszystko, co wczytuje normTeam (z trenerem, strojem, logo i kartą klubu)
+const TEAM_EXTRA = ['coach', 'coachF', 'asst', 'asstF', 'pat', 'shirt2', 'shoe', 'sole', 'sock', 'libNum', 'logo', 'logoB', 'lp', 'lb', 'lbp', 'away', 'club'];
+const teamStrip = t => ({id: t.id, name: t.name, ab: t.ab, kind: isNat(t) ? 'nat' : 'club', ...(natCode(t) ? {cc: natCode(t)} : {}), ovr: t.ovr, shirt: t.shirt, shorts: t.shorts, num: t.num, lib: t.lib,
     ...(t.ads && t.ads.length ? {ads: t.ads} : {}), ...(t.floor ? {floor: t.floor} : {}), ...(t.hall ? {hall: t.hall} : {}),
+    ...Object.fromEntries(TEAM_EXTRA.filter(k => t[k] != null && t[k] !== '').map(k => [k, t[k]])),
     players: t.players.map((p, i) => ({no: p.no, name: p.name, pos: ROLE_AB[ROSTER_ALL[i]], wzrost: plH(t, i), ...p.a, look: p.look || defaultLook(t.id + ':' + p.name)}))});
+function exportTxt(all) {
+  const strip = teamStrip;
   const own = TEAMS.filter(t => !t.srv && vis(t));
   $('edTxt').value = JSON.stringify(all ? {pakiet: {nazwa: 'Mój pakiet', gra: 'Siatkówka 6 na 6', wersja: 1, data: new Date().toISOString().slice(0, 10)}, teams: own.map(strip),
     ligi: LIGI.map(L => ({id: L.id, nazwa: L.name, typ: L.type === 'cup' ? 'turniej' : 'liga', druzyny: L.teams.filter(id => own.some(t => t.id === id)), format: L.cf}))} : strip(edCollect()), null, 1);
