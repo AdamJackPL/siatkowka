@@ -1180,6 +1180,12 @@ function playerName(p) {
   const pl = k.players.find(x => x.no === p.num); return pl ? pl.name : '#' + p.num;
 }
 // przypisanie punktu do zawodnika: wywoływane w award() przed zmianą stanu
+// błąd techniczny odgwizdany przez sędziego (siatka, linia środkowa, stopy przy zagrywce, podwójne odbicie)
+function techFault(t, why, pl) {
+  if (state !== 'rally' || NET.live) return false;
+  ball.dead = true; pending = null; hideChoices(); sfx('whistle');
+  if (pl) floatTxt(pl, why + '!'); award(1 - t, why); return true;
+}
 function statPoint(team, why) {
   if (!ST || demo) return;
   ST.teams[team].pts++;
@@ -2430,6 +2436,10 @@ function voiceNext() {
 }
 function commentFor(team, why) {
   const k = ball.ck, loser = 1 - team, A = ball.atk, S = ball.server, B = ball.blk;
+  if (why === 'Dotknięcie siatki') return pick(['Sędzia gwiżdże dotknięcie siatki! Punkt dla rywali.', 'Blokujący zahaczył o siatkę – błąd!', 'Dotknięcie siatki przy bloku, szkoda tej akcji.']);
+  if (why === 'Przekroczenie linii środkowej') return pick(['Przekroczenie linii środkowej! Noga po drugiej stronie.', 'Blokujący wylądował za linią środkową – błąd.']);
+  if (why === 'Błąd stóp przy zagrywce') return pick(['Błąd stóp! Zagrywający nadepnął linię końcową.', 'Sędzia liniowy podnosi chorągiewkę – nadepnięta linia przy zagrywce.']);
+  if (why === 'Podwójne odbicie') return pick(['Podwójne odbicie! Sędzia nie przepuścił tego wystawienia.', 'Rozgrywający przytrzymał piłkę – gwizdek sędziego.']);
   if (why === 'As serwisowy!' && ball.srvK === 'short') return pick([`Sprytny skrót – ${sur(S)}! Rywale się tego nie spodziewali!`, `${sur(S)} zaskakuje skrótem tuż za siatkę!`, `Krótka zagrywka ${sur(S)} i nikt nie zdążył do piłki!`, `Co za spryt! ${sur(S)} kładzie piłkę tuż za siatką.`]);
   if (why === 'As serwisowy!' && ball.srvK === 'float') return pick([`As serwisowy! Flot ${sur(S)} zmylił przyjmujących!`, `${sur(S)} punktuje zagrywką! Piłka zatańczyła w powietrzu.`, `Asa posyła ${sur(S)}!`, `Szybujący flot ${sur(S)} – nie do przyjęcia!`]);
   if (why === 'As serwisowy!') return pick([`As serwisowy! ${sur(S)} nie do przyjęcia!`, `${sur(S)} punktuje zagrywką!`, `Bomba z pola zagrywki – ${sur(S)}!`, `Asa posyła ${sur(S)}!`]);
@@ -3018,6 +3028,8 @@ function doSet(P) {
     doAttack({pl, team: t, user: false}, {q: clamp(1.05 - err / 2.2, .3, 1), tip: true, dump: true});
     return;
   }
+  // po trudnej piłce rozgrywający czasem „klei” piłkę – sędzia gwiżdże podwójne odbicie
+  if (err > 1.6 && Math.random() < .025 && techFault(t, 'Podwójne odbicie', pl)) return;
   const att = o[ch];
   const sp = ch === 'X' ? {...SETS.X, x: att === o.L ? -3.6 : 3.6} : SETS[ch];
   const q = clamp(1 - err / 3.5, .25, 1);
@@ -3228,6 +3240,7 @@ function processEvent() {
     const bt = e.by, r = Math.random(); ball.blk = e.blocker;
     sfx('block', e.x); shake = .3; netHit(e.x, NET_H - .12, Math.sign(ball.z || 1), .08);
     floatTxtAt('BLOK!', e.x, 3.4, 0);
+    { const rf = Math.random(); if (rf < .03 && techFault(bt, 'Dotknięcie siatki', e.blocker)) return; if (rf < .038 && techFault(bt, 'Przekroczenie linii środkowej', e.blocker)) return; }
     const pK = .42 + e.q * .2;
     if (r < pK) { // blok „w podłogę”: piłka pionowo w dół tuż przy siatce – w ok. 90% nie do obrony
       const w = toW(hitter, clamp(toW(hitter, e.x, 0).x + rnd() * 1.2, -4.2, 4.2), .45 + Math.random() * 1.5);
@@ -3273,7 +3286,7 @@ function land() {
 function award(team, why) {
   if (state !== 'rally') return;
   pending = null; blockPlan = null; hideChoices();
-  statPoint(team, why);
+  statPoint(team, why); refSignal(why, team);
   state = 'point'; stateT = now; lastWinner = team;
   score[team]++;
   if (team !== serveTeam) rotate(team);
@@ -4080,6 +4093,7 @@ function serveHit(tq, power) {
   state = 'rally';
   ball.lastToucher = srv; ball.server = srv; stAdd(srv, 'srv');
   launch(b, tg, T, t, 'serve', spin);
+  if (Math.random() < (jump ? .008 : .003) && techFault(t, 'Błąd stóp przy zagrywce', srv)) return;
   ball.float = !jump; ball.pw = jump ? pf : 0; ball.srvK = short ? 'short' : jump ? 'jump' : 'float';
   sfx(jump ? 'spike' : 'serve', b.x);
   if (user) floatTxt(srv, power > PW_HI + .03 ? 'Za mocno!' : short && tq >= .78 ? 'Skrót!' : tq >= 1 && power > .6 ? 'Bomba!' : qLabel(tq));
@@ -5533,6 +5547,22 @@ const POSE = {
   kneel: {lean: -.38, hx: [0, 0], kx: [1.6, 1.6], sx: [-.95, -.95], sz: [-.5, .5], ex: [-1.95, -1.95]},
 };
 const clone = P => ({lean: P.lean, hx: [...P.hx], kx: [...P.kx], sx: [...P.sx], sz: [...P.sz], ex: [...P.ex], drop: P.drop || 0, hz: P.hz ? [...P.hz] : [0, 0]});
+// gesty sędziego (jak w telewizji): najpierw rodzaj błędu, potem ręka w stronę drużyny, która zdobyła punkt
+const REF = {k: '', t0: -9, side: 0}, REF_ARM = side => side === 0 ? 0 : 1, REF_SZ = side => side === 0 ? -1.42 : 1.42;
+function refSignal(why, team) { const w = why || '';
+  REF.side = team; REF.t0 = now;
+  REF.k = /Aut|antenk/i.test(w) ? 'out' : /Obicie|bloku!/.test(w) && /Obicie/.test(w) ? 'touch' : /siatki|Siatka/.test(w) && /Dotknięcie/.test(w) ? 'net' : /Podwójne/.test(w) ? 'double' : /stóp|środkow/.test(w) ? 'line' : 'point'; }
+function refPose() {
+  const u = now - REF.t0; if (!REF.k || u < 0 || u > 2.6) return POSE.stand;
+  const P = clone(POSE.stand), sig = REF.k !== 'point' && u < 1.15 ? REF.k : 'point';
+  if (sig === 'out') { P.sx = [-.55, -.55]; P.sz = [-.3, .3]; P.ex = [-2.35, -2.35]; }
+  else if (sig === 'touch') { P.sx = [-2.25, -.9]; P.sz = [-.2, .35]; P.ex = [-.35, -1.4]; }
+  else if (sig === 'net') { const i = REF_ARM(1 - REF.side); P.sx[i] = -1.45; P.ex[i] = -.1; }
+  else if (sig === 'double') { P.sx = [-1.9, .05]; P.ex = [-1.0, -.25]; }
+  else if (sig === 'line') { P.lean = .18; const i = REF_ARM(1 - REF.side); P.sx[i] = -.55; P.sz[i] = REF_SZ(1 - REF.side) * .35; P.ex[i] = 0; }
+  else { const i = REF_ARM(REF.side); P.sz[i] = REF_SZ(REF.side); P.sx[i] = -.15; P.ex[i] = -.05; }
+  return P;
+}
 function clapPose(ph, eager) {
   const a = Math.abs(Math.sin(ph));
   return {lean: eager ? .05 : .15, hx: [-.1, -.1], kx: [.2, .2], sx: [-1.25, -1.25], sz: [-.12 - .32 * a, .12 + .32 * a], ex: [-.55, -.55]};
@@ -6055,7 +6085,7 @@ function render3D(dt) {
     applyPose(r, dance ? {...POSE.stand, clip: 'Hip_Hop_Dancing'} : bw ? (state === 'point' ? clapPose(now * 9, true) : POSE.cheer) : celebrating ? POSE.hips : POSE.stand, dt);
     if (bw && state !== 'point' && !dance) r.g.position.y = Math.abs(Math.sin(now * 7)) * .25;
   }
-  applyPose(extra.ref, POSE.stand, dt);
+  applyPose(extra.ref, refPose(), dt);
   benchTick(dt);
   // piłka
   let bx = ball.x;
@@ -7436,7 +7466,7 @@ function boot(data) {
   document.getElementById('load').remove();
   requestAnimationFrame(frame);
 }
-window.__dbg = {stats: () => ST, hook: (n, f) => { const nm = n === 'pass' ? 'doPass' : n; if (!/^[a-zA-Z]+$/.test(nm)) return; const o = eval(nm), w = f(o); eval(nm + ' = w'); return () => eval(nm + ' = o'); }, g: () => ({serveTeam, score: score.slice(), state}), sc: (a, b) => { score = [a, b]; state = "rally"; }, mt: () => MT, clav: v => CLAV_UP = v, compT: (c, on) => { COMP = c; inComp = on; }, clubs: () => CLUB_TEAMS.map(c => c.id), K: () => K, hallX: id => { const t = TEAMS.find(x => x.id === id); return {logo: !!hallOf(hallSrc(t)).logo, fads: hallFor(hallSrc(t)).fads.map(a => a.img ? "IMG" : a.t), cur: hallCur}; }, floorPng: () => FLOOR.tex.image.toDataURL("image/jpeg", .7), hallI: () => { const H = hallFor(MT[0]); return {logo: !!hallOf(MT[0]).logo, th: Object.keys(MT[0].hall || {}), fads: H.fads.map(a => a.t || "IMG"), cur: hallCur}; }, hallT: o => setHall({...MT[0], hall: {...(MT[0].hall || {}), ...o}}), lk: (L, yaw, full) => { LP.L = normLook(L); if (yaw != null) LP.yaw = yaw; if (full != null) LP.full = full; lkUI(); }, TUT, get WARM() { return WARM; }, warmEnd, get warmBonus() { return warmBonus; }, showOver, startTutorial, car: {get K() { return K; }, carSeasonEnd, carCompDone, carLeagueDone, carStartSeason, openCareer}, cab: {cabMatch, cabHTML, cabGet, seasonAwards}, hall: {setHall, hallOf, autoHall, buildArena, normHall}, cmp: {setOpts: (m, cf) => { opts.mode = m; opts.cf = cf; }, newComp, myMatch, curRound, isKO, recordResult, simMatch, mKey, advanceComp, hubTable, hubFixtures, hubBracket, cfText, normCf, CF_DEF, migrateComp, roundRobin, stageNameOf, saveComp, showHub, get COMP() { return COMP; }, set COMP(v) { COMP = v; }}, get ANTH() { return ANTH; }, anthSkip, natFact, NAT_FACTS, isNat, natCode, SRV, AD_CC, srvApply, srvFetch, CH, chAsk, netHit, NETW, get REPLAY() { return REPLAY; }, get state2() { return state; }, toLogical, POSE, runPose, get rigs() { return rigs; }, VOICE, speak, voiceStop, scene, get celeb() { return celeb; }, sfx, audioReset() { ac = null; noiseBuf = null; crowdG = null; voices = null; }, initAudio, get ac() { return ac; }, audioTick, choose: k => pickChoice(k), set atkType(v) { pickAtk(v); }, get atkType() { return atkType; }, set serveShort(v) { serveShort = v; }, get rallyTired() { return rallyTired; }, get state() { return state; }, get score() { return score; }, get sets() { return sets; }, step, tap, press, release, startMatch, opts,
+window.__dbg = {ref: () => extra.ref, refS: (w, t) => refSignal(w, t), hook: (n, f) => { const nm = n === 'pass' ? 'doPass' : n; if (!/^[a-zA-Z]+$/.test(nm)) return; const o = eval(nm), w = f(o); eval(nm + ' = w'); return () => eval(nm + ' = o'); }, g: () => ({serveTeam, score: score.slice(), state}), sc: (a, b) => { score = [a, b]; state = "rally"; }, mt: () => MT, clav: v => CLAV_UP = v, compT: (c, on) => { COMP = c; inComp = on; }, clubs: () => CLUB_TEAMS.map(c => c.id), K: () => K, hallX: id => { const t = TEAMS.find(x => x.id === id); return {logo: !!hallOf(hallSrc(t)).logo, fads: hallFor(hallSrc(t)).fads.map(a => a.img ? "IMG" : a.t), cur: hallCur}; }, floorPng: () => FLOOR.tex.image.toDataURL("image/jpeg", .7), hallI: () => { const H = hallFor(MT[0]); return {logo: !!hallOf(MT[0]).logo, th: Object.keys(MT[0].hall || {}), fads: H.fads.map(a => a.t || "IMG"), cur: hallCur}; }, hallT: o => setHall({...MT[0], hall: {...(MT[0].hall || {}), ...o}}), lk: (L, yaw, full) => { LP.L = normLook(L); if (yaw != null) LP.yaw = yaw; if (full != null) LP.full = full; lkUI(); }, TUT, get WARM() { return WARM; }, warmEnd, get warmBonus() { return warmBonus; }, showOver, startTutorial, car: {get K() { return K; }, carSeasonEnd, carCompDone, carLeagueDone, carStartSeason, openCareer}, cab: {cabMatch, cabHTML, cabGet, seasonAwards}, hall: {setHall, hallOf, autoHall, buildArena, normHall}, cmp: {setOpts: (m, cf) => { opts.mode = m; opts.cf = cf; }, newComp, myMatch, curRound, isKO, recordResult, simMatch, mKey, advanceComp, hubTable, hubFixtures, hubBracket, cfText, normCf, CF_DEF, migrateComp, roundRobin, stageNameOf, saveComp, showHub, get COMP() { return COMP; }, set COMP(v) { COMP = v; }}, get ANTH() { return ANTH; }, anthSkip, natFact, NAT_FACTS, isNat, natCode, SRV, AD_CC, srvApply, srvFetch, CH, chAsk, netHit, NETW, get REPLAY() { return REPLAY; }, get state2() { return state; }, toLogical, POSE, runPose, get rigs() { return rigs; }, VOICE, speak, voiceStop, scene, get celeb() { return celeb; }, sfx, audioReset() { ac = null; noiseBuf = null; crowdG = null; voices = null; }, initAudio, get ac() { return ac; }, audioTick, choose: k => pickChoice(k), set atkType(v) { pickAtk(v); }, get atkType() { return atkType; }, set serveShort(v) { serveShort = v; }, get rallyTired() { return rallyTired; }, get state() { return state; }, get score() { return score; }, get sets() { return sets; }, step, tap, press, release, startMatch, opts,
   get pending() { return pending; }, get blockPlan() { return blockPlan; }, get ball() { return ball; }, get now() { return now; }, get banner() { return banner; },
   get serveInfo() { return serveInfo; }, get lastWinner() { return lastWinner; }, NET, netHost, netJoin, showNetLobby, get REPLAY() { return REPLAY; }, get callout() { return callout; }, get timeout() { return timeout; }, get TO() { return TO; }, get SUBS() { return SUBS; }, get BENCH() { return BENCH; }, askTimeout, openSubs, REC, get ST() { return ST; }, get COMP() { return COMP; }, get MT() { return MT; }, simMatch, statsHTML, showHub, showStats, openTeams, importText, finishMyMatch, standings, get TEAMS() { return TEAMS; }, get teams() { return teams; }, set demo(v) { demo = v; }, get demo() { return demo; }, unproj, proj, render3D, drawOverlay, powerAt, camBase, camNear, get camZoom() { return camZoom; }, camera, renderer};
 window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? null);
