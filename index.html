@@ -313,7 +313,7 @@ input,textarea,select{scroll-margin-top:56px}
     <div id="daily"></div>
     <div class="row small"><button id="teamsBtn">👕 Drużyny i składy</button><button id="hallsBtn">🏟 Hale</button><button id="cabBtn">🏆 Gablota</button><button id="setBtn">⚙ Ustawienia</button><button id="helpBtn">❓ Jak grać?</button></div>
     <div class="ad" id="adMenu"></div>
-    <span id="appVer" translate="no">v2.03</span>
+    <span id="appVer" translate="no">v2.04</span>
   </div>
   <div id="setup" class="ov" hidden>
     <div class="scard">
@@ -2809,7 +2809,8 @@ function planNext() {
     pl = ps.find(p => p.role === 'S');
     if (pl === ball.lastToucher) pl = ps.find(p => p.role === 'OP' && p !== ball.lastToucher) || nearest(ps, cp, ball.lastToucher);
   } else {
-    pl = nearest(ps, cp, ball.lastTeam === team ? ball.lastToucher : null, true);
+    const blk = ball.kind === 'tip' && ball.lastTeam !== team && ball.tipBlk && ball.tipBlk.length ? ball.tipBlk : null;
+    pl = nearest(blk ? ps.filter(p => !blk.includes(p)) : ps, cp, ball.lastTeam === team ? ball.lastToucher : null, true);
   }
   if (!pl) return;
   const P = {team, type, pl, tC, cp, user: isUser(team), remote: NET.live && team === 1, tap: null, tapPos: null, leave: false};
@@ -3076,9 +3077,12 @@ function doAttack(P, o) {
       else { lx = toW(opp, b.x, b.z).x + rnd() * 1.4; lz = .7 + Math.random() * 1.3; }
     } else { lx = rnd() * 3.6; lz = 1.2 + Math.random() * (forced ? 4 : 2.4); }
     const w = toW(opp, clamp(lx, -4.4, 4.4), Math.max(.6, lz));
-    let Tt = o.dump ? (lz > 5 ? .95 : .55) : 1.0;
+    // dobrze trafiona kiwka mija blok szybko i krótko (płaski lot tuż nad rękami)
+    let Tt = o.dump ? (lz > 5 ? .95 : .55) : forced ? 1.0 : 1.0 - .25 * q;
     if (!forced) for (let i = 0; i < 12; i++) { const c = crossFor(b, {x: w.x, y: BR, z: w.z}, Tt); if (!c || c.y > NET_H + .22) break; Tt *= 1.08; }
     launch(b, {x: w.x, y: BR, z: w.z}, Tt, t, 'tip'); sfx('tip', b.x);
+    // blokujący są w powietrzu / lądują tyłem do kiwki – nie zdążą się odwrócić; piłkę może podjąć tylko asekuracja
+    ball.tipBlk = blockUp && !forced ? bp.blockers.slice() : [];
     ball.digMod = forced ? .2 : read ? .32 : o.dump ? -.42 * q : (blockUp && bp.blockers.length > 1 ? -.2 : -.08) * q;
     if (P.user || t === 0 || o.dump) floatTxt(pl, o.dump ? 'Kiwka rozgrywającego!' : forced ? 'Przebicie' : 'Kiwka');
     blockPlan = null;
