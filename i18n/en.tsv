@@ -1256,3 +1256,13 @@
 1255	Very fast +20%
 1256	Substitution: {0} – {1} {2} for {3} {4}. The number of players named {5} on court stays the same 😄
 1257	A substitution between two players with the same surname. The number of players named {0} on court stays the same.
+1258	Coach
+1259	Assistant
+1260	first and last name
+1261	{0} are coached by {1}, with {2} as assistant.
+1262	On the {0} bench: coach {1} and assistant {2}.
+1263	{0} are coached by {1}.
+1264	On the {0} bench, coach {1}.
+1265	Coach {0} gathers the team.
+1266	Coach {0} has something to tell the players.
+1267	{0} draws something on the board.

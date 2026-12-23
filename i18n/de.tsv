@@ -1256,3 +1256,13 @@
 1255	Sehr schnell +20%
 1256	Wechsel: {0} – {1} {2} für {3} {4}. Die Zahl der Spieler namens {5} bleibt unverändert 😄
 1257	Ein Wechsel zwischen zwei Spielern mit demselben Nachnamen. Die Zahl der Spieler namens {0} auf dem Feld bleibt unverändert.
+1258	Trainer
+1259	Co-Trainer
+1260	Vor- und Nachname
+1261	{0} wird von {1} trainiert, Co-Trainer ist {2}.
+1262	Auf der Bank von {0}: Trainer {1} und Co-Trainer {2}.
+1263	{0} wird von {1} trainiert.
+1264	Auf der Bank von {0}: Trainer {1}.
+1265	Trainer {0} versammelt das Team.
+1266	Trainer {0} hat seinen Spielern etwas zu sagen.
+1267	{0} zeichnet etwas auf die Taktiktafel.

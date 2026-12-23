@@ -1256,5 +1256,15 @@
 "Szybkie +10%",
 "Bardzo szybkie +20%",
 "Zmiana: {0} – {1} {2} za {3} {4}. Liczba zawodników o nazwisku {5} nie ulega zmianie 😄",
-"Zmiana zawodników o tym samym nazwisku. Liczba zawodników o nazwisku {0} na boisku nie ulega zmianie."
+"Zmiana zawodników o tym samym nazwisku. Liczba zawodników o nazwisku {0} na boisku nie ulega zmianie.",
+"Trener",
+"Asystent",
+"imię i nazwisko",
+"Drużynę {0} prowadzi trener {1}, asystentem jest {2}.",
+"Na ławce {0}: trener {1} i jego asystent {2}.",
+"Drużynę {0} prowadzi trener {1}.",
+"Na ławce {0} trener {1}.",
+"Trener {0} zbiera zespół.",
+"Trener {0} ma coś do powiedzenia swoim zawodnikom.",
+"{0} rysuje coś na tablicy."
 ]

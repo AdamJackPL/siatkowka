@@ -1256,3 +1256,13 @@
 1255	Muito rápido +20%
 1256	Substituição: {0} – {1} {2} por {3} {4}. O número de jogadores chamados {5} não muda 😄
 1257	Substituição entre dois jogadores com o mesmo apelido. O número de jogadores chamados {0} em campo não muda.
+1258	Treinador
+1259	Adjunto
+1260	nome e apelido
+1261	{0} é treinado por {1}, com {2} como adjunto.
+1262	No banco de {0}: o treinador {1} e o adjunto {2}.
+1263	{0} é treinado por {1}.
+1264	No banco de {0}, o treinador {1}.
+1265	O treinador {0} reúne a equipa.
+1266	O treinador {0} tem algo a dizer aos jogadores.
+1267	{0} desenha algo no quadro.

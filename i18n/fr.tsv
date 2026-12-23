@@ -1256,3 +1256,13 @@
 1255	Très rapide +20%
 1256	Changement : {0} – {1} {2} pour {3} {4}. Le nombre de joueurs nommés {5} ne change pas 😄
 1257	Changement entre deux joueurs du même nom. Le nombre de joueurs nommés {0} sur le terrain ne change pas.
+1258	Entraîneur
+1259	Adjoint
+1260	prénom et nom
+1261	{0} est entraîné par {1}, avec {2} comme adjoint.
+1262	Sur le banc de {0} : l’entraîneur {1} et son adjoint {2}.
+1263	{0} est entraîné par {1}.
+1264	Sur le banc de {0}, l’entraîneur {1}.
+1265	L’entraîneur {0} rassemble l’équipe.
+1266	L’entraîneur {0} a quelque chose à dire à ses joueurs.
+1267	{0} dessine quelque chose sur le tableau.
