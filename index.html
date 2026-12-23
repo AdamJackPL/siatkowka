@@ -4786,7 +4786,10 @@ function canvasTex(w, h, draw, rep) {
   const c = document.createElement('canvas'); c.width = w; c.height = h;
   draw(c.getContext('2d'), w, h);
   const t = new T3.CanvasTexture(c); t.encoding = T3.sRGBEncoding; t.anisotropy = 4;
-  if (!fontsOK) TEX_REDRAW.push(() => { const g = c.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, w, h); draw(g, w, h); t.needsUpdate = true; });
+  const redraw = () => { const g = c.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, w, h); draw(g, w, h); t.needsUpdate = true; };
+  if (!fontsOK) TEX_REDRAW.push(redraw);
+  // płótno wyczyszczone przez system (brak pamięci) – po przywróceniu rysujemy je od nowa
+  c.addEventListener('contextrestored', () => { redraw(); if (FLOOR.tex && c === FLOOR.tex.image) { hallSig = ''; try { setHall(MT.find(t => t && t.id === hallCur) || MT[0] || DEFAULT_TEAMS[0]); } catch (e) {} } });
   if (rep) { t.wrapS = t.wrapT = T3.RepeatWrapping; }
   return t;
 }
@@ -5180,6 +5183,16 @@ function setHall(team) {
   if (FLOOR.tex) { const f = FLOOR.tex.image; FLOOR.draw(f.getContext('2d'), f.width, f.height, H.floor, {...H.H, fads: H.fads}); FLOOR.tex.needsUpdate = true; }
   applyHallLight(H.H);
 }
+// strażnik parkietu: Android przy braku pamięci potrafi wyczyścić płótno 2D (parkiet robi się czarny, bez linii) –
+// co 3 s i po powrocie do aplikacji sprawdzamy piksel na środku boiska i w razie potrzeby rysujemy halę od nowa
+function floorGuard() {
+  if (!FLOOR.tex) return; const c = FLOOR.tex.image; let bad = false;
+  try { const g = c.getContext('2d'); bad = (g.isContextLost && g.isContextLost()) || g.getImageData(c.width >> 1, c.height >> 1, 1, 1).data[3] === 0; } catch (e) { bad = true; }
+  if (!bad) return;
+  hallSig = ''; JUMBO.sig = ''; try { setHall(window.__hlPrevT || MT.find(t => t && t.id === hallCur) || MT[0] || DEFAULT_TEAMS[0]); } catch (e) {}
+}
+setInterval(floorGuard, 3000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) setTimeout(floorGuard, 300); });
 if (document.fonts && document.fonts.load) Promise.all(['800 20px Disp', '600 20px Nunito', '800 20px Nunito'].map(f => document.fonts.load(f, 'Aą'))).catch(() => 0).then(() => {
   fontsOK = true; TEX_REDRAW.splice(0).forEach(f => f()); hallSig = ''; JUMBO.sig = ''; setHall(MT.find(t => t && t.id === hallCur) || MT[0] || DEFAULT_TEAMS[0]);
 });
