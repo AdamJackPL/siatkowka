@@ -5012,7 +5012,7 @@ function buildArena(H) {
   const conc = std('#151c2c', {roughness: .95}), seatC = new T3.Color(H.seats);
   const boxes = [], seatBoxes = [], spots = [];
   const box = (w, h, d, x, y, z) => boxes.push([w, h, d, x, y, z]);
-  for (const T0 of L.tiers) { const T = {...T0, zTo: T0.zTo + STAND_EXT}; // trybuny boczne sięgają też za linię końcową gospodarzy (hymny, prezentacja)
+  for (const T0 of L.tiers) { const T = {...T0, zTo: Math.max(T0.zTo + STAND_EXT, T0.zb)}; // trybuny boczne sięgają do trybuny za linią gospodarzy
     const step = T.step || .62, hang = T.y0 > 0;
     for (let r = 0; r < T.n; r++) {
       const top = T.y0 + T.dy * (r + 1), x = T.xs + r * T.dx, zb = T.zb + Math.min(r, T.nb - 1) * T.dx, zEnd = T.zTo, len = zEnd + zb, hh = hang ? top - T.y0 + 1.2 : top;
@@ -5027,6 +5027,10 @@ function buildArena(H) {
       box(half * 2, hh, T.dx, 0, top - hh / 2, z);
       seatBoxes.push([half * 2 - .2, .14, T.dx * .5, 0, top + .07, z - T.dx * .12, r]);
       for (let x = -half + .4; x < half - .3; x += step) spots.push([x + rnd() * .1, top, z + rnd() * .1, rnd() * .5, r + (hang ? 20 : 0), 1]);
+      // czwarta trybuna: lustrzana, za linią końcową gospodarzy (widać ją przy hymnach, prezentacji i powtórkach)
+      box(half * 2, hh, T.dx, 0, top - hh / 2, -z);
+      seatBoxes.push([half * 2 - .2, .14, T.dx * .5, 0, top + .07, -z + T.dx * .12, r]);
+      for (let x = -half + .4; x < half - .3; x += step) spots.push([x + rnd() * .1, top, -z + rnd() * .1, Math.PI + rnd() * .5, r + (hang ? 20 : 0), 2]);
     }
     if (T.ring) {
       // balustrada górnej kondygnacji z pasem LED dookoła (jak w halach dwupoziomowych)
@@ -5068,7 +5072,7 @@ function buildArena(H) {
   const paint = (host, guest) => {
     const hc = [host.shirt, host.shirt, host.shorts, host.shirt], gc = [guest.shirt, guest.shirt, guest.shorts];
     spots.forEach((p, i) => {
-      const away = p[5] && p[0] > -3 ? .75 : .07, u = fu[i]; let c;
+      const away = p[5] === 1 && p[0] > -3 ? .75 : .07, u = fu[i]; let c;
       if (u < away) { c = gc[(fv[i] * gc.length) | 0]; side[i] = 1; }
       else if (u < away + (1 - away) * .78) { c = hc[(fv[i] * hc.length) | 0]; side[i] = 0; }
       else { c = neutral[(fv[i] * neutral.length) | 0]; side[i] = 2; }
