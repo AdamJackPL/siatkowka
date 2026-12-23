@@ -1,0 +1,16 @@
+{
+  "appId": "pl.siatkowka.szesc",
+  "appName": "Spike Six",
+  "webDir": "www",
+  "backgroundColor": "#070d18",
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  },
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "disable"
+    }
+  }
+}

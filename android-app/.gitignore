@@ -1,0 +1,7 @@
+# klucze podpisu nigdy do repozytorium
+*.keystore
+*.jks
+keystore.properties
+local.properties
+node_modules/
+build/
