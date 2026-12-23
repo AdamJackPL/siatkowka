@@ -1217,3 +1217,6 @@
 1216	Jump float
 1217	Jump float:
 1218	a short run-up and a hit without spin – the ball wobbles like a float serve but travels faster. Safer than a jump serve, more dangerous than a standing float.
+1219	Serving sub: {0} – {1} {2} comes on
+1220	A serving substitution. {0} comes on just to serve.
+1221	{0}: {1} {2} returns

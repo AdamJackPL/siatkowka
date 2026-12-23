@@ -1217,3 +1217,6 @@
 1216	Flutuante em suspensão
 1217	Flutuante em suspensão:
 1218	corrida curta e batida sem rotação: a bola flutua como no saque flutuante, mas vai mais rápido. Mais seguro que o saque em suspensão, mais perigoso que o flutuante normal.
+1219	Substituição para o saque: {0} – entra {1} {2}
+1220	Substituição para o saque. {0} entra só para sacar.
+1221	{0}: volta {1} {2}

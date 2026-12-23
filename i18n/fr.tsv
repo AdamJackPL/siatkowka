@@ -1217,3 +1217,6 @@
 1216	Flottante sautée
 1217	Flottante sautée :
 1218	courte course d’élan et frappe sans rotation : le ballon flotte comme un service flottant mais va plus vite. Plus sûr que le smash-service, plus dangereux qu’un flottant classique.
+1219	Changement pour le service : {0} – entrée de {1} {2}
+1220	Changement pour le service. {0} entre uniquement pour servir.
+1221	{0} : retour de {1} {2}

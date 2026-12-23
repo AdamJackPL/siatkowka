@@ -1217,3 +1217,6 @@
 1216	Flotante en salto
 1217	Flotante en salto:
 1218	carrera corta y golpe sin efecto: el balón flota como en el saque flotante, pero va más rápido. Más seguro que el saque en salto, más peligroso que el flotante normal.
+1219	Cambio para el saque: {0} – entra {1} {2}
+1220	Cambio para el saque. {0} entra solo para sacar.
+1221	{0}: vuelve {1} {2}

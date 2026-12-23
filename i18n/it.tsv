@@ -1217,3 +1217,6 @@
 1216	Float in salto
 1217	Float in salto:
 1218	breve rincorsa e colpo senza rotazione: la palla balla come nel float ma va più veloce. Più sicuro della battuta in salto, più pericoloso del float normale.
+1219	Cambio per la battuta: {0} – entra {1} {2}
+1220	Cambio per la battuta. {0} entra apposta per battere.
+1221	{0}: rientra {1} {2}
