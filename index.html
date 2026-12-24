@@ -6005,7 +6005,7 @@ function setKit(r, k, lib, num, nm = '') {
   r.M.sock.color.copy(C(k.sock)); if (r.M.sockS) r.M.sockS.color.copy(C(k.sock)); r.kitNow = k; applyGear(r);
   if (r.M.soleS) { const sc = C(k.sole || k.shirt); r.M.soleS.color.copy(sc.r * .3 + sc.g * .59 + sc.b * .11 > .78 ? C('#2a2f3a') : sc); } // podeszwa w kolorze drużyny
   const nc = lib ? k.libNum : k.num;
-  if (r.M.kitU && r.mx) { const U = r.M.kitU; if (r.noNum || num == null) { U.kNF.value.set(0, 0, 0, 0); U.kNB.value.set(0, 0, 0, 0); } else { const ns = k.nst || 0, no = numOut(k, nc, lib ? k.lib : k.shirt); U.kNum.value = numDec(num, nc, ns, no, null); U.kNumB.value = numDec(num, nc, ns, no, k.nNm === false ? '' : nm); U.kNF.value.fromArray(NUM_F(r.fem)); U.kNB.value.fromArray(NUM_B(r.fem)); } }
+  if (r.M.kitU && r.mx) { const U = r.M.kitU; if (r.noNum || num == null) { U.kNF.value.set(0, 0, 0, 0); U.kNB.value.set(0, 0, 0, 0); } else { const ns = k.nst || 0, no = numOut(k, nc, lib ? k.lib : k.shirt); U.kNumB.value = numDec(num, nc, ns, no, k.nNm === false ? '' : nm); U.kNF.value.set(0, 0, 0, 0); /* bez numeru z przodu – decyzja gracza */ U.kNB.value.fromArray(NUM_B(r.fem)); } }
   r.numMB.map = numTex(num, nc); r.numMF.map = numTex(num, nc); r.numMB.needsUpdate = r.numMF.needsUpdate = true;
 }
 // pozy (kąty w radianach)
