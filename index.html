@@ -73,7 +73,7 @@ input[type=color]{padding:2px;width:44px;min-height:32px}
 .kitMini{width:40px;height:38px;flex:none}.kitMini[hidden]{display:none}
 .kitQuick{display:flex;gap:4px;flex-wrap:wrap;margin:4px 0}.kitSl{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;align-items:center;max-width:380px}.kitChk[hidden]{display:none}.kitChk{display:flex;align-items:center;gap:6px;margin:4px 0}#ed_logoI,#ed_logoBI{height:32px;max-width:80px;object-fit:contain;background:repeating-conic-gradient(#ffffff22 0 25%,#0000 0 50%) 0 0/10px 10px;border-radius:4px}
 #cpk{position:fixed;inset:0;z-index:9999;background:#000a;display:flex;align-items:center;justify-content:center}#cpk.side{background:#0004;justify-content:flex-end;padding-right:2vw}
-#cpk[hidden]{display:none}
+#cpk[hidden]{display:none}.lkCtl [hidden]{display:none!important}
 #cpk .box{background:#0f1a2e;border:1px solid #ffffff22;border-radius:16px;padding:14px 16px;width:min(560px,94vw);max-height:94vh;overflow:auto;box-shadow:0 10px 40px #000c}
 #cpk h3{margin:0 0 10px;font-size:18px;display:flex;align-items:center;gap:10px}
 #cpk .prev{width:34px;height:34px;border-radius:50%;border:2px solid #fff}
@@ -6345,9 +6345,9 @@ function applyLook(r, L) {
   if (M.brow) { M.brow.color.copy(C(L.hc)).multiplyScalar(.85); if (r.fem) M.brow.color.lerp(C(L.s), .4); }
   if (M.skinU) { M.skinU.browC.value.copy(C(L.s)).lerp(C(L.hc), .86); const lum = C(L.s).r * .3 + C(L.s).g * .59 + C(L.s).b * .11, dk = clamp((.55 - lum) / .45, 0, 1);
     M.skinU.lipC.value.copy(C(L.s)).lerp(C(r.fem ? '#b8333f' : '#a83c36'), r.fem ? .85 - .3 * dk : .5 - .2 * dk); if (dk > 0) M.skinU.lipC.value.lerp(C('#5a2424'), .35 * dk); // wyraźnie czerwone wargi
-    M.skinU.lineA.value = r.fem ? 1 : .4; M.skinU.blushA.value = r.fem ? .2 * (1 - dk) : 0; if (r.fem) M.skinU.browC.value.copy(C(L.s)).lerp(C(L.hc), .6); M.skinU.browK.value = r.fem ? .45 : 0; M.skinU.mk.value = r.fem ? 1 : 0; M.skinU.musC.value.copy(C(L.hc)); M.skinU.musA.value = L.b >= 3 && L.b <= 5 ? .93 : 0; }
+    M.skinU.lineA.value = r.fem ? 1 : .4; M.skinU.blushA.value = r.fem ? .2 * (1 - dk) : 0; if (r.fem) M.skinU.browC.value.copy(C(L.s)).lerp(C(L.hc), .6); M.skinU.browK.value = r.fem ? .45 : 0; M.skinU.mk.value = r.fem ? 1 : 0; M.skinU.musC.value.copy(C(L.hc)); M.skinU.musA.value = !r.fem && L.b >= 3 && L.b <= 5 ? .93 : 0; }
   if (M.irisU) M.irisU.irisC.value.copy(C(LOOK_EYE[L.e] || LOOK_EYE.br));
-  if (M.beard) { M.beard.color.copy(C(L.hc)); M.beard.visible = L.b > 0; M.beard.opacity = 1; if (M.beardU) M.beardU.bMode.value = L.b; }
+  if (M.beard) { M.beard.color.copy(C(L.hc)); M.beard.visible = L.b > 0 && !r.fem; M.beard.opacity = 1; /* kobiety bez zarostu */ if (M.beardU) M.beardU.bMode.value = L.b; }
   M.hairS.visible = L.h !== 'bald' && !HAIR_NOSCALP[L.h];
   if (r.mx && r.mx.mesh && r.mx.mesh.morphTargetInfluences) L.f.forEach((v, i) => { if (i < r.mx.mesh.morphTargetInfluences.length) r.mx.mesh.morphTargetInfluences[i] = v; });
   if (MIX && MIX.mh && r.head) {
@@ -7759,7 +7759,8 @@ function lkUI() {
   const step = (k, name, i, n) => `<div class="lkStep"><button class="small" data-step="${k}" data-d="-1" aria-label="Poprzednia">‹</button><span>${name}</span><small>${i + 1}/${n}</small><button class="small" data-step="${k}" data-d="1" aria-label="Następna">›</button></div>`;
   const hk = Object.keys(LOOK_STYLES); $('lkH').innerHTML = step('h', LOOK_STYLES[L.h] || '', Math.max(0, hk.indexOf(L.h)), hk.length);
   $('lkE').innerHTML = Object.entries(LOOK_EYE).map(([k, c]) => `<button class="sw${(L.e || 'br') === k ? ' on' : ''}" style="background:${c}" data-k="e" data-v="${k}"></button>`).join('');
-  $('lkB').innerHTML = step('b', LOOK_BEARD[L.b] || LOOK_BEARD[0], L.b || 0, LOOK_BEARD.length);
+  const fem = !!(LP.r && LP.r.fem); $('lkB').hidden = $('lkB').previousElementSibling.hidden = fem; // zawodniczki: bez zarostu
+  $('lkB').innerHTML = fem ? '' : step('b', LOOK_BEARD[L.b] || LOOK_BEARD[0], L.b || 0, LOOK_BEARD.length);
   $('lkF').innerHTML = LOOK_FACE.map(([k, v], i) => `<span>${v}</span><input type="range" min="-100" max="100" value="${Math.round(L.f[i] * 100)}" data-f="${i}">`).join('');
   $('lkZoom').textContent = LP.full ? 'Twarz' : 'Cała postać';
   lkShow();
