@@ -1998,7 +1998,7 @@ const PEERJS_URL = 'https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js
 const NET = {role: null, live: false, peer: null, conn: null, code: '', buf: [], off: null, offT: 0, fx: [], fl: [], cap: false,
   rChoice: null, rAtk: 'S', sent: {}, lastSend: 0, lastRecv: 0, ping: 0, holdT: 0, bannerKey: '', seq: 0, evq: [], optsKey: '', setOpts: null, cfg: null, overShown: false};
 const LU = o => !!(o && o.user && !o.remote);
-const isUser = t => !demo && (SIM ? t === 1 && NET.live : (t === 0 || NET.live));
+const isUser = t => !demo && !window.__autoUser && (SIM ? t === 1 && NET.live : (t === 0 || NET.live));
 const evId = t => Math.round(t * 1000);
 function loadPeerJS() {
   if (window.Peer) return Promise.resolve();
@@ -4895,7 +4895,7 @@ function step(dt) {
     if (state === 'rally' && pending) processPending();
     if (state === 'rally' && !ball.free && ball.p0 && ball.y <= BR && (ball.v0.y - (ball.g || G) * (now - ball.t0)) < 0) land();
   } else if (!ball.free && !ball.held && ball.p0 && state !== 'toss' && ball.y <= BR) land();
-  if (state === 'serve' && ((serveTeam === 1 && !NET.live) || demo || (SIM && serveTeam === 0)) && now - stateT > 1.8 && srvReady()) aiServe();
+  if (state === 'serve' && ((serveTeam === 1 && !NET.live) || demo || ((SIM || window.__autoUser) && serveTeam === 0)) && now - stateT > 1.8 && srvReady()) aiServe();
   chTick();
   if (state === 'anthem') anthTick();
   if (state === 'point' && now - stateT > 2.3 && !chHold()) { if (toReq != null) startTimeout(); else newRally(); }
