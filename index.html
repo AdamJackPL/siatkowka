@@ -240,7 +240,8 @@ input,textarea,select{scroll-margin-top:56px}
 #levels button{padding:4px 2px;min-width:0}#levels button small{font-size:10px;line-height:1.05}
 #modeInfo{margin:6px 4px 0;opacity:.8;font-size:13px;text-align:left} /* opis trybu w lewej kolumnie – prawa mieści się bez przewijania */
 @media (max-height:420px){#setup.ov{padding:6px}#setup .scard{padding:8px 14px}#setup .seg button{min-height:38px}#setup .sopts{gap:5px}#setup .shead{margin-bottom:4px}#setup .shead h2{font-size:26px}#setup .back{min-height:32px}}
-.gtabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 18px}.gtabs>div{min-width:0;overflow-x:auto}.gtabs table.st th,.gtabs table.st td{padding:3px 4px}.gtabs table.st .nm{max-width:9.5em;overflow:hidden;text-overflow:ellipsis}
+/* grupy obok siebie tylko gdy się mieszczą; w em – przy powiększonym tekście w telefonie (ustawienia Androida) układają się jedna pod drugą */
+.gtabs{display:grid;font-size:clamp(11px,1.5vw,13px);grid-template-columns:repeat(auto-fit,minmax(min(100%,22.5em),1fr));gap:0 1.4em}.gtabs>div{min-width:0;overflow-x:auto}.gtabs table.st{font-size:1em}.gtabs table.st th,.gtabs table.st td{padding:3px .3em}.gtabs table.st .nm{max-width:8.5em;overflow:hidden;text-overflow:ellipsis}
 .brk{display:flex;gap:14px;overflow-x:auto;align-items:stretch;padding-bottom:6px}
 .bc{display:flex;flex-direction:column;gap:4px;min-width:150px}.bb{flex:1;display:flex;flex-direction:column;justify-content:space-around;gap:8px}
 .bm{background:#ffffff10;border:1px solid #ffffff22;border-radius:10px;overflow:hidden;font-size:13px}
