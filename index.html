@@ -5511,6 +5511,11 @@ const MIX = (() => {
     G.setIndex(new T3.BufferAttribute(new Uint16Array(ub(D.i)), 1));
     for (const [s, c, rg] of D.groups) G.addGroup(s, c, rg);
     if (D.fx) G.setAttribute('fx', new T3.BufferAttribute(new Uint8Array(ub(D.fx)), 2, true));
+    // głowa w pełnej rozdzielczości: współrzędne maski twarzy (brwi, usta, rzęsy – tekstura rysowana od zera)
+    let fmTex = null, HF = null;
+    if (D.fu) { const a = new Uint16Array(pos.length / 3 * 2); a.set(new Uint16Array(ub(D.fu.d)), D.fu.o * 2); G.setAttribute('fu', new T3.BufferAttribute(a, 2, true));
+      const img = new Image(); fmTex = new T3.Texture(img); img.onload = () => { fmTex.needsUpdate = true; }; img.src = 'data:image/png;base64,' + D.fm;
+      if (D.hf) HF = {o: D.fu.o, d: new Int16Array(ub(D.hf))}; }
     G.computeVertexNormals();
     // twarz: wspólne normalne na styku skóry i obszaru brwi/ust (bez widocznego szwu)
     if (D.fx) { const gv = new Uint8Array(pos.length / 3), ix = G.index.array, nr = G.attributes.normal.array, mp = new Map();
@@ -5558,7 +5563,7 @@ const MIX = (() => {
     const sp2 = bones[bi.Spine2].wp;
     let zf = -1e9, zb = 1e9;
     for (const [s, c, rg] of D.groups) if (rg === 1) for (let i = s; i < s + c; i++) { const v = G.index.array[i]; const y = pos[v * 3 + 1], x = pos[v * 3]; if (Math.abs(x) < 6 && Math.abs(y - (sp2.y + 6)) < 4) { zf = Math.max(zf, pos[v * 3 + 2]); zb = Math.min(zb, pos[v * 3 + 2]); } }
-    return {G, bones, bi, S, S0, ULY, legU, src, RM, clips, zf, zb, mh: !!D.mh, WP: bones.map(() => new T3.Quaternion()), LC: bones.map(() => new T3.Quaternion()), HC: new T3.Vector3()};
+    return {G, bones, bi, S, S0, ULY, legU, src, RM, clips, zf, zb, mh: !!D.mh, fmTex, HF, WP: bones.map(() => new T3.Quaternion()), LC: bones.map(() => new T3.Quaternion()), HC: new T3.Vector3()};
   } catch (e) { console.warn('MIX', e); return null; }
 })();
 const SHOE_S = SHOE.clone(), PADM_S = PADM.clone(); SHOE_S.skinning = PADM_S.skinning = true;
@@ -5576,6 +5581,9 @@ function femGeo() {
   const ss = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, gs = (d, s) => Math.exp(-d * d / (2 * s * s));
   for (let v = 0; v < P.length / 3; v++) {
     let x = P[v * 3], y = P[v * 3 + 1], z = P[v * 3 + 2]; const ax = Math.abs(x), sx = Math.sign(x) || 1;
+    if (MIX.HF) { // twarz kobieca z MakeHuman (baza bez celów męskich)
+      if (v >= MIX.HF.o) { const k = (v - MIX.HF.o) * 3; P[v * 3] += MIX.HF.d[k] / 100; P[v * 3 + 1] += MIX.HF.d[k + 1] / 100; P[v * 3 + 2] += MIX.HF.d[k + 2] / 100; moved[v] = 1; continue; }
+      if (y > 178 && y < 204) continue; }
     if (y > 178 && y < 204) { // twarz: węższa żuchwa i broda, łagodniejsze łuki brwiowe, mniejszy nos, pełniejsze usta, nieco większe oczy
       const E = MIX.eyeF || (MIX.eyeF = (() => { const ix = G.index.array, Q = G.attributes.position.array; let ex = 0, ey = 0, n = 0;
         for (const g of G.groups) if (g.materialIndex === 6) for (let k = g.start; k < g.start + g.count; k++) { const w = ix[k]; if (Q[w * 3] > 0) { ex += Q[w * 3]; ey += Q[w * 3 + 1]; n++; } }
@@ -5668,8 +5676,8 @@ function mixBody(g, M, geo) {
       for (let v = 0; v < F.length / 2; v++) { const w = F[v * 2 + 1] / 255; if (w > .5) { my += P[v * 3 + 1] * w; mw += w; } }
       my /= mw || 1; MIX.my = my; const U = M.beardU = {bMode: {value: 0}};
       M.beard.onBeforeCompile = sh => { Object.assign(sh.uniforms, U);
-        sh.vertexShader = 'varying vec2 vBp;\n' + sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>\n  vBp = vec2(abs(position.x), position.y - ${my.toFixed(3)});`);
-        sh.fragmentShader = 'uniform float bMode;\nvarying vec2 vBp;\n' + sh.fragmentShader.replace('vec4 diffuseColor = vec4( diffuse, opacity );',
+        sh.vertexShader = 'attribute vec2 fx;\nvarying float vBe;\nvarying vec2 vBp;\n' + sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>\n  vBp = vec2(abs(position.x), position.y - ${my.toFixed(3)}); vBe = ${MIX.fmTex ? 'fx.x' : '1.'};`);
+        sh.fragmentShader = 'uniform float bMode;\nvarying float vBe;\nvarying vec2 vBp;\n' + sh.fragmentShader.replace('vec4 diffuseColor = vec4( diffuse, opacity );',
           `float ax = vBp.x, d = vBp.y;
   float mus = ${MUS_GLSL};
   float chin = (1. - smoothstep(1.7, 3.0, ax + max(0., -d - 2.6) * .7)) * (1. - smoothstep(-2.1, -1.35, d));
@@ -5679,6 +5687,7 @@ function mixBody(g, M, geo) {
   float hn = fract(sin(dot(floor(vBp * 26.), vec2(39.346, 11.135))) * 24634.6345);
   float dl = 3.5 + max(0., ax - 3.2) * .5; ba *= 1. - smoothstep(dl - 1.4, dl - .3 * hn, d) * smoothstep(2.6, 3.4, ax); // górna linia brody na policzkach rozmyta (wąsy zostają)
   ba *= (bMode > 1.5 ? .82 : 1.) * (.78 + .22 * hn);
+  ba *= smoothstep(0., 1., vBe); // miękki brzeg skorupy zarostu
   if (ba < .02) discard;
   vec4 diffuseColor = vec4( diffuse, opacity * ba );`); }; }
     M.brow = std('#2a1d14', {roughness: .9, skinning: true, morphTargets: !!MIX.G.morphAttributes.position});
@@ -5689,8 +5698,9 @@ function mixBody(g, M, geo) {
       MIX.eye = n ? [ex / n, ey / n, ez] : [4.9, 197.9, 18]; }
     if (MIX.G.attributes.fx) { const U = M.skinU = {browK: {value: 0}, mk: {value: 0}, browC: {value: new T3.Color(C('#2a1d14'))}, lipC: {value: new T3.Color(C('#b0473f'))}, musC: {value: new T3.Color(C('#2a1d14'))}, musA: {value: 0}, lineA: {value: .3}, blushA: {value: 0}, blushC: {value: new T3.Color(C('#d36a64'))}};
       M.skin.onBeforeCompile = sh => { Object.assign(sh.uniforms, U);
-        sh.vertexShader = 'attribute vec2 fx;\nvarying vec2 vFx;\nvarying vec3 vBp;\n' + sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>\n  vFx = fx; vBp = vec3(abs(position.x), position.y - ${(MIX.my || 0).toFixed(3)}, position.z);`);
-        sh.fragmentShader = 'uniform float browK;\nuniform float mk;\nuniform vec3 browC;\nuniform vec3 lipC;\nuniform vec3 musC;\nuniform float musA;\nuniform float lineA;\nuniform float blushA;\nuniform vec3 blushC;\nvarying vec2 vFx;\nvarying vec3 vBp;\n' + sh.fragmentShader.replace('vec4 diffuseColor = vec4( diffuse, opacity );',
+        const FM = !!MIX.fmTex; if (FM) sh.uniforms.faceM = {value: MIX.fmTex};
+        sh.vertexShader = (FM ? 'attribute vec2 fu;\nvarying vec2 vFu;\n' : '') + 'attribute vec2 fx;\nvarying vec2 vFx;\nvarying vec3 vBp;\n' + sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>\n  ${FM ? 'vFu = fu;' : ''} vFx = fx; vBp = vec3(abs(position.x), position.y - ${(MIX.my || 0).toFixed(3)}, position.z);`);
+        sh.fragmentShader = (FM ? 'uniform sampler2D faceM;\nvarying vec2 vFu;\n' : '') + 'uniform float browK;\nuniform float mk;\nuniform vec3 browC;\nuniform vec3 lipC;\nuniform vec3 musC;\nuniform float musA;\nuniform float lineA;\nuniform float blushA;\nuniform vec3 blushC;\nvarying vec2 vFx;\nvarying vec3 vBp;\n' + sh.fragmentShader.replace('vec4 diffuseColor = vec4( diffuse, opacity );',
           `float ax = vBp.x, d = vBp.y, mus = musA > 0. && vBp.z > 12. && abs(d) < 4. ? musA * ${MUS_GLSL} : 0.;
   float yy = d + ${(MIX.my || 0).toFixed(3)}, eu = (ax - ${MIX.eye[0].toFixed(2)}) / 2.45, ev = (yy - ${MIX.eye[1].toFixed(2)} + .1) / 1.3, er = sqrt(eu * eu + ev * ev);
   float lash = lineA * smoothstep(.78, .9, er) * (1. - smoothstep(.98 + .06 * mk, 1.18 + .16 * mk + (.3 + .5 * mk) * max(0., eu), er)) * smoothstep(-.35, .35, ev + .25 * eu) * step(${(MIX.eye[2] - 4.5).toFixed(2)}, vBp.z);
@@ -5698,7 +5708,9 @@ function mixBody(g, M, geo) {
   float sock = smoothstep(2.4, .9, er) * (1. - smoothstep(.75, 1.05, er)) * 0. + exp(-pow(er - 1.05, 2.) / .12) * smoothstep(-.6, .5, ev) * step(10., vBp.z);
   vec3 sk = mix( diffuse * vec3(.97, .9, .85), blushC, blush ) * (1. - .22 * sock); // oczodół: cień pod łukiem brwiowym
   float shad = mk * .55 * smoothstep(1.55, 1.0, er) * smoothstep(-.05, .45, ev) * step(10., vBp.z); sk = mix(sk, sk * vec3(.74, .62, .66), shad); // makijaż: cień na powiece
-  vec4 diffuseColor = vec4( mix( mix( mix( mix( sk, lipC, smoothstep(.08, .55, vFx.y) ), browC, smoothstep(browK, 1., vFx.x) ), musC, mus ), vec3(.05, .035, .03), lash ), opacity );`); }; }
+  ${FM ? `vec4 fm = texture2D(faceM, vFu); float lipW = fm.g, browW = mix(fm.r, fm.b, mk) * (1. - .2 * mk); lash = fm.a * (lineA * .6 + .4);`
+       : 'float lipW = smoothstep(.08, .55, vFx.y), browW = smoothstep(browK, 1., vFx.x);'}
+  vec4 diffuseColor = vec4( mix( mix( mix( mix( sk, lipC, lipW ), browC, browW ), musC, mus ), vec3(.05, .035, .03), lash ), opacity );`); }; }
     mats.push(M.beard, MIX.G.attributes.fx ? M.skin : M.brow);
     M.soleS = std('#2a2f3a', {roughness: .75, skinning: true}); M.soleS.side = T3.DoubleSide; mats.push(M.soleS); }
   const m = new T3.SkinnedMesh(geo || MIX.G, mats); X.mesh = m;
@@ -5725,7 +5737,7 @@ function sampleClip(c, t) {
   // biodra z nagrania (nogi X Bota) przeliczone na dłuższe nogi tej postaci
   const hy = MIX.bones[0].pos.y; MIX.HC.y = (MIX.HC.y - hy) * MIX.legU / MIX.ULY + hy - MIX.ULY + MIX.legU;
 }
-const _cv = new T3.Vector3(), _cq = new T3.Quaternion(); let CLAV_UP = 0, HEAD_SX = .91, HEAD_SZ = .97;
+const _cv = new T3.Vector3(), _cq = new T3.Quaternion(); let CLAV_UP = 0, HEAD_SX = window.MIXDATA && MIXDATA.fu ? 1 : .91, HEAD_SZ = window.MIXDATA && MIXDATA.fu ? 1 : .97;
 function mixPose(r, P, dt) {
   if (!MIX.clav) { MIX.clav = MIX.bones.map(() => -1); if (MIX.bi.RightShoulder != null) MIX.clav[MIX.bi.RightShoulder] = 0; if (MIX.bi.LeftShoulder != null) MIX.clav[MIX.bi.LeftShoulder] = 1; }
   const X = r.mx, cs = X.cs, want = P.clip || null;
@@ -5760,16 +5772,26 @@ function mixPose(r, P, dt) {
   hb.position.set(h0.x, h0.y - MIX.ULY + r.hips.position.y / MIX.S, h0.z);
   if (w > 0) hb.position.lerp(MIX.HC, w);
 }
+// linia włosów liczona w każdym pikselu (gładka krzywa zamiast poszarpanego brzegu siatki); te same progi co przy budowie skorupy
+const HAIRLINE_GLSL = (() => { const L = window.MIXDATA && MIXDATA.hl; if (!L) return '';
+  const A = [0, 35, 60, 85, 105, 125, 150, 180], T = [.62, .6, .38, .26, .22, -.1, -.5, -.6];
+  let f = `float hA = abs(degrees(atan(vHp.x, vHp.z - ${L[2].toFixed(3)}))), hH = (vHp.y - ${L[0].toFixed(3)}) / ${(L[1] - L[0]).toFixed(3)}, hT = ${T[0].toFixed(2)};`;
+  for (let i = 1; i < A.length; i++) f += `\n  hT = mix(hT, ${T[i].toFixed(2)}, clamp((hA - ${A[i - 1].toFixed(1)}) / ${(A[i] - A[i - 1]).toFixed(1)}, 0., 1.) * step(${A[i - 1].toFixed(1)}, hA));`;
+  f += `\n  float hR = length(vec2(vHp.x, vHp.z - ${L[2].toFixed(3)})), hSide = step(${(L[3] * 1.06).toFixed(3)}, hR) * step(55., hA) * step(hA, 125.) * step(hH, .35);
+  float hl = smoothstep(hT - .025, hT + .03, hH) * (1. - hSide * (1. - smoothstep(.33, .37, hH)));`;
+  return f; })();
 let rigN = 0;
 function makeRig(skin, hair, build = {}) {
   const n = rigN++, R = k => ((Math.sin(n * 12.9898 + k * 78.233) * 43758.5453) % 1 + 1) % 1;
   const M = {hairS: std(hair, {roughness: .9, skinning: true, side: T3.DoubleSide}), shirt: std('#fff', {roughness: .88, skinning: true}), shorts: std('#fff', {roughness: .9, skinning: true}), skin: std(skin, {roughness: .7, skinning: true}), hair: std(hair, {roughness: .85}), hairV: std(hair, {roughness: .62, vertexColors: true}), sock: std('#fff', {roughness: .8})};
   // włosy przy skórze (warstwa na czaszce): pasma zaczesane do tyłu, jak na skorupie fryzury – bez płaskiej plamy koloru
+  const HE = !!(window.MIXDATA && MIXDATA.fu); if (HE) M.hairS.transparent = true; // miękka linia włosów (brzeg skorupy przezroczysty)
   M.hairS.onBeforeCompile = sh => {
-    sh.vertexShader = 'varying vec3 vHp;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n  vHp = position;');
-    sh.fragmentShader = 'varying vec3 vHp;\n' + sh.fragmentShader.replace('vec4 diffuseColor = vec4( diffuse, opacity );',
+    sh.vertexShader = (HE ? 'attribute vec2 fx;\nvarying float vHe;\n' : '') + 'varying vec3 vHp;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n  vHp = position;' + (HE ? ' vHe = fx.x;' : ''));
+    sh.fragmentShader = (HE ? 'varying float vHe;\n' : '') + 'varying vec3 vHp;\n' + sh.fragmentShader.replace('vec4 diffuseColor = vec4( diffuse, opacity );',
       `float ha = atan(vHp.x, vHp.z + 28.) * 95. + sin(vHp.y * .9) * .8, hs = .5 + .5 * sin(ha);
-  vec4 diffuseColor = vec4( diffuse * (.66 + .34 * hs), opacity );`); };
+  ${HE ? HAIRLINE_GLSL : ''}
+  vec4 diffuseColor = vec4( diffuse * (.66 + .34 * hs), opacity${HE ? ' * hl' : ''} );`); };
   // wzór koszulki: kPat (numer wzoru), kC2 (drugi kolor); vKp – położenie na modelu w pozie bazowej (cm)
   const KU = M.kitU = {kPat: {value: 0}, kC2: {value: new T3.Color(1, 1, 1)}, kLogo: {value: null}, kLogoB: {value: null}, kLF: {value: new T3.Vector4()}, kLB: {value: new T3.Vector4()}, kNum: {value: null}, kNF: {value: new T3.Vector4()}, kNB: {value: new T3.Vector4()}};
   M.shirt.onBeforeCompile = sh => { Object.assign(sh.uniforms, KU);
