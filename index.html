@@ -6088,7 +6088,7 @@ extra.ref.g.position.set(-6.2, 1.5, 0); extra.ref.g.rotation.y = Math.PI / 2;
 // ================= wygląd zawodnika: skóra, włosy, zarost i rysy twarzy =================
 const LOOK_SKIN = ['#f6d5bd', '#f0c8a8', '#e9b994', '#e3ae88', '#d9a27c', '#c18660', '#a86e4b', '#8a5638', '#6b4129', '#4a2c1c'];
 const LOOK_HAIRC = ['#0e0b09', '#1a1410', '#2a1d14', '#3a2a1a', '#4a3020', '#6b4423', '#8a6a3a', '#b5651d', '#c9a060', '#d9c08f', '#9a9a9a'];
-const LOOK_STYLES = {short: 'Krótkie', buzz: 'Jeżyk', bald: 'Łysy', top: 'Na górze dłuższe', quiff: 'Czub', curly: 'Loki', afro: 'Afro', long: 'Dłuższe', mohawk: 'Irokez', bun: 'Kok', dreads: 'Dredy', undercut: 'Undercut', side: 'Przedziałek z boku', pony: 'Kucyk', ponyb: 'Kucyk z grzywką', plait: 'Warkocz', spiky: 'Nastroszone', braids: 'Warkoczyki'};
+const LOOK_STYLES = {short: 'Krótkie', buzz: 'Jeżyk', bald: 'Łysy', top: 'Na górze dłuższe', quiff: 'Czub', curly: 'Loki', afro: 'Afro', long: 'Dłuższe', mohawk: 'Irokez', bun: 'Kok', dreads: 'Dredy', undercut: 'Undercut', side: 'Przedziałek z boku', pony: 'Kucyk', ponyb: 'Kucyk z grzywką', plait: 'Warkocz', spiky: 'Nastroszone', braids: 'Warkoczyki', ponyh: 'Wysoki kucyk', plait2: 'Dwa warkocze', topknot: 'Kok na czubku', bob: 'Bob', longl: 'Długie rozpuszczone'};
 const MUS_GLSL = '(1. - smoothstep(2.7, 3.6, ax)) * (1. - smoothstep(.42, .78, abs(d - (2.85 - .1 * ax * ax))))';
 const LOOK_EYE = {br: '#5a3a1e', dbr: '#2e1c10', hz: '#7a5a2a', gr: '#55703c', bl: '#4a78a8', gy: '#6f7f88'};
 const LOOK_BEARD = ['Bez zarostu', 'Zarost', 'Broda', 'Kozia bródka', 'Wąsy', 'Wąsy i zarost', 'Broda bez wąsów'];
@@ -6105,7 +6105,7 @@ function defaultLook(seed, fem = FEMR) {
   { const cc = String(seed).split(':')[0], rg = SKIN_CC[cc] || (/^c_/.test(cc) ? SKIN_CC.pol : null); if (rg) { const R2 = rngOf(String(seed) + ':skora'); si = R2() < rg[2] ? 6 + Math.floor(R2() * 4) : rg[0] + Math.floor(R2() * (rg[1] - rg[0])); } }
   const dark = si >= 6;
   const hc = dark ? LOOK_HAIRC[Math.floor(R() * 3)] : LOOK_HAIRC[Math.floor(R() * (fem ? 10 : 9))];
-  if (fem) { const hr = R(), h = dark && hr < .25 ? (hr < .1 ? 'braids' : hr < .18 ? 'afro' : 'curly') : hr < .42 ? 'pony' : hr < .66 ? 'ponyb' : hr < .74 ? 'bun' : hr < .86 ? 'plait' : hr < .95 ? 'long' : hr < .98 ? 'side' : 'curly';
+  if (fem) { const hr = R(), h = dark && hr < .25 ? (hr < .1 ? 'braids' : hr < .18 ? 'afro' : 'curly') : hr < .26 ? 'pony' : hr < .42 ? 'ponyh' : hr < .54 ? 'ponyb' : hr < .62 ? 'bun' : hr < .69 ? 'topknot' : hr < .77 ? 'plait' : hr < .85 ? 'plait2' : hr < .91 ? 'bob' : hr < .95 ? 'long' : hr < .97 ? 'longl' : hr < .985 ? 'side' : 'curly';
     const f = [-.45 - R() * .4, -.2 - R() * .5, -.55 - R() * .35, -.2 - R() * .5, -.35 - R() * .4].map(v => Math.round(v * 100) / 100); f.push(Math.min(0, earFor(seed)));
     return {s: LOOK_SKIN[si], hc, h, b: 0, f, e: eyeFor(seed, si)}; }
   const hr = R(), h = dark && hr < .22 ? 'afro' : dark && hr < .3 ? (hr < .26 ? 'dreads' : 'curly') : hr < .44 ? 'short' : hr < .56 ? 'buzz' : hr < .66 ? 'top' : hr < .73 ? 'quiff' : hr < .84 ? 'bald' : hr < .88 ? 'curly' : hr < .9 ? 'mohawk' : hr < .92 ? 'bun' : hr < .96 ? 'short' : 'long';
@@ -6301,7 +6301,40 @@ function hairGeo() {
     const along = Math.atan2(p[1], p[2] - Z0) * 38 + (Math.floor(row / Math.PI) % 2) * 1.5, bead = Math.abs(Math.sin(along)) ** .6;
     const h = w * (.0082 + .008 * ridge * (.65 + .35 * bead));
     return [HIDE + h, .28 + .72 * ridge * (.6 + .4 * bead)]; }, 1.85, 60, 240);
-  return HAIRG = {short, top, afro, long, curly, mohawk, quiff, bun, dreads, undercut, side, pony, spiky, braids, ponyb, plait};
+  // --- więcej fryzur kobiecych ---
+  // rura z pasmami wzdłuż krzywej (kucyk, warkocze); prof(t) = mnożnik promienia, lobe = sploty warkocza
+  const tube = (pts, r, prof, lobe = 0, TS_ = 48) => { const cv = new T3.CatmullRomCurve3(pts.map(v => new T3.Vector3(...v))), g = new T3.TubeGeometry(cv, TS_, r, RS, false), P = g.attributes.position, AO = [];
+    for (let i = 0; i <= TS_; i++) { const t = i / TS_, cp = cv.getPointAt(t), lb = lobe ? Math.abs(Math.sin(i * lobe)) : 1, f = prof(t) * (lobe ? .78 + .3 * lb : 1);
+      for (let k = 0; k <= RS; k++) { const vi = i * (RS + 1) + k, st = Math.sin(k / RS * Math.PI * 18 + i * .5) * .5 + .5;
+        P.setXYZ(vi, cp.x + (P.getX(vi) - cp.x) * f * (1 + .05 * st), cp.y + (P.getY(vi) - cp.y) * f, cp.z + (P.getZ(vi) - cp.z) * f * (1 + .05 * st)); const ao = lobe ? .45 + .5 * lb : (t < .06 ? .4 : .62 + .36 * st); AO.push(ao, ao, ao); } }
+    g.setAttribute('color', new T3.Float32BufferAttribute(AO, 3)); g.computeVertexNormals(); return g; };
+  const gum = (c, rr, dir) => { const g = new T3.TorusGeometry(rr, .007, 8, 20), AO = []; for (let i = 0; i < g.attributes.position.count; i++) AO.push(.35, .35, .35);
+    g.setAttribute('color', new T3.Float32BufferAttribute(AO, 3)); g.lookAt(new T3.Vector3(...dir)); g.translate(...c); return g; };
+  // wysoki kucyk (typowy na boisku): związany na czubku z tyłu, opada na kark
+  const ponyh = mergeG([sleek, tube([[0, .1, -.07], [0, .118, -.105], [0, .1, -.145], [.002, .05, -.17], [.006, -.02, -.172], [.01, -.09, -.16], [.014, -.15, -.142]], .028, t => (t < .05 ? .8 : 1) * (1 - .7 * ss(.5, 1, t)) * (1 + .15 * ss(.08, .25, t))), gum([0, .108, -.088], .021, [0, .5, -1]), ...locks.map(g => g.clone())]);
+  // dwa warkocze za uszami, opadające na plecy
+  const pl2 = sx => tube([[.05 * sx, .03, -.118], [.075 * sx, -.01, -.13], [.088 * sx, -.07, -.128], [.094 * sx, -.14, -.118], [.098 * sx, -.21, -.1]], .021, t => (t < .05 ? .85 : 1) * (1 - .5 * ss(.65, 1, t)), .62, 64);
+  const plait2 = mergeG([sleek, pl2(1), pl2(-1), gum([.096, -.19, -.106], .014, [0, 1, 0]), gum([-.096, -.19, -.106], .014, [0, 1, 0])]);
+  // kok na czubku głowy
+  const topknot = (() => { const k = knot.clone(); k.translate(0, .07, .068); k.scale(1.02, 1, 1); return mergeG([sleek, k, ...locks.map(g => g.clone())]); })();
+  // bob: do linii żuchwy, z przedziałkiem, objętość przy końcach
+  const bob = shell((th, ph, p, n) => { const c = Math.cos(ph), hl = hairline(ph, .92, 2.2, 2.12), w = 1 - ss(hl - .08, hl + .05, th);
+    const face = 1 - ss(.38, .7, c) * ss(1.05, 1.3, th);
+    const q = Math.atan2(p[0], p[2] - Z0) * 70 + fbm(p[0] * 12, p[1] * 12, p[2] * 12) * 4, s = Math.sin(q) * .5 + .5;
+    const part = 1 - .55 * (1 - ss(.003, .012, Math.abs(p[0] + .02))) * (1 - ss(.15, .8, th)) * ss(-.2, .4, c);
+    const hang = th > 1.4 ? (1 - Math.sin(th)) * .1 + (th - 1.4) * .012 : 0;
+    return [HIDE + w * face * part * (.015 + .005 * s + .004 * fbm(p[0] * 30, p[1] * 30, p[2] * 30) + hang), .6 + .4 * s * part * (1 - .3 * ss(1.85, 2.15, th))]; }, 2.25, 64, 140);
+  // długie rozpuszczone: jak „dłuższe” + kurtyna włosów na plecy (do łopatek)
+  const curtain = (() => { const NU = 40, NV = 20, P = [], AO = [], idx = [];
+    for (let side = 0; side < 2; side++) for (let j = 0; j <= NV; j++) for (let i = 0; i <= NU; i++) { const u = i / NU * 2 - 1, v = j / NV, a = Math.PI + u * 1.75;
+      const tip = v > .82 ? (1 - Math.abs(Math.sin(u * 23))) * .03 : 0, r = (.128 + .018 * v + (side ? .012 : 0)) * (1 + .03 * Math.sin(u * 31));
+      P.push(Math.sin(a) * r * .95, -.06 - v * (.2 - .05 * Math.abs(u) ** 2) + tip, Z0 + Math.cos(a) * r * 1.05);
+      const st = Math.sin(u * 60 + fbm(u * 3, v * 3, 4) * 4) * .5 + .5; const ao = side ? .62 + .36 * st : .35; AO.push(ao, ao, ao); }
+    const W = NU + 1, off = W * (NV + 1);
+    for (let j = 0; j < NV; j++) for (let i = 0; i < NU; i++) { const a0 = j * W + i, b0 = a0 + 1, c0 = a0 + W, d0 = c0 + 1; idx.push(a0, b0, c0, b0, d0, c0, off + a0, off + c0, off + b0, off + b0, off + c0, off + d0); }
+    return geoFrom(P, AO, idx); })();
+  const longl = mergeG([long, curtain]);
+  return HAIRG = {short, top, afro, long, curly, mohawk, quiff, bun, dreads, undercut, side, pony, spiky, braids, ponyb, plait, ponyh, plait2, topknot, bob, longl};
 }
 // fryzury przy skórze: kolor owłosienia czaszki między skórą a włosami
 const HAIR_SKIN = {buzz: .5, mohawk: .25, undercut: .38, braids: .32};
