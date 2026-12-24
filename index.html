@@ -5928,7 +5928,7 @@ function logoRect(T, lp, fem, back) {
   return back ? [0, lp[0], hw, hh] : [lp[0], lp[1], hw, hh];
 }
 function setKit(r, k, lib, num) {
-  const key = '' + (r.noNum ? 'n' : '') + k.ab + k.shirt + k.shorts + k.lib + k.num + lib + num + (k.pat || '') + (k.shirt2 || '') + (k.shoe || '') + (k.sole || '') + (k.logo ? k.logo.length + k.logo.slice(-24) + (k.lp || '') + (k.lb ? 'b' : '') : '') + (k.logoB ? k.logoB.length + k.logoB.slice(-24) : '') + (k.lbp || '');
+  const key = '' + (r.noNum ? 'n' : '') + k.ab + k.shirt + k.shorts + (k.sock || '') + k.lib + k.num + (k.libNum || '') + lib + num + (k.pat || '') + (k.shirt2 || '') + (k.shoe || '') + (k.sole || '') + (k.logo ? k.logo.length + k.logo.slice(-24) + (k.lp || '') + (k.lb ? 'b' : '') : '') + (k.logoB ? k.logoB.length + k.logoB.slice(-24) : '') + (k.lbp || '');
   if (r.kitKey === key + KIT_GEN) return; r.kitKey = key + KIT_GEN;
   if (r.M.kitU) { r.M.kitU.kPat.value = (KIT_PATS[k.pat] || KIT_PATS.plain)[1]; r.M.kitU.kC2.value.copy(C(k.shirt2 || kitC2(k, lib))); }
   if (r.M.shoeS) r.M.shoeS.color.copy(C(k.shoe || '#f2f2f2'));
