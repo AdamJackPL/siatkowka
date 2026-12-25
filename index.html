@@ -2579,7 +2579,9 @@ let callout = {t: '', until: 0}, streak = {team: -1, n: 0};
 function say(t, d = 3, pri = 1, v) { callout = {t, until: now + d, v: v || t, p: pri}; speak(v || t, pri); }
 const plN = (n, a, b, c) => n === 1 ? a : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) ? b : c;
 // ================= komentarz głosowy =================
-const VOICE = {on: LS.get('siatk-voice', true), q: [], busy: false, plv: null, tts: null, gen: 0};
+const VOICE = {on: LS.get('siatk-voice', true), q: [], busy: false, plv: null, tts: null, gen: 0, later: []};
+// kwestie przedmeczowe (miasto, ciekawostka, trener), które nie mieszczą się w kolejce – komentator mówi je później, między akcjami
+function speakSoon(text) { if (!text || !voiceOK()) return; if (VOICE.busy && VOICE.q.length >= 2) { VOICE.later.push(text); if (VOICE.later.length > 4) VOICE.later.shift(); } else speak(text, 1); }
 function voiceInit() {
   const P = window.Capacitor && window.Capacitor.Plugins;
   VOICE.tts = (P && P.TextToSpeech) || null;
@@ -3667,6 +3669,7 @@ function newRally(quiet = false) { // quiet: rozgrzewka/hymny zaraz przejmą sce
   JOUST = null; ball.dead = false; ball.ev = null; ball.intended = null; ball.lastToucher = null; ball.atk = ball.blk = ball.server = ball.recBy = ball.ck = null; ball.free = false; ball.float = false; rallyTired = null;
   walkIn = !!celeb || walkBack; updateLibero(); celeb = null; timeout = null; REC.atk = 0; REC.want = null; CH.last = null; CH.offerUntil = 0; CH.aiAt = 0; document.getElementById('chBtn').hidden = true; // nowa akcja: przycisk challenge znika
   if (!walkBack) staminaTick();
+  if (!quiet && !walkBack && VOICE.later.length && !VOICE.busy && !VOICE.q.length) speak(VOICE.later.shift(), 1);
   // zapis po każdej akcji: mecz da się dokończyć nawet po zamknięciu aplikacji przez system
   if (!demo && !walkBack && score[0] + score[1] + sets[0] + sets[1] > 0) saveResume(true);
   formation(serveTeam, true); formation(1 - serveTeam, false);
@@ -3729,27 +3732,27 @@ function isDerby() { const [a, b] = MT; if (!a || !b || isNat(a) || isNat(b)) re
 function clubIntro() {
   const h = hostSide(), H = MT[h], A = MT[1 - h];
   if (isDerby()) speak(pick(['To są derby! Na trybunach gorąco jak nigdy.', 'Derby! Takie mecze kibice zaznaczają w kalendarzu na czerwono.', 'Mecz derbowy – tu nikt nie odpuści ani jednej piłki!']), 1);
-  else if (H.city) speak(`${H.city.n} wita kibiców siatkówki!`, 1);
-  const f = clubFact(1 - h) || clubFact(h); if (f) speak(f, 1);
+  else if (H.city) speakSoon(`${H.city.n} wita kibiców siatkówki!`);
+  const f = clubFact(1 - h) || clubFact(h); if (f) speakSoon(f);
 }
 // trener i asystent (z karty drużyny) – komentator przedstawia ich przed meczem
 function coachTalk() {
   for (const i of [1, 0]) {
     const k = MT[i]; if (!k || !k.coach) continue; const n = kit(i).name;
     const F = k.coachF, AF = k.asstF;
-    speak(k.asst ? (F ? (AF ? `Drużynę ${n} prowadzi trenerka ${k.coach}, asystentką jest ${k.asst}.` : `Drużynę ${n} prowadzi trenerka ${k.coach}, asystentem jest ${k.asst}.`)
+    speakSoon(k.asst ? (F ? (AF ? `Drużynę ${n} prowadzi trenerka ${k.coach}, asystentką jest ${k.asst}.` : `Drużynę ${n} prowadzi trenerka ${k.coach}, asystentem jest ${k.asst}.`)
         : (AF ? `Drużynę ${n} prowadzi trener ${k.coach}, asystentką jest ${k.asst}.` : `Drużynę ${n} prowadzi trener ${k.coach}, asystentem jest ${k.asst}.`))
-      : F ? pick([`Drużynę ${n} prowadzi trenerka ${k.coach}.`, `Na ławce ${n} trenerka ${k.coach}.`]) : pick([`Drużynę ${n} prowadzi trener ${k.coach}.`, `Na ławce ${n} trener ${k.coach}.`]), 1);
+      : F ? pick([`Drużynę ${n} prowadzi trenerka ${k.coach}.`, `Na ławce ${n} trenerka ${k.coach}.`]) : pick([`Drużynę ${n} prowadzi trener ${k.coach}.`, `Na ławce ${n} trener ${k.coach}.`]));
   }
 }
 function bothNat() { return MT[0] && MT[1] && isNat(MT[0]) && isNat(MT[1]); }
 // zapowiedź meczu (po hymnach albo od razu)
 function natIntro() {
-  if (demo) return;
+  if (demo) return; VOICE.later = [];
   const A = kit(0).name, B = kit(1).name;
   if (bothNat()) {
     say(`${A} – ${B}`, 3, 2, pick([`Mecz reprezentacji! ${A} kontra ${B}. Zaczynamy!`, `Wielkie święto siatkówki! ${A} podejmuje drużynę ${B}.`, `Reprezentacje gotowe! ${A} przeciwko ${B}, emocje gwarantowane!`]));
-    const f = natFact(natCode(MT[1])); if (f) speak(f, 1); coachTalk();
+    const f = natFact(natCode(MT[1])); if (f) speakSoon(f); coachTalk();
   } else { say(`${A} – ${B}`, 3, 2, pick([`Witamy na meczu ${A} – ${B}! Zapowiada się wielkie widowisko!`, `Dobry wieczór! Hala pełna, a przed nami mecz ${A} – ${B}!`, `Zaczynamy! ${A} kontra ${B}, wszystko może się zdarzyć!`])); clubIntro(); coachTalk(); }
 }
 // okrzyk komentatora przy efektownych akcjach
