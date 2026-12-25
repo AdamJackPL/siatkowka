@@ -2743,7 +2743,9 @@ function chJudge(b, truthTeam, truthWhy) {
   else if (ball.kind === 'attack' && ball.blkUp && !inC && edge > .3 && (!F || F === 'touch')) { kind = 'touch'; if (CH.on && (F === 'touch' || !F && Math.random() < .1)) { calledTeam = 1 - truthTeam; calledWhy = 'Obicie bloku!'; } }
   else if (edge < (F ? 9 : 1.5)) { kind = 'line'; // challenge możliwy przy każdej piłce blisko linii (do 1,5 m), sędzia myli się tylko przy samej linii
     if (CH.on && (F || edge < .1 && Math.random() < .3)) { calledTeam = 1 - truthTeam; calledWhy = inC ? 'Aut' : 'Piłka w boisku'; } }
-  if (kind) CH.last = {kind, x: b.x, z: b.z, inC, edge, onX: Math.abs(mx) < Math.abs(mz), truthTeam, truthWhy, calledTeam, calledWhy, wrong: calledTeam !== truthTeam};
+  // tor lotu do upadku – w powtórce challenge'u piłka nadlatuje tak, jak w akcji
+  const tr = ball.p0 && ball.v0 ? {p0: {...ball.p0}, v0: {...ball.v0}, g: ball.g || G, tl: tauAt(BV) ?? now - ball.t0} : null;
+  if (kind) CH.last = {kind, tr, x: b.x, z: b.z, inC, edge, onX: Math.abs(mx) < Math.abs(mz), truthTeam, truthWhy, calledTeam, calledWhy, wrong: calledTeam !== truthTeam};
   return [calledTeam, calledWhy];
 }
 function chSnapshot() { return {score: [...score], sets: [...sets], serveTeam, lastWinner, zones: teams.map(T => T.map(p => p.zone)), st: ST && JSON.stringify(ST), streak: {...streak}, toReq}; }
@@ -6819,9 +6821,13 @@ function render3D(dt) {
   let bx = ball.x;
   if (ball.float && ball.kind === 'serve' && !ball.free) bx += Math.sin(now * 11) * .09;
   ballMesh.position.set(bx, ball.y, ball.z);
-  if (chLineView()) { const L = CH.last, tt = now - CH.rev.t0, f = clamp((tt - .7) / .65, 0, 1); ballMesh.position.set(L.x, .16 + 1.4 * (1 - f * f), L.z); }
+  if (chLineView()) { // piłka nadlatuje po prawdziwym torze z akcji, w zwolnionym tempie (ostatnie ~0,5 s lotu w ~0,8 s)
+    const L = CH.last, tt = now - CH.rev.t0, f = clamp((tt - .55) / .8, 0, 1), T = L.tr;
+    if (T && T.tl > .05) { const D = Math.min(.5, T.tl), tau = T.tl - D * (1 - f), P = (u) => ({x: T.p0.x + T.v0.x * u, y: T.p0.y + T.v0.y * u - .5 * T.g * u * u, z: T.p0.z + T.v0.z * u});
+      const q = P(tau), e = P(T.tl); ballMesh.position.set(q.x + L.x - e.x, Math.max(.16, q.y + .16 - e.y), q.z + L.z - e.z); }
+    else ballMesh.position.set(L.x, .16 + 1.4 * (1 - f * f), L.z); }
   ballMesh.visible = state !== 'anthem' && state !== 'warm' && state !== 'intro' && state !== 'mvp'; warmRender();
-  if (chLineView() && now - CH.rev.t0 > 1.9) ballMesh.visible = false; // challenge: po upadku zostaje sam ślad
+  if (chLineView() && (now - CH.rev.t0 > 1.9 || now - CH.rev.t0 < .5)) ballMesh.visible = false; // challenge: po upadku zostaje sam ślad
   {
     const v0 = ball.v0 || {x: 0, y: 0, z: 0}, dx = v0.x, dy = v0.y - (ball.g || G) * (now - (ball.t0 || now)), dz = v0.z, sp = Math.hypot(dx, dy, dz);
     const on = ballMesh.visible && !ball.held && !ball.free && ball.pw > .25 && (ball.kind === 'attack' || ball.kind === 'serve') && sp > 12 && sp < 80 && ball.y > .2;
