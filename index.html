@@ -4419,7 +4419,8 @@ function drawWarm() {
 const LOSER_MOODS = ['hips', 'sad', 'down', 'clap', 'hips', 'down'];
 function planCeleb(team, big) {
   const ps = teams[team], lt = ball.lastToucher;
-  const styles = big ? ['pile'] : ['huddle', 'highfive', 'plane', 'roar', 'huddle', 'highfive'];
+  // najczęściej (jak w prawdziwej siatkówce) koledzy zbiegają się do zdobywcy punktu i przybijają mu piątki; koło rzadziej
+  const styles = big ? ['pile'] : ['converge', 'converge', 'highfive', 'huddle', 'plane', 'roar', 'converge', 'highfive'];
   const style = styles[Math.floor(Math.random() * styles.length)];
   const scorer = lt && lt.t === team && lt.zone !== 1 ? lt : ps.filter(isFront)[Math.floor(Math.random() * 3)] || ps[0];
   const sl = toW(team, scorer.x, scorer.z);
@@ -4431,15 +4432,31 @@ function planCeleb(team, big) {
   if (lt && lt.t === 1 - team && loser.includes(lt)) { c.mood[lt.num] = 'sorry'; const mate = loser.filter(p => p !== lt).sort((a, b) => hd(a, lt) - hd(b, lt))[0]; if (mate) c.mood[mate.num] = 'clap'; }
   const others = ps.filter(p => p !== scorer);
   if (style === 'huddle' || style === 'pile') {
-    ps.forEach((p, i) => { const a = i / 6 * Math.PI * 2; setGoal(p, cen.x + Math.cos(a) * (style === 'pile' ? .55 : .75), cen.z + Math.sin(a) * .62, p === scorer && style === 'pile' ? 7 : 5.5); });
+    // koło nieidealne: nierówne odstępy i odległości od środka
+    const a0 = Math.random() * 6.3; ps.forEach((p, i) => { const a = a0 + i / 6 * Math.PI * 2 + (Math.random() - .5) * .5, rr = (style === 'pile' ? .55 : .75) * (.85 + Math.random() * .3); setGoal(p, cen.x + Math.cos(a) * rr, cen.z + Math.sin(a) * rr * .83, p === scorer && style === 'pile' ? 7 : 5.5); });
   } else if (style === 'highfive') {
-    const sorted = [...ps].sort((a, b) => toW(team, a.x, a.z).x - toW(team, b.x, b.z).x);
-    for (let i = 0; i < 6; i += 2) {
-      const A = sorted[i], B = sorted[i + 1], la = toW(team, A.x, A.z), lb = toW(team, B.x, B.z);
-      const mx = (la.x + lb.x) / 2, mz = clamp((la.z + lb.z) / 2, 1, 7.5);
+    // pary z najbliższych sobie zawodników (wcześniej kolejno od lewej – ktoś spod siatki z kimś z końca boiska)
+    const left = [...ps], pairs = [];
+    while (left.length > 1) { let best = null; for (let i = 0; i < left.length; i++) for (let j = i + 1; j < left.length; j++) { const d = hd(left[i], left[j]); if (!best || d < best[0]) best = [d, i, j]; }
+      pairs.push([left[best[1]], left[best[2]]]); left.splice(best[2], 1); left.splice(best[1], 1); }
+    // miejsca spotkań par rozsunięte co najmniej o 2 m – żeby pary nie zlewały się w jedną grupę
+    const mids = pairs.map(([A, B]) => { const la = toW(team, A.x, A.z), lb = toW(team, B.x, B.z); return {x: (la.x + lb.x) / 2, z: clamp((la.z + lb.z) / 2, 1, 7.5)}; });
+    for (let it = 0; it < 8; it++) for (let i = 0; i < mids.length; i++) for (let j = i + 1; j < mids.length; j++) {
+      const a = mids[i], b = mids[j], dx = b.x - a.x, dz = b.z - a.z, d = Math.hypot(dx, dz) || .01; if (d >= 2) continue;
+      const k = (2 - d) / 2 / d; a.x -= dx * k; a.z -= dz * k; b.x += dx * k; b.z += dz * k; }
+    for (const m of mids) { m.x = clamp(m.x, -4, 4); m.z = clamp(m.z, 1, 7.8); }
+    for (const [pi, [A, B]] of pairs.entries()) {
+      const mx = mids[pi].x, mz = mids[pi].z;
       setGoal(A, mx - .32, mz, 4.2); setGoal(B, mx + .32, mz, 4.2);
       c.partner.set(A, B); c.partner.set(B, A);
     }
+  } else if (style === 'converge') {
+    // koledzy zbiegają się nieregularną grupką do strzelca; każdy w swoim momencie przybija mu piątkę
+    const sw = toW(team, scorer.x, scorer.z), sx = clamp(sw.x, -3.6, 3.6), sz = clamp(sw.z, 1.2, 7);
+    setGoal(scorer, sx, sz, 2);
+    others.forEach((p, i) => { const a = Math.atan2(toW(team, p.x, p.z).z - sz, toW(team, p.x, p.z).x - sx) + (Math.random() - .5) * .8, rr = .62 + Math.random() * .45 + (i > 2 ? .35 : 0);
+      setGoal(p, sx + Math.cos(a) * rr, clamp(sz + Math.sin(a) * rr, .5, 8.6), 4 + Math.random() * 1.4); });
+    c.cen = {x: scorer.x, z: scorer.z}; c.hfAt = new Map(); others.forEach((p, i) => c.hfAt.set(p, .15 + i * .22 + Math.random() * .12));
   } else if (style === 'plane') {
     const gx = c.side * 5.4, gz = 4.6;
     setGoal(scorer, gx, gz, 6.2);
@@ -6202,7 +6219,19 @@ function celebPose(p, r, i) {
       const ht = now - HF.get(p);
       if (CC) return ht < 1 ? {...celebClip('HighFiveR', ht * 30), face: q} : {...celebClip(i % 2 ? 'Cheer' : 'Roar', (ht - 1) * 30), face: q};
       if (ht < .45) { const P = clone(POSE.stand); P.sx[k] = -1.4; P.ex[k] = -.35; P.sz[k] = k ? -.2 : .2; return {pose: P, face: q, y: Math.sin(Math.PI * ht / .45) * .32}; }
-      return {pose: fistPump(now * 8 + i, k), face: q};
+      if (ht < .85) { const P = clone(POSE.stand); P.sx[1 - k] = -.75; P.ex[1 - k] = -.5; P.sz[1 - k] = k ? .15 : -.15; P.lean = .12; return {pose: P, face: q}; } // „żółwik” drugą ręką
+      if (ht < 1.1) return {pose: POSE.stand, face: c.scorer};
+      return sc ? {pose: fistPump(now * 8 + i, k), face: {x: p.x, z: p.t === 0 ? 20 : -20}} : {pose: i % 2 ? clapPose(now * 9 + i, true) : fistPump(now * 8 + i, k), face: c.scorer};
+    }
+    case 'converge': {
+      if (sc) { // strzelec obraca się do kolejnych kolegów i przybija piątki
+        const next = [...(c.hfAt || [])].filter(([q, t]) => tau > t - .1 && tau < t + .5).sort((a, b) => a[1] - b[1])[0];
+        if (next) { const P = clone(POSE.stand); const ht = tau - next[1]; P.sx[1] = ht > 0 && ht < .35 ? -1.45 : -.9; P.ex[1] = -.35; return {pose: P, face: next[0]}; }
+        return {pose: fistPump(now * 8, 1), face: {x: p.x, z: p.t === 0 ? 20 : -20}};
+      }
+      const t1 = (c.hfAt && c.hfAt.get(p)) ?? .15 + (i % 6) * .22, ht = tau - t1; // gość online nie zna harmonogramu – kolejność wg numeru
+      if (ht > -.15 && ht < .4) { const P = clone(POSE.stand); P.sx[1] = -1.45; P.ex[1] = -.35; P.sz[1] = -.15; return {pose: P, face: c.scorer, y: ht > 0 ? Math.sin(Math.PI * ht / .4) * .22 : 0}; }
+      return {pose: ht < 0 ? POSE.stand : i % 2 ? clapPose(now * 9 + i, true) : fistPump(now * 8 + i, 1), face: c.scorer};
     }
     case 'plane': if (CC) return sc ? {...celebClip('Roar', tau * 30), face: {x: p.x, z: p.t === 0 ? 20 : -20}} : cheer(c.scorer);
       return sc ? {pose: POSE.roar, face: {x: p.x, z: p.t === 0 ? 20 : -20}} : {pose: fistPump(now * 8 + i, i % 2), face: c.scorer, y: Math.abs(Math.sin(now * 6 + i)) * .12};
