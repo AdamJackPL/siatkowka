@@ -128,7 +128,7 @@ button.backTop{position:sticky;top:0;align-self:flex-start;z-index:6;flex:none;m
 #cabP .riv{text-align:left}.rivTop{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.rivTop label{display:flex;gap:6px;align-items:center;font-weight:700;font-size:13px}.rivTop input{width:130px}.rivTop button{min-height:36px;padding:4px 10px;font-size:13px}
 .rivSum{font-size:13px;opacity:.85;margin:6px 2px}.rivT{overflow-x:auto}.rivT td:first-child{text-align:left}.rivT td.best{color:#5cff8a;font-weight:800}.rivT th small{display:block;font-size:10px;opacity:.6;font-weight:600}.rivX{min-height:0;padding:0 5px;font-size:11px;background:#ffffff1a;margin-left:2px}
 #pkP{width:min(720px,96%);text-align:left}.pkI{display:flex;align-items:center;gap:10px;padding:8px 4px;border-bottom:1px solid #ffffff1a}.pkI>div{flex:1;min-width:0}.pkI small{display:block;opacity:.75;font-size:12px}.pkI em,.newB{font-style:normal;font-size:10px;font-weight:800;background:#e8173c;color:#fff;border-radius:6px;padding:1px 5px;vertical-align:middle}
-#daily{font-size:13px;opacity:.9;margin-top:2px;display:flex;flex-wrap:wrap;justify-content:center;gap:2px 14px;max-width:96%}#daily span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+#daily{font-size:13px;opacity:.9;margin-top:2px;display:flex;flex-wrap:wrap;justify-content:center;gap:2px 14px;max-width:96%}#daily span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}#daily .dXp{cursor:pointer;display:inline-flex;align-items:center;gap:4px}#daily .dBar{display:inline-block;width:52px;height:6px;border-radius:3px;background:#ffffff2a;overflow:hidden;margin-left:3px}#daily .dBar u{display:block;height:100%;background:linear-gradient(90deg,#ffd34d,#ffb000)}
 #cabP .dRow{display:flex;gap:8px;align-items:center;font-size:13.5px;margin-top:4px}#cabP .dRow span{flex:1}#cabP .dRow em{font-style:normal;font-size:12px;opacity:.75;white-space:nowrap}#cabP .dRow.ok span{text-decoration:line-through;opacity:.7}#cabP .daily .pBar{margin-top:6px}
 .prof{display:flex;align-items:center;gap:12px;background:#ffffff10;border:1px solid #ffffff22;border-radius:14px;padding:8px 12px;margin:4px 0 8px;text-align:left}
 .pLv{flex:none;width:54px;height:54px;border-radius:50%;background:linear-gradient(160deg,#ffd84d,#ff8a3d);color:#0b1424;display:grid;place-items:center;align-content:center;line-height:1}.pLv b{font:24px 'Disp',sans-serif}.pLv small{font-size:9px;font-weight:800;text-transform:uppercase}
@@ -1903,7 +1903,7 @@ function dailyCheck(G, M) {
   if (n) { achCheck(G, null); setTimeout(() => toast('📅 ' + (D.done.every(Boolean) ? TRx('Wszystkie wyzwania dnia wykonane!') : TRx('Wyzwanie dnia wykonane!'))), 2600); }
 }
 function dailyLine() { const G = cabGet(), D = dailyToday(G), W = weekNow(G); LS.set(CAB_KEY, G);
-  return {n: D.done.filter(Boolean).length, lv: lvlOf(G.xp).L, st: streakNow(G), w: W, next: D.i.find((k, j) => !D.done[j])}; }
+  return {n: D.done.filter(Boolean).length, lv: lvlOf(G.xp).L, P: lvlOf(G.xp), xp: G.xp || 0, st: streakNow(G), w: W, next: D.i.find((k, j) => !D.done[j])}; }
 // ---- rywalizacja ze znajomymi: wymiana rekordów plikiem / wiadomością, bez serwera (v2.25) ----
 const RIV_ROWS = [['lv', '⭐ Poziom'], ['best', '🔥 Najdłuższa seria zwycięstw'], ['days', '📅 Najdłuższa seria dni'], ['top', '🏐 Najwięcej punktów zawodnika w meczu'],
   ['ace', '🎯 Najwięcej asów w meczu'], ['blk', '🧱 Najwięcej bloków w meczu'], ['big', '💥 Najwyższa wygrana w secie'], ['w', '🏆 Wygrane mecze'], ['cups', '🥇 Wygrane ligi i turnieje']];
@@ -7340,7 +7340,7 @@ function refreshMenu() {
   try { $('teamsBtn').innerHTML = '👕 ' + TRx('Drużyny i składy') + (pkNew() ? ' <em class="newB">' + TRx('NOWY') + '</em>' : ''); } catch (e) {}
   $('tutNew').hidden = !!LS.get('siatk-tut', 0);
   try { const D = dailyLine(); // pasek postępu w menu: poziom, seria dni, wyzwania (szczegóły w Gablocie)
-    $('daily').innerHTML = `<span>⭐ ${TRx('Poziom')} <b>${D.lv}</b></span><span>🔥 <b>${D.st}</b> ${TRx(D.st === 1 ? 'dzień' : 'dni')}</span><span>📅 <b>${D.n}/3</b>${D.next != null ? ': ' + esc(TRx(DAILY[D.next][0])) : ' ✅'}</span><span>🗓 <b>${D.w.p}/${WEEKLY[D.w.i][1]}</b></span>`;
+    $('daily').innerHTML = `<span class="dXp" role="button" title="${D.P.cur} / ${D.P.need} XP ${TRx('do poziomu')} ${D.lv + 1}">⭐ ${TRx('Poziom')} <b>${D.lv}</b> · <b>${D.xp}</b> XP<i class="dBar"><u style="width:${Math.round(D.P.cur / D.P.need * 100)}%"></u></i></span><span>🔥 <b>${D.st}</b> ${TRx(D.st === 1 ? 'dzień' : 'dni')}</span><span>📅 <b>${D.n}/3</b>${D.next != null ? ': ' + esc(TRx(DAILY[D.next][0])) : ' ✅'}</span><span>🗓 <b>${D.w.p}/${WEEKLY[D.w.i][1]}</b></span>`;
     $('daily').className = D.n === 3 ? 'ok' : ''; } catch (e) {}
   if (!TEAMS.find(t => t.id === opts.my) || teamById(opts.my).car) opts.my = TEAMS.find(vis).id;
   if (teamById(opts.opp).car) opts.opp = TEAMS.find(t => vis(t) && t.id !== opts.my).id;
@@ -8088,6 +8088,7 @@ function wireUI() {
 $('helpBtn').onclick = () => { showOnly('help'); $('help').querySelector('.panel').scrollTop = 0; };
   addBackButtons();
   $('helpBack').onclick = () => showOnly('menu');
+  $('daily').onclick = e => { if (e.target.closest('.dXp')) $('cabBtn').click(); };
   $('cabBtn').onclick = () => { $('cabP').innerHTML = cabHTML(); rivWire(); showOnly('cabS'); $('cabP').scrollTop = 0; };
   $('cabP').addEventListener('click', e => { const b = e.target.closest('[data-sty]'); if (!b || b.disabled) return; const [k, id] = b.dataset.sty.split(':');
     const G = LS.get(CAB_KEY, null) || {}; G.sty = {...(G.sty || {}), [k]: id}; LS.set(CAB_KEY, G); styApply(); cabRedraw(); });
