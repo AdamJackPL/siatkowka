@@ -7617,13 +7617,16 @@ const MP = {v: null, sel: null, drawn: [], ptr: new Map(), moved: false, raf: 0}
 function mapData() {
   if (MAPD) return MAPD; const W = window.WORLD; if (!W) return null;
   const q = W.q, my = la => Math.log(Math.tan(Math.PI / 4 + clamp(la, -80, 84) * Math.PI / 360)) * 180 / Math.PI, pl = LANG === 'pl', cn = {};
+  // nazwy krajów: PL i EN z danych, inne języki z Intl.DisplayNames (Chrome/WebView), w razie braku EN
+  let DN = null; try { if (!pl && LANG !== 'en') DN = new Intl.DisplayNames([LANG], {type: 'region'}); } catch (e) {}
+  const cnm = (cc, npl, nen) => { if (pl) return npl; if (DN && /^[A-Z]{2}$/.test(cc)) { try { const v = DN.of(cc); if (v && v !== cc) return v; } catch (e) {} } return nen; };
   const cs = W.c.map(([cc, npl, nen, str]) => { const p = new Path2D(); let big = 0, lx = 0, ly = 0, bb = [1e9, 1e9, -1e9, -1e9];
     for (const ring of str.split('|')) { let x = 0, y = 0, k = 0, r0 = [1e9, 1e9, -1e9, -1e9];
       for (const pr of ring.split(' ')) { const i = pr.indexOf(','); x += +pr.slice(0, i); y += +pr.slice(i + 1); const X = x / q, Y = -my(y / q); k ? p.lineTo(X, Y) : p.moveTo(X, Y); k++;
         r0[0] = Math.min(r0[0], X); r0[1] = Math.min(r0[1], Y); r0[2] = Math.max(r0[2], X); r0[3] = Math.max(r0[3], Y); }
       p.closePath(); const a = (r0[2] - r0[0]) * (r0[3] - r0[1]); if (a > big) { big = a; lx = (r0[0] + r0[2]) / 2; ly = (r0[1] + r0[3]) / 2; }
       bb = [Math.min(bb[0], r0[0]), Math.min(bb[1], r0[1]), Math.max(bb[2], r0[2]), Math.max(bb[3], r0[3])]; }
-    if (cc && cc !== '-99') cn[cc] = pl ? npl : nen; return {cc, n: pl ? npl : nen, p, bb, lx, ly, big}; });
+    const nm = cnm(cc, npl, nen); if (cc && cc !== '-99') cn[cc] = nm; return {cc, n: nm, p, bb, lx, ly, big}; });
   const ps = W.p.split('\n').map(l => { const [n, la, lo, pop, cc, reg, ex, rv, cap] = l.split(';'); return {n: pl && ex ? ex : n, la: +la, lo: +lo, pop: +pop, cc, reg, rv, cap: cap === '1', X: +lo, Y: -my(+la)}; }).sort((a, b) => b.pop - a.pop);
   return MAPD = {cs, ps, my, cn};
 }
