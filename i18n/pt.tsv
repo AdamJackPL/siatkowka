@@ -622,7 +622,7 @@
 621	{0} equipes
 622	‹ Pronto
 623	🎲 Todas automáticas
-624	Sua equipe sempre joga.
+624	Seu time sempre joga.
 625	Limite de {0} equipes: aumente o número de equipes ou desmarque alguma.
 626	Selecionadas:
 627	o computador escolhe as outras {0}
@@ -666,7 +666,7 @@
 665	Ginásio próprio
 666	Ginásio automático (de acordo com a equipe)
 667	🏟 Ginásio
-668	🏟 Ginásio da casa: assim fica quando esta equipe joga em casa
+668	🏟 Ginásio da casa: assim fica quando este time joga em casa
 669	Nome do ginásio
 670	Cidade
 671	Capacidade
@@ -808,7 +808,7 @@
 807	🎓 Jogar o tutorial
 808	Entendi ›
 809	🎓 Tutorial
-810	Vais jogar um set curto até 15 pontos contra um adversário fácil. O jogo para em cada elemento novo e explica o que fazer. Os momentos em que reages ficam em câmara lenta.
+810	Você vai jogar um set curto até 15 pontos contra um adversário fácil. O jogo para em cada elemento novo e explica o que fazer. Os lances em que você reage ficam em câmera lenta.
 811	🎯 Saque: alvo e força
 812	Coloque o dedo na quadra adversária onde quer mandar a bola e segure. A barra de força sobe e desce: solte na zona verde. Vermelho é forte demais (fácil ir para fora).
 813	🏐 Saque: o golpe
@@ -818,7 +818,7 @@
 817	🛡 Defesa
 818	Como na recepção: toque quando o anel se fechar. Quanto mais preciso, melhor a bola para o seu levantador.
 819	🎛 Levantamento
-820	Em baixo escolhe quem recebe a bola («Esquerda», alta na ponta, é a mais segura) e à direita o tipo de ataque: forte, colocado, largada ou block-out.
+820	Embaixo, escolha quem recebe a bola (“Esquerda”, alta na ponta, é a mais segura) e, à direita, o tipo de ataque: forte, colocado, largada ou block-out.
 821	💥 Ataque
 822	Quando o anel em volta da bola se fechar, toque no ponto da quadra adversária onde quer atacar. Mire nos buracos entre os defensores.
 823	✋ Bloqueio
@@ -923,7 +923,7 @@
 922	Interativo
 923	Só ver
 924	Desligado
-925	Os jogadores entram para o aquecimento. Em breve vamo-los ver na rede.
+925	Os jogadores entram para o aquecimento. Em breve vamos vê-los na rede.
 926	Aquecimento em andamento. Os dois times se preparam para a partida.
 927	Hora de aquecer! Primeiro corrida, depois bola.
 928	Agora o ataque em sequência. Toque na quadra adversária quando o anel se fechar!
@@ -1017,12 +1017,12 @@
 1016	A torcida faz a ola nas arquibancadas!
 1017	Os centrais têm de estar muito atentos na rede.
 1018	Curiosidade: o líbero não pode atacar a bola acima da rede.
-1019	Curiosidade: o vôlei não tem limite de tempo, joga-se até o último set.
+1019	Curiosidade: o vôlei não tem limite de tempo, se joga até o último set.
 1020	Curiosidade: depois de um ataque forte a bola ultrapassa os cem quilómetros por hora.
 1021	Curiosidade: no vôlei masculino a rede fica a dois metros e quarenta e três.
 1022	Curiosidade: a quadra de vôlei tem dezoito metros de comprimento e nove de largura.
 1023	Curiosidade: um time pode tocar na bola no máximo três vezes, sem contar o bloqueio.
-1024	Curiosidade: num jogo clássico o tie-break joga-se só até quinze pontos.
+1024	Curiosidade: numa partida clássica o tie-break vai só até quinze pontos.
 1025	Curiosidade: os melhores atacantes chegam a mais de três metros e meio do chão.
 1026	Saque curto esperto – {0}! O adversário não esperava!
 1027	{0} surpreende com um saque curto logo atrás da rede!
@@ -1048,7 +1048,7 @@
 1047	📢 Apresentação dos times
 1048	Senhoras e senhores, chegou a apresentação dos times! {0} e {1}!
 1049	Hora de conhecer os seis iniciais! Primeiro os visitantes, {0}.
-1050	Bem-vindos ao jogo! Segue-se a apresentação, começando pelos visitantes.
+1050	Bem-vindos à partida! Agora a apresentação, começando pelos visitantes.
 1051	E agora o time da casa, {0}!
 1052	Com o número #, {0}!
 1053	{0}, número #, {1}!
@@ -1182,7 +1182,7 @@
 1181	Afastar
 1182	ex. As Águias
 1183	Gire o celular na horizontal
-1184	Spike Six joga-se na horizontal.
+1184	Spike Six se joga na horizontal.
 1185	⛶ Tela cheia na horizontal
 1186	Recepção fraca
 1187	Bola de graça!
@@ -1419,7 +1419,7 @@
 1418	Pacotes de ligas e times para enviar a amigos
 1419	Bola e rasto de platina
 1420	Grátis fica o jogo todo: partidas, liga, torneio, online, desafios, níveis, pacotes para baixar e um time próprio.
-1421	O Premium compra-se na app Android Spike Six (Google Play).
+1421	O Premium é comprado no app Android Spike Six (Google Play).
 1422	Comprar Premium
 1423	Restaurar compra
 1424	Privacidade dos anúncios
@@ -1427,7 +1427,7 @@
 1426	Você tem Premium. Obrigado!
 1427	Premium de presente – obrigado por jogares desde o início!
 1428	A abrir o Google Play…
-1429	Pagamento pendente – o Premium ativa-se quando a Google o confirmar.
+1429	Pagamento pendente – o Premium será ativado quando o Google confirmar.
 1430	A compra não foi concluída.
 1431	O Google Play está indisponível – tente mais tarde.
 1432	A verificar compras…
@@ -1478,7 +1478,7 @@
 1477	Sem Premium você pode jogar com o time do seu amigo
 1478	jogos (como adversário – sem limite).
 1479	Partidas de convidado com o time do seu amigo esgotadas
-1480	Com Premium jogas sem limites.
+1480	Com Premium você joga sem limites.
 1481	Você também pode defini-lo como seu único time grátis. Definir?
 1482	Time de um amigo – partida de convidado
 1483	Número e nome
