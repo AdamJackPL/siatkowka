@@ -549,7 +549,7 @@ if (!window.THREE) { document.getElementById('load').textContent = 'Nie udało s
 // ================= stałe =================
 const G = 9.81, NET_H = 2.43, BR = 0.105, HW = 4.5, HL = 9, BV = .16; // BV: promień piłki na ekranie (do sędziowania linii: to, co widać)
 // realizm (v2.37): progi asów dla przyjęcia komputera
-const ACE_K = .3, ACE_J = .16;
+const ACE_K = .3, ACE_J = .16, ATK_E = .13;
 const LV = [
   {pass: .52, dig: .26, att: .42, blk: .22, srv: .35, win: 1.7},
   {pass: .64, dig: .4, att: .62, blk: .44, srv: .6, win: 1.0},
@@ -3498,6 +3498,7 @@ function doAttack(P, o) {
   tg = {x: tg.x + rnd() * er, z: tg.z + rnd() * er * .8};
   const minDeep = (type === 'P' ? .9 : 1.2) + Math.abs(b.z) * .9;
   if (tg.z * sgn < minDeep) tg.z = sgn * minDeep;
+  if (o.miss === 'out') { const l = toW(opp, tg.x, tg.z), w2 = Math.random() < .6 ? toW(opp, clamp(l.x, -4.3, 4.3), 9.4 + Math.random() * 1.2) : toW(opp, (Math.sign(l.x) || 1) * (4.75 + Math.random() * .8), clamp(l.z, 2, 8.5)); tg = {x: w2.x, z: w2.z}; }
   // idealne trafienie: szybciej, z rotacją górną i tuż nad taśmą (płaski tor)
   const pf = type === 'P' ? 0 : clamp((q - .78) / .22, 0, 1), spin = type === 'P' ? G : G * (1 + .25 * q + .95 * pf);
   v += 14 * pf + Math.max(0, aD(pl, 'atk')) * 8;
@@ -3509,6 +3510,7 @@ function doAttack(P, o) {
     if (!c || c.y > NET_H + clr) break;
     T *= stp;
   }
+  if (o.miss === 'net') for (let i = 0; i < 30; i++) { const c = crossFor(b, {x: tg.x, y: BR, z: tg.z}, T, spin); if (!c || c.y < NET_H - .2) break; T /= 1.05; }
   launch(b, {x: tg.x, y: BR, z: tg.z}, T, t, 'attack', spin); ball.pw = pf; ball.blkUp = !!blockUp;
   for (const p of teams[opp]) if (!(bp && bp.team === opp && bp.blockers.includes(p))) {
     p.hop = now + .04 + Math.random() * .06;
@@ -3569,7 +3571,9 @@ function processPending() {
       } else {
         const r = Math.random(), ub = blockPlan && blockPlan.team === 0;
         const ty = r < .1 ? 'T' : r < .24 ? 'P' : r < .29 && ub ? 'O' : 'S';
-        doAttack(P, ty === 'T' ? {q: .6, tip: true} : {q: clamp(lvl(P.team).att + rnd() * .3 - clutchErr(P.team) * 1.5, .2, 1), type: ty});
+        // błąd w ataku komputera (aut albo siatka) – w siatkówce ok. 8–10% ataków; częściej w końcówce seta
+        const eA = ATK_E - lvl(P.team).att * .06 + clutchErr(P.team), miss = ty !== 'T' && !NET.live && Math.random() < eA ? (Math.random() < .6 ? 'out' : 'net') : null;
+        doAttack(P, ty === 'T' ? {q: .6, tip: true} : {q: clamp(lvl(P.team).att + rnd() * .3 - clutchErr(P.team) * 1.5, .2, 1), type: ty, miss});
       }
     }
     return;
