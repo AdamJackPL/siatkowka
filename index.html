@@ -5952,8 +5952,10 @@ const KIT_DEC = `vec3 kDec(vec3 c, sampler2D t, vec4 r, bool back) {
 `;
 // miejsca numerów (cm modelu): z przodu na piersi, z tyłu duży na plecach
 const NUM_F = fem => fem ? [0, 141, 15, 7.5] : [7.5, 147, 18, 9], NUM_B = fem => fem ? [0, 146.5, 25, 18.75] : [0, 147, 27.5, 20.6]; /* przód 2:1 (numer), tył 4:3 (nazwisko u góry + numer) */
-const numDecC = {};
-if (document.fonts) document.fonts.ready.then(() => { for (const k in numDecC) delete numDecC[k]; KIT_GEN++; });
+// tekstury numerów (z nazwiskiem ~1 MB każda): pamięć podręczna LRU, najdawniej używane są zwalniane z karty graficznej
+const numDecC = new Map(), NUMDEC_MAX = 64;
+function numDecPut(k, t) { numDecC.set(k, t); while (numDecC.size > NUMDEC_MAX) { const [k0, t0] = numDecC.entries().next().value; numDecC.delete(k0); t0.dispose(); } return t; }
+if (document.fonts) document.fonts.ready.then(() => { for (const t of numDecC.values()) t.dispose(); numDecC.clear(); KIT_GEN++; });
 // numer do nadruku: cyfry dopasowane do szerokości (jedna cyfra duża, dwie węższe)
 const NUM_ST = ['Z obwódką', 'Z cieniem 3D', 'Prosty'];
 const lumC = h => { const c = new T3.Color(h); return c.r * .3 + c.g * .59 + c.b * .11; };
@@ -5961,7 +5963,7 @@ function numOut(k, nc, shirt) { if (k.nOut) return k.nOut; const ln = lumC(nc), 
   return ln > .55 ? shade(nc, -.62) : (ls < .25 ? '#' + new T3.Color(nc).lerp(new T3.Color('#ffffff'), .75).getHexString() : shade(nc, -.45)); }
 // numer: gruby, lekko zwężony krój; z tyłu nad numerem nazwisko (jak na prawdziwych koszulkach)
 function numDec(n, color, st = 0, out = '#000', nm = '') {
-  const k = [n, color, st, out, nm].join('|'); if (numDecC[k]) return numDecC[k];
+  const k = [n, color, st, out, nm].join('|'); { const t = numDecC.get(k); if (t) { numDecC.delete(k); numDecC.set(k, t); return t; } }
   const back = nm != null && nm !== false, c = document.createElement('canvas'); c.width = 512; c.height = back ? 384 : 256; const g = c.getContext('2d'), s = String(n);
   const NY = back ? 232 : 140, NH = back ? 252 : 236; /* środek i wysokość cyfr */
   let f = NH; g.font = `900 ${f}px "Disp", sans-serif`; const sx = .84, mw = 470; let w = g.measureText(s).width * sx; if (w > mw) { f = Math.floor(f * mw / w); g.font = `900 ${f}px "Disp", sans-serif`; }
@@ -5975,7 +5977,7 @@ function numDec(n, color, st = 0, out = '#000', nm = '') {
   draw(s, NY, g.font, sx);
   if (back && nm) { g.globalCompositeOperation = 'source-over'; let fs = 62; const fn = () => `800 ${fs}px "Disp", sans-serif`; g.font = fn(); const t = nm.toUpperCase(); let tw = g.measureText(t).width; if (tw > 480) { fs = Math.floor(fs * 480 / tw); g.font = fn(); }
     const f0 = f; f = fs * 1.3; g.save(); g.translate(256, 52); g.font = fn(); if (st !== 2) { g.strokeStyle = out; g.lineWidth = Math.max(4, fs * .1); g.strokeText(t, 0, 0); } g.fillStyle = color; g.fillText(t, 0, 0); g.restore(); f = f0; }
-  const t = new T3.CanvasTexture(c); t.anisotropy = 4; return numDecC[k] = t;
+  const t = new T3.CanvasTexture(c); t.anisotropy = 4; return numDecPut(k, t);
 }
 // nazwisko zawodnika z danym numerem (na plecy koszulki)
 function shName(T, no) { const p = T && (T.players || []).find(q => q.no === no); if (!p || !p.name) return ''; const w = p.name.trim().split(/\s+/); return w[w.length - 1].slice(0, 14); }
