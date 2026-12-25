@@ -3657,6 +3657,7 @@ function land() {
   else if (side === ball.lastTeam) why = 'Piłka nieodebrana';
   call(1 - side, why);
 }
+const LAST_CM = [];
 function award(team, why) {
   if (state !== 'rally') return;
   pending = null; blockPlan = null; hideChoices();
@@ -3665,7 +3666,10 @@ function award(team, why) {
   score[team]++;
   if (team !== serveTeam) rotate(team);
   serveTeam = team;
-  banner = {t: 'Punkt: ' + kit(team).name, sub: commentFor(team, why), until: now + 2};
+  // komentarz bez powtórek: zdanie, które padło w ostatnich 4 punktach, losujemy jeszcze raz (do 4 prób)
+  let cm = commentFor(team, why); for (let k = 0; k < 4 && cm && LAST_CM.includes(cm); k++) cm = commentFor(team, why);
+  if (cm) { LAST_CM.push(cm); if (LAST_CM.length > 4) LAST_CM.shift(); }
+  banner = {t: 'Punkt: ' + kit(team).name, sub: cm, until: now + 2};
   banner.v = banner.sub && banner.sub !== why ? banner.sub : `${why}. Punkt dla drużyny ${kit(team).name}.`;
   if (!demo) { const h = hype(team, why); if (h) { speak(h, 2); speak(banner.v, 1); } else speak(banner.v, 2); }
   if (!demo) { sfx('whistleEnd'); sfx(team === 0 ? 'cheer' : 'boo'); try { navigator.vibrate?.(team === 0 ? 40 : [30, 40, 30]); } catch (e) {} }
