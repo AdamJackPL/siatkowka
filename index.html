@@ -549,7 +549,7 @@ if (!window.THREE) { document.getElementById('load').textContent = 'Nie udało s
 // ================= stałe =================
 const G = 9.81, NET_H = 2.43, BR = 0.105, HW = 4.5, HL = 9, BV = .16; // BV: promień piłki na ekranie (do sędziowania linii: to, co widać)
 // realizm (v2.37): progi asów dla przyjęcia komputera
-const ACE_K = .3, ACE_J = .16, ATK_E = .13;
+const ACE_K = .3, ACE_J = .16, ATK_E = .13, BLK_T = 1.3, BLK_S = .14;
 const LV = [
   {pass: .52, dig: .26, att: .42, blk: .22, srv: .35, win: 1.7},
   {pass: .64, dig: .4, att: .62, blk: .44, srv: .6, win: 1.0},
@@ -3535,7 +3535,7 @@ function doAttack(P, o) {
   if (bp && bp.team === opp && c && c.y > NET_H && !ball.ev) {
     const bq = bp.user ? (bp.tap != null ? timingQ(Math.abs(bp.tap - bp.tA + BLK_LEAD)) : .12) : bp.q;
     const top = NET_H + .05 + bq * .5;
-    if (c.y < top && Math.random() < (.3 + bq * .55) * bm) for (const p of bp.blockers) {
+    if (c.y < top && Math.random() < (.3 + bq * .55) * bm * (bp.user ? 1 : BLK_T)) for (const p of bp.blockers) {
       if (Math.abs(p.x - c.x) < .48 && Math.abs(p.z) < 1.1) {
         ball.ev = {t: ball.t0 + c.tau, type: 'block', x: c.x, y: c.y, q: bq, by: opp, blocker: p};
         pending = null; return;
@@ -3615,7 +3615,7 @@ function processEvent() {
     sfx('block', e.x); shake = .3; netHit(e.x, NET_H - .12, Math.sign(ball.z || 1), .08);
     floatTxtAt('BLOK!', e.x, 3.4, 0);
     { const rf = Math.random(); if (rf < .03 && techFault(bt, 'Dotknięcie siatki', e.blocker)) return; if (rf < .038 && techFault(bt, 'Przekroczenie linii środkowej', e.blocker)) return; }
-    const pK = .42 + e.q * .2;
+    const pK = .42 + e.q * .2 + (isUser(bt) ? 0 : BLK_S); // blok komputera trochę częściej punktowy (realizm v2.37)
     if (r < pK) { // blok „w podłogę”: piłka pionowo w dół tuż przy siatce – w ok. 90% nie do obrony
       const w = toW(hitter, clamp(toW(hitter, e.x, 0).x + rnd() * 1.2, -4.2, 4.2), .45 + Math.random() * 1.5);
       launch({x: e.x, y: e.y, z: dirBack * .2}, {x: w.x, y: BR, z: w.z}, .32, bt, 'block');
