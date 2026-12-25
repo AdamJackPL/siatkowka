@@ -5024,7 +5024,8 @@ function sepPl() {
   for (const T of teams) for (let i = 0; i < T.length; i++) { const a = T[i]; if (a.appr || a.y > .05) continue;
     for (let j = i + 1; j < T.length; j++) { const b = T[j]; if (b.appr || b.y > .05) continue;
       let dx = b.x - a.x, dz = b.z - a.z, d = Math.hypot(dx, dz); if (d >= SEP_D) continue;
-      if (d < 1e-3) { dx = a.t === 0 ? 1 : -1; dz = 0; d = 1; } else { dx /= d; dz /= d; }
+      if (Math.abs(a.z) < 1.6 && Math.abs(b.z) < 1.6) { dx = Math.sign(dx) || (i % 2 ? 1 : -1); dz = 0; } // przy siatce (blok) obok siebie wzdłuż siatki, nie jeden za drugim
+      else if (d < 1e-3) { dx = a.t === 0 ? 1 : -1; dz = 0; d = 1; } else { dx /= d; dz /= d; }
       const k = (SEP_D - Math.max(d, 1e-3)) * .25;
       // idący na siebie (np. zamiana miejsc przy siatce) obchodzą się bokiem, zamiast blokować się nawzajem
       const toward = ((a.gx - a.x) * dx + (a.gz - a.z) * dz > .05) || ((b.gx - b.x) * -dx + (b.gz - b.z) * -dz > .05), q = toward ? k * 1.6 : 0;
