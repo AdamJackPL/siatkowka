@@ -839,6 +839,19 @@ const premEarly = () => !!LS.get('siatk-prem-early', false);
 const premHas = () => !!LS.get('siatk-premium', false) || premEarly();
 let TEAMS = (LS.get('siatk-teams-v1', null) || JSON.parse(JSON.stringify(DEFAULT_TEAMS))).map(fixRoster);
 const saveTeams = () => LS.set('siatk-teams-v1', TEAMS.filter(t => !t.srv && !t.car));
+// jednorazowo: duże logo PNG zapisane przed v2.36 przepisujemy na WebP (ok. 2× mniej miejsca w pamięci telefonu)
+function logosToWebp() {
+  if (LS.get('siatk-webp1', false) || typeof imgURL !== 'function') return;
+  const jobs = [], walk = o => { if (!o || typeof o !== 'object') return; for (const k in o) { const v = o[k];
+    if (typeof v === 'string' && v.length > 12000 && v.startsWith('data:image/png;base64,')) jobs.push([o, k, v]); else if (v && typeof v === 'object') walk(v); } };
+  TEAMS.filter(t => !t.srv && !t.car).forEach(walk);
+  if (!jobs.length) { LS.set('siatk-webp1', true); return; }
+  let n = 0;
+  Promise.all(jobs.map(([o, k, v]) => new Promise(done => { const im = new Image(); im.onerror = done;
+    im.onload = () => { try { const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; c.getContext('2d').drawImage(im, 0, 0); const u = imgURL(c); if (u.length < v.length && o[k] === v) { o[k] = u; n++; } } catch (e) {} done(); };
+    im.src = v; }))).then(() => { if (n) saveTeams(); LS.set('siatk-webp1', true); });
+}
+setTimeout(logosToWebp, 4000);
 const teamById = id => TEAMS.find(t => t.id === id) || TEAMS[0];
 function surname(n) { const p = String(n || '').trim().split(/\s+/); return p.length > 1 ? p.slice(1).join(' ') : p[0] || ''; }
 // v1.42: starsze zapisy dostają nowe kluby (raz; usunięte potem przez gracza nie wracają)
