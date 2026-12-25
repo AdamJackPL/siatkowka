@@ -6744,7 +6744,8 @@ function benchTick(dt) {
       else { r.g.position.set(BX + .06, 0, z);
         P = won ? sitPose(clapPose(ph, true), .02) : lost ? sitPose({sx: [-.5, -.5], sz: [-.05, .05], ex: [-.9, -.9]}, .42) : state === 'rally' ? sitPose(SIT, .28) : SIT; }
       r.g.rotation.y = -Math.PI / 2 + (state === 'anthem' ? 0 : s * (.25 - i * .05)); r.yaw = r.g.rotation.y;
-      applyPose(r, P, dt);
+      // siedzący rezerwowi prawie się nie ruszają: ich pozę liczymy 20 razy na sekundę (oszczędność procesora w telefonie); celebracje co klatkę
+      r.bdt = (r.bdt || 0) + dt; if (up || won || r.bdt >= 1 / 20 || !r.posed) { applyPose(r, P, r.bdt); r.bdt = 0; r.posed = 1; }
     });
     // trener
     const c = coachR[t]; setKit(c, {...k, shirt: shade(k.shirt, -.55), shorts: '#1b202b', sock: '#1b202b', num: k.num, pat: undefined, logo: undefined, shirt2: undefined, shoe: '#1b202b', sole: '#111111'}, false, 0);
