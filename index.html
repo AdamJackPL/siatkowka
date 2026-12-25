@@ -7074,9 +7074,11 @@ function drawHud() {
   });
   ctx.fillStyle = '#ffffffcc'; ctx.font = '800 12px Nunito, sans-serif'; ctx.textAlign = 'left';
   ctx.fillText(demo ? 'POKAZ' : `SET ${setNo}`, x + 2, y + 72);
-  if (state === 'rally' && ball.touches && !demo && ball.kind !== 'serve' && ball.kind !== 'attack' && ball.kind !== 'tip') {
-    ctx.textAlign = 'right'; ctx.font = '800 14px Nunito, sans-serif'; ctx.fillStyle = '#fff';
-    ctx.fillText(`${kit(ball.lastTeam).ab}: odbicie ${ball.touches}/3`, 930, 26);
+  // licznik odbić pod tablicą wyników (wcześniej w prawym górnym rogu – zasłaniały go przyciski dźwięku i pauzy)
+  if (state === 'rally' && ball.touches && !demo && !REPLAY && ball.kind !== 'serve' && ball.kind !== 'attack' && ball.kind !== 'tip') {
+    ctx.font = '800 13px Nunito, sans-serif'; const tx = `${kit(ball.lastTeam).ab}: odbicie ${ball.touches}/3`, tw = ctx.measureText(tx).width;
+    ctx.fillStyle = '#0b1424b0'; ctx.fillRect(x, y + 82, tw + 14, 20);
+    ctx.textAlign = 'left'; ctx.fillStyle = ball.touches === 3 ? '#ffd84d' : '#fff'; ctx.fillText(tx, x + 7, y + 92);
   }
   if (now < banner.until && banner.t) {
     ctx.textAlign = 'center';
