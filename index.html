@@ -179,7 +179,7 @@ body.rot .ov{gap:5px}body.rot #setup .lbl:not(#modeInfo){display:none}body.rot #
 .toggles span.on{background:#2fbf71;color:#04210f}
 .langRow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 16px;border-radius:10px;background:#ffffff1f;font-weight:800}
 .langRow select{min-width:140px}
-.adInfo{font-size:12.5px;opacity:.8;margin:8px 2px 0;text-align:left}
+.adInfo[hidden]{display:none}.adInfo{font-size:12.5px;opacity:.8;margin:8px 2px 0;text-align:left}
 /* ustawienia w poziomie: dwie kolumny, żeby wszystko było widać bez przewijania */
 @media (min-width:600px) and (orientation:landscape){#settings .toggles{grid-template-columns:1fr 1fr;width:min(900px,96%);gap:6px 10px}#settings .langRow,#settings .adInfo{grid-column:1/-1}#settings .toggles button{padding:7px 14px;min-height:40px}#settings .toggles b{font-size:14px}}
 @media (max-height:420px) and (orientation:landscape){#settings.ov{padding:6px;gap:5px}#settings h1{font-size:24px;margin:0}#settings .langRow{padding:3px 14px}#settings .langRow select{min-height:30px;padding:2px 8px}#settings .toggles button{min-height:34px;padding:4px 12px;line-height:1.15}#settings .toggles b{font-size:13px}#settings .toggles span{font-size:12px;padding:2px 8px}#settings .adInfo{margin-top:2px;font-size:11.5px}#setBack{min-height:36px}}
@@ -364,7 +364,7 @@ input,textarea,select{scroll-margin-top:56px}
     </div>
   </div>
   <div id="settings" class="ov" hidden>
-    <h1 style="font-size:clamp(24px,4vw,40px)">Ustawienia</h1>
+    <h1 id="setTitle" style="font-size:clamp(24px,4vw,40px)">Ustawienia</h1>
     <div class="toggles">
       <label class="langRow" translate="no"><b>🌐 Język · Language</b><select id="langSel"></select></label>
       <button id="sndTgl"><b>🔊 Dźwięk</b><span></span></button>
@@ -375,7 +375,7 @@ input,textarea,select{scroll-margin-top:56px}
       <button id="chTgl"><b>📹 Challenge (weryfikacja wideo)</b><span></span></button>
       <button id="paceBtn"><b>⏩ Tempo gry</b><span></span></button>
       <button id="gfxBtn"><b>🖥 Jakość grafiki</b><span></span></button><button id="warmBtn"><b>🏃 Rozgrzewka przed meczem</b><span></span></button><button id="introBtn"><b>📢 Prezentacja składów</b><span></span></button><button id="remBtn" hidden><b>🔔 Przypomnienia</b><span></span></button><button id="premBtn"><b>⭐ Premium</b><span></span></button><button id="adPrivBtn" hidden><b>🔒 Prywatność reklam</b><span></span></button>
-      <div class="adInfo" id="adInfo"></div>
+      <div class="adInfo" id="adInfo" hidden></div>
     </div>
     <div class="row"><button class="go" id="setBack">Gotowe</button></div>
   </div>
@@ -917,8 +917,9 @@ function srvFetch() {
     SRV.net = 'ok'; LS.set(SRV_KEY, d); LS.set('siatk-srv-t', Date.now()); srvApply(d); if (typeof refreshMenu === 'function' && !$('menu').hidden) refreshMenu();
   }).catch(() => { SRV.net = 'offline'; adInfo(); });
 }
+// linijka diagnostyczna reklam z serwera – dla właściciela gry; włącza się 5 stuknięciami w tytuł „Ustawienia”
 function adInfo() {
-  const el = document.getElementById('adInfo'); if (!el) return;
+  const el = document.getElementById('adInfo'); if (!el) return; el.hidden = !LS.get('siatk-srvinfo', false);
   const t = LS.get('siatk-srv-t', 0);
   el.textContent = `📢 Reklamy z serwera · kraj: ${AD_CC || '?'} · kampanie: ${SRV.camp.length} · kluby: ${SRV.clubs}` + (SRV.net === 'ok' ? '' : t ? ` · offline (${new Date(t).toLocaleDateString()})` : ' · offline');
 }
@@ -8206,6 +8207,7 @@ $('overX2').onclick = () => ADS.reward();
 $('premBuy').onclick = () => PREM.buy(); $('premRestore').onclick = () => PREM.restore();
 $('premBack').onclick = () => { const f = PREM.from; if (f === 'teams') { showOnly('teams'); edLockUI(); } else if (f === 'menu') { showOnly('menu'); refreshMenu(); } else showOnly(f); };
 $('premBtn').onclick = () => openPrem('settings');
+{ let n = 0, t0 = 0; $('setTitle').onclick = () => { const t = Date.now(); n = t - t0 < 800 ? n + 1 : 1; t0 = t; if (n >= 5) { n = 0; LS.set('siatk-srvinfo', !LS.get('siatk-srvinfo', false)); adInfo(); } }; }
 $('adPrivBtn').onclick = () => { try { ADS.plug.privacy().then(r => { ADS.st = r; premUI(); }); } catch (e) {} };
 document.addEventListener('click', e => { if (e.target && e.target.id === 'edLockP') openPrem('teams'); });
 document.getElementById('pauseBtn').onclick = togglePause;
