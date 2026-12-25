@@ -1497,3 +1497,17 @@
 1496	La palla ha toccato la linea
 1497	A # cm dalla linea, dentro
 1498	# cm oltre la linea
+1499	Cosa controlliamo?
+1500	📏 Fuori / dentro
+1501	✋ Tocco del muro
+1502	🕸 Tocco della rete
+1503	controlliamo un tocco della rete
+1504	TOCCO DELLA RETE
+1505	NESSUN TOCCO DELLA RETE
+1506	CHALLENGE · MURO
+1507	CHALLENGE · RETE
+1508	Challenge per fermare il gioco: {0}
+1509	Un challenge per fermare il gioco! L'allenatore di {0} chiede la verifica anche se sembrava tutto chiaro, forse solo per spezzare la serie avversaria.
+1510	Un challenge per fermare il gioco! L'allenatrice di {0} chiede la verifica anche se sembrava tutto chiaro, forse solo per spezzare la serie avversaria.
+1511	Sembra un challenge per fermare il gioco: l'allenatore di {0} concede un attimo di respiro alla squadra.
+1512	Sembra un challenge per fermare il gioco: l'allenatrice di {0} concede un attimo di respiro alla squadra.

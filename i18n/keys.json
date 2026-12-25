@@ -1497,5 +1497,19 @@
 "Monster block! {0} zamyka siatkę!",
 "Piłka dotknęła linii",
 "# cm od linii, w boisku",
-"# cm za linią"
+"# cm za linią",
+"Co sprawdzamy?",
+"📏 Aut / w boisku",
+"✋ Dotknięcie bloku",
+"🕸 Dotknięcie siatki",
+"sprawdzamy dotknięcie siatki",
+"DOTKNIĘCIE SIATKI",
+"BEZ DOTKNIĘCIA SIATKI",
+"CHALLENGE · BLOK",
+"CHALLENGE · SIATKA",
+"Czasochallenge: {0}",
+"Czasochallenge! Trener drużyny {0} bierze challenge, choć wszystko wyglądało jasno – raczej żeby przerwać serię rywali.",
+"Czasochallenge! Trenerka drużyny {0} bierze challenge, choć wszystko wyglądało jasno – raczej żeby przerwać serię rywali.",
+"To wygląda na czasochallenge – trener drużyny {0} daje zespołowi chwilę oddechu.",
+"To wygląda na czasochallenge – trenerka drużyny {0} daje zespołowi chwilę oddechu."
 ]
