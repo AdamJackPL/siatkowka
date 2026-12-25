@@ -5007,9 +5007,22 @@ function movePl(p, dt) {
   const k = (now - p.jumpPeak) / .42;
   p.y = Math.abs(k) < 1 ? p.jumpH * (1 - k * k) : 0;
 }
+// zawodnicy jednej drużyny nie przenikają się: stojący na parkiecie trzymają ok. 0,5 m odstępu (np. dwaj blokujący, mijanie się przy zmianie miejsc)
+const SEP_D = .5;
+function sepPl() {
+  for (const T of teams) for (let i = 0; i < T.length; i++) { const a = T[i]; if (a.appr || a.y > .05) continue;
+    for (let j = i + 1; j < T.length; j++) { const b = T[j]; if (b.appr || b.y > .05) continue;
+      let dx = b.x - a.x, dz = b.z - a.z, d = Math.hypot(dx, dz); if (d >= SEP_D) continue;
+      if (d < 1e-3) { dx = a.t === 0 ? 1 : -1; dz = 0; d = 1; } else { dx /= d; dz /= d; }
+      const k = (SEP_D - Math.max(d, 1e-3)) * .25;
+      // idący na siebie (np. zamiana miejsc przy siatce) obchodzą się bokiem, zamiast blokować się nawzajem
+      const toward = ((a.gx - a.x) * dx + (a.gz - a.z) * dz > .05) || ((b.gx - b.x) * -dx + (b.gz - b.z) * -dz > .05), q = toward ? k * 1.6 : 0;
+      a.x += -dx * k + dz * q; a.z += -dz * k - dx * q; b.x += dx * k - dz * q; b.z += dz * k + dx * q; } }
+}
 function step(dt) {
   now += dt;
   for (const t of teams) for (const p of t) movePl(p, dt);
+  if ((state === 'serve' || state === 'toss' || state === 'rally') && !(NET.live && NET.role === 'guest')) sepPl();
   if (state === 'warm') { warmTick(dt); return; }
   if (state === 'intro') { introTick(dt); return; }
   if (state === 'mvp') { mvpTick(dt); return; }
