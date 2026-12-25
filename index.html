@@ -2569,6 +2569,7 @@ function replayFrame(real) {
   const s0 = B[i], s1 = B[i + 1] && B[i + 1].n > s0.n ? B[i + 1] : null;
   now = R.rt;
   applySnap(s0, s1, s1 ? clamp((R.rt - s0.n) / (s1.n - s0.n), 0, 1) : 0, false);
+  score = [...R.save.score]; sets = [...R.save.sets]; setNo = R.save.setNo; // tablica wyników w powtórce: aktualny wynik (już z tym punktem)
   for (const s of B) if (s.n > R.fxT && s.n <= R.rt) for (const e of s.fx) sfx(e[0], e[1]);
   R.fxT = R.rt;
 }
