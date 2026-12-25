@@ -5504,9 +5504,12 @@ function setHall(team) {
 // co 3 s i po powrocie do aplikacji sprawdzamy piksel na środku boiska i w razie potrzeby rysujemy halę od nowa
 function floorGuard() {
   // odczyt piksela zatrzymuje kartę graficzną na chwilę – nie w trakcie akcji (wtedy mogło przycinać co 3 s), tylko między punktami i w menu
-  if (!FLOOR.tex || document.hidden || state === 'rally' || state === 'toss') return; const c = FLOOR.tex.image; let bad = false;
+  if (!FLOOR.tex || document.hidden || state === 'rally' || state === 'toss' || state === 'challenge' || REPLAY) return; const c = FLOOR.tex.image; let bad = false;
   try { const g = c.getContext('2d'); bad = (g.isContextLost && g.isContextLost()) || g.getImageData(c.width >> 1, c.height >> 1, 1, 1).data[3] === 0; } catch (e) { bad = true; }
   if (!bad) return;
+  // przebudowa hali to chwilowe zwolnienie tekstur (czarne plamy) – nie częściej niż co 30 s, żeby przy braku pamięci nie migała co 3 s
+  const tn = performance.now(); if (tn - (floorGuard.at || -1e9) < 30000) return; floorGuard.at = tn;
+  try { gfxLog('parkiet: przebudowa hali'); } catch (e) {}
   hallSig = ''; JUMBO.sig = ''; try { setHall(window.__hlPrevT || MT.find(t => t && t.id === hallCur) || MT[0] || DEFAULT_TEAMS[0]); } catch (e) {}
 }
 setInterval(floorGuard, 3000);
