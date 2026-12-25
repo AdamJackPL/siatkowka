@@ -4984,7 +4984,10 @@ function movePl(p, dt) {
   if (A && now > A.tL + .05) { p.appr = null; if (A.after) [p.gx, p.gz, p.spd] = A.after; else { p.gx = A.bx; p.gz = A.bz; } }
   else if (A && now >= A.tJ) { // lot do przodu w wyskoku
     const k = clamp((now - A.tJ) / (A.tL - A.tJ), 0, 1), e = 1 - (1 - k) * (1 - k); // mocne wybicie w przód: do uderzenia (połowa lotu) pokonuje 3/4 dystansu
-    const nx = A.ax + (A.bx - A.ax) * e, nz = A.az + (A.bz - A.az) * e;
+    // spóźniony do miejsca wybicia (np. po przyjęciu): zamiast przeskoku zawodnik nadrabia zaległość w locie, do chwili uderzenia
+    if (A.ox == null) { A.ox = p.x - A.ax; A.oz = p.z - A.az; if (Math.hypot(A.ox, A.oz) < .05) A.ox = A.oz = 0; }
+    const off = Math.max(0, 1 - k / .5), off2 = off * off;
+    const nx = A.ax + (A.bx - A.ax) * e + A.ox * off2, nz = A.az + (A.bz - A.az) * e + A.oz * off2;
     p.vx = (nx - p.x) / dt; p.vz = (nz - p.z) / dt; p.vel = Math.hypot(p.vx, p.vz);
     p.x = nx; p.z = nz; p.gx = A.bx; p.gz = A.bz;
     const kk = (now - p.jumpPeak) / .42; p.y = Math.abs(kk) < 1 ? p.jumpH * (1 - kk * kk) : 0;
