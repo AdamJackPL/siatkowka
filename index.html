@@ -5019,6 +5019,8 @@ function logoImg(src) {
   im.onload = () => { e.ok = true; hallSig = ''; try { setHall(window.__hlPrevT || MT.find(t => t && t.id === hallCur) || MT[0]); } catch (_) {} };
   im.src = src; return null;
 }
+// obrazek z płótna do zapisu: WebP (z przezroczystością, ok. 2× mniejszy niż PNG), gdy przeglądarka go umie, inaczej PNG
+function imgURL(c) { const p = c.toDataURL('image/png'); let w = ''; try { w = c.toDataURL('image/webp', .9); } catch (e) {} return w.startsWith('data:image/webp') && w.length < p.length * .9 ? w : p; }
 // zamiana wgranego pliku na małe logo (maks. 480×180, PNG z przezroczystością albo JPEG, gdy PNG za duży)
 function logoConvert(file, MW = 480, MH = 180, LIM = 150000) {
   return new Promise((ok, bad) => {
@@ -5027,7 +5029,7 @@ function logoConvert(file, MW = 480, MH = 180, LIM = 150000) {
       im.onload = () => { let k = Math.min(1, MW / im.width, MH / im.height), w, h, c, u;
         // PNG (z przezroczystością) – a gdy za duży, najpierw zmniejszamy, dopiero na końcu JPEG
         for (let n = 0; n < 6; n++, k *= .8) { w = Math.max(1, Math.round(im.width * k)); h = Math.max(1, Math.round(im.height * k));
-          c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(im, 0, 0, w, h); u = c.toDataURL('image/png'); if (u.length <= LIM || w < 160) break; }
+          c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(im, 0, 0, w, h); u = imgURL(c); if (u.length <= LIM || w < 160) break; }
         if (u.length > LIM) { const c2 = document.createElement('canvas'); c2.width = w; c2.height = h; const g2 = c2.getContext('2d'); g2.fillStyle = '#fff'; g2.fillRect(0, 0, w, h); g2.drawImage(c, 0, 0); u = c2.toDataURL('image/jpeg', .85); }
         ok(u); };
       im.src = r.result; };
@@ -7481,7 +7483,7 @@ function edLogoFile(f, back) {
   if (!f) return; const rd = new FileReader();
   rd.onload = () => { const im = new Image(); im.onload = () => {
     const k = Math.min(1, 256 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(im.width * k)); c.height = Math.max(1, Math.round(im.height * k));
-    c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); let u = c.toDataURL('image/png'); if (u.length > 80000) u = c.toDataURL('image/jpeg', .85);
+    c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); let u = imgURL(c); if (u.length > 80000) u = c.toDataURL('image/jpeg', .85);
     if (back) { edLogoB = u; kitView(true); } else edLogo = u; edLogoUI(); kitSync(); if (logoHasBg(c)) $(back ? 'ed_logoBBg' : 'ed_logoBg').classList.add('go');
   }; im.onerror = () => edMsg(TR('Nie mogę odczytać tego obrazka.'), true); im.src = rd.result; };
   rd.readAsDataURL(f);
@@ -7574,7 +7576,7 @@ function logoCutBg(back) {
     for (let i = 0; i < w; i++) st.push(i, (h - 1) * w + i); for (let j = 0; j < h; j++) st.push(j * w, j * w + w - 1);
     while (st.length) { const i = st.pop(); if (seen[i]) continue; seen[i] = 1; if (!ok(i)) continue; d[i * 4 + 3] = 0; const a = i % w, b = (i / w) | 0;
       if (a > 0) st.push(i - 1); if (a < w - 1) st.push(i + 1); if (b > 0) st.push(i - w); if (b < h - 1) st.push(i + w); }
-    x.putImageData(D, 0, 0); if (back) edLogoB = c.toDataURL('image/png'); else edLogo = c.toDataURL('image/png'); $(back ? 'ed_logoBBg' : 'ed_logoBg').classList.remove('go'); edLogoUI(); kitSync(); };
+    x.putImageData(D, 0, 0); if (back) edLogoB = imgURL(c); else edLogo = imgURL(c); $(back ? 'ed_logoBBg' : 'ed_logoBg').classList.remove('go'); edLogoUI(); kitSync(); };
   im.src = src;
 }
 function kitWire() {
