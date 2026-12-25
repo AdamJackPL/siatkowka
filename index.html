@@ -548,6 +548,8 @@ input,textarea,select{scroll-margin-top:56px}
 if (!window.THREE) { document.getElementById('load').textContent = 'Nie udało się wczytać grafiki 3D. Odśwież stronę.'; throw new Error('no three'); }
 // ================= stałe =================
 const G = 9.81, NET_H = 2.43, BR = 0.105, HW = 4.5, HL = 9, BV = .16; // BV: promień piłki na ekranie (do sędziowania linii: to, co widać)
+// realizm (v2.37): progi asów dla przyjęcia komputera
+const ACE_K = .3, ACE_J = .16;
 const LV = [
   {pass: .52, dig: .26, att: .42, blk: .22, srv: .35, win: 1.7},
   {pass: .64, dig: .4, att: .62, blk: .44, srv: .6, win: 1.0},
@@ -3560,7 +3562,9 @@ function processPending() {
       if (P.type === 'pass') {
         const base = (ball.kind === 'serve' ? lvl(P.team).pass + .06 - ball.serveDiff * .3 : lvl(P.team).dig + ball.digMod) - (1 - (P.pl.st ?? 1)) * .12 + aD(P.pl, 'rec') - clutchErr(P.team);
         let q = clamp(base + rnd() * .38, 0, 1);
-        if (q < .12) q = -1;
+        // as: im trudniejsza zagrywka (mocna z wyskoku, przy linii, w lukę), tym większa szansa, że przyjęcie się nie uda
+        const aceT = ball.kind === 'serve' ? ACE_K * ball.serveDiff * ball.serveDiff + (ball.srvK === 'jump' ? ACE_J * ball.pw : 0) : 0;
+        if (q < .12 + aceT) q = -1;
         doPass(P, q);
       } else {
         const r = Math.random(), ub = blockPlan && blockPlan.team === 0;
