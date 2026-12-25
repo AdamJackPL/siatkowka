@@ -3805,10 +3805,11 @@ function hype(team, why) {
 // nagrania: domena publiczna (US Navy Band), pobierane z serwera gry; bez pliku ceremonia odbywa się bez muzyki
 let ANTH_ON = LS.get('siatk-anthem', true), ANTH = null;
 const ANTH_X = 3.3;
-const ANTH_BUF = {}, ANTH_MAX = 45, ANTH_HAS = 'POL BRA ITA FRA USA SLO ARG SRB GER CAN NED'.split(' ');
+// bez Słowenii: muzykę „Zdravljicy” napisał Stanko Premrl (zm. 1965) – kompozycja może być w UE chroniona do 2035 r.
+const ANTH_BUF = {}, ANTH_MAX = 45, ANTH_HAS = 'POL BRA ITA FRA USA ARG SRB GER CAN NED'.split(' ');
 const anthUrl = cc => (window.__anthBase || SRV_BASE + 'hymny/') + cc + '.mp3';
 // zapas: oryginał z Wikimedia Commons (gdy na serwerze gry nie ma pliku)
-const ANTH_WM = {"ARG": "e/ec/Himno_Nacional_Argentino_short_instrumental.ogg", "BRA": "9/9b/Hino_Nacional_Brasileiro_instrumental.ogg", "CAN": "b/b4/United_States_Navy_Band_-_O_Canada.ogg", "FRA": "3/30/La_Marseillaise.ogg", "GER": "a/a6/German_national_anthem_performed_by_the_US_Navy_Band.ogg", "ITA": "b/b1/National_anthem_of_Italy_-_U.S._Navy_Band_%28short_version%29.ogg", "NED": "f/f5/United_States_Navy_Band_-_Het_Wilhelmus_%28tempo_corrected%29.ogg", "POL": "b/b1/Mazurek_Dabrowskiego.ogg", "SLO": "3/30/Slovenia%27s_national_anthem%2C_performed_by_the_United_States_Navy_Band.oga", "SRB": "c/c8/Serbian_national_anthem%2C_performed_by_the_United_States_Navy_Band.mp3", "USA": "2/25/%22The_Star-Spangled_Banner%22_performed_by_the_United_States_Navy_Band.mp3"};
+const ANTH_WM = {"ARG": "e/ec/Himno_Nacional_Argentino_short_instrumental.ogg", "BRA": "9/9b/Hino_Nacional_Brasileiro_instrumental.ogg", "CAN": "b/b4/United_States_Navy_Band_-_O_Canada.ogg", "FRA": "3/30/La_Marseillaise.ogg", "GER": "a/a6/German_national_anthem_performed_by_the_US_Navy_Band.ogg", "ITA": "b/b1/National_anthem_of_Italy_-_U.S._Navy_Band_%28short_version%29.ogg", "NED": "f/f5/United_States_Navy_Band_-_Het_Wilhelmus_%28tempo_corrected%29.ogg", "POL": "b/b1/Mazurek_Dabrowskiego.ogg", "SRB": "c/c8/Serbian_national_anthem%2C_performed_by_the_United_States_Navy_Band.mp3", "USA": "2/25/%22The_Star-Spangled_Banner%22_performed_by_the_United_States_Navy_Band.mp3"};
 function anthLoad(cc) {
   if (!ANTH_HAS.includes(cc)) return Promise.resolve(-1);
   if (!ANTH_BUF[cc]) ANTH_BUF[cc] = (async () => {
