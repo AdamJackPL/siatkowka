@@ -4464,11 +4464,14 @@ function serveHit(tq, power) {
   const er = (jump ? .5 : jf ? .36 : .3) + (1 - tq) * 1.6 + over * 10 + under * 1.5;
   const tg = {x: target.x + rnd() * er, y: BR, z: target.z + rnd() * er * (short ? .6 : 1.1)};
   if (short) { const lt = toW(opp, tg.x, tg.z); if (Math.abs(lt.z) < .5) tg.z = (opp === 0 ? 1 : -1) * .5 * (lt.z < 0 ? -1 : 1); }
+  // zepsuta zagrywka komputera: naprawdę za linię końcową albo w siatkę (wcześniej część „błędów” i tak wpadała w boisko)
+  if (serveInfo.miss === 'long') { const l = toW(opp, tg.x, tg.z), w2 = toW(opp, clamp(l.x, -4.2, 4.2), 9.35 + Math.random() * 1.4); tg.x = w2.x; tg.z = w2.z; }
   const dist = hd(b, tg);
   let T = dist / v;
   // dobre trafienie = piłka przechodzi nad siatką; za mocno albo spóźnione = ryzyko siatki
   const assist = over > .05 ? 0 : tq >= .5 ? 50 : jump ? 1 : 4, stp = 1.05 - .025 * pf, clr = .12 - .05 * pf;
   for (let i = 0; i < assist; i++) { const c = crossFor(b, tg, T, spin); if (!c || c.y > NET_H + clr) break; T *= stp; }
+  if (serveInfo.miss === 'net') for (let i = 0; i < 30; i++) { const c = crossFor(b, tg, T, spin); if (!c || c.y < NET_H - .15) break; T /= 1.04; }
   // trudność dla przyjmujących: prędkość, miejsce (między zawodnikami, przy linii), „pływanie” flota
   let gap = 9; for (const p of teams[opp]) gap = Math.min(gap, hd(p, tg));
   const line = Math.abs(tg.x) > 3.6 || Math.abs(tg.z) > 7.8 ? .2 : 0;
@@ -4909,8 +4912,8 @@ function step(dt) {
     if (S.jump && S.srv.runAt && now >= S.srv.runAt) { const q = S.srv; q.runAt = 0; q.gz = q.runZ; q.spd = 4.8; }
     if (!S.user) { if (now >= S.tossEnd) {
       // jak w prawdziwej siatkówce: mocna zagrywka z wyskoku to ryzyko (ok. 15–20% błędów), flot jest pewniejszy (ok. 7–10%)
-      const L = lvl(S.srv.t), eP = (S.jf ? .16 : S.jump ? .26 : .12) - L.srv * .08 + clutchErr(S.srv.t);
-      if (Math.random() < eP) { if (Math.random() < .55) serveHit(.12, S.power); else serveHit(.9, PW_HI + .05 + Math.random() * .08); }
+      const L = lvl(S.srv.t), eP = (S.jf ? .19 : S.jump ? .3 : .14) - L.srv * .08 + clutchErr(S.srv.t);
+      if (Math.random() < eP) { serveInfo.miss = Math.random() < .5 ? 'net' : 'long'; if (serveInfo.miss === 'net') serveHit(.12, S.power); else serveHit(.9, PW_HI + .05 + Math.random() * .08); }
       else serveHit(clamp(L.srv + .12 + rnd() * .25, .3, 1), S.power); } }
     else if (S.tapT != null && now >= Math.max(S.tapT, S.tossEnd)) serveHit(timingQ(Math.abs(S.tapT - S.tossEnd)), S.power);
     else if (S.tapT == null && now >= S.tossEnd + .22 * winF()) { floatTxt(S.srv, 'Spóźnione!'); serveHit(.15, S.power * .8); }
