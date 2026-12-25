@@ -6982,19 +6982,21 @@ function startMatch(isDemo, objs, resuming) {
   save();
 }
 // ================= przerwany mecz: zapis i wznowienie =================
-const RESUME_KEY = 'siatk-resume-v1';
+const RESUME_KEY = 'siatk-resume-v1'; let resMT = [];
 function saveResume(quiet) {
   if (REPLAY && !demo) { if (quiet === true) return; endReplay(); }
   if (demo || TUT.on || NET.live || NET.role || overDone || !teams || !MT[0] || state === 'over' || state === 'mvp' || state === 'menu') return;
   const so = state === 'setover';
-  const d = {v: 1, t: Date.now(), MT, level: opts.level, len: opts.len, my: opts.my, opp: opts.opp, mode: opts.mode, inComp, compMode: inComp ? opts.mode : null,
+  // drużyny (z logo – nawet setki KB) zapisujemy raz na mecz, a po każdej akcji już tylko wynik i ustawienie
+  if (resMT[0] !== MT[0] || resMT[1] !== MT[1]) { LS.set(RESUME_KEY + '-mt', MT); resMT = [MT[0], MT[1]]; }
+  const d = {v: 1, t: Date.now(), mtSep: 1, level: opts.level, len: opts.len, my: opts.my, opp: opts.opp, mode: opts.mode, inComp, compMode: inComp ? opts.mode : null,
     score: so ? [0, 0] : [...score], sets: [...sets], setNo: so ? setNo + 1 : setNo, serveTeam, lastWinner, streak: so ? {team: -1, n: 0} : streak,
     TO: so ? [0, 0] : TO, SUBS: so ? [0, 0] : SUBS, chLeft: so ? [2, 2] : CH.left, BENCH, ST,
     pl: teams.map(T => T.map(p => ({zone: p.zone, num: p.num, st: p.st ?? 1})))};
   LS.set(RESUME_KEY, d);
 }
-const clearResume = () => LS.del(RESUME_KEY);
-const getResume = () => { const d = LS.get(RESUME_KEY, null); return d && d.v === 1 && d.MT && d.pl ? d : null; };
+const clearResume = () => { LS.del(RESUME_KEY); LS.del(RESUME_KEY + '-mt'); resMT = []; };
+const getResume = () => { const d = LS.get(RESUME_KEY, null); if (d && d.mtSep && !d.MT) d.MT = LS.get(RESUME_KEY + '-mt', null); return d && d.v === 1 && d.MT && d.pl ? d : null; };
 function resumeMatch() {
   const d = getResume(); if (!d) return false;
   opts.level = d.level; opts.len = d.len; opts.my = d.my; opts.opp = d.opp;
