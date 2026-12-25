@@ -5124,7 +5124,7 @@ function logoConvert(file, MW = 480, MH = 180, LIM = 150000) {
 
 // siatka, słupki, antenki, stanowisko sędziego
 // NETW: siatka faluje lekko i ugina się po uderzeniu piłki (fala rozchodzi się i wygasa)
-const NETW = {mesh: null, base: null, imp: [], t: 0, pz: 0, nrm: 0};
+const NETW = {mesh: null, base: null, imp: [], t: 0, pz: 0, nrm: 0, idle: 0};
 function netHit(x, y, dir, amp) {
   NETW.imp.push({x: clamp(x, -4.8, 4.8), y: clamp(y - 1.93, -.5, .5), d: dir || 1, a: amp, t0: NETW.t});
   if (NETW.imp.length > 6) NETW.imp.shift();
@@ -5135,6 +5135,8 @@ function netWave(dt) {
   // piłka przelatująca tuż nad taśmą lekko ją porusza
   if (ball && !REPLAY) { const z = ball.z; if (NETW.pz && Math.sign(z) !== Math.sign(NETW.pz) && Math.abs(ball.x) < HW + .3 && ball.y < NET_H + .35 && ball.y > NET_H - .2 && !ball.held) netHit(ball.x, NET_H - .02, Math.sign(z), .045); NETW.pz = z; }
   NETW.imp = NETW.imp.filter(I => t - I.t0 < 2.6);
+  // spokojne falowanie (ok. 1 cm) wystarczy liczyć 15 razy na sekundę – po uderzeniu piłki co klatkę
+  if (!NETW.imp.length && (NETW.idle += dt) < 1 / 15) return; NETW.idle = 0;
   const P = M.geometry.attributes.position, A = P.array, B = NETW.base;
   for (let i = 0; i < A.length; i += 3) {
     const x = B[i], y = B[i + 1];
