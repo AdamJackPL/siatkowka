@@ -5207,7 +5207,7 @@ JUMBO.tex = canvasTex(512, 192, (g, w, h) => { g.fillStyle = '#05080f'; g.fillRe
 function buildArena(H) {
   const L = ARENA_LAYOUT[H.typ] || ARENA_LAYOUT.hala, sig = H.typ + '|' + H.seats;
   if (sig === ARENA.sig) return false; ARENA.sig = sig;
-  if (ARENA.g) { scene.remove(ARENA.g); ARENA.g.traverse(o => { if (o.geometry && !o.userData.shared) o.geometry.dispose(); if (o.material && o.material !== ledMat && !o.userData.sharedMat) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => m.dispose()); }); }
+  if (ARENA.g) { scene.remove(ARENA.g); ARENA.g.traverse(o => { if (o.geometry && !o.userData.shared) o.geometry.dispose(); if (o.material && o.material !== ledMat && !o.userData.sharedMat) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { if (m.map && m.map.arenaTex) m.map.dispose(); m.dispose(); }); }); }
   const G = ARENA.g = new T3.Group(); scene.add(G);
   const conc = std('#151c2c', {roughness: .95}), seatC = new T3.Color(H.seats);
   const boxes = [], seatBoxes = [], spots = [];
@@ -5327,7 +5327,7 @@ function buildArena(H) {
   for (const [x, r] of [[-5, 1], [6, 3]]) { if (r >= T0.nb) continue;
     const f = new T3.Mesh(new T3.PlaneGeometry(2.6, 1.6), new T3.MeshStandardMaterial({map: flagTex2, roughness: .9, side: T3.DoubleSide})); f.position.set(x, ry(r) + .95, -(T0.zb + r * T0.dx) - .2); G.add(f); }
   // ściany, dach, kratownice z lampami
-  const wallTex = canvasTex(64, 256, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#0a0f1c'); gr.addColorStop(.7, L.walls); gr.addColorStop(1, L.walls); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+  const wallTex = canvasTex(64, 256, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#0a0f1c'); gr.addColorStop(.7, L.walls); gr.addColorStop(1, L.walls); g.fillStyle = gr; g.fillRect(0, 0, w, h); }); wallTex.arenaTex = true; /* zwalniana razem z halą */
   const wallM = new T3.MeshStandardMaterial({map: wallTex, roughness: .95}), depth = -L.wallZ + 22;
   for (const s of [-1, 1]) { const w = new T3.Mesh(new T3.PlaneGeometry(depth, L.roof), wallM); w.rotation.y = -s * Math.PI / 2; w.position.set(s * L.wallX, L.roof / 2, (22 + L.wallZ) / 2); G.add(w); }
   const back = new T3.Mesh(new T3.PlaneGeometry(L.wallX * 2, L.roof), wallM); back.position.set(0, L.roof / 2, L.wallZ); G.add(back);
