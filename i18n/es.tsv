@@ -144,13 +144,13 @@
 143	¡Toque en el bloqueo!
 144	¡Toque en el bloqueo!
 145	¡Defensa! Toca cuando el anillo se cierre
-146	Gira el móvil en horizontal,
+146	Gira el teléfono en horizontal,
 147	Online
 148	Online (partido con código):
 149	Pausa
 150	Partido completo
 151	Primer saque:
-152	El balón va hacia vosotros…
+152	El balón va hacia ustedes…
 153	Punto de partido para
 154	Punto de partido:
 155	Balón no recibido
@@ -325,7 +325,7 @@
 324	colocador
 325	comprobamos el toque del bloqueo
 326	comprobamos si el balón entró
-327	el árbitro a veces se equivoca con balones junto a la línea o con toques del bloqueo. Cuando aparezca el botón dorado «📹 Challenge», puedes pedir la revisión. Tienes 2 challenges por set; uno acertado no se pierde. El ordenador también puede pedir la revisión.
+327	el árbitro a veces se equivoca con balones junto a la línea o con toques del bloqueo. Cuando aparezca el botón dorado «📹 Challenge», puedes pedir la revisión. Tienes 2 challenges por set; uno acertado no se pierde. La computadora también puede pedir la revisión.
 328	así se juega mejor.
 329	texto; color de fondo; color del texto
 330	esto no es un equipo
@@ -339,7 +339,7 @@
 338	igualado
 339	balón alto a la banda (seguro, pero espera un doble bloqueo), rápida por el centro (veloz, necesita buena recepción), banda derecha, pipe desde zaguera,
 340	desafío
-341	contra el ordenador
+341	contra la computadora
 342	a la derecha elige el tipo:
 343	el jugador corre solo hacia el balón y tú tocas cuando el anillo se cierre. ¡No toques un balón que va fuera!
 344	cambiar ▾
@@ -625,7 +625,7 @@
 624	Tu equipo siempre juega.
 625	Límite de {0} equipos: aumenta el número de equipos o quita alguno.
 626	Seleccionados:
-627	el ordenador elige los otros {0}
+627	la computadora elige los otros {0}
 628	un partido
 629	ida y vuelta
 630	{0} jornada
