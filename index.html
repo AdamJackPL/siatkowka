@@ -3357,7 +3357,7 @@ function computeEvents() {
   if (!c || c.y <= 0) return;
   if (c.y < NET_H + BR * .6) ball.ev = {t: ball.t0 + c.tau, type: 'net', x: c.x, y: c.y};
   // zagrywka po taśmie: piłka wyraźnie ociera się o taśmę, traci prędkość i spada krótko za siatką (bez online – tor liczy host)
-  else if (ball.kind === 'serve' && !ball.cord && c.y < NET_H + BV * .95 && Math.random() < .15 && Math.abs(c.x) < HW - .2 && !NET.live && !demo) ball.ev = {t: ball.t0 + c.tau, type: 'cord', x: c.x, y: c.y};
+  else if (ball.kind === 'serve' && !ball.cord && c.y < NET_H + BV * .95 && Math.random() < .05 && Math.abs(c.x) < HW - .2 && !NET.live && !demo) ball.ev = {t: ball.t0 + c.tau, type: 'cord', x: c.x, y: c.y};
   else if (Math.abs(c.x) > HW + .05) ball.ev = {t: ball.t0 + c.tau, type: 'antenna', x: c.x, y: c.y};
 }
 
