@@ -2108,7 +2108,46 @@ function loadPeerJS() {
   if (window.Peer) return Promise.resolve();
   return new Promise((res, rej) => { const s = document.createElement('script'); s.src = PEERJS_URL; s.onload = () => window.Peer ? res() : rej(new Error('brak PeerJS')); s.onerror = () => rej(new Error('Nie udało się wczytać modułu sieci. Sprawdź internet.')); document.head.appendChild(s); });
 }
-const netCfg = () => Object.assign({debug: 0}, window.__NETCFG || {});
+// ---- serwery sieci (v2.60): własny pośrednik połączeń (PeerJS) i przekaźnik TURN; adresy w serwer/siec.json,
+// więc serwer można zmienić bez aktualizacji aplikacji. Gdy własny pośrednik nie odpowiada – zapasowo publiczny PeerJS.
+const NETSRV_KEY = 'siatk-net-srv';
+const NETSRV = {cfg: LS.get(NETSRV_KEY, null), ice: null, iceT: 0, loadT: 0, route: '', broker: ''};
+const withTO = (p, ms) => Promise.race([p, new Promise(r => setTimeout(r, ms))]);
+function netSrvLoad() {
+  NETSRV.loadT = Date.now();
+  return fetch(SRV_BASE + 'siec.json?t=' + Math.floor(Date.now() / 6e5), {cache: 'no-store'}).then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .then(d => { if (d && typeof d === 'object') { NETSRV.cfg = d; LS.set(NETSRV_KEY, d); } }).catch(() => {});
+}
+async function netIce() {
+  const c = NETSRV.cfg; if (!c || !c.ice) return null;
+  if (NETSRV.ice && Date.now() - NETSRV.iceT < 3600e3) return NETSRV.ice;
+  try { const r = await withTO(fetch(c.ice, {cache: 'no-store'}), 4000); if (r && r.ok) { const d = await r.json(); if (d && Array.isArray(d.iceServers)) { NETSRV.ice = d.iceServers; NETSRV.iceT = Date.now(); } } } catch (e) {}
+  return NETSRV.ice;
+}
+const netHasOwn = () => !!(NETSRV.cfg && NETSRV.cfg.posrednik && NETSRV.cfg.posrednik.host && !window.__NETCFG);
+// own = własny pośrednik (gdy jest w siec.json), inaczej publiczny PeerJS; przekaźnik TURN – własny, gdy działa, inaczej domyślne serwery PeerJS
+async function netCfgFor(own) {
+  const o = {debug: 0}, c = NETSRV.cfg || {}, b = c.posrednik;
+  if (own && netHasOwn()) Object.assign(o, {host: b.host, port: +b.port || 443, path: b.path || '/peer/s6', secure: b.secure !== false, key: b.key || 'spikesix'});
+  const ice = await netIce();
+  if (ice) o.config = {iceServers: ice.concat(Array.isArray(c.stun) ? c.stun : [{urls: 'stun:stun.l.google.com:19302'}])};
+  NETSRV.broker = o.host ? 'własny' : 'publiczny';
+  return Object.assign(o, window.__NETCFG || {});
+}
+const netNetErr = e => /network|server-error|socket/.test((e && e.type) || '');
+async function netPrep() { if (Date.now() - NETSRV.loadT > 10 * 6e4) await withTO(netSrvLoad(), 3000); }
+// którędy idzie mecz: bezpośrednio (ta sama sieć / NAT przepuścił) albo przez przekaźnik TURN – do diagnostyki
+async function netRoute(c) {
+  try {
+    const pc = c && c.peerConnection; if (!pc) return;
+    const st = await pc.getStats(); let pair = null; const loc = {};
+    st.forEach(r => { if (r.type === 'transport' && r.selectedCandidatePairId) pair = st.get(r.selectedCandidatePairId); if (r.type === 'local-candidate') loc[r.id] = r; });
+    if (!pair) st.forEach(r => { if (r.type === 'candidate-pair' && (r.selected || (r.nominated && r.state === 'succeeded'))) pair = r; });
+    const l = pair && loc[pair.localCandidateId], ty = l && (l.candidateType || l.type);
+    NETSRV.route = (ty === 'relay' ? 'TURN' : ty === 'srflx' || ty === 'prflx' ? 'P2P (NAT)' : ty === 'host' ? 'P2P (lokalnie)' : '?') + ' · ' + NETSRV.broker;
+    gfxLog('online: ' + NETSRV.route);
+  } catch (e) {}
+}
 const CODE_CH = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const newCode = () => Array.from({length: 5}, () => CODE_CH[Math.floor(Math.random() * CODE_CH.length)]).join('');
 function netStatus(t, bad) { const e = $('netMsg'); e.textContent = t; e.style.color = bad ? '#ff8a8a' : ''; }
@@ -2138,12 +2177,16 @@ async function netHost() {
   if (!webrtcOK()) return showNetLobby();
   netClose(); NET.role = 'host';
   netStatus('Łączenie z serwerem…');
-  try { await loadPeerJS(); } catch (e) { NET.role = null; return netStatus(e.message, true); }
-  const tryOpen = (left) => {
+  try { await Promise.all([loadPeerJS(), netPrep()]); } catch (e) { NET.role = null; return netStatus(e.message, true); }
+  const tryOpen = async (left, own) => {
     NET.code = newCode();
-    const peer = NET.peer = new Peer(NET_PREFIX + NET.code, netCfg());
-    peer.on('open', () => { $('netHostBox').hidden = false; $('netCode').textContent = NET.code; netStatus('Wyślij zaproszenie albo podaj kod i poczekaj, aż druga osoba dołączy.'); });
-    peer.on('error', e => { if (e.type === 'unavailable-id' && left > 0) { peer.destroy(); tryOpen(left - 1); } else if (NET.role === 'host' && !NET.live) netStatus(netErrTxt(e), true); });
+    const cfg = await netCfgFor(own); if (NET.role !== 'host' || NET.live) return;
+    const peer = NET.peer = new Peer(NET_PREFIX + NET.code, cfg); let opened = false;
+    // własny pośrednik nie odpowiada – po cichu przechodzimy na zapasowy publiczny
+    const fb = () => { if (opened || NET.peer !== peer || NET.role !== 'host') return; clearTimeout(fbT); try { peer.destroy(); } catch (e) {} tryOpen(left, false); };
+    const fbT = own ? setTimeout(fb, 7000) : 0;
+    peer.on('open', () => { opened = true; clearTimeout(fbT); $('netHostBox').hidden = false; $('netCode').textContent = NET.code; netStatus('Wyślij zaproszenie albo podaj kod i poczekaj, aż druga osoba dołączy.'); });
+    peer.on('error', e => { if (e.type === 'unavailable-id' && left > 0) { peer.destroy(); tryOpen(left - 1, own); } else if (own && !opened && netNetErr(e)) fb(); else if (NET.role === 'host' && !NET.live) netStatus(netErrTxt(e), true); });
     peer.on('disconnected', () => { if (NET.role === 'host') try { peer.reconnect(); } catch (e) {} });
     peer.on('connection', c => {
       // w trakcie meczu: gość wraca po zerwaniu – przyjmij nowe połączenie w miejsce martwego
@@ -2152,7 +2195,7 @@ async function netHost() {
       NET.conn = c; wireConn(c);
     });
   };
-  tryOpen(3);
+  tryOpen(3, netHasOwn());
 }
 async function netJoin() {
   if (!webrtcOK()) return showNetLobby();
@@ -2160,15 +2203,28 @@ async function netJoin() {
   if (code.length < 4) return netStatus('Wpisz kod od gospodarza.', true);
   netClose(); NET.role = 'guest'; NET.code = code;
   netStatus('Łączenie…');
-  try { await loadPeerJS(); } catch (e) { NET.role = null; return netStatus(e.message, true); }
-  const peer = NET.peer = new Peer(netCfg());
-  peer.on('disconnected', () => { if (NET.role === 'guest' && NET.live) try { peer.reconnect(); } catch (e) {} });
-  peer.on('error', e => { if (NET.role === 'guest' && !NET.live) netStatus(e.type === 'peer-unavailable' ? 'Nie ma meczu o takim kodzie. Sprawdź kod.' : netErrTxt(e), true); });
-  peer.on('open', () => {
-    const c = NET.conn = peer.connect(NET_PREFIX + code, {reliable: true});
-    wireConn(c);
-    setTimeout(() => { if (NET.role === 'guest' && !NET.live && !(c.open)) netStatus('Nie udało się połączyć. Spróbuj na tej samej sieci Wi-Fi albo zamień się rolami.', true); }, 15000);
-  });
+  try { await Promise.all([loadPeerJS(), netPrep()]); } catch (e) { NET.role = null; return netStatus(e.message, true); }
+  // najpierw pośrednik, na którym gospodarz najpewniej jest (własny); gdy tam nie ma meczu o tym kodzie – drugi pośrednik
+  const go = async (own, other) => {
+    const cfg = await netCfgFor(own); if (NET.role !== 'guest' || NET.live || NET.code !== code) return;
+    const peer = NET.peer = new Peer(cfg); let opened = false;
+    const next = () => { if (NET.peer !== peer || NET.role !== 'guest' || NET.live) return false; clearTimeout(fbT); try { peer.destroy(); } catch (e) {} go(!own, false); return true; };
+    const fbT = own ? setTimeout(() => { if (!opened) next(); }, 7000) : 0;
+    peer.on('disconnected', () => { if (NET.role === 'guest' && NET.live) try { peer.reconnect(); } catch (e) {} });
+    peer.on('error', e => {
+      if (NET.role !== 'guest' || NET.live || NET.peer !== peer) return;
+      if (own && !opened && netNetErr(e) && next()) return;
+      if (e.type === 'peer-unavailable' && other && next()) return;
+      netStatus(e.type === 'peer-unavailable' ? 'Nie ma meczu o takim kodzie. Sprawdź kod.' : netErrTxt(e), true);
+    });
+    peer.on('open', () => {
+      opened = true; clearTimeout(fbT);
+      const c = NET.conn = peer.connect(NET_PREFIX + code, {reliable: true});
+      wireConn(c);
+      setTimeout(() => { if (NET.role === 'guest' && !NET.live && NET.conn === c && !(c.open)) netStatus('Nie udało się połączyć. Spróbuj na tej samej sieci Wi-Fi albo zamień się rolami.', true); }, 15000);
+    });
+  };
+  const own = netHasOwn(); go(own, own);
 }
 // ---- zaproszenia: link z kodem meczu, odbiorca po kliknięciu od razu dołącza ----
 const WEB_URL = 'https://adamjackpl.github.io/siatkowka/';
@@ -2217,7 +2273,7 @@ function checkInvite() {
 }
 function wireConn(c) {
   c.on('open', () => {
-    NET.lastRecv = NET.lastAlive = performance.now();
+    NET.lastRecv = NET.lastAlive = performance.now(); setTimeout(() => netRoute(c), 1500);
     if (NET.role === 'guest' && NET.live) netSend({t: 'hello', v: NET_VER, resume: true});
     else if (NET.role === 'guest') { netSend({t: 'hello', v: NET_VER, team: teamById(opts.my)}); netStatus('Połączono! Czekam na start…'); }
     else netStatus('Ktoś dołącza…');
@@ -7798,7 +7854,7 @@ function guestPlay(id) {
 }
 function premGate(from, why) { if (premHas()) return true; openPrem(from, why); return false; }
 Object.assign(opts, LS.get('siatk-opts', {})); opts.len = lenNorm(opts.len);
-srvApply(LS.get(SRV_KEY, null)); srvFetch();
+srvApply(LS.get(SRV_KEY, null)); srvFetch(); netSrvLoad();
 // ---- pakiety drużyn do pobrania (katalog na stronie gry, v2.25) ----
 const PK_BASE = SRV_BASE.replace(/serwer\/$/, 'pakiety/');
 let PK_FROM = 'teams';
