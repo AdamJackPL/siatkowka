@@ -1643,3 +1643,6 @@
 1642	Close line
 1643	Block direction:
 1644	while the opponent builds an attack, a BLOCK panel appears on the right: “Close cross” or “Close line” shifts the block that way. An attack into the closed direction is easier to block, and into the open one your defence is already waiting. The computer sometimes sees it and hits the other way.
+1645	🔁 Rematch?
+1646	🔁 Your opponent wants a rematch – play!
+1647	Waiting for your opponent…

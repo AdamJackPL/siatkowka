@@ -1643,3 +1643,6 @@
 1642	Fermer la ligne
 1643	Direction du contre :
 1644	quand l’adversaire construit son attaque, le panneau CONTRE apparaît à droite : « Fermer la diagonale » ou « Fermer la ligne » décale le contre de ce côté. Une attaque dans la direction fermée est plus facile à contrer, et dans l’ouverte la défense l’attend déjà. L’ordinateur le voit parfois et frappe de l’autre côté.
+1645	🔁 Revanche ?
+1646	🔁 Ton adversaire veut une revanche – joue !
+1647	En attente de l’adversaire…
