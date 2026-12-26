@@ -13,7 +13,7 @@ small{color:#5b6475}ul{padding-left:20px}
 </head>
 <body>
 <h1>Spike Six <small>(Siatkówka 6 na 6)</small></h1>
-<small>Ostatnia aktualizacja / Last updated: 24.12.2026 (reklamy i Premium / ads and Premium)</small>
+<small>Ostatnia aktualizacja / Last updated: 26.12.2026 (profil online i znajomi, serwer gry / online profile and friends, game server)</small>
 <div class="lang"><a href="#pl">Polski</a><a href="#en">English</a></div>
 
 <section id="pl">
@@ -22,7 +22,9 @@ small{color:#5b6475}ul{padding-left:20px}
 <h3>Dane zapisywane na Twoim urządzeniu</h3>
 <p>Ustawienia, składy drużyn, postęp w lidze, turnieju i karierze, gablota z trofeami i osiągnięciami są zapisywane wyłącznie w pamięci urządzenia (localStorage). Nie są wysyłane na żaden serwer. Usuniesz je, czyszcząc dane aplikacji albo odinstalowując grę.</p>
 <h3>Gra online (mecz na kod)</h3>
-<p>Gdy wybierzesz „Online”, gra łączy dwa urządzenia bezpośrednio (WebRTC). Do zestawienia połączenia używany jest publiczny serwer pośredniczący PeerJS, który widzi losowy kod meczu i adres IP urządzenia, tak jak każdy serwer internetowy. Przesyłane są tylko dane meczu (nazwy i składy drużyn, ruchy w grze). Gra nie zapisuje tych danych.</p>
+<p>Gdy wybierzesz „Online”, gra łączy dwa urządzenia bezpośrednio (WebRTC). Do zestawienia połączenia używany jest serwer pośredniczący gry (zapasowo publiczny serwer PeerJS), który widzi losowy kod meczu i adres IP urządzenia, tak jak każdy serwer internetowy. Gdy sieć nie pozwala na połączenie bezpośrednie, dane meczu przechodzą przez przekaźnik (TURN) serwera gry. Przesyłane są tylko dane meczu (nazwy i składy drużyn, ruchy w grze). Ani gra, ani serwer nie zapisują tych danych.</p>
+<h3>Profil online i znajomi (dobrowolne)</h3>
+<p>Jeśli sam założysz profil online w Gablocie, serwer gry zapisuje: wybrany pseudonim, kraj wybrany w grze, statystyki z gry (poziom, XP, rekordy, ostatni wynik meczu), kod znajomego, listę znajomych i zaproszeń oraz datę ostatniej synchronizacji. Nie zbieramy maila, imienia i nazwiska, numeru telefonu ani lokalizacji. Zamiast hasła telefon przechowuje losowy kod konta; na serwerze zapisany jest tylko jego skrót. Dane widzą wyłącznie znajomi, których przyjmiesz do znajomych. Celem jest pokazywanie postępów znajomym i zaliczanie poleceń gry; podstawą jest Twoja zgoda (art. 6 ust. 1 lit. a RODO), którą wycofujesz, usuwając profil przyciskiem „Usuń profil z serwera” – dane są wtedy natychmiast kasowane. Profile nieużywane przez 2 lata są usuwane automatycznie. Serwer działa na wynajętym serwerze w UE.</p>
 <h3>Pobierane treści</h3>
 <p>Gra może pobierać ze strony projektu (GitHub Pages) pliki z treściami, np. hymny, przykładowe pakiety drużyn i przykładowe reklamy na bandach. Przy takim pobraniu serwer widzi adres IP, jak przy otwarciu każdej strony internetowej.</p>
 <h3>Głos komentatora</h3>
@@ -36,7 +38,7 @@ small{color:#5b6475}ul{padding-left:20px}
 <h3>Zakupy (Premium)</h3>
 <p>Premium kupujesz jednorazowo przez Google Play. Płatność obsługuje Google – nie otrzymujemy danych karty ani innych danych płatniczych. Gra sprawdza w Google Play jedynie, czy na Twoim koncie jest zakup Premium.</p>
 <h3>Dzieci</h3>
-<p>Gra nie zbiera świadomie danych osobowych żadnych użytkowników, także dzieci.</p>
+<p>Gra działa bez profilu online. Profil online jest dobrowolny i zawiera tylko pseudonim oraz statystyki z gry; osoby poniżej 16 lat powinny założyć go za zgodą rodzica lub opiekuna. Gra nie ma czatu ani wiadomości między graczami.</p>
 <h3>Kontakt</h3>
 <p>Pytania dotyczące prywatności możesz zgłosić przez stronę projektu: <a href="https://github.com/AdamJackPL">github.com/AdamJackPL</a>.</p>
 </section>
@@ -47,7 +49,9 @@ small{color:#5b6475}ul{padding-left:20px}
 <h3>Data stored on your device</h3>
 <p>Settings, team rosters, league, tournament and career progress, and the trophy cabinet with achievements are stored only on your device (localStorage). They are not sent to any server. You can delete them by clearing the app data or uninstalling the game.</p>
 <h3>Online play (match by code)</h3>
-<p>When you choose “Online”, the game connects two devices directly (WebRTC). A public PeerJS signalling server is used to set up the connection; like any internet server, it sees the random match code and the device's IP address. Only match data is transmitted (team names and rosters, game moves). The game does not store this data.</p>
+<p>When you choose “Online”, the game connects two devices directly (WebRTC). The game's signalling server (with the public PeerJS server as a fallback) is used to set up the connection; like any internet server, it sees the random match code and the device's IP address. When the network does not allow a direct connection, match data goes through the game server's relay (TURN). Only match data is transmitted (team names and rosters, game moves). Neither the game nor the server stores this data.</p>
+<h3>Online profile and friends (optional)</h3>
+<p>If you choose to create an online profile in the Trophy cabinet, the game server stores: your chosen nickname, the country selected in the game, game statistics (level, XP, records, latest match score), your friend code, your friends and invitations, and the date of the last sync. We do not collect email, real name, phone number or location. Instead of a password, your phone keeps a random account code; the server stores only its hash. Only friends you accept can see this data. It is used to show progress to friends and to credit referrals, based on your consent (Art. 6(1)(a) GDPR), which you withdraw by deleting your profile with “Delete profile from server” – the data is then erased immediately. Profiles unused for 2 years are deleted automatically. The server runs on a rented server in the EU.</p>
 <h3>Downloaded content</h3>
 <p>The game may download content files from the project website (GitHub Pages), such as anthems, sample team packs and sample board ads. As with opening any web page, the server sees your IP address.</p>
 <h3>Commentator voice</h3>
@@ -61,7 +65,7 @@ small{color:#5b6475}ul{padding-left:20px}
 <h3>Purchases (Premium)</h3>
 <p>Premium is a one-time purchase through Google Play. Google handles the payment – we never receive your card or other payment details. The game only checks with Google Play whether your account owns Premium.</p>
 <h3>Children</h3>
-<p>The game does not knowingly collect personal data from any users, including children.</p>
+<p>The game works without an online profile. The online profile is optional and contains only a nickname and game statistics; users under 16 should create it with a parent's or guardian's consent. The game has no chat or messaging between players.</p>
 <h3>Contact</h3>
 <p>Privacy questions can be raised via the project page: <a href="https://github.com/AdamJackPL">github.com/AdamJackPL</a>.</p>
 </section>
