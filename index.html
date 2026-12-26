@@ -5065,7 +5065,10 @@ function sepPl() {
       else if (d < 1e-3) { dx = a.t === 0 ? 1 : -1; dz = 0; d = 1; } else { dx /= d; dz /= d; }
       const k = (SEP_D - Math.max(d, 1e-3)) * .25;
       // idący na siebie (np. zamiana miejsc przy siatce) obchodzą się bokiem, zamiast blokować się nawzajem
-      const toward = ((a.gx - a.x) * dx + (a.gz - a.z) * dz > .05) || ((b.gx - b.x) * -dx + (b.gz - b.z) * -dz > .05), q = toward ? k * 1.6 : 0;
+      // obaj chcą stanąć w tym samym miejscu: rozsuwamy też cele – inaczej przepychali się w miejscu (bieg w kółko, szybkie obroty)
+      const gd = Math.hypot(a.gx - b.gx, a.gz - b.gz);
+      if (gd < SEP_D) { const g = (SEP_D - gd) / 2 + .01; a.gx -= dx * g; a.gz -= dz * g; b.gx += dx * g; b.gz += dz * g; }
+      const toward = gd > SEP_D + .3 && (((a.gx - a.x) * dx + (a.gz - a.z) * dz > .05) || ((b.gx - b.x) * -dx + (b.gz - b.z) * -dz > .05)), q = toward ? k * 1.6 : 0;
       a.x += -dx * k + dz * q; a.z += -dz * k - dx * q; b.x += dx * k - dz * q; b.z += dz * k + dx * q; } }
 }
 function step(dt) {
