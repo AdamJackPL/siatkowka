@@ -1637,3 +1637,9 @@
 1636	Mani su… e tolte! Fuori {0}.
 1637	Togli le mani:
 1638	quando l’avversario attacca contro il tuo muro, il gioco rallenta un attimo e compare il pulsante «✋ Togli le mani». Se la palla va fuori, togli le mani: senza tocco del muro è errore dell’attaccante. Se va in campo, lascia le mani, il muro può fermarla. Anche il computer a volte toglie le mani.
+1639	MURO
+1640	Normale
+1641	Chiudi diagonale
+1642	Chiudi lungolinea
+1643	Direzione del muro:
+1644	quando l’avversario costruisce l’attacco, a destra compare il pannello MURO: «Chiudi diagonale» o «Chiudi lungolinea» sposta il muro da quel lato. Un attacco nella direzione chiusa è più facile da murare, in quella aperta la difesa lo aspetta già. Il computer a volte se ne accorge e attacca dall’altra parte.

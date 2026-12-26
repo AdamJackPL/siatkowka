@@ -1637,5 +1637,11 @@
 "Blokujący sprytnie cofa ręce – {0} atakuje w aut!",
 "Ręce w górę… i zabrane! Aut {0}.",
 "Zabierz ręce:",
-"gdy rywal atakuje w Twój blok, gra na chwilę zwalnia i pojawia się przycisk „✋ Zabierz ręce”. Jeśli piłka leci w aut, zabierz ręce: bez dotknięcia bloku to błąd atakującego. Jeśli leci w boisko, zostaw ręce, bo blok może ją zatrzymać. Komputer też czasem zabiera ręce."
+"gdy rywal atakuje w Twój blok, gra na chwilę zwalnia i pojawia się przycisk „✋ Zabierz ręce”. Jeśli piłka leci w aut, zabierz ręce: bez dotknięcia bloku to błąd atakującego. Jeśli leci w boisko, zostaw ręce, bo blok może ją zatrzymać. Komputer też czasem zabiera ręce.",
+"BLOK",
+"Normalnie",
+"Zamknij skos",
+"Zamknij prostą",
+"Kierunek bloku:",
+"gdy rywal buduje akcję, z prawej pojawia się panel BLOK: „Zamknij skos” albo „Zamknij prostą” przesuwa blok w tę stronę. Atak w zamknięty kierunek łatwiej zablokować, a w otwarty – obrona już na niego czeka. Komputer czasem to widzi i uderza w drugą stronę."
 ]

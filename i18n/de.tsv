@@ -1637,3 +1637,9 @@
 1636	Hände hoch… und weg! Aus von {0}.
 1637	Hände weg:
 1638	Wenn der Gegner in deinen Block schlägt, wird das Spiel kurz langsamer und der Knopf „✋ Hände weg“ erscheint. Fliegt der Ball ins Aus, zieh die Hände weg: ohne Blockberührung ist es ein Fehler des Angreifers. Fliegt er ins Feld, lass die Hände oben, der Block kann ihn stoppen. Auch der Computer zieht manchmal die Hände weg.
+1639	BLOCK
+1640	Normal
+1641	Diagonale zu
+1642	Linie zu
+1643	Blockrichtung:
+1644	Während der Gegner angreift, erscheint rechts das Feld BLOCK: „Diagonale zu“ oder „Linie zu“ verschiebt den Block in diese Richtung. Ein Angriff in die geschlossene Richtung ist leichter zu blocken, in die offene wartet schon die Abwehr. Der Computer sieht das manchmal und schlägt in die andere Richtung.

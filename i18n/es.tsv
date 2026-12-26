@@ -1637,3 +1637,9 @@
 1636	Manos arriba… ¡y fuera! Fuera de {0}.
 1637	Quitar las manos:
 1638	cuando el rival ataca contra tu bloqueo, el juego se ralentiza un momento y aparece el botón «✋ Quitar las manos». Si el balón va fuera, quita las manos: sin toque del bloqueo es error del atacante. Si va dentro, deja las manos, el bloqueo puede pararlo. La computadora también quita las manos a veces.
+1639	BLOQUEO
+1640	Normal
+1641	Cerrar diagonal
+1642	Cerrar paralela
+1643	Dirección del bloqueo:
+1644	cuando el rival prepara el ataque, a la derecha aparece el panel BLOQUEO: «Cerrar diagonal» o «Cerrar paralela» desplaza el bloqueo hacia ese lado. Un ataque a la dirección cerrada es más fácil de bloquear y en la abierta ya espera la defensa. La computadora a veces lo ve y ataca al otro lado.

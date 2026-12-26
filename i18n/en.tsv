@@ -1637,3 +1637,9 @@
 1636	Hands up… and pulled! {0} hits out.
 1637	Pull hands:
 1638	when the opponent hits into your block, the game briefly slows down and a “✋ Pull hands” button appears. If the ball is heading out, pull your hands: without a block touch it is the attacker's error. If it is heading in, keep your hands up, the block may stop it. The computer sometimes pulls its hands too.
+1639	BLOCK
+1640	Normal
+1641	Close cross
+1642	Close line
+1643	Block direction:
+1644	while the opponent builds an attack, a BLOCK panel appears on the right: “Close cross” or “Close line” shifts the block that way. An attack into the closed direction is easier to block, and into the open one your defence is already waiting. The computer sometimes sees it and hits the other way.

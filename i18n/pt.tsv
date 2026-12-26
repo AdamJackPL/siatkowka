@@ -1637,3 +1637,9 @@
 1636	Mãos para cima… e tiradas! Fora de {0}.
 1637	Tirar as mãos:
 1638	quando o rival ataca no seu bloqueio, o jogo desacelera por um instante e aparece o botão “✋ Tirar as mãos”. Se a bola vai para fora, tire as mãos: sem toque do bloqueio é erro do atacante. Se vai para dentro, mantenha as mãos, o bloqueio pode pará-la. O computador também tira as mãos às vezes.
+1639	BLOQUEIO
+1640	Normal
+1641	Fechar diagonal
+1642	Fechar paralela
+1643	Direção do bloqueio:
+1644	enquanto o rival monta o ataque, aparece à direita o painel BLOQUEIO: “Fechar diagonal” ou “Fechar paralela” desloca o bloqueio para esse lado. Um ataque na direção fechada é mais fácil de bloquear e na aberta a defesa já espera. O computador às vezes percebe e ataca do outro lado.

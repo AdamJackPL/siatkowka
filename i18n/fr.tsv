@@ -1637,3 +1637,9 @@
 1636	Mains en l’air… et retirées ! Dehors pour {0}.
 1637	Retirer les mains :
 1638	quand l’adversaire attaque dans ton contre, le jeu ralentit un instant et le bouton « ✋ Retire les mains » apparaît. Si le ballon part dehors, retire les mains : sans touche du contre, c’est la faute de l’attaquant. S’il va dans le terrain, garde les mains, le contre peut l’arrêter. L’ordinateur retire aussi parfois ses mains.
+1639	CONTRE
+1640	Normal
+1641	Fermer la diagonale
+1642	Fermer la ligne
+1643	Direction du contre :
+1644	quand l’adversaire construit son attaque, le panneau CONTRE apparaît à droite : « Fermer la diagonale » ou « Fermer la ligne » décale le contre de ce côté. Une attaque dans la direction fermée est plus facile à contrer, et dans l’ouverte la défense l’attend déjà. L’ordinateur le voit parfois et frappe de l’autre côté.
