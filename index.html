@@ -172,6 +172,7 @@ body.rot .ov{gap:5px}body.rot #setup .lbl:not(#modeInfo){display:none}body.rot #
 #modes button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:12px 6px;border-radius:18px;background:linear-gradient(160deg,#ffffff2e,#ffffff0d);border:2px solid #ffffff38;min-height:clamp(96px,27vh,150px);transition:transform .12s}
 #modes button:active{transform:scale(.96)}
 #modes button[data-v=match]{background:linear-gradient(160deg,#ff3b5c,#b80f30);border-color:#ff8fa3}
+#modes button.frT{background:linear-gradient(160deg,#1fb58f,#0b6e57);border-color:#6ff0c8}
 #modes i{font-style:normal;font-size:clamp(28px,5.2vw,46px);line-height:1.1}
 #modes b{font:clamp(17px,2.4vw,22px) 'Disp',sans-serif;font-weight:400}
 #modes small{font-size:clamp(11px,1.4vw,13px);opacity:.8;font-weight:700}
@@ -303,6 +304,7 @@ input,textarea,select{scroll-margin-top:56px}
 @media (max-height:520px){#menu{gap:4px;padding:6px 12px}#menu h1{font-size:26px;line-height:1;margin:0}#menu .tag{font-size:10px;margin-top:-2px}#sexSw button{min-height:30px;padding:3px 12px;font-size:14px}
 #resumeBtn{min-height:34px;padding:4px 14px}#resumeBtn span{font-size:16px}#modes{margin:0}#modes button{min-height:21vh;padding:6px 4px;gap:0}#modes i{font-size:min(5.2vw,7vh)}#modes b{font-size:clamp(15px,2.2vw,20px)}
 #menu .row.small button{min-height:32px;padding:4px 10px}#daily{font-size:13px}#menu .ad{margin-top:2px}}
+@media (max-width:760px){#menu .row.small{gap:4px 5px}#menu .row.small button{padding:3px 7px;font-size:13px;min-height:28px}}@media (max-width:760px) and (max-height:520px){#modes button{min-height:15vh}#menu{gap:3px}}
 #resumeBtn span{font:clamp(16px,2.2vw,20px) 'Disp',sans-serif;font-weight:400}
 #resumeBtn small{font-size:13px;opacity:.9}
 @keyframes rsp{50%{box-shadow:0 0 0 6px #7dffb033}}
@@ -350,9 +352,9 @@ body.photo #wrap > *:not(#gl):not(#photoBar):not(#photoPad) { visibility: hidden
     <div id="sexSw"><button data-s="m">♂ Mężczyźni</button><button data-s="k">♀ Kobiety</button></div>
     <button id="resumeBtn" hidden><span>▶ Dokończ przerwany mecz</span><small id="resumeInfo"></small></button>
     <button id="tutNew" hidden>🎓 Pierwszy raz? Zagraj samouczek</button>
-    <div id="modes"><button data-v="match"><i>🏐</i><b>Szybki mecz</b><small>z komputerem</small></button><button data-v="league"><i>🏆</i><b>Liga</b><small id="subLeague">każdy z każdym</small></button><button data-v="cup"><i>🥇</i><b>Turniej</b><small id="subCup">grupy i drabinka</small></button><button data-v="career" style="display:none" aria-hidden="true"><i>💼</i><b>Kariera</b><small id="subCareer">trener klubu</small></button><button data-v="online"><i>👥</i><b>Online</b><small>mecz na kod</small></button></div>
+    <div id="modes"><button data-v="match"><i>🏐</i><b>Szybki mecz</b><small>z komputerem</small></button><button data-v="league"><i>🏆</i><b>Liga</b><small id="subLeague">każdy z każdym</small></button><button data-v="cup"><i>🥇</i><b>Turniej</b><small id="subCup">grupy i drabinka</small></button><button data-v="career" style="display:none" aria-hidden="true"><i>💼</i><b>Kariera</b><small id="subCareer">trener klubu</small></button><button data-v="online" class="frT"><i>👥</i><b>Ze znajomym</b><small>mecz online · zaproś</small></button></div>
     <div id="daily"></div>
-    <div class="row small"><button id="teamsBtn">👕 Drużyny i składy</button><button id="hallsBtn">🏟 Hale</button><button id="cabBtn">🏆 Gablota</button><button id="setBtn">⚙ Ustawienia</button><button id="helpBtn">❓ Jak grać?</button></div>
+    <div class="row small"><button id="teamsBtn">👕 Drużyny i składy</button><button id="hallsBtn">🏟 Hale</button><button id="friBtn">🤝 Znajomi</button><button id="cabBtn">🏆 Gablota</button><button id="setBtn">⚙ Ustawienia</button><button id="helpBtn">❓ Jak grać?</button></div>
     <div class="ad" id="adMenu"></div>
     <span id="appVer" translate="no">v2.61</span>
   </div>
@@ -8882,6 +8884,8 @@ $('helpBtn').onclick = () => { showOnly('help'); $('help').querySelector('.panel
   addBackButtons();
   $('helpBack').onclick = () => showOnly('menu');
   $('daily').onclick = e => { if (e.target.closest('.dXp')) $('cabBtn').click(); };
+  // „Znajomi”: Gablota przewinięta do znajomych (profil online) albo do rywalizacji na rekordy
+  $('friBtn').onclick = () => { $('cabBtn').click(); requestAnimationFrame(() => { const P = $('cabP'), el = P.querySelector('.fri') || P.querySelector('.riv'); if (el) P.scrollTop = Math.max(0, el.offsetTop - P.offsetTop - 50); }); };
   $('cabBtn').onclick = () => { $('cabP').innerHTML = cabHTML(); rivWire(); showOnly('cabS'); $('cabP').scrollTop = 0; friSync(); };
   $('cabP').addEventListener('click', friClick);
   $('cabP').addEventListener('click', e => {
