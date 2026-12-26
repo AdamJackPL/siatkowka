@@ -4566,7 +4566,8 @@ function tourStart() {
   setTimeout(() => { if (state === 'tour') say('', 5, 2, v); }, 600);
 }
 function tourEnd() { if (state !== 'tour') return; TOUR = null; state = 'serve'; stateT = now; preChain(false); }
-function tourTick(dt) { if (now - TOUR.t0 > TOUR.dur) tourEnd(); }
+// przelot kończy się dopiero, gdy komentator skończy zdanie o hali (najwyżej 9 s dłużej) – prezentacja nie ucina „…kibiców”
+function tourTick(dt) { const t = now - TOUR.t0; if (t > TOUR.dur && (!(voiceOK() && (VOICE.busy || VOICE.q.length)) || t > TOUR.dur + 9)) tourEnd(); }
 function tourCam(dt) {
   const T = TOUR, u = clamp((now - T.t0) / T.dur, 0, 1), e = u * u * (3 - 2 * u);
   // łuk nad trybunami: wysoko i daleko → nisko za linią końcową gospodarzy (tam, skąd patrzy kamera meczowa)

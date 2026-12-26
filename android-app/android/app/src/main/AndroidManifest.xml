@@ -33,6 +33,24 @@
                 <data android:scheme="siatkowka" android:host="mecz" />
             </intent-filter>
 
+            <!-- plik od znajomego (drużyna, liga, rekordy): „Otwórz w Spike Six” z komunikatora lub menedżera plików -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="content" />
+                <data android:mimeType="application/json" />
+                <data android:mimeType="text/json" />
+                <data android:mimeType="application/octet-stream" />
+            </intent-filter>
+            <!-- „Udostępnij” → Spike Six: plik .json albo wiadomość z drużyną -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="application/json" />
+                <data android:mimeType="text/plain" />
+                <data android:mimeType="application/octet-stream" />
+            </intent-filter>
+
         </activity>
 
         <!-- przypomnienie o wyzwaniach dnia (i ponowne ustawienie po restarcie telefonu) -->
