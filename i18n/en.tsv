@@ -1569,3 +1569,45 @@
 1568	Two tiers of stands and a wooden floor – the fans sit right above the court.
 1569	A huge, modern arena – this promises to be a real show.
 1570	An intimate hall where you can hear every word from the coach.
+1571	Friends
+1572	Create a profile to add friends and see their level, records and latest matches as they happen. Referrals will then count automatically.
+1573	Create profile
+1574	The game server stores only your nickname, country and game stats – no email and no real name. Only friends you add can see them. You can delete your profile at any time. If you are under 16, ask a parent for permission.
+1575	Already have a profile on another phone?
+1576	Account code
+1577	Move profile
+1578	offline – last known data
+1579	Invite a friend
+1580	Refresh
+1581	Friend's code (SPK-…)
+1582	Add friend
+1583	wants to add you as a friend
+1584	Accept
+1585	Sent invitations waiting to be accepted: {0}
+1586	last played
+1587	No friends yet. Send someone your code or enter a friend's code.
+1588	Profile and account code
+1589	Hide
+1590	Show
+1591	Keep it somewhere safe – it lets you move your profile to a new phone. Don't show it to anyone.
+1592	Delete profile from server
+1593	Enter your friend's code as SPK-XXXXX.
+1594	You are now friends!
+1595	You are already friends.
+1596	Invitation sent – your friend will see it in the Trophy cabinet.
+1597	Remove from friends?
+1598	Delete your online profile? Your friends and profile will be removed from the server. The Trophy cabinet on your phone stays.
+1599	Profile deleted from the server.
+1600	Your online profile has been removed from the server.
+1601	Nickname: 2–16 letters or digits, no swear words.
+1602	There is no player with that code.
+1603	Friends list is full (100).
+1604	Too many attempts – try again in a moment.
+1605	Invalid account code.
+1606	Something went wrong – please try again.
+1607	Profile created! Send your code to your friends.
+1608	Profile moved: {0}
+1609	Friend request from: {0}
+1610	today
+1611	yesterday
+1612	{0} days ago
