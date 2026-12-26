@@ -1611,3 +1611,20 @@
 1610	aujourd'hui
 1611	hier
 1612	il y a {0} jours
+1613	Entre amis
+1614	match en ligne · invite
+1615	🤝 Amis
+1616	Impossible d’ouvrir le fichier.
+1617	Ce n’est pas un fichier Spike Six.
+1618	la ligue / le tournoi « {0} »
+1619	ligues et tournois : {0}
+1620	(équipes : {0})
+1621	l’équipe « {0} »
+1622	équipes : {0}
+1623	Un ami t’a envoyé {0}. L’ajouter au jeu ?
+1624	Termine d’abord le match en ligne.
+1625	Le fichier de ton ami attend – on te demandera après le match.
+1626	une équipe pour Spike Six 🏐 Tu as l’appli ? Touche le fichier et choisis Spike Six – l’équipe s’ajoute toute seule. Dans le navigateur : Équipes et effectifs → Import / export → colle tout ce message → Importer.
+1627	des équipes pour Spike Six 🏐 Tu as l’appli ? Touche le fichier et choisis Spike Six – les équipes s’ajoutent toutes seules. Dans le navigateur : Équipes et effectifs → Import / export → « Depuis un fichier » → Importer.
+1628	un tournoi pour Spike Six 🏐 Tu as l’appli ? Touche le fichier et choisis Spike Six – le tournoi s’ajoute tout seul. Dans le navigateur : Équipes et effectifs → Import / export → « Depuis un fichier » → Importer. Puis choisis-le dans Tournoi.
+1629	une ligue pour Spike Six 🏐 Tu as l’appli ? Touche le fichier et choisis Spike Six – la ligue s’ajoute toute seule. Dans le navigateur : Équipes et effectifs → Import / export → « Depuis un fichier » → Importer. Puis choisis-la dans Ligue.

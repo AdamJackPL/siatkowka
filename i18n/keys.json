@@ -1611,5 +1611,22 @@
 "Zaproszenie do znajomych od: {0}",
 "dziś",
 "wczoraj",
-"{0} dni temu"
+"{0} dni temu",
+"Ze znajomym",
+"mecz online · zaproś",
+"🤝 Znajomi",
+"Nie udało się otworzyć pliku.",
+"To nie jest plik ze Spike Six.",
+"ligę / turniej „{0}”",
+"ligi i turnieje: {0}",
+"(drużyny: {0})",
+"drużynę „{0}”",
+"drużyny: {0}",
+"Znajomy przesłał Ci {0}. Dodać do gry?",
+"Najpierw dokończ mecz online.",
+"Plik od znajomego czeka – zapytamy o niego po meczu.",
+"drużyna do gry Spike Six 🏐 Masz aplikację? Stuknij plik i wybierz Spike Six – drużyna doda się sama. W przeglądarce: Drużyny i składy → Import / eksport → wklej całą tę wiadomość → Importuj.",
+"drużyny do gry Spike Six 🏐 Masz aplikację? Stuknij plik i wybierz Spike Six – drużyny dodadzą się same. W przeglądarce: Drużyny i składy → Import / eksport → „Z pliku” → Importuj.",
+"turniej do gry Spike Six 🏐 Masz aplikację? Stuknij plik i wybierz Spike Six – turniej doda się sam. W przeglądarce: Drużyny i składy → Import / eksport → „Z pliku” → Importuj. Potem w Turnieju wybierz go z listy gotowych.",
+"liga do gry Spike Six 🏐 Masz aplikację? Stuknij plik i wybierz Spike Six – liga doda się sama. W przeglądarce: Drużyny i składy → Import / eksport → „Z pliku” → Importuj. Potem w Lidze wybierz ją z listy gotowych."
 ]
