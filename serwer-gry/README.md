@@ -1,13 +1,15 @@
 # Spike Six – serwer gry online
 
-Mały serwer, który robi dwie rzeczy:
+Mały serwer, który robi trzy rzeczy:
 
 1. **Pośrednik połączeń (PeerJS).** Pomaga dwóm telefonom znaleźć się po kodzie meczu. Sam mecz przez niego nie przechodzi.
 2. **Przekaźnik TURN (coturn).** Gdy sieć nie pozwala telefonom połączyć się bezpośrednio, mecz idzie przez serwer. Dotyczy to części sieci komórkowych i firmowego Wi-Fi.
 
+3. **Profile i znajomi.** Gracz może założyć profil bez maila i hasła: pseudonim, kraj i statystyki z gry. Na serwerze leży tylko skrót tajnego kodu konta. Znajomych dodaje się po kodzie `SPK-…`, a druga osoba musi zaprosiny przyjąć. Polecenia gry zaliczają się automatycznie. Profile nieużywane przez 2 lata serwer kasuje sam.
+
 Gra bierze adresy z pliku `serwer/siec.json` na stronie gry. Serwer można więc zmienić bez aktualizacji aplikacji. Jeśli pliku nie ma albo serwer nie odpowiada, gra sama przechodzi na publiczny pośrednik PeerJS.
 
-Serwer nie zapisuje nic o graczach: nie ma kont, bazy danych ani logów z treścią meczów. Hasła TURN są tymczasowe, ważne 6 godzin, i generowane matematycznie z sekretu.
+Mecze nie są nigdzie zapisywane. Jedyne dane o graczach to dobrowolne profile w bazie SQLite (wolumen `dane`). Hasła TURN są tymczasowe, ważne 6 godzin, i generowane matematycznie z sekretu.
 
 ## Czego potrzeba
 
@@ -60,6 +62,10 @@ cd siatkowka/serwer-gry
 docker compose ps                   # czy działa
 docker compose logs -f --tail 50    # podgląd
 git pull && docker compose up -d --build   # aktualizacja
+# kopia zapasowa bazy profili (np. raz dziennie z crona):
+docker compose exec -T peer node -e "require('node:sqlite');new (require('node:sqlite').DatabaseSync)('dane/spikesix.db').exec(\"VACUUM INTO 'dane/kopia.db'\")" && docker compose cp peer:/app/dane/kopia.db ./kopia-$(date +%F).db
 ```
+
+Wybierz serwer w UE (np. Niemcy, Finlandia, Polska), bo tak opisuje to polityka prywatności gry.
 
 Którędy szedł ostatni mecz, widać w grze w ukrytej diagnostyce: 5 stuknięć w tytuł „Ustawienia”, potem linia `online: TURN · własny` albo `P2P …`.

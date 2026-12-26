@@ -18,6 +18,8 @@ services:
       TURN_SECRET: ${TURN_SECRET}
       TURN_HOST: ${DOMAIN}
       PEER_KEY: ${PEER_KEY:-spikesix}
+    volumes:
+      - dane:/app/dane
   coturn:
     image: coturn/coturn:4.6
     restart: unless-stopped
@@ -26,5 +28,6 @@ services:
     volumes:
       - ./turnserver.conf:/etc/coturn/turnserver.conf:ro
 volumes:
+  dane:
   caddy_data:
   caddy_config:

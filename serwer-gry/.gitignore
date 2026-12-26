@@ -1,3 +1,4 @@
 .env
 turnserver.conf
 node_modules/
+dane/

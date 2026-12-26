@@ -24,4 +24,4 @@ docker compose up -d --build
 echo
 echo "Gotowe. Sprawdź za minutę: https://$DOMAIN/zdrowie  (powinno pokazać: ok)"
 echo "Wklej do serwer/siec.json w repozytorium gry:"
-echo "{\"posrednik\": {\"host\": \"$DOMAIN\", \"port\": 443, \"path\": \"/peer/s6\", \"secure\": true, \"key\": \"${PEER_KEY:-spikesix}\"}, \"ice\": \"https://$DOMAIN/ice\"}"
+echo "{\"posrednik\": {\"host\": \"$DOMAIN\", \"port\": 443, \"path\": \"/peer/s6\", \"secure\": true, \"key\": \"${PEER_KEY:-spikesix}\"}, \"ice\": \"https://$DOMAIN/ice\", \"api\": \"https://$DOMAIN/api\"}"

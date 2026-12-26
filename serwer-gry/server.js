@@ -33,6 +33,8 @@ app.get('/ice', (req, res) => {
     {urls: [`turn:${TURN_HOST}:3478?transport=udp`, `turn:${TURN_HOST}:3478?transport=tcp`], username, credential}
   ]});
 });
+// konta graczy i znajomi
+require('./konta').trasy(app, express);
 app.get('/zdrowie', (req, res) => res.type('text').send('ok'));
 
 const server = app.listen(PORT, () => console.log(`Spike Six: serwer gry na porcie ${PORT}`));
