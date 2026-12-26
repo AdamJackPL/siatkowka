@@ -24,10 +24,11 @@ public class ShareFilePlugin extends Plugin {
             File dir = new File(getContext().getCacheDir(), "share");
             dir.mkdirs();
             File f = new File(dir, name);
-            try (FileOutputStream o = new FileOutputStream(f)) { o.write(data.getBytes(StandardCharsets.UTF_8)); }
+            String b64 = call.getString("b64", null); // zdjęcie z trybu zdjęcia (PNG w base64)
+            try (FileOutputStream o = new FileOutputStream(f)) { o.write(b64 != null ? android.util.Base64.decode(b64, android.util.Base64.DEFAULT) : data.getBytes(StandardCharsets.UTF_8)); }
             Uri uri = FileProvider.getUriForFile(getContext(), getContext().getPackageName() + ".fileprovider", f);
             Intent i = new Intent(Intent.ACTION_SEND);
-            i.setType("application/json");
+            i.setType(call.getString("mime", "application/json"));
             i.putExtra(Intent.EXTRA_STREAM, uri);
             if (!text.isEmpty()) i.putExtra(Intent.EXTRA_TEXT, text);
             i.putExtra(Intent.EXTRA_SUBJECT, name);
