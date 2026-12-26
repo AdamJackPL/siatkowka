@@ -1628,5 +1628,14 @@
 "drużyna do gry Spike Six 🏐 Masz aplikację? Stuknij plik i wybierz Spike Six – drużyna doda się sama. W przeglądarce: Drużyny i składy → Import / eksport → wklej całą tę wiadomość → Importuj.",
 "drużyny do gry Spike Six 🏐 Masz aplikację? Stuknij plik i wybierz Spike Six – drużyny dodadzą się same. W przeglądarce: Drużyny i składy → Import / eksport → „Z pliku” → Importuj.",
 "turniej do gry Spike Six 🏐 Masz aplikację? Stuknij plik i wybierz Spike Six – turniej doda się sam. W przeglądarce: Drużyny i składy → Import / eksport → „Z pliku” → Importuj. Potem w Turnieju wybierz go z listy gotowych.",
-"liga do gry Spike Six 🏐 Masz aplikację? Stuknij plik i wybierz Spike Six – liga doda się sama. W przeglądarce: Drużyny i składy → Import / eksport → „Z pliku” → Importuj. Potem w Lidze wybierz ją z listy gotowych."
+"liga do gry Spike Six 🏐 Masz aplikację? Stuknij plik i wybierz Spike Six – liga doda się sama. W przeglądarce: Drużyny i składy → Import / eksport → „Z pliku” → Importuj. Potem w Lidze wybierz ją z listy gotowych.",
+"Zabierz ręce",
+"Ręce zabrane",
+"Zabrał ręce!",
+"Ręce zabrane – aut!",
+"Świetnie zabrane ręce! {0} szukał obicia, a piłka poszła w aut.",
+"Blokujący sprytnie cofa ręce – {0} atakuje w aut!",
+"Ręce w górę… i zabrane! Aut {0}.",
+"Zabierz ręce:",
+"gdy rywal atakuje w Twój blok, gra na chwilę zwalnia i pojawia się przycisk „✋ Zabierz ręce”. Jeśli piłka leci w aut, zabierz ręce: bez dotknięcia bloku to błąd atakującego. Jeśli leci w boisko, zostaw ręce, bo blok może ją zatrzymać. Komputer też czasem zabiera ręce."
 ]
