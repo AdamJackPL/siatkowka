@@ -1,0 +1,30 @@
+# Spike Six – serwer gry online: Caddy (HTTPS) → pośrednik PeerJS, oraz coturn (TURN)
+services:
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment:
+      DOMAIN: ${DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on: [peer]
+  peer:
+    build: .
+    restart: unless-stopped
+    environment:
+      TURN_SECRET: ${TURN_SECRET}
+      TURN_HOST: ${DOMAIN}
+      PEER_KEY: ${PEER_KEY:-spikesix}
+  coturn:
+    image: coturn/coturn:4.6
+    restart: unless-stopped
+    network_mode: host
+    command: ["-c", "/etc/coturn/turnserver.conf"]
+    volumes:
+      - ./turnserver.conf:/etc/coturn/turnserver.conf:ro
+volumes:
+  caddy_data:
+  caddy_config:

@@ -1,0 +1,9 @@
+{
+  "name": "spikesix-serwer-gry",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pośrednik połączeń (PeerJS) i wydawanie haseł do przekaźnika TURN dla gry online Spike Six",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": { "express": "^4.21.2", "peer": "^1.0.2" }
+}
