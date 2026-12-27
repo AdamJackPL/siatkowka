@@ -9456,8 +9456,14 @@ const hsv2hex = (h, s, v) => { const f = n => { const k = (n + h / 60) % 6; retu
 const CPK = {el: null, inp: null, hsv: [0, 0, 1]};
 // klawiatura ekranowa: pole przewijane na górę ekranu, pływający „‹ Wróć” chowany, żeby nie zasłaniał
 document.addEventListener('focusin', e => { const t = e.target; if (!t || !t.matches('input:not([type=color]):not([type=checkbox]):not([type=range]):not([type=file]), textarea')) return;
-  document.body.classList.add('kb'); setTimeout(() => { try { t.scrollIntoView({block: 'start', behavior: 'smooth'}); } catch (_) {} }, 350); });
-document.addEventListener('focusout', () => setTimeout(() => { const a = document.activeElement; if (!a || !a.matches('input, textarea')) document.body.classList.remove('kb'); }, 50));
+  document.body.classList.add('kb');
+  // v2.97: pole przy dole ekranu (np. kod w Gablocie) – przewijany pojemnik dostaje zapas na dole wielkości klawiatury, inaczej nie da się go przewinąć nad klawiaturę
+  setTimeout(() => { try { let p = t.parentElement; while (p && p !== document.body && !(p.scrollHeight > p.clientHeight + 2 && /(auto|scroll)/.test(getComputedStyle(p).overflowY))) p = p.parentElement;
+      if (!p || p === document.body) p = t.closest('.ov, .scard, .panel');
+      if (p) { const vh = window.visualViewport ? visualViewport.height : innerHeight; p.style.paddingBottom = Math.round(Math.max(innerHeight * .6, innerHeight - vh + 80)) + 'px'; p.dataset.kbPad = 1; if (!/(auto|scroll)/.test(getComputedStyle(p).overflowY)) p.style.overflowY = 'auto'; }
+      t.scrollIntoView({block: 'start', behavior: 'smooth'}); } catch (_) {} }, 350); });
+document.addEventListener('focusout', () => setTimeout(() => { const a = document.activeElement; if (!a || !a.matches('input, textarea')) { document.body.classList.remove('kb');
+  document.querySelectorAll('[data-kb-pad]').forEach(p => { p.style.paddingBottom = ''; delete p.dataset.kbPad; }); } }, 50));
 function cpkInit() {
   const d = document.createElement('div'); d.id = 'cpk'; d.hidden = true;
   d.innerHTML = `<div class="box"><h3><span class="prev"></span><span>Wybierz kolor</span></h3><div class="pal">${CPK_PAL.map(c => `<button data-c="${c}" style="background:${c}"></button>`).join('')}</div>
@@ -9608,6 +9614,7 @@ $('helpBtn').onclick = () => { showOnly('help'); $('help').querySelector('.panel
   $('friBtn').onclick = () => { $('cabBtn').click(); requestAnimationFrame(() => { const P = $('cabP'), el = P.querySelector('.fri') || P.querySelector('.riv'); if (el) P.scrollTop = Math.max(0, el.offsetTop - P.offsetTop - 50); }); };
   $('cabBtn').onclick = () => { $('cabP').innerHTML = cabHTML(); rivWire(); showOnly('cabS'); $('cabP').scrollTop = 0; friSync(); };
   $('cabP').addEventListener('click', friClick);
+  $('cabP').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'refIn') { e.preventDefault(); $('refGo').click(); e.target.blur(); } });
   $('cabP').addEventListener('click', e => {
     if (e.target.closest('#refInv')) return refShare(refInvite());
     if (e.target.closest('#refThx')) return refShare(refThanks());
