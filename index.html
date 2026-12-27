@@ -5773,6 +5773,7 @@ function step(dt) {
   if (state === 'serve' && ((serveTeam === 1 && !NET.live) || demo || ((SIM || window.__autoUser || tutAuto('serve')) && serveTeam === 0)) && now - stateT > 1.8 && srvReady() && !TUT.card) aiServe();
   chTick(); wdTick();
   if (state === 'anthem') anthTick();
+  if (TUT.on && TUT.cut && now > TUT.cut) tutCutRally();
   if (state === 'point' && now - stateT > 2.3 && !chHold() && !(MOP.on && MOP.on.ph < 2 && now - MOP.on.t0 < 5.5)) { if (toReq != null) startTimeout(); else newRally(); }
   if (state === 'timeout' && now > timeout.until) endTimeout();
   if (state === 'setover' && now - stateT > (demo ? 3.2 : 9) && !chHold()) { document.getElementById('setTV').hidden = true; score = [0, 0]; setNo++; setBase(); toReq = null; resetSetMgmt(); streak = {team: -1, n: 0}; for (const T of teams) for (const p of T) p.st = Math.min(1, (p.st ?? 1) + .25); newRally(); }
@@ -5782,7 +5783,7 @@ function step(dt) {
 const PACES = [[1, 'Spokojne'], [1.1, 'Normalne'], [1.21, 'Szybkie +10%'], [1.32, 'Bardzo szybkie +20%']];
 let PACE = LS.get('siatk-pace', 1); if (!PACES[PACE]) PACE = 1;
 // samouczek (v1.47): krótki set z łatwym rywalem; gra zatrzymuje się przy pierwszym wystąpieniu każdego elementu
-const TUT = {on: false, card: null, seen: {}, prev: null, step: 0, ok: 0, tries: 0, rallies: 0, att: null, done: false, pv: 0};
+const TUT = {on: false, card: null, seen: {}, prev: null, step: 0, ok: 0, tries: 0, rallies: 0, att: null, done: false, pv: 0, cut: 0};
 function timeScale() { if (TUT.card) return 0; const pc = state === 'intro' || state === 'anthem' ? 1 : NET.live ? NET.pace || 1 : PACES[PACE][0], t0 = timeScale0();
   // w szybszym tempie słabsze też spowolnienie przy własnym zagraniu – mniej czasu na decyzję przy ataku, bloku i przyjęciu
   const sm = t0 < .8 ? t0 + (1 - t0) * clamp((pc - 1) / .32, 0, 1) * .4 : t0;
@@ -8344,8 +8345,15 @@ function tutEv(ev, team, type) {
   }
   if (r == null) return;
   TUT.done = true; TUT.tries++; if (r) TUT.ok++;
+  if (ev === 'touch') TUT.cut = now + (r ? 1.1 : .8); // próba rozstrzygnięta w trakcie akcji → gwizdek, akcja przerwana (dalsza gra nic nie uczy)
   const left = L.need - TUT.ok;
   toast(r ? (left > 0 ? `✅ ${TR('Dobrze!')} ${TUT.ok}/${L.need}` : `✅ ${TR('Świetnie! Lekcja zaliczona')}`) : `❌ ${TR('Jeszcze raz – dasz radę!')}`, 1800);
+}
+function tutCutRally() { // przerwanie akcji w samouczku bez punktu
+  TUT.cut = 0; if (state !== 'rally') return;
+  ball.dead = true; pending = null; blockPlan = null; hideChoices(); sfx('whistle');
+  state = 'point'; stateT = now;
+  tutPoint(-1, null);
 }
 function tutPoint(team, why) {
   tutEv('point', team);
@@ -8363,7 +8371,7 @@ function tutPoint(team, why) {
       // rotacja od początku: każdą lekcję zaczyna ta sama szóstka (zagrywa zawodnik ze strefy 1)
     }
   }
-  TUT.done = false; TUT.att = null;
+  TUT.done = false; TUT.att = null; TUT.cut = 0;
   const N = TUT_L[TUT.step]; if (N && N.srv != null) serveTeam = N.srv; else if (N) serveTeam = 0;
   score = [0, 0];
 }
@@ -8383,7 +8391,7 @@ function startTutorial() {
   const vt = TEAMS.filter(vis), me = vt.find(t => natCode(t) === homeCC() && !t.srv) || vt.find(t => t.id === 'pol') || vt[0];
   const opp = vt.filter(t => t !== me && !!t.nat === !!me.nat).sort((a, b) => (a.ovr || 75) - (b.ovr || 75))[0] || vt.find(t => t !== me);
   TUT.prev = {level: opts.level, len: opts.len, pace: PACE}; TUT.on = true; TUT.seen = {}; TUT.card = null;
-  Object.assign(TUT, {step: 0, ok: 0, tries: 0, rallies: 0, att: null, done: false, pv: 0});
+  Object.assign(TUT, {step: 0, ok: 0, tries: 0, rallies: 0, att: null, done: false, pv: 0, cut: 0});
   opts.level = 0; opts.len = '1x15'; LS.set('siatk-tut', 1);
   initAudio(); paused = false; inComp = false; showOnly(null);
   startMatch(false, [me, opp]);
