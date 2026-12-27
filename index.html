@@ -1265,6 +1265,9 @@ const fspParse = v => Array.isArray(v) ? v.map(x => String(typeof x === 'object'
 // o: lista wyboru, c: kolor (d = domyślny dla układu), b: przełącznik (domyślnie włączony; zapisujemy 0 gdy wyłączony), t: tekst
 const HALL_X = {
   roof: {l: 'Dach', o: {'': 'Jak w typie hali', plaski: 'Płaski z kratownicą', kopula: 'Kopuła', luk: 'Łukowy'}},
+  stL: {l: 'Trybuna po lewej', b: 1}, stR: {l: 'Trybuna po prawej', b: 1}, stB: {l: 'Trybuna za boiskiem (naprzeciw)', b: 1}, stF: {l: 'Trybuna za kamerą', b: 1},
+  rows: {l: 'Liczba rzędów', o: {'': 'Jak w typie hali', '0.6': 'Mało rzędów', '0.8': 'Mniej rzędów', '1.2': 'Więcej rzędów', '1.4': 'Bardzo dużo rzędów'}},
+  steep: {l: 'Nachylenie trybun', o: {'': 'Jak w typie hali', '0.75': 'Łagodne', '1.25': 'Strome', '1.5': 'Bardzo strome'}},
   roofC: {l: 'Kolor dachu', c: 1, d: H => H.roof === 'kopula' || (!H.roof && (ARENA_LAYOUT[H.typ] || {}).dome) ? ((ARENA_LAYOUT[H.typ] || {}).dome || {col: '#1a2438'}).col : '#0c1220'},
 };
 function normHallX(o) { const h = {};
@@ -6151,8 +6154,24 @@ fanMeshes[0].flags = host => {
   for (const [t, d] of [[flagTex, drawFlagBig], [flagTex2, drawFlagSmall]]) { const c = t.image, g = c.getContext('2d'); g.clearRect(0, 0, c.width, c.height); d(g, c.width, c.height); t.needsUpdate = true; }
 };
 JUMBO.tex = canvasTex(512, 192, (g, w, h) => { g.fillStyle = '#05080f'; g.fillRect(0, 0, w, h); });
+// układ hali z poprawkami z edytora: liczba rzędów (zewnętrzna kondygnacja), nachylenie; ściany i dach odsuwają się, gdy trybuny rosną
+function arenaLayout(H) {
+  const L0 = ARENA_LAYOUT[H.typ] || ARENA_LAYOUT.hala, rk = +H.rows || 1, sk = +H.steep || 1;
+  if (rk === 1 && sk === 1) return L0;
+  const L = {...L0, jumbo: [...L0.jumbo]};
+  if (L0.oval) { const O = L.oval = {...L0.oval}; O.n = Math.max(6, Math.round(O.n * rk)); O.dy *= sk;
+    const extra = (O.n - L0.oval.n) * O.dx, topRow = O.n * O.dy; L.wallX += Math.max(0, extra); L.wallZ -= Math.max(0, extra);
+    const D = L.dome = {...L0.dome}; D.rim = Math.max(L0.dome.rim, topRow + 2.5); D.top = D.rim + (L0.dome.top - L0.dome.rim); L.roof = Math.max(L0.roof, D.top); }
+  else { L.tiers = L0.tiers.map((T, i, A) => { const t = {...T, dy: T.dy * sk, y0: T.y0 * sk};
+      if (i === A.length - 1) { t.n = Math.max(3, Math.round(T.n * rk)); t.nb = Math.max(3, Math.round(T.nb * rk)); } return t; });
+    const T = L.tiers[L.tiers.length - 1], T0 = L0.tiers[L0.tiers.length - 1], extra = Math.max(T.n - T0.n, T.nb - T0.nb, 0) * T.dx;
+    L.wallX += extra; L.wallZ -= extra; L.roof = Math.max(L0.roof, T.y0 + T.dy * Math.max(T.n, T.nb) + 3.5); }
+  if (L.jumbo[1] > L.roof - 2) L.jumbo[1] = L.roof - 2.5;
+  return L;
+}
+const standOn = (H, k) => H[k] !== 0;
 function buildArena(H) {
-  const L = ARENA_LAYOUT[H.typ] || ARENA_LAYOUT.hala, sig = H.typ + '|' + H.seats + '|' + JSON.stringify(Object.keys(HALL_X).map(k => H[k] ?? ''));
+  const L = arenaLayout(H), sig = H.typ + '|' + H.seats + '|' + JSON.stringify(Object.keys(HALL_X).map(k => H[k] ?? ''));
   if (sig === ARENA.sig) return false; ARENA.sig = sig;
   if (ARENA.g) { scene.remove(ARENA.g); ARENA.g.traverse(o => { if (o.geometry && !o.userData.shared) o.geometry.dispose(); if (o.material && o.material !== ledMat && !o.userData.sharedMat) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { if (m.map && m.map.arenaTex) m.map.dispose(); m.dispose(); }); }); }
   const G = ARENA.g = new T3.Group(); scene.add(G);
@@ -6167,6 +6186,7 @@ function buildArena(H) {
       for (let i = 0; i < M; i++) { const [x0, z0] = pts[i], [x1, z1] = pts[i + 1], mx = (x0 + x1) / 2, mz = (z0 + z1) / 2, len = Math.hypot(x1 - x0, z1 - z0) + .06, ry = Math.atan2(x1 - x0, z1 - z0);
         box(O.dx, top, len, mx, top / 2, mz, ry);
         const nx = -(z1 - z0) / len, nz = (x1 - x0) / len, out = (mx * nx + mz * nz) > 0 ? 1 : -1; // normalna na zewnątrz misy
+        const sd = Math.abs(mz) / b > Math.abs(mx) / a ? (mz < 0 ? 'stB' : 'stF') : (mx < 0 ? 'stL' : 'stR'); if (!standOn(H, sd)) { boxes.pop(); continue; }
         const aisle = i % O.aisle === 0;
         if (!aisle) seatBoxes.push([O.dx * .5, .14, len - .12, mx + nx * out * O.dx * .12, top + .07, mz + nz * out * O.dx * .12, r, ry]);
         if (aisle) continue;
@@ -6178,7 +6198,7 @@ function buildArena(H) {
     const step = T.step || .62, hang = T.y0 > 0;
     for (let r = 0; r < T.n; r++) {
       const top = T.y0 + T.dy * (r + 1), x = T.xs + r * T.dx, zb = T.zb + Math.min(r, T.nb - 1) * T.dx, zEnd = T.zTo, len = zEnd + zb, hh = hang ? top - T.y0 + 1.2 : top;
-      for (const s of [-1, 1]) {
+      for (const s of [-1, 1]) { if (!standOn(H, s < 0 ? 'stL' : 'stR')) continue;
         box(T.dx, hh, len, s * x, top - hh / 2, (zEnd - zb) / 2);
         seatBoxes.push([T.dx * .5, .14, len - .2, s * (x + T.dx * .12), top + .07, (zEnd - zb) / 2, r]);
         for (let z = -zb + .4; z < zEnd - .2; z += step) spots.push([s * x + rnd() * .1, top, z + rnd() * .1, -s * Math.PI / 2 + rnd() * .5, r + (hang ? 20 : 0), 0]);
@@ -6186,9 +6206,10 @@ function buildArena(H) {
     }
     for (let r = 0; r < T.nb; r++) {
       const top = T.y0 + T.dy * (r + 1), z = -(T.zb + r * T.dx), half = T.xs + Math.min(r, T.n - 1) * T.dx - T.dx / 2, hh = hang ? top - T.y0 + 1.2 : top;
-      box(half * 2, hh, T.dx, 0, top - hh / 2, z);
+      if (standOn(H, 'stB')) { box(half * 2, hh, T.dx, 0, top - hh / 2, z);
       seatBoxes.push([half * 2 - .2, .14, T.dx * .5, 0, top + .07, z - T.dx * .12, r]);
-      for (let x = -half + .4; x < half - .3; x += step) spots.push([x + rnd() * .1, top, z + rnd() * .1, rnd() * .5, r + (hang ? 20 : 0), 1]);
+      for (let x = -half + .4; x < half - .3; x += step) spots.push([x + rnd() * .1, top, z + rnd() * .1, rnd() * .5, r + (hang ? 20 : 0), 1]); }
+      if (!standOn(H, 'stF')) continue;
       // czwarta trybuna: lustrzana, za linią końcową gospodarzy (widać ją przy hymnach, prezentacji i powtórkach)
       box(half * 2, hh, T.dx, 0, top - hh / 2, -z);
       seatBoxes.push([half * 2 - .2, .14, T.dx * .5, 0, top + .07, -z + T.dx * .12, r]);
@@ -6197,16 +6218,16 @@ function buildArena(H) {
     if (T.ring) {
       // balustrada górnej kondygnacji z pasem LED dookoła (jak w halach dwupoziomowych)
       const y = T.y0 - .2, xr = T.xs - T.dx / 2 - .05, zr = T.zb - T.dx / 2 - .05;
-      for (const s of [-1, 1]) { box(.3, 1.9, T.zTo + zr, s * (xr - .15), y - .45, (T.zTo - zr) / 2);
+      for (const s of [-1, 1]) { if (!standOn(H, s < 0 ? 'stL' : 'stR')) continue; box(.3, 1.9, T.zTo + zr, s * (xr - .15), y - .45, (T.zTo - zr) / 2);
         const led = new T3.Mesh(new T3.BoxGeometry(.06, .75, T.zTo + zr), ledMat); led.position.set(s * (xr - .32), y + .05, (T.zTo - zr) / 2); led.userData.sharedMat = 1; G.add(led); }
-      box(xr * 2, 1.9, .3, 0, y - .45, -(zr - .15));
-      const led = new T3.Mesh(new T3.BoxGeometry(xr * 2, .75, .06), ledMat); led.position.set(0, y + .05, -(zr - .32)); led.userData.sharedMat = 1; G.add(led);
+      if (standOn(H, 'stB')) { box(xr * 2, 1.9, .3, 0, y - .45, -(zr - .15));
+      const led = new T3.Mesh(new T3.BoxGeometry(xr * 2, .75, .06), ledMat); led.position.set(0, y + .05, -(zr - .32)); led.userData.sharedMat = 1; G.add(led); }
       if (T.boxes) {
         // loże między kondygnacjami: rząd przeszklonych boksów z ciepłym światłem
         const glass = new T3.MeshBasicMaterial({color: C('#ffcf8a'), toneMapped: false, transparent: true, opacity: .55});
         const zl = zr - 1.4, xl = xr - 1.4, gy = T.y0 - 2.1;
-        for (const s of [-1, 1]) { const g = new T3.Mesh(new T3.BoxGeometry(.1, 1.3, T.zTo + zl), glass); g.position.set(s * xl, gy, (T.zTo - zl) / 2); G.add(g); box(1.4, 1.2, T.zTo + zl, s * (xl + .75), gy - 1.25, (T.zTo - zl) / 2); }
-        const g = new T3.Mesh(new T3.BoxGeometry(xl * 2, 1.3, .1), glass); g.position.set(0, gy, -zl); G.add(g); box(xl * 2, 1.2, 1.4, 0, gy - 1.25, -(zl + .75));
+        for (const s of [-1, 1]) { if (!standOn(H, s < 0 ? 'stL' : 'stR')) continue; const g = new T3.Mesh(new T3.BoxGeometry(.1, 1.3, T.zTo + zl), glass); g.position.set(s * xl, gy, (T.zTo - zl) / 2); G.add(g); box(1.4, 1.2, T.zTo + zl, s * (xl + .75), gy - 1.25, (T.zTo - zl) / 2); }
+        if (standOn(H, 'stB')) { const g = new T3.Mesh(new T3.BoxGeometry(xl * 2, 1.3, .1), glass); g.position.set(0, gy, -zl); G.add(g); box(xl * 2, 1.2, 1.4, 0, gy - 1.25, -(zl + .75)); }
       }
     }
   }
@@ -6287,11 +6308,11 @@ function buildArena(H) {
   // flagi na dolnej trybunie
   const T0 = L.tiers[0] || {xs: 0, dx: 0, dy: 0, n: 0, nb: 0}, rx = r => T0.xs + r * T0.dx, ry = r => T0.dy * (r + 1);
   for (const [s, r, z, big] of [[-1, 1, -4, 1], [1, 1, 3, 1], [-1, 3, 8, 0], [1, 4, -9, 0]]) {
-    if (r >= T0.n) continue;
+    if (r >= T0.n || !standOn(H, s < 0 ? 'stL' : 'stR')) continue;
     const f = new T3.Mesh(new T3.PlaneGeometry(big ? 5 : 2.6, big ? 2.5 : 1.6), new T3.MeshStandardMaterial({map: big ? flagTex : flagTex2, roughness: .9, side: T3.DoubleSide}));
     f.position.set(s * (rx(r) + .2), ry(r) + (big ? 1.2 : .95), Math.min(z, T0.zTo - 3)); f.rotation.y = -s * Math.PI / 2; G.add(f);
   }
-  for (const [x, r] of [[-5, 1], [6, 3]]) { if (r >= T0.nb) continue;
+  for (const [x, r] of [[-5, 1], [6, 3]]) { if (r >= T0.nb || !standOn(H, 'stB')) continue;
     const f = new T3.Mesh(new T3.PlaneGeometry(2.6, 1.6), new T3.MeshStandardMaterial({map: flagTex2, roughness: .9, side: T3.DoubleSide})); f.position.set(x, ry(r) + .95, -(T0.zb + r * T0.dx) - .2); G.add(f); }
   // ściany, dach, kratownice z lampami
   const wallTex = canvasTex(64, 256, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#0a0f1c'); gr.addColorStop(.7, L.walls); gr.addColorStop(1, L.walls); g.fillStyle = gr; g.fillRect(0, 0, w, h); }); wallTex.arenaTex = true; /* zwalniana razem z halą */
