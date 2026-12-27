@@ -1268,6 +1268,9 @@ const HALL_X = {
   stL: {l: 'Trybuna po lewej', b: 1}, stR: {l: 'Trybuna po prawej', b: 1}, stB: {l: 'Trybuna za boiskiem (naprzeciw)', b: 1}, stF: {l: 'Trybuna za kamerą', b: 1},
   rows: {l: 'Liczba rzędów', o: {'': 'Jak w typie hali', '0.6': 'Mało rzędów', '0.8': 'Mniej rzędów', '1.2': 'Więcej rzędów', '1.4': 'Bardzo dużo rzędów'}},
   steep: {l: 'Nachylenie trybun', o: {'': 'Jak w typie hali', '0.75': 'Łagodne', '1.25': 'Strome', '1.5': 'Bardzo strome'}},
+  sp: {l: 'Krzesełka – wzór', o: {'': 'Jeden kolor', pasy: 'Pasy (co kilka rzędów)', sektory: 'Sektory', mozaika: 'Mozaika', napis: 'Napis z krzesełek'}},
+  seats2: {l: 'Drugi kolor krzesełek', c: 1, d: H => colDist(H.seats || '#c8102e', '#ffffff') > 160 ? '#ffffff' : '#c8102e'},
+  sn: {l: 'Napis z krzesełek', t: 12, ph: 'np. POLSKA'},
   roofC: {l: 'Kolor dachu', c: 1, d: H => H.roof === 'kopula' || (!H.roof && (ARENA_LAYOUT[H.typ] || {}).dome) ? ((ARENA_LAYOUT[H.typ] || {}).dome || {col: '#1a2438'}).col : '#0c1220'},
 };
 function normHallX(o) { const h = {};
@@ -6236,8 +6239,34 @@ function buildArena(H) {
     const P = new Float32Array(n * 3), N = new Float32Array(n * 3); let o = 0; for (const g of geos) { P.set(g.attributes.position.array, o * 3); N.set(g.attributes.normal.array, o * 3); o += g.attributes.position.count; g.dispose(); }
     const bg = new T3.BufferGeometry(); bg.setAttribute('position', new T3.BufferAttribute(P, 3)); bg.setAttribute('normal', new T3.BufferAttribute(N, 3));
     const m = new T3.Mesh(bg, conc); m.receiveShadow = false; G.add(m); }
+  // v2.95: krzesełka w dwóch kolorach – rzędy dzielimy na kawałki ok. 0,9 m i każdy kawałek dostaje kolor wg wzoru
+  const seatC2 = new T3.Color(H.seats2 || HALL_X.seats2.d(H));
+  if (H.sp) { const side = (x, z) => Math.abs(z) / ZB > Math.abs(x) / XS ? (z < 0 ? 'B' : 'F') : (x < 0 ? 'L' : 'R'), out = [], XS = L.oval ? L.oval.a : (L.tiers[0] || {xs: 10}).xs, ZB = L.oval ? L.oval.b : (L.tiers[0] || {zb: 15}).zb;
+    for (const [w, h, d, x, y, z, r, ry] of seatBoxes) { const alongZ = ry || d >= w, len = alongZ ? d : w, n = Math.max(1, Math.round(len / .9)), pl = len / n;
+      const dx = ry ? Math.sin(ry) : alongZ ? 0 : 1, dz = ry ? Math.cos(ry) : alongZ ? 1 : 0;
+      for (let j = 0; j < n; j++) { const o = -len / 2 + pl * (j + .5), cx = x + dx * o, cz = z + dz * o;
+        out.push([alongZ ? w : pl - .06, h + .34, alongZ ? pl - .06 : d, cx, y + .17, cz, r, ry, 0, ry ? side(cx, cz) : alongZ ? (cx < 0 ? 'L' : 'R') : (cz < 0 ? 'B' : 'F')]); } } // z oparciem – wzór widać też z boku
+    if (H.sp === 'pasy') out.forEach(b => b[8] = Math.floor(b[6] / 3) % 2);
+    else if (H.sp === 'sektory') out.forEach(b => b[8] = Math.floor((Math.atan2(b[3], b[5]) + Math.PI) / (Math.PI * 2) * 14) % 2);
+    else if (H.sp === 'mozaika') { const R = hallRng('sp:' + (H.name || '')); out.forEach(b => b[8] = R() < .3 ? 1 : 0); }
+    else if (H.sp === 'napis' && H.sn) { const S = {};
+      for (const b of out) { const sd = b[9], u = {L: -b[5], R: b[5], B: b[3], F: -b[3]}[sd]; (S[sd] = S[sd] || []).push([b, u, Math.round(b[4] * 4)]); }
+      for (const list of Object.values(S)) { const us = list.map(e => e[1]), u0 = Math.min(...us), u1 = Math.max(...us), ys = [...new Set(list.map(e => e[2]))].sort((a, b) => a - b);
+        const cols = Math.round((u1 - u0) / .9) + 1, rows = ys.length, K = 8, cv = document.createElement('canvas'); cv.width = cols * K; cv.height = rows * K; const g = cv.getContext('2d');
+        let fs = rows * K * .86; g.font = `600 ${fs}px sans-serif`; const tw = g.measureText(H.sn).width + H.sn.length * fs * .12; if (tw > cv.width * .94) { fs *= cv.width * .94 / tw; g.font = `600 ${fs}px sans-serif`; }
+        if ('letterSpacing' in g) g.letterSpacing = Math.round(fs * .12) + 'px';
+        const ky = Math.min(1.8, Math.max(1, cv.height * .8 / (fs * .72))); g.setTransform(1, 0, 0, ky, 0, cv.height / 2 * (1 - ky)); // wąskie trybuny: litery wyciągnięte w pionie
+        g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(H.sn, cv.width / 2, cv.height / 2 + fs * .04);
+        const px = g.getImageData(0, 0, cv.width, cv.height).data;
+        for (const [b, u, yy] of list) { const cx = Math.min(cols - 1, Math.round((u - u0) / .9)), cy = rows - 1 - ys.indexOf(yy); b[8] = px[((cy * K + K / 2) * cv.width + cx * K + K / 2) * 4 + 3] > 110 ? 1 : 0; } } }
+    if (H.sp === 'napis') { // na krzesełkach tworzących litery nikt nie siedzi – napis widać także przy pełnej hali
+      const HM = new Map(), key = (x, z) => Math.round(x) + ',' + Math.round(z);
+      for (const b of out) if (b[8]) { const k = key(b[3], b[5]); (HM.get(k) || HM.set(k, []).get(k)).push(b); }
+      const hit = p => { for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (const b of HM.get(key(p[0] + i, p[2] + j)) || []) if (Math.abs(b[4] - .24 - p[1]) < .25 && Math.hypot(b[3] - p[0], b[5] - p[2]) < .62) return true; return false; };
+      for (let i = spots.length - 1; i >= 0; i--) if (hit(spots[i])) spots.splice(i, 1); }
+    seatBoxes.length = 0; seatBoxes.push(...out); }
   { const sm = new T3.InstancedMesh(new T3.BoxGeometry(1, 1, 1), new T3.MeshStandardMaterial({roughness: .6}), seatBoxes.length), M4 = new T3.Matrix4(), c = new T3.Color();
-    seatBoxes.forEach(([w, h, d, x, y, z, r, ry], i) => { if (ry) M4.makeRotationY(ry).scale(new T3.Vector3(w, h, d)).setPosition(x, y, z); else M4.makeScale(w, h, d).setPosition(x, y, z); sm.setMatrixAt(i, M4); c.copy(seatC).multiplyScalar(.82 + (r % 2) * .12).convertSRGBToLinear(); sm.setColorAt(i, c); });
+    seatBoxes.forEach(([w, h, d, x, y, z, r, ry, k2], i) => { if (ry) M4.makeRotationY(ry).scale(new T3.Vector3(w, h, d)).setPosition(x, y, z); else M4.makeScale(w, h, d).setPosition(x, y, z); sm.setMatrixAt(i, M4); c.copy(k2 ? seatC2 : seatC).multiplyScalar(.82 + (r % 2) * .12).convertSRGBToLinear(); sm.setColorAt(i, c); });
     G.add(sm); }
   // kibice: najpierw dolne rzędy i środek trybun, potem wyżej (puste krzesełka zostają u góry i w narożnikach)
   spots.forEach(p => p.pr = p[4] * .5 + Math.abs(p[5] ? p[0] / 3 : p[2] / 3) * .35 + Math.random() * 3.2);
