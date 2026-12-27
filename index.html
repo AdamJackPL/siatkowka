@@ -8469,7 +8469,7 @@ const PREM = {
   get plug() { return window.Capacitor?.Plugins?.Billing || null; },
   async sync() {
     const P = this.plug; if (!P) return premUI();
-    try { const r = await P.status(); if (r && r.ready) { if (r.price) this.price = r.price; LS.set('siatk-premium', !!r.premium); } } catch (e) {}
+    try { const r = await P.status(); if (r && r.ready) { if (r.price) { this.price = r.price; this.real = true; } LS.set('siatk-premium', !!r.premium); } } catch (e) {}
     premUI();
   },
   async buy() {
@@ -8486,7 +8486,7 @@ const PREM = {
 };
 function premUI() {
   const has = premHas(), pl = !!PREM.plug;
-  if ($('premBtn')) $('premBtn').querySelector('span').textContent = has ? '✓ ' + TRx('aktywne') : PREM.price;
+  if ($('premBtn')) $('premBtn').querySelector('span').textContent = has ? '✓ ' + TRx('aktywne') : PREM.real || LANG === 'pl' ? PREM.price : '›'; // cena w złotych tylko po polsku – inne kraje widzą cenę ze sklepu Google Play
   if ($('adPrivBtn')) $('adPrivBtn').hidden = !(ADS.st && ADS.st.privacyForm) || has;
   if (!$('premS')) return;
   $('premHave').hidden = !has; $('premHave').textContent = '✓ ' + (premEarly() && !LS.get('siatk-premium', false) ? TRx('Masz Premium w prezencie – dziękujemy, że grasz od początku!') : TRx('Masz Premium. Dziękujemy!'));
