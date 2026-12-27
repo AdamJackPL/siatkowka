@@ -655,12 +655,20 @@ const FEM_PL = [
   [/Zagrywający nadepnął/g, 'Zagrywająca nadepnęła'], [/przytrzymał piłkę/g, 'przytrzymała piłkę'], [/obrońca nie opanował/g, 'obrończyni nie opanowała'],
   [/w obrońcę/g, 'w obrończynię'], [/od obrońcy/g, 'od obrończyni'], [/dał się nabrać/g, 'dała się nabrać'], [/za środkowym/g, 'za środkową'],
   [/ miał czystą siatkę/g, ' miała czystą siatkę'], [/ szukał obicia/g, ' szukała obicia'], [/jest zmęczony/g, 'jest zmęczona'], [/ mocniejszy w powietrzu/g, ' mocniejsza w powietrzu'],
-  [/– lepszy /g, '– lepsza '], [/najskuteczniejszy zawodnik/g, 'najskuteczniejsza zawodniczka'], [/Przyjmujący nie mieli szans/g, 'Przyjmujące nie miały szans'],
+  [/– lepszy /g, '– lepsza '], [/najskuteczniejszy zawodnik/g, 'najskuteczniejsza zawodniczka'], [/Przyjmujący nie mieli szans/g, 'Przyjmujące nie miały szans'], [/Twój zawodnik sam /g, 'Twoja zawodniczka sama '],
+  // biernik l. mnogiej (zawodniczki, nie „zawodniczek”), zgoda przymiotników i czasowników
+  [/wpisz nazwę i zawodników/g, 'wpisz nazwę i zawodniczki'], [/sprzedawać zawodników/g, 'sprzedawać zawodniczki'], [/numery, zawodników/g, 'numery, zawodniczki'],
+  [/między zawodników/g, 'między zawodniczki'], [/między dwóch zawodników/g, 'między dwie zawodniczki'], [/dopingować swoich zawodników/g, 'dopingować swoje zawodniczki'],
+  [/nie ustawia zawodników/g, 'nie ustawia zawodniczek'], [/Dwóch zawodników ma /g, 'Dwie zawodniczki mają '], [/każdy zawodnik /g, 'każda zawodniczka '],
+  [/zmęczonego zawodnika/g, 'zmęczoną zawodniczkę'], [/Zmęczeni zawodnicy/g, 'Zmęczone zawodniczki'], [/zawodnik sam /g, 'zawodniczka sama '], [/żegna zawodnika/g, 'żegna zawodniczkę'],
+  [/(^|\s)w zawodnika/g, '$1w zawodniczkę'], [/przyjmujący stoją/g, 'przyjmujące stoją'], [/pokazuje przyjmującego z pierwszej linii: jeśli zagrasz w niego/g, 'pokazuje przyjmującą z pierwszej linii: jeśli zagrasz w nią'],
+  [/zobaczymy ich przy siatce/g, 'zobaczymy je przy siatce'], [/najlepsi atakujący sięgają/g, 'najlepsze atakujące sięgają'], [/następny zawodnik/g, 'następna zawodniczka'],
+  [/Zawodnicy pomylili/g, 'Zawodniczki pomyliły'], [/wracają podstawowi/g, 'wracają podstawowe'], [/kolejni 4 to rezerwowi/g, 'kolejne 4 to rezerwowe'], [/niżej rezerwowi/g, 'niżej rezerwowe'], [/Twoi blokujący wyskoczą/g, 'Twoje blokujące wyskoczą'],
   [/Sprzedany zawodnik zostaje zastąpiony wychowankiem/g, 'Sprzedana zawodniczka zostaje zastąpiona wychowanką'], [/Dwóch zawodników/g, 'Dwie zawodniczki'],
   [/zawodnik rezerwowy wchodzi za gracza/g, 'zawodniczka rezerwowa wchodzi za zawodniczkę'], [/Młodzi zawodnicy/g, 'Młode zawodniczki'], [/wolni zawodnicy/g, 'wolne zawodniczki'],
   [/Twoi zawodnicy/g, 'Twoje zawodniczki'], [/Twój zawodnik/g, 'Twoja zawodniczka'], [/Najlepszy/g, 'Najlepsza'], [/od zawodnika/g, 'od zawodniczki'], [/rozwoju zawodników/g, 'rozwoju zawodniczek'],
   [/(Z|z)awodnikami/g, '$1awodniczkami'], [/(Z|z)awodnikom/g, '$1awodniczkom'], [/(Z|z)awodników/g, '$1awodniczek'], [/(Z|z)awodnicy/g, '$1awodniczki'], [/(Z|z)awodnikiem/g, '$1awodniczką'],
-  [/(Z|z)awodnika/g, '$1awodniczkę'], [/(Z|z)awodnik\b/g, '$1awodniczka'], [/(S|s)iatkarzy/g, '$1iatkarek'], [/(S|s)iatkarze/g, '$1iatkarki'], [/(S|s)iatkarz\b/g, '$1iatkarka'],
+  [/(Z|z)awodnika/g, '$1awodniczki'], [/(Z|z)awodnik\b/g, '$1awodniczka'], [/(S|s)iatkarzy/g, '$1iatkarek'], [/(S|s)iatkarze/g, '$1iatkarki'], [/(S|s)iatkarz\b/g, '$1iatkarka'],
   [/(R|r)ozgrywający\b/g, '$1ozgrywająca'], [/(P|p)rzyjmujący\b/g, '$1rzyjmująca'], [/(Ś|ś)rodkowy\b/g, '$1rodkowa'], [/(A|a)takujący\b/g, '$1takująca'],
   [/przyjmujących/g, 'przyjmujących'], [/(R|r)ezerwowy\b/g, '$1ezerwowa']];
 const femPL = t => { for (const [re, v] of FEM_PL) t = t.replace(re, v); return t; };
