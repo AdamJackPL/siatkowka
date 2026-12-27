@@ -1643,6 +1643,8 @@ function normLiga(o, map = {}) {
   const cf = {legs: n(f.legs ?? f.mecze ?? f.rewanz), g: n(f.g ?? f.grupy), gs: n(f.gs ?? f.wGrupie ?? f.druzynWGrupie), Q: n(f.Q ?? f.drabinka), glegs: n(f.glegs ?? f.meczeWGrupie)};
   if (f.rewanz === true || f.rewanz === 'tak') cf.legs = 2;
   for (const k in cf) if (cf[k] === undefined || isNaN(cf[k])) delete cf[k];
+  // v3.00: hale i miasta etapów turnieju zostają w zapisanej / wysłanej lidze
+  const ven = f.ven || f.hale; if (ven && typeof ven === 'object') { const V = Object.fromEntries(Object.entries(ven).filter(([k, v]) => typeof v === 'string' && v && /^(all|g\d|k\d+|f)$/.test(k) && /^(my|i:[A-Z]{3}|v:[\w-]{1,40})$/.test(v))); if (Object.keys(V).length) cf.ven = V; }
   const name = String(o.name || o.nazwa || 'Liga').slice(0, 40);
   return {id: String(o.id || 'l_' + name.toLowerCase().replace(/[^a-z0-9]+/g, '_')).slice(0, 32), name, type, teams, cf, ...(o.pk ? {pk: String(o.pk).slice(0, 40)} : {})};
 }
@@ -8686,6 +8688,9 @@ function guestPlay(id) {
 }
 // hala drużyny od znajomego: 5 meczów łącznie, potem mecz w hali automatycznej (bez blokowania gry)
 function guestHallUse(t) {
+  if (VENUE && VENUE.guest && !premHas()) { const n = LS.get('siatk-guest-hall', 0) | 0;
+    if (n >= GUEST_N) { VENUE = null; setTimeout(() => toast('🏟 ' + TRx('Hale od znajomych: wykorzystano mecze gościnne – gramy w hali automatycznej. Wszystkie hale w Premium.'), 5000), 400); }
+    else { LS.set('siatk-guest-hall', n + 1); setTimeout(() => toast('🏟 ' + TRx('Hala od znajomego – mecz gościnny') + ` ${n + 1}/${GUEST_N}`, 3500), 400); return t; } }
   if (!t || premHas() || !t.hall || VENUE || freeTeam() === t.id || !(t.id in LS.get('siatk-guest', {}))) return t;
   const n = LS.get('siatk-guest-hall', 0) | 0;
   if (n >= GUEST_N) { setTimeout(() => toast('🏟 ' + TRx('Hale od znajomych: wykorzystano mecze gościnne – gramy w hali automatycznej. Wszystkie hale w Premium.'), 5000), 400); return {...t, hall: undefined}; }
@@ -9340,6 +9345,11 @@ function importText(txt, src) {
     for (const o of Array.isArray(lg) ? lg : []) { const L = normLiga({...o, pk: pkName || o.pk}, map); if (!L) continue;
       const i = LIGI.findIndex(l => l.id === L.id); if (i >= 0) LIGI[i] = L; else LIGI.push(L); nl++; }
     if (nl) saveLigi();
+    // hale bez drużyny wysłane razem z turniejem (v3.00) – od znajomego bez Premium liczą się do puli meczów w halach od znajomych
+    let nh = 0; for (const o of Array.isArray(data.hale) ? data.hale.slice(0, 20) : []) { const H = o && normHall(o.hall || o); if (!H || !o.id || !/^[\w-]{1,40}$/.test(o.id)) continue;
+      const v = {id: String(o.id), hall: H, ...(o.floor ? {floor: String(o.floor).slice(0, 14)} : {}), ...(src !== 'pk' && !premHas() ? {guest: 1} : {})};
+      const i = VENUES.findIndex(x => x.id === v.id); if (i >= 0) VENUES[i] = v; else VENUES.push(v); nh++; }
+    if (nh) saveVenues();
     newIds.concat(Object.values(map)).forEach(edDraftDrop); if (last) { edDraftDrop(last); edLoad(last, true); } refreshMenu();
     // drużyny od znajomego (plik / wklejony tekst) bez Premium: kilka meczów gościnnych; pakiety z katalogu gry są za darmo
     const gs = src !== 'pk' && !premHas() ? guestMark(newIds) + (guestMark(newIds.upd || []) && 0) : 0; // podmiana istniejącej drużyny plikiem od znajomego też jest gościnna
@@ -9394,7 +9404,8 @@ async function shareAllTeams() {
 function ligaPack(L) {
   const ts = L.teams.map(teamById).filter(t => t && !t.srv);
   return {pakiet: {nazwa: L.name, gra: 'Siatkówka 6 na 6', wersja: 1, data: new Date().toISOString().slice(0, 10)}, teams: ts.map(teamStrip),
-    ligi: [{id: (L.def ? 'p_' : '') + L.id, nazwa: L.name, typ: L.type === 'cup' ? 'turniej' : 'liga', druzyny: ts.map(t => t.id), format: L.cf}]};
+    ligi: [{id: (L.def ? 'p_' : '') + L.id, nazwa: L.name, typ: L.type === 'cup' ? 'turniej' : 'liga', druzyny: ts.map(t => t.id), format: L.cf}],
+    ...(hs => hs.length ? {hale: hs} : {})([...new Set(Object.values((L.cf && L.cf.ven) || {}).filter(v => /^v:/.test(v)).map(v => v.slice(2)))].map(venueById).filter(Boolean).map(v => ({id: v.id, hall: v.hall, ...(v.floor ? {floor: v.floor} : {})})))};
 }
 function shareLiga(L) {
   if (/^u_/.test(L.id) && !premGate('fmt', TRx('Wysyłanie własnych lig i turniejów jest w Premium.'))) return;
@@ -9411,7 +9422,7 @@ function shareFmt() {
   let name = sel && sel.teams.length === teams.length && teams.every(x => sel.teams.includes(x)) ? sel.name : '';
   if (!name) { name = (prompt(TRx('Nazwa ligi / turnieju:'), TRx(opts.mode === 'league' ? 'Moja liga' : 'Mój turniej')) || '').trim(); if (!name) return; }
   shareLiga({id: sel && sel.name === name ? sel.id : 'u_' + Date.now().toString(36), def: sel && sel.name === name && sel.def, name, type: opts.mode === 'league' ? 'league' : 'cup', teams,
-    cf: opts.mode === 'league' ? {legs: c.legs} : {g: c.g, gs: c.gs, Q: c.Q, glegs: c.glegs}});
+    cf: opts.mode === 'league' ? {legs: c.legs} : {g: c.g, gs: c.gs, Q: c.Q, glegs: c.glegs, ...(c.ven && Object.keys(c.ven).length ? {ven: {...c.ven}} : {})}});
 }
 // --------- wygląd zawodnika: okno z podglądem 3D ---------
 const LP = {r: null, ren: null, sc: null, cam: null, L: null, i: -1, yaw: 0, full: false, raf: 0, hp: new T3.Vector3()}; window.__lp = LP;
@@ -9763,7 +9774,7 @@ $('helpBtn').onclick = () => { showOnly('help'); $('help').querySelector('.panel
     if (teams.length < 3) return renderFmt('Wybierz najpierw co najmniej 3 drużyny.');
     const name = (prompt(TRx('Nazwa ligi / turnieju:'), TRx(opts.mode === 'league' ? 'Moja liga' : 'Mój turniej')) || '').trim(); if (!name) return;
     const c = opts.cf, L = normLiga({id: 'u_' + Date.now().toString(36), name, type: opts.mode === 'league' ? 'league' : 'cup', teams,
-      cf: opts.mode === 'league' ? {legs: c.legs} : {g: c.g, gs: c.gs, Q: c.Q, glegs: c.glegs}});
+      cf: opts.mode === 'league' ? {legs: c.legs} : {g: c.g, gs: c.gs, Q: c.Q, glegs: c.glegs, ...(c.ven && Object.keys(c.ven).length ? {ven: {...c.ven}} : {})}});
     LIGI.push(L); saveLigi(); opts.cf.liga = L.id; saveOpts(); renderFmt('Zapisano: ' + name + '. Trafi też do eksportu pakietu.'); };
   $('teamsBtn').onclick = () => { if (pkNew()) return openPk('menu'); openTeams(); };
   $('edPkB').onclick = () => openPk('teams'); $('pkBack').onclick = () => { if (PK_FROM === 'menu') { refreshMenu(); showOnly('menu'); } else openTeams(); };
