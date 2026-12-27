@@ -5953,7 +5953,7 @@ function logoConvert(file, MW = 480, MH = 180, LIM = 150000) {
       for (const sx of [-1, 1]) for (const z of [-6.2, 6.2]) if (sx > 0 || !(z > 0 ? LG.b1 : LG.b2)) stick(sx * (HW + 1.55), z, 2.8, .8, sx * Math.PI / 2, nx());
     }
   };
-  const tex = FLOOR.tex = canvasTex(W * PPM, L * PPM, (g, w, h) => FLOOR.draw(g, w, h, 'POLSKA'));
+  const tex = FLOOR.tex = canvasTex(W * PPM, L * PPM, (g, w, h) => FLOOR.cur ? FLOOR.draw(g, w, h, FLOOR.cur.w, FLOOR.cur.H) : FLOOR.draw(g, w, h, 'POLSKA')); // v2.78: każde przerysowanie (np. po wyczyszczeniu płótna przez Androida) używa bieżącej hali, nie „POLSKA”
   const floor = new T3.Mesh(new T3.PlaneGeometry(W, L), std('#ffffff', {map: tex, roughness: .28, envMapIntensity: .65}));
   floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
   const outer = new T3.Mesh(new T3.PlaneGeometry(140, 140), std('#141f36', {roughness: .9}));
@@ -6307,7 +6307,8 @@ function setHall(team) {
     if (fs !== fanMeshes[0].sig) { fanMeshes[0].sig = fs; fanMeshes[0].paint(team, guest); fanMeshes[0].flags(team); } }
   hallCur = team && team.id; const H = hallFor(team), sig = JSON.stringify(H); if (sig === hallSig) return; hallSig = sig;
   const c = ledTex.image; LED_ITEMS = H.led; LED_ANIM = drawLed(c.getContext('2d'), c.width, c.height, H.led); ledTex.needsUpdate = true;
-  if (FLOOR.tex) { const f = FLOOR.tex.image; FLOOR.draw(f.getContext('2d'), f.width, f.height, H.floor, {...H.H, fads: H.fads}); FLOOR.tex.needsUpdate = true; }
+  FLOOR.cur = {w: H.floor, H: {...H.H, fads: H.fads}};
+  if (FLOOR.tex) { const f = FLOOR.tex.image; FLOOR.draw(f.getContext('2d'), f.width, f.height, FLOOR.cur.w, FLOOR.cur.H); FLOOR.tex.needsUpdate = true; }
   HALL_COL = {court: (H.H && H.H.court) || '#d9611c', out: (H.H && H.H.out) || '#1652a0'};
   applyHallLight(H.H);
 }
