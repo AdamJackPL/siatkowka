@@ -1274,17 +1274,28 @@ const lgOk = v => typeof v === 'string' && /^data:image\/(png|jpeg|webp);base64,
 function lgParse(o) { if (!o || typeof o !== 'object') return undefined; const r = {}; for (const [k] of LOGO_POS) if (lgOk(o[k])) r[k] = o[k]; return Object.keys(r).length ? r : undefined; }
 const hallOf = team => { const t = team || DEFAULT_TEAMS[0]; return {...autoHall(t), ...(t.hall || {})}; };
 const hallLine = H => `🏟 ${H.name}${H.city ? ', ' + H.city : ''} · ${HALL_TYPES[H.typ]} · ${H.cap.toLocaleString('pl-PL')} miejsc`;
+// v2.81: napisy hali (parkiet, okrzyk na bandzie) w języku kraju gospodarza, nie zawsze po polsku
+const HALL_WORD = {POL: ['SIATKÓWKA', 'DO BOJU'], BRA: ['VÔLEI', 'VAMOS'], ARG: ['VÓLEY', 'VAMOS'], ITA: ['PALLAVOLO', 'FORZA'], FRA: ['VOLLEY-BALL', 'ALLEZ'], GER: ['VOLLEYBALL', 'AUF GEHT\'S'],
+  USA: ['VOLLEYBALL', 'LET\'S GO'], CAN: ['VOLLEYBALL', 'LET\'S GO'], NED: ['VOLLEYBAL', 'HUP'], SRB: ['ODBOJKA', 'NAPRED'], SLO: ['ODBOJKA', 'NAPREJ'], JPN: ['VOLLEYBALL', 'GANBARE']};
+function hallCC(team) {
+  if (!team) return clubsCC();
+  const n = natCode(team); if (n && HALL_WORD[n]) return n;
+  const m = /^(?:car_)?c_([a-z]{3})_/.exec(team.id || ''); if (m && HALL_WORD[m[1].toUpperCase()]) return m[1].toUpperCase();
+  if (CLUB_SETS.POL.some(c => c.id === team.id)) return 'POL';
+  return clubsCC();
+}
 function hallFor(team) {
   const st = team && /^srv_/.test(team.id || '') ? TEAMS.find(t => t.srv && t.id === team.id) : null;
   let own = st && st.sp && st.sp.length ? st.sp : null;
+  const HC = hallCC(team), HW = HALL_WORD[HC] || HALL_WORD.POL;
   if (!own && team) own = team.id === 'pol' ? [{t: 'SIATKÓWKA', bg: '#081226', fg: '#ffffff'}, {t: 'BIAŁO-CZERWONI', bg: '#d4143a', fg: '#ffffff'}, {t: 'POLSKA', bg: '#081226', fg: '#ffd84d'}]
-    : [{t: team.name.toUpperCase(), bg: team.shirt, fg: colDist(team.num, team.shirt) > 110 ? team.num : (colDist('#ffffff', team.shirt) > 110 ? '#ffffff' : '#111111')}, {t: 'DO BOJU, ' + team.ab + '!', bg: '#081226', fg: '#ffffff'}];
+    : [{t: team.name.toUpperCase(), bg: team.shirt, fg: colDist(team.num, team.shirt) > 110 ? team.num : (colDist('#ffffff', team.shirt) > 110 ? '#ffffff' : '#111111')}, {t: HW[1] + ', ' + team.ab + '!', bg: '#081226', fg: '#ffffff'}];
   const camp = SRV.camp.filter(a => !a.img || (ADIMG[a.img] && ADIMG[a.img].ok) || a.t);
-  const H0 = hallOf(team), base = camp.length ? camp : HALL_DEF;
+  const H0 = hallOf(team), base = camp.length ? camp : HC === 'POL' ? HALL_DEF : [{t: 'SPIKE SIX', bg: '#081226', fg: '#ffffff'}, {t: HW[0] + ' 6×6', bg: '#ffd84d', fg: '#111111'}];
   const FSP_COL = [['#ffffff', '#111111'], ['#ffd84d', '#111111'], ['#081226', '#ffffff'], ['#d4143a', '#ffffff']];
   let fads = H0.fsp ? H0.fsp.map((t, i) => ({t, bg: FSP_COL[i % 4][0], fg: FSP_COL[i % 4][1]})) : H0.fsa ? base.filter(a => a.t).slice(0, 4) : [];
   if (H0.logo) { const L = {img: H0.logo, bg: '#ffffff'}; fads = H0.fsp && H0.fsp.length ? fads.flatMap(a => [L, a]) : [L]; } // logo firmy na zmianę z napisami
-  return {led: [...(own || []), ...base], fads, floor: (team && (team.floor || (team.id === 'pol' ? 'POLSKA' : team.name.toUpperCase()))) || 'SIATKÓWKA', H: hallOf(team)};
+  return {led: [...(own || []), ...base], fads, floor: (team && (team.floor || (team.id === 'pol' ? 'POLSKA' : team.name.toUpperCase()))) || 'SIATKÓWKA', word2: HW[0], H: hallOf(team)};
 }
 // rysuje pasek LED: bloki reklam w swoich kolorach, powtórzone i przeskalowane, by pasek zapętlał się bez szwu
 let LED_ANIM = false;
@@ -5933,7 +5944,7 @@ function logoConvert(file, MW = 480, MH = 180, LIM = 150000) {
     const LG = H.lg || {}, lgDraw = (src, cx, cz, bw, bh, rot, al) => { const im = logoImg(src); if (!im) return; g.save(); g.translate(X(cx), Z(cz)); g.rotate(rot);
       const k = Math.min(bw * PPM / im.width, bh * PPM / im.height); g.globalAlpha = al; g.drawImage(im, -im.width * k / 2, -im.height * k / 2, im.width * k, im.height * k); g.restore(); };
     if (!LG.c1) { g.save(); g.translate(X(0), Z(6)); g.fillStyle = 'rgba(255,255,255,.14)'; g.font = `${1.3 * PPM}px "Disp", sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(word || 'POLSKA', 0, 0, 8.6 * PPM); g.restore(); }
-    if (!LG.c3) { g.save(); g.translate(X(0), Z(-6)); g.rotate(Math.PI); g.fillStyle = 'rgba(255,255,255,.12)'; g.font = `${1.1 * PPM}px "Disp", sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('SIATKÓWKA', 0, 0); g.restore(); }
+    if (!LG.c3) { g.save(); g.translate(X(0), Z(-6)); g.rotate(Math.PI); g.fillStyle = 'rgba(255,255,255,.12)'; g.font = `${1.1 * PPM}px "Disp", sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(H.word2 || 'SIATKÓWKA', 0, 0, 8.6 * PPM); g.restore(); }
     // loga na boisku (czytelne od strony kamery) i przy lewej linii bocznej
     if (LG.c1) lgDraw(LG.c1, 0, 6, 7, 4.2, 0, .72);
     if (LG.c2) lgDraw(LG.c2, 0, 0, 7, 2.4, 0, .72);
@@ -6307,7 +6318,7 @@ function setHall(team) {
     if (fs !== fanMeshes[0].sig) { fanMeshes[0].sig = fs; fanMeshes[0].paint(team, guest); fanMeshes[0].flags(team); } }
   hallCur = team && team.id; const H = hallFor(team), sig = JSON.stringify(H); if (sig === hallSig) return; hallSig = sig;
   const c = ledTex.image; LED_ITEMS = H.led; LED_ANIM = drawLed(c.getContext('2d'), c.width, c.height, H.led); ledTex.needsUpdate = true;
-  FLOOR.cur = {w: H.floor, H: {...H.H, fads: H.fads}};
+  FLOOR.cur = {w: H.floor, H: {...H.H, fads: H.fads, word2: H.word2}};
   if (FLOOR.tex) { const f = FLOOR.tex.image; FLOOR.draw(f.getContext('2d'), f.width, f.height, FLOOR.cur.w, FLOOR.cur.H); FLOOR.tex.needsUpdate = true; }
   HALL_COL = {court: (H.H && H.H.court) || '#d9611c', out: (H.H && H.H.out) || '#1652a0'};
   applyHallLight(H.H);
