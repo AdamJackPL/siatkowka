@@ -2942,7 +2942,7 @@ function replayCam(dt) {
     camera.position.set(w.bx + sx * 3.4, w.by + .35, -w.az * 2.2); camera.lookAt(w.bx, w.by - .1, 0); camera.updateMatrixWorld(); return;
   }
   if (R.w.side === 'end') { const sd = R.w.sv === 0 ? 1 : -1; px = b.x * .3; py = 5.4; pz = sd * 14.5; } // ponad głowami sędziów liniowych i podających piłki
-  else { const sd = b.x >= 0 ? 1 : -1; px = sd * 9.5; py = 2.4 + Math.max(0, b.y - 2) * .3; pz = clamp(b.z * .7, -6, 6); }
+  else { const sd = b.x >= 0 ? 1 : -1; px = sd * 9.5; py = 4.4 + Math.max(0, b.y - 3) * .25; pz = clamp(b.z * .7, -6, 6); } // jak kamera TV na podeście: ponad ławką, trenerem, sędzią i sędziami liniowymi
   if (!R.cam) R.cam = {x: px, y: py, z: pz, lx: b.x, ly: b.y, lz: b.z};
   const k = 1 - Math.exp(-dt * 3), c = R.cam;
   c.x += (px - c.x) * k; c.y += (py - c.y) * k; c.z += (pz - c.z) * k;
