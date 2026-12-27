@@ -6333,9 +6333,13 @@ function setHall(team) {
   if (team && fanMeshes[0].paint) { const guest = (MT[0] === T0 ? MT[1] : MT[0]) || DEFAULT_TEAMS[1]; const fs = team.id + '|' + team.shirt + team.shorts + '|' + guest.id + guest.shirt + guest.shorts + LANG;
     if (fs !== fanMeshes[0].sig) { fanMeshes[0].sig = fs; fanMeshes[0].paint(team, guest); fanMeshes[0].flags(team); } }
   hallCur = team && team.id; const H = hallFor(team), sig = JSON.stringify(H); if (sig === hallSig) return; hallSig = sig;
-  const c = ledTex.image; LED_ITEMS = H.led; LED_ANIM = drawLed(c.getContext('2d'), c.width, c.height, H.led); ledTex.needsUpdate = true;
+  // v2.87: parkiet najpierw i każdy krok osobno – błąd przy tablicach LED (np. reklama z serwera) nie może zostawić parkietu „POLSKA” z innej hali
   FLOOR.cur = {w: H.floor, H: {...H.H, fads: H.fads, word2: H.word2}};
-  if (FLOOR.tex) { const f = FLOOR.tex.image; FLOOR.draw(f.getContext('2d'), f.width, f.height, FLOOR.cur.w, FLOOR.cur.H); FLOOR.tex.needsUpdate = true; }
+  if (FLOOR.tex) { const f = FLOOR.tex.image, g = f.getContext('2d');
+    try { FLOOR.draw(g, f.width, f.height, FLOOR.cur.w, FLOOR.cur.H); }
+    catch (e) { FLOOR.cur.H = {...FLOOR.cur.H, fads: []}; try { g.setTransform(1, 0, 0, 1, 0, 0); FLOOR.draw(g, f.width, f.height, FLOOR.cur.w, FLOOR.cur.H); } catch (e2) { hallSig = ''; } }
+    FLOOR.tex.needsUpdate = true; }
+  try { const c = ledTex.image; LED_ITEMS = H.led; LED_ANIM = drawLed(c.getContext('2d'), c.width, c.height, H.led); ledTex.needsUpdate = true; } catch (e) { hallSig = ''; }
   HALL_COL = {court: (H.H && H.H.court) || '#d9611c', out: (H.H && H.H.out) || '#1652a0'};
   applyHallLight(H.H);
 }
