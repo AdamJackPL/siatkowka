@@ -3561,6 +3561,8 @@ function planNext() {
     pl.gx = tw.x; pl.gz = tw.z + back; pl.spd = type === 'set' ? 7 : ball.kind === 'attack' ? (P.user ? 4.6 : 3.9) : 6.4;
     if (P.leave) { pl.gx = pl.x * .7 + tw.x * .3; pl.gz = pl.z * .7 + tw.z * .3; }
   }
+  // piłka daleko w aucie (np. zagrywka 30 m w bok): zawodnik biegnie najwyżej do końca strefy wolnej, a nie przez całą halę
+  pl.gx = clamp(pl.gx, -HW - 3.5, HW + 3.5); pl.gz = clamp(pl.gz, -HL - 5, HL + 5);
   if (type === 'pass' && ball.kind === 'serve' && isFront(pl) && pl.role === 'OH') rallyTired = pl;
   if (type === 'set') { userChoice = null; if (P.remote) NET.rChoice = null; if (LU(P)) showChoices(attackOptions(team, pl)); }
   pending = P;
@@ -3744,8 +3746,8 @@ function deflect(P, k) {
   pl.anim = 'pass'; pl.animT = now; ball.lastToucher = pl;
   const lx = toL(t, b), sdL = Math.sign(lx.x - toL(t, pl).x) || sd;
   let w, T, y = BR;
-  if (r < .55) { w = toW(t, sdL * (6.5 + Math.random() * 3.5), lx.z + rnd() * 2.5); T = .55 + Math.random() * .25; y = 1.2 + Math.random(); }
-  else if (r < .8) { w = toW(t, lx.x + rnd() * 3, 10.5 + Math.random() * 3); T = .6 + Math.random() * .25; y = 1 + Math.random(); }
+  if (r < .55) { w = toW(t, sdL * (5.2 + Math.random() * 1.8), lx.z + rnd() * 2.5); T = .55 + Math.random() * .25; y = 1.2 + Math.random(); }
+  else if (r < .8) { w = toW(t, lx.x + rnd() * 3, 10 + Math.random() * 1.6); T = .6 + Math.random() * .25; y = 1 + Math.random(); }
   else { w = toW(t, lx.x + rnd() * 2.5, clamp(lx.z + rnd() * 2, 1, 8.5)); T = 1.3 + Math.random() * .4; }
   launch(b, {x: w.x, y, z: w.z}, T, t, 'shank');
   ball.ck = k; ball.shankFrom = k;
@@ -5501,6 +5503,10 @@ function step(dt) {
     ball.fv.y -= G * dt;
     ball.x += ball.fv.x * dt; ball.y += ball.fv.y * dt; ball.z += ball.fv.z * dt;
     if (ball.y < BR) { ball.y = BR; ball.fv.y = Math.abs(ball.fv.y) * .45; ball.fv.x *= .8; ball.fv.z *= .8; }
+    // bandy LED (boki x = ±8,6, koniec z = −13,6) i trybuna za kamerą: piłka odbija się i gaśnie, zamiast przelatywać przez halę
+    const wx = ball.y < 1.3 ? 8.5 : 11, wz = ball.y < 1.3 ? 13.5 : 16;
+    if (Math.abs(ball.x) > wx && ball.fv.x * ball.x > 0) { ball.x = Math.sign(ball.x) * wx; ball.fv.x *= -.3; ball.fv.z *= .6; }
+    if (Math.abs(ball.z + 1) > wz && ball.fv.z * (ball.z + 1) > 0) { ball.z = Math.sign(ball.z + 1) * wz - 1; ball.fv.z *= -.3; ball.fv.x *= .6; }
   } else if (ball.p0) {
     const p = posAt(now - ball.t0);
     ball.x = p.x; ball.y = p.y; ball.z = p.z;
