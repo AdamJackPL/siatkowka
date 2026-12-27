@@ -6787,8 +6787,8 @@ function applyGear(r) {
   const M = r.M, U = M.skinU, L = r.lookObj, g = (L && L.g) || {}, k = r.kitNow || {};
   if (M.shoeS) M.shoeS.color.copy(C(g.sh || k.shoe || '#f2f2f2'));
   const sc = C(g.so || k.sock || '#ffffff'); if (M.sockS) M.sockS.color.copy(sc); if (M.sock) M.sock.color.copy(sc);
-  if (M.sockU) { M.sockU.sAnk.value = g.sl === 0 ? 1 : 0; M.sockU.sSkin.value.copy(C(L ? L.s : '#e3ae88')); }
-  if (M.pad) { const no = g.kp === 1; M.pad.roughness = no ? .7 : .9; if (no) M.pad.color.copy(C(L ? L.s : '#e3ae88')).multiply(new T3.Color(.97, .9, .85)); else M.pad.color.copy(C(g.kc || '#1b1b1b')); if (M.padU) M.padU.pShr.value = no ? +(window.__padShr || 1.6) : 0; } // bez nakolanników: pod nimi nie ma skóry, więc mają kolor skóry
+  if (M.sockU) { M.sockU.sAnk.value = g.sl === 0 ? 1 : 0; M.sockU.sSkin.value.copy(C(L ? skinFix(L.s) : '#cc8d6a')); }
+  if (M.pad) { const no = g.kp === 1; M.pad.roughness = no ? .7 : .9; if (no) M.pad.color.copy(C(L ? skinFix(L.s) : '#cc8d6a')).multiply(new T3.Color(.97, .9, .85)); else M.pad.color.copy(C(g.kc || '#1b1b1b')); if (M.padU) M.padU.pShr.value = no ? +(window.__padShr || 1.6) : 0; } // bez nakolanników: pod nimi nie ma skóry, więc mają kolor skóry
   if (U && U.gA) { const wb = g.wb | 0, ar = g.ar | 0; U.gA.value.set(wb & 1, (wb >> 1) & 1, ar & 1, (ar >> 1) & 1);
     U.gWbC.value.copy(C(g.wc || '#f4f4f4')); U.gSlC.value.copy(C(g.ac || '#151515')); U.gSockH.value = g.sl === 2 ? 22 : -1e4; U.gSockC.value.copy(sc);
     U.gKnee.value = g.kp === 2 ? 1 : 0; U.gKneeC.value.copy(C(g.kc || '#1b1b1b')); }
@@ -6964,7 +6964,10 @@ extra.ref.M.shirt.color.copy(C('#1a1a1a')); extra.ref.M.collar.color.copy(C('#1a
 extra.ref.numMB.visible = extra.ref.numMF.visible = false;
 extra.ref.g.position.set(-6.2, 1.5, 0); extra.ref.g.rotation.y = Math.PI / 2;
 // ================= wygląd zawodnika: skóra, włosy, zarost i rysy twarzy =================
-const LOOK_SKIN = ['#f6d5bd', '#f0c8a8', '#e9b994', '#e3ae88', '#d9a27c', '#c18660', '#a86e4b', '#8a5638', '#6b4129', '#4a2c1c'];
+const LOOK_SKIN = ['#e4ae8b', '#dca37f', '#d49875', '#cc8d6a', '#c2825f', '#b07250', '#996142', '#7f4e33', '#643b27', '#4a2c1c'];
+// v2.76: dawna paleta była za blada (pod światłem hali skóra wychodziła prawie biała) – stare odcienie mapujemy na nowe
+const SKIN_OLD = {'#f6d5bd': 0, '#f0c8a8': 1, '#e9b994': 2, '#e3ae88': 3, '#d9a27c': 4, '#c18660': 5, '#a86e4b': 6, '#8a5638': 7, '#6b4129': 8};
+const skinFix = s => SKIN_OLD[s] != null ? LOOK_SKIN[SKIN_OLD[s]] : s;
 const LOOK_HAIRC = ['#0e0b09', '#1a1410', '#2a1d14', '#3a2a1a', '#4a3020', '#6b4423', '#8a6a3a', '#b5651d', '#c9a060', '#d9c08f', '#9a9a9a'];
 const LOOK_STYLES = {short: 'Krótkie', buzz: 'Jeżyk', bald: 'Łysy', top: 'Na górze dłuższe', quiff: 'Czub', curly: 'Loki', afro: 'Afro', long: 'Dłuższe', mohawk: 'Irokez', bun: 'Kok', dreads: 'Dredy', undercut: 'Undercut', side: 'Przedziałek z boku', pony: 'Kucyk', ponyb: 'Kucyk z grzywką', plait: 'Warkocz', spiky: 'Nastroszone', braids: 'Warkoczyki', ponyh: 'Wysoki kucyk', plait2: 'Dwa warkocze', topknot: 'Kok na czubku', bob: 'Bob', longl: 'Długie rozpuszczone', crop: 'Krótka grzywka', slickb: 'Zaczesane do tyłu', curtains: 'Przedziałek na środku', messy: 'Roztrzepane', fauxhawk: 'Fauxhawk', curlfade: 'Loki z fade'};
 const MUS_GLSL = '(1. - smoothstep(2.7, 3.6, ax)) * (1. - smoothstep(.42, .78, abs(d - (2.85 - .1 * ax * ax))))';
@@ -7009,7 +7012,7 @@ const hexOk = (c, d) => /^#[0-9a-f]{6}$/i.test(c || '') ? c.toLowerCase() : d;
 function normLook(l) {
   if (!l || typeof l !== 'object') return null;
   const f = Array.isArray(l.f) ? l.f : [];
-  return {s: hexOk(l.s || l.skora, '#e3ae88'), hc: hexOk(l.hc || l.wlosy, '#2a1d14'), h: LOOK_STYLES[l.h] ? l.h : 'short', b: clamp(Math.round(+l.b || 0), 0, LOOK_BEARD.length - 1),
+  return {s: skinFix(hexOk(l.s || l.skora, '#cc8d6a')), hc: hexOk(l.hc || l.wlosy, '#2a1d14'), h: LOOK_STYLES[l.h] ? l.h : 'short', b: clamp(Math.round(+l.b || 0), 0, LOOK_BEARD.length - 1),
     f: LOOK_FACE.map((_, i) => clamp(Math.round((+f[i] || 0) * 100) / 100, -1, 1)), ...(LOOK_EYE[l.e || l.oczy] ? {e: l.e || l.oczy} : {}), ...normGear(l.g || l.sprzet)};
 }
 const LOOKC = new WeakMap();
@@ -7259,12 +7262,13 @@ function hairGeo() {
 const HAIR_SKIN = {buzz: .5, mohawk: .25, undercut: .38, braids: .32, curlfade: .4};
 function applyLook(r, L) {
   if (!L || r.lookObj === L) return; r.lookObj = L;
+  if (SKIN_OLD[L.s] != null) L = {...L, s: skinFix(L.s)};
   const M = r.M; M.skin.color.copy(C(L.s)); if (M.headSkin) M.headSkin.color.copy(C(L.s));
   M.hairS.color.copy(C(L.hc)); M.hair.color.copy(C(L.hc)); if (M.hairV) M.hairV.color.copy(C(L.hc)); if (HAIR_SKIN[L.h]) M.hairS.color.copy(C(L.s)).lerp(C(L.hc), HAIR_SKIN[L.h]);
   if (M.brow) { M.brow.color.copy(C(L.hc)).multiplyScalar(.85); if (r.fem) M.brow.color.lerp(C(L.s), .4); }
   if (M.skinU) { M.skinU.browC.value.copy(C(L.s)).lerp(C(L.hc), .86); const lum = C(L.s).r * .3 + C(L.s).g * .59 + C(L.s).b * .11, dk = clamp((.55 - lum) / .45, 0, 1);
-    M.skinU.lipC.value.copy(C(L.s)).lerp(C(r.fem ? '#b8333f' : '#a83c36'), r.fem ? .85 - .3 * dk : .5 - .2 * dk); if (dk > 0) M.skinU.lipC.value.lerp(C('#5a2424'), .35 * dk); // wyraźnie czerwone wargi
-    M.skinU.lineA.value = r.fem ? 1 : .4; M.skinU.blushA.value = r.fem ? .2 * (1 - dk) : 0; if (r.fem) M.skinU.browC.value.copy(C(L.s)).lerp(C(L.hc), .6); M.skinU.browK.value = r.fem ? .45 : 0; M.skinU.mk.value = r.fem ? 1 : 0; M.skinU.musC.value.copy(C(L.hc)); M.skinU.musA.value = !r.fem && L.b >= 3 && L.b <= 5 ? .93 : 0; }
+    M.skinU.lipC.value.copy(C(L.s)).lerp(C(r.fem ? '#b52f3d' : '#9c3a35'), r.fem ? .92 - .3 * dk : .8 - .3 * dk); if (dk > 0) M.skinU.lipC.value.lerp(C('#5a2424'), .35 * dk); // wyraźnie czerwone wargi (v2.76: u mężczyzn mocniej – blade usta wyglądały martwo)
+    M.skinU.lineA.value = r.fem ? 1 : .4; M.skinU.blushA.value = (r.fem ? .24 : .12) * (1 - dk); if (r.fem) M.skinU.browC.value.copy(C(L.s)).lerp(C(L.hc), .6); M.skinU.browK.value = r.fem ? .45 : 0; M.skinU.mk.value = r.fem ? 1 : 0; M.skinU.musC.value.copy(C(L.hc)); M.skinU.musA.value = !r.fem && L.b >= 3 && L.b <= 5 ? .93 : 0; }
   if (M.irisU) M.irisU.irisC.value.copy(C(LOOK_EYE[L.e] || LOOK_EYE.br));
   if (M.beard) { M.beard.color.copy(C(L.hc)); M.beard.visible = L.b > 0 && !r.fem; M.beard.opacity = 1; /* kobiety bez zarostu */ if (M.beardU) M.beardU.bMode.value = L.b; }
   M.hairS.visible = L.h !== 'bald' && !HAIR_NOSCALP[L.h]; applyGear(r);
@@ -8924,9 +8928,9 @@ function lpInit() {
   LP.ren.outputEncoding = T3.sRGBEncoding; LP.ren.toneMapping = T3.ACESFilmicToneMapping; LP.ren.toneMappingExposure = .92;
   LP.ren.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   LP.sc = new T3.Scene(); LP.sc.background = new T3.Color('#132036');
-  LP.sc.add(new T3.HemisphereLight(C('#cfe0ff'), C('#40301f'), .55));
-  const k = new T3.DirectionalLight(C('#fff6e8'), 1.1); k.position.set(2, 4, 5); LP.sc.add(k);
-  const f = new T3.DirectionalLight(C('#9fc3ff'), .4); f.position.set(-4, 2, 2); LP.sc.add(f);
+  LP.sc.add(new T3.HemisphereLight(C('#f3ece6'), C('#4a3324'), .5)); // v2.76: cieplejsze światło – chłodne niebieskie wypłukiwało skórę do szarobiałej
+  const k = new T3.DirectionalLight(C('#fff1e2'), 1); k.position.set(2, 4, 5); LP.sc.add(k);
+  const f = new T3.DirectionalLight(C('#ffe2cf'), .3); f.position.set(-4, 2, 2); LP.sc.add(f);
   const rm = new T3.DirectionalLight(C('#ffffff'), .35); rm.position.set(0, 3, -5); LP.sc.add(rm);
   LP.cam = new T3.PerspectiveCamera(20, 1, .05, 30);
   LP.r = makeRig('#e3ae88', '#2a1d14', {h: 1.08}); scene.remove(LP.r.g); LP.sc.add(LP.r.g);
