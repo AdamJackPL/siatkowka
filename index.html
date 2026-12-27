@@ -566,7 +566,8 @@ body.photo #wrap > *:not(#gl):not(#photoBar):not(#photoPad) { visibility: hidden
   <div class="hlGrid">
     <section class="panel hlCard"><h3>🏟 Hala</h3><div class="flds">
       <label class="fld">Nazwa hali<input id="hl_name" maxlength="40"></label><label class="fld">Miasto<input id="hl_city" maxlength="30"></label>
-      <label class="fld">Pojemność<input id="hl_cap" type="number" min="100" max="30000" step="50"></label><label class="fld">Trybuny<select id="hl_typ"></select></label></div></section>
+      <label class="fld">Pojemność<input id="hl_cap" type="number" min="100" max="30000" step="50"></label><label class="fld">Trybuny<select id="hl_typ"></select></label></div>
+      <label class="clTa">Ciekawostki o hali dla komentatora – każda w osobnej linii <textarea id="hl_facts" maxlength="3500" rows="3" placeholder="Halę otwarto w 1971 roku.&#10;Tu rozegrano finał mistrzostw kraju."></textarea></label></section>
     <section class="panel hlCard hlX"><h3>🏗 Bryła hali</h3><div class="flds" id="hlXF"></div><p class="hint">Puste pola = jak w wybranym typie trybun. Tak odwzorujesz prawdziwą halę.</p></section>
     <section class="panel hlCard"><h3>💡 Widownia i światło</h3><div class="flds">
       <label class="fld c">Krzesełka<input type="color" id="hl_seats"></label><label class="fld">Światło<select id="hl_light"></select></label></div></section>
@@ -1305,6 +1306,7 @@ function normHall(o) {
     wz: FLOOR_WZ[o.wz || o.wzor || o['wzór'] || pk.wz || pk.wzor] ? (o.wz || o.wzor || o['wzór'] || pk.wz || pk.wzor) : undefined,
     fsp: fspParse(o.fsp ?? o.sponsorzy ?? o.floorAds ?? pk.sponsorzy ?? pk.reklamy), fsa: o.fsa == null ? undefined : !!o.fsa,
     lg: lgParse(o.lg ?? o.loga ?? pk.lg ?? pk.loga),
+    facts: (f => f.length ? f : undefined)((Array.isArray(o.facts || o.ciekawostki) ? (o.facts || o.ciekawostki) : typeof (o.facts || o.ciekawostki) === 'string' ? (o.facts || o.ciekawostki).split('\n') : []).map(x => String(x).trim().slice(0, 200)).filter(Boolean).slice(0, 20)),
     logo: typeof (o.logo ?? pk.logo) === 'string' && /^data:image\/(png|jpeg|webp);base64,/.test(o.logo ?? pk.logo) && (o.logo ?? pk.logo).length < 200000 ? (o.logo ?? pk.logo) : undefined, ...normHallX(o)};
   for (const k in h) if (h[k] === undefined) delete h[k];
   return Object.keys(h).length ? h : null;
@@ -3348,6 +3350,7 @@ function sideTalk() {
   const dg = top(o => o.dig, 4); if (dg) L.push(`${surname(dg.name)} broni dziś jak w transie, już ${dg.dig} ${plN(dg.dig, 'obrona', 'obrony', 'obron')}!`);
   const w = score[0] > score[1] ? 0 : 1; if (score[w] - score[1 - w] >= 4) L.push(`${kit(w).name} prowadzi już ${score[w]}:${score[1 - w]}, rywale muszą coś zmienić.`);
   const H = hallOf(hallSrc(MT.find(t => t && t.id === hallCur) || MT[0])); if (H && H.name) { L.push(`Pozdrawiamy wszystkich kibiców w hali ${H.name}!`); if (H.cap) L.push(`Na trybunach blisko ${H.cap} kibiców!`); }
+  for (const f of (HALL_NOW && HALL_NOW.H.facts) || []) if (!factUsed.has(f)) L.push(f);
   L.push(...SIDE_GEN);
   let free = L.filter(x => !sideUsed.has(x)); if (!free.length) { sideUsed.clear(); free = L; }
   const stats = free.filter(x => !SIDE_GEN.includes(x)), f = stats.length && Math.random() < .5 ? pick(stats) : pick(free);
@@ -4501,11 +4504,14 @@ const hostSide = () => MT[1] && hallHost && MT[1].id === hallHost ? 1 : 0;
 function teamFact(i) { return MT[i] && (isNat(MT[i]) ? natFact(natCode(MT[i])) : clubFact(i)); }
 function isDerby() { const [a, b] = MT; if (!a || !b || isNat(a) || isNat(b)) return false;
   return (a.club && a.club.rival === b.id) || (b.club && b.club.rival === a.id) || (a.city && b.city && kmBetween(a.city, b.city) < 40); }
+// ciekawostki o hali (edytor hal) – komentator mówi je przy przelocie kamery i między akcjami
+function hallFact() { const L = ((HALL_NOW && HALL_NOW.H.facts) || []).filter(f => !factUsed.has(f)); if (!L.length) return null; const f = pick(L); factUsed.add(f); return f; }
 function clubIntro() {
   const h = hostSide(), H = MT[h], A = MT[1 - h];
   if (isDerby()) speak(pick(['To są derby! Na trybunach gorąco jak nigdy.', 'Derby! Takie mecze kibice zaznaczają w kalendarzu na czerwono.', 'Mecz derbowy – tu nikt nie odpuści ani jednej piłki!']), 1);
   else if (H.city) speakSoon(`${H.city.n} wita kibiców siatkówki!`);
   const f = clubFact(1 - h) || clubFact(h); if (f) speakSoon(f);
+  const hf = hallFact(); if (hf) speakSoon(hf);
 }
 // trener i asystent (z karty drużyny) – komentator przedstawia ich przed meczem
 function coachTalk() {
@@ -4979,7 +4985,7 @@ function tourStart() {
   crowdTo(.5, 1);
   const n = TRx(H.name) + (H.city ? ', ' + H.city : ''), ty = TOUR_TYP[H.typ === 'dwa' && H.wood ? 'dwaW' : H.typ];
   const v = TR(`Witamy w hali ${n}!`) + (ty ? ' ' + TR(ty) : '') + ' ' + TR(`Na trybunach jest miejsce dla ${H.cap} kibiców.`);
-  setTimeout(() => { if (state === 'tour') say('', 5, 2, v); }, 600);
+  setTimeout(() => { if (state === 'tour') { say('', 5, 2, v); const hf = hallFact(); if (hf) speakSoon(hf); } }, 600);
 }
 function tourEnd() { if (state !== 'tour') return; TOUR = null; state = 'serve'; stateT = now; preChain(false); }
 // przelot kończy się dopiero, gdy komentator skończy zdanie o hali (najwyżej 9 s dłużej) – prezentacja nie ucina „…kibiców”
@@ -9556,6 +9562,7 @@ function hlXRead() { const o = {};
 function hlFill(t) {
   const H = {...autoHall(t), ...(edHall || {})}; hlXFill(H);
   if (!$('hl_typ').options.length) { $('hl_typ').innerHTML = Object.entries(HALL_TYPES).map(([k, v]) => `<option value="${k}">${v}</option>`).join(''); $('hl_light').innerHTML = Object.entries(HALL_LIGHTS).map(([k, v]) => `<option value="${k}">${v}</option>`).join(''); $('hl_wz').innerHTML = Object.entries(FLOOR_WZ).map(([k, v]) => `<option value="${k}">${v}</option>`).join(''); }
+  $('hl_facts').value = (H.facts || []).join('\n');
   $('hl_name').value = H.name; $('hl_city').value = H.city || ''; $('hl_cap').value = H.cap; $('hl_typ').value = H.typ; $('hl_light').value = H.light;
   for (const k of ['seats', 'court', 'zone', 'out']) $('hl_' + k).value = H[k];
   $('hl_logoP').hidden = $('hl_logoX').hidden = !H.logo; if (H.logo) $('hl_logoP').src = H.logo;
@@ -9616,7 +9623,7 @@ function hlSaveNow() {
 function hlRead() {
   const lg = edHall && edHall.logo, lgs = edHall && edHall.lg;
   edHall = normHall({name: $('hl_name').value, city: $('hl_city').value, cap: $('hl_cap').value, typ: $('hl_typ').value, light: $('hl_light').value,
-    ...hlXRead(), seats: $('hl_seats').value, court: $('hl_court').value, zone: $('hl_zone').value, out: $('hl_out').value, wood: $('hl_wood').checked, wz: $('hl_wz').value, fsp: $('hl_fsp').value.trim() ? $('hl_fsp').value : undefined});
+    ...hlXRead(), seats: $('hl_seats').value, court: $('hl_court').value, zone: $('hl_zone').value, out: $('hl_out').value, wood: $('hl_wood').checked, wz: $('hl_wz').value, fsp: $('hl_fsp').value.trim() ? $('hl_fsp').value : undefined, facts: $('hl_facts').value});
   if (edHall && !$('hl_fsp').value.trim()) edHall.fsa = true;
   if (edHall && lg) edHall.logo = lg;
   if (edHall && lgs) edHall.lg = lgs;
@@ -9772,7 +9779,7 @@ $('helpBtn').onclick = () => { showOnly('help'); $('help').querySelector('.panel
   $('hlClose').onclick = () => { if (hlDirty()) { hlDraftSync(); toast('📝 ' + TR('Niezapisane zmiany hali zostały w wersji roboczej – wrócą, gdy otworzysz tę halę.'), 4500); }
     if (hlFrom === 'fmt') { renderFmt(); showOnly('fmt'); } else if (hlFrom === 'teams') showOnly('teams'); else { showOnly('menu'); refreshMenu(); } };
   $('hl_typ').addEventListener('change', () => { const r = {sala: [500, 3000], hala: [2500, 7000], dwa: [3500, 8000], arena: [7000, 20000]}[$('hl_typ').value]; if (r) $('hl_cap').value = clamp(+$('hl_cap').value || r[0], r[0], r[1]); });
-  document.querySelectorAll('#halls .hlGrid input, #halls .hlGrid select').forEach(el => el.addEventListener('change', hlRead));
+  document.querySelectorAll('#halls .hlGrid input, #halls .hlGrid select, #halls .hlGrid textarea').forEach(el => el.addEventListener('change', hlRead));
   $('hlRand').onclick = () => { const t = hlT(hlId); edHall = {...autoHall(t, t.id + Math.random()), name: $('hl_name').value || undefined, city: $('hl_city').value || undefined, logo: edHall && edHall.logo || undefined, lg: edHall && edHall.lg || undefined}; for (const k in edHall) if (edHall[k] === undefined) delete edHall[k]; hlFill(t); hlDraftSync(); };
   $('hlAuto').onclick = () => { edHall = null; hlFill(hlT(hlId)); hlDraftSync(); };
   $('hlPrev').onclick = () => hlPreview(true); $('hlBack').onclick = () => hlPreview(false);
