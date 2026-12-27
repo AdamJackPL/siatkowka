@@ -567,6 +567,7 @@ body.photo #wrap > *:not(#gl):not(#photoBar):not(#photoPad) { visibility: hidden
     <section class="panel hlCard"><h3>🏟 Hala</h3><div class="flds">
       <label class="fld">Nazwa hali<input id="hl_name" maxlength="40"></label><label class="fld">Miasto<input id="hl_city" maxlength="30"></label>
       <label class="fld">Pojemność<input id="hl_cap" type="number" min="100" max="30000" step="50"></label><label class="fld">Trybuny<select id="hl_typ"></select></label></div></section>
+    <section class="panel hlCard"><h3>🏗 Bryła hali</h3><div class="flds" id="hlXF"></div><p class="hint">Puste pola = jak w wybranym typie trybun. Tak odwzorujesz prawdziwą halę.</p></section>
     <section class="panel hlCard"><h3>💡 Widownia i światło</h3><div class="flds">
       <label class="fld c">Krzesełka<input type="color" id="hl_seats"></label><label class="fld">Światło<select id="hl_light"></select></label></div></section>
     <section class="panel hlCard"><h3>🏐 Parkiet</h3><div class="flds">
@@ -1260,6 +1261,19 @@ const FLOOR_WZ_KEYS = Object.keys(FLOOR_WZ);
 const fspParse = v => Array.isArray(v) ? v.map(x => String(typeof x === 'object' && x ? x.t || x.text || '' : x).trim().slice(0, 24)).filter(Boolean).slice(0, 4)
   : typeof v === 'string' ? (v.trim() === '-' ? [] : v.split(/[,;]/).map(x => x.trim().slice(0, 24)).filter(Boolean).slice(0, 4)) : undefined;
 // hala z importu / edytora: tylko poprawne pola (reszta z hali automatycznej); przyjmuje nazwy polskie i angielskie
+// v2.95: bryła hali – pola opcjonalne (puste = jak w wybranym typie trybun), żeby dało się odwzorować prawdziwą halę.
+// o: lista wyboru, c: kolor (d = domyślny dla układu), b: przełącznik (domyślnie włączony; zapisujemy 0 gdy wyłączony), t: tekst
+const HALL_X = {
+  roof: {l: 'Dach', o: {'': 'Jak w typie hali', plaski: 'Płaski z kratownicą', kopula: 'Kopuła', luk: 'Łukowy'}},
+  roofC: {l: 'Kolor dachu', c: 1, d: H => H.roof === 'kopula' || (!H.roof && (ARENA_LAYOUT[H.typ] || {}).dome) ? ((ARENA_LAYOUT[H.typ] || {}).dome || {col: '#1a2438'}).col : '#0c1220'},
+};
+function normHallX(o) { const h = {};
+  for (const [k, D] of Object.entries(HALL_X)) { const v = o[k]; if (v == null || v === '') continue;
+    if (D.o) { if (typeof v === 'string' && v in D.o) h[k] = v; }
+    else if (D.c) { if (/^#[0-9a-f]{6}$/i.test(v)) h[k] = v.toLowerCase(); }
+    else if (D.b) { if (v === 0 || v === false || v === '0') h[k] = 0; }
+    else if (D.t) { const t = String(v).trim().toUpperCase().slice(0, D.t); if (t) h[k] = t; } }
+  return h; }
 function normHall(o) {
   if (!o || typeof o !== 'object') return null;
   const col = v => /^#[0-9a-f]{6}$/i.test(v || '') ? v.toLowerCase() : undefined, str = (v, n) => v == null || v === '' ? undefined : String(v).trim().slice(0, n);
@@ -1272,7 +1286,7 @@ function normHall(o) {
     wz: FLOOR_WZ[o.wz || o.wzor || o['wzór'] || pk.wz || pk.wzor] ? (o.wz || o.wzor || o['wzór'] || pk.wz || pk.wzor) : undefined,
     fsp: fspParse(o.fsp ?? o.sponsorzy ?? o.floorAds ?? pk.sponsorzy ?? pk.reklamy), fsa: o.fsa == null ? undefined : !!o.fsa,
     lg: lgParse(o.lg ?? o.loga ?? pk.lg ?? pk.loga),
-    logo: typeof (o.logo ?? pk.logo) === 'string' && /^data:image\/(png|jpeg|webp);base64,/.test(o.logo ?? pk.logo) && (o.logo ?? pk.logo).length < 200000 ? (o.logo ?? pk.logo) : undefined};
+    logo: typeof (o.logo ?? pk.logo) === 'string' && /^data:image\/(png|jpeg|webp);base64,/.test(o.logo ?? pk.logo) && (o.logo ?? pk.logo).length < 200000 ? (o.logo ?? pk.logo) : undefined, ...normHallX(o)};
   for (const k in h) if (h[k] === undefined) delete h[k];
   return Object.keys(h).length ? h : null;
 }
@@ -6138,7 +6152,7 @@ fanMeshes[0].flags = host => {
 };
 JUMBO.tex = canvasTex(512, 192, (g, w, h) => { g.fillStyle = '#05080f'; g.fillRect(0, 0, w, h); });
 function buildArena(H) {
-  const L = ARENA_LAYOUT[H.typ] || ARENA_LAYOUT.hala, sig = H.typ + '|' + H.seats;
+  const L = ARENA_LAYOUT[H.typ] || ARENA_LAYOUT.hala, sig = H.typ + '|' + H.seats + '|' + JSON.stringify(Object.keys(HALL_X).map(k => H[k] ?? ''));
   if (sig === ARENA.sig) return false; ARENA.sig = sig;
   if (ARENA.g) { scene.remove(ARENA.g); ARENA.g.traverse(o => { if (o.geometry && !o.userData.shared) o.geometry.dispose(); if (o.material && o.material !== ledMat && !o.userData.sharedMat) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { if (m.map && m.map.arenaTex) m.map.dispose(); m.dispose(); }); }); }
   const G = ARENA.g = new T3.Group(); scene.add(G);
@@ -6283,12 +6297,27 @@ function buildArena(H) {
   const wallTex = canvasTex(64, 256, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#0a0f1c'); gr.addColorStop(.7, L.walls); gr.addColorStop(1, L.walls); g.fillStyle = gr; g.fillRect(0, 0, w, h); }); wallTex.arenaTex = true; /* zwalniana razem z halą */
   const wallM = new T3.MeshStandardMaterial({map: wallTex, roughness: .95}), depth = -L.wallZ + 22;
   const truss = std('#232c3d', {metalness: .5, roughness: .6});
+  // dach (v2.95): płaski, kopuła albo łuk – niezależnie od typu trybun
+  const RM = H.roof || (L.dome ? 'kopula' : 'plaski'), RC = H.roofC || HALL_X.roofC.d(H), RIB = '#' + new T3.Color(RC).lerp(new T3.Color('#8fa0c0'), .35).getHexString();
+  const archRoof = (hw, z0, z1, y0, rise) => { const m = std(RC, {roughness: .9, side: T3.DoubleSide}), k = rise / hw;
+    const g = new T3.CylinderGeometry(hw, hw, z1 - z0, 40, 1, true, Math.PI / 2, Math.PI); g.rotateX(Math.PI / 2); g.scale(1, k, 1);
+    const a = new T3.Mesh(g, m); a.position.set(0, y0, (z0 + z1) / 2); G.add(a);
+    for (const z of [z0, z1]) { const c = new T3.Mesh(new T3.CircleGeometry(hw, 40, 0, Math.PI), m); c.scale.y = k; c.position.set(0, y0, z); G.add(c); }
+    const rm = std(RIB, {metalness: .4, roughness: .6}); for (let z = z0 + 3; z < z1 - 1; z += 6) { const rg = new T3.TorusGeometry(hw - .35, .2, 6, 32, Math.PI); rg.scale(1, k, 1); const r = new T3.Mesh(rg, rm); r.position.set(0, y0, z); G.add(r); } };
+  const domeRoof = (ax, bz, cz, y0, rise, ribs = 32) => { const d = new T3.Mesh(new T3.SphereGeometry(1, 48, 12, 0, Math.PI * 2, 0, Math.PI / 2), std(RC, {roughness: .9, side: T3.BackSide})); d.scale.set(ax, rise, bz); d.position.set(0, y0, cz); G.add(d);
+    const P = []; for (let i = 0; i < ribs; i++) { const az = i / ribs * Math.PI * 2; for (let j = 0; j < 10; j++) for (const jj of [j, j + 1]) { const f = jj / 10 * Math.PI / 2;
+      P.push(ax * .985 * Math.sin(f) * Math.cos(az), y0 + rise * .985 * Math.cos(f), cz + bz * .985 * Math.sin(f) * Math.sin(az)); } }
+    const lg = new T3.BufferGeometry(); lg.setAttribute('position', new T3.Float32BufferAttribute(P, 3)); G.add(new T3.LineSegments(lg, new T3.LineBasicMaterial({color: C(RIB)}))); };
   if (L.dome) { const D = L.dome, O = L.oval, ao = O.a + O.n * O.dx + 1.2, bo = O.b + O.n * O.dx + 1.2, zs = bo / ao;
     // ściana zewnętrzna misy (walec) i płaska kopuła; promieniste żebra zbiegają się w pierścieniu nad środkiem boiska
-    const wall = new T3.Mesh(new T3.CylinderGeometry(ao, ao, D.rim + .6, 64, 1, true), std(D.wall, {roughness: .95, side: T3.BackSide})); wall.scale.z = zs; wall.position.y = (D.rim + .6) / 2; G.add(wall);
+    const FT = D.top - 3, WH = RM === 'plaski' ? FT : D.rim + .6;
+    const wall = new T3.Mesh(new T3.CylinderGeometry(ao, ao, WH, 64, 1, true), std(D.wall, {roughness: .95, side: T3.BackSide})); wall.scale.z = zs; wall.position.y = WH / 2; G.add(wall);
     const h = D.top - D.rim, Rd = (ao * ao + h * h) / (2 * h), th = Math.asin(Math.min(1, ao / Rd));
-    const dome = new T3.Mesh(new T3.SphereGeometry(Rd, 64, 14, 0, Math.PI * 2, 0, th), std(D.col, {roughness: .9, side: T3.BackSide})); dome.scale.z = zs; dome.position.y = D.top - Rd; G.add(dome);
-    if (D.ribs) { const P = []; for (let i = 0; i < D.ribs; i++) { const az = i / D.ribs * Math.PI * 2; for (let j = 0; j < 12; j++) for (const jj of [j, j + 1]) { const t = th * jj / 12, rr = (Rd - .6) * Math.sin(t);
+    if (RM === 'kopula') { const dome = new T3.Mesh(new T3.SphereGeometry(Rd, 64, 14, 0, Math.PI * 2, 0, th), std(RC, {roughness: .9, side: T3.BackSide})); dome.scale.z = zs; dome.position.y = D.top - Rd; G.add(dome); }
+    else if (RM === 'luk') archRoof(ao, -bo, bo, D.rim + .6, h + 3);
+    else { const g = new T3.CircleGeometry(ao, 64); g.rotateX(Math.PI / 2); g.scale(1, 1, zs); const f = new T3.Mesh(g, std(RC, {roughness: .95})); f.position.y = FT; G.add(f);
+      for (let z = -bo + 4; z < bo - 2; z += 5.6) { const hw = ao * Math.sqrt(Math.max(0, 1 - (z / bo) ** 2)) - 1; if (hw < 3) continue; const t = new T3.Mesh(new T3.BoxGeometry(hw * 2, .25, .25), truss); t.position.set(0, FT - .4, z); G.add(t); } }
+    if (D.ribs && RM === 'kopula') { const P = []; for (let i = 0; i < D.ribs; i++) { const az = i / D.ribs * Math.PI * 2; for (let j = 0; j < 12; j++) for (const jj of [j, j + 1]) { const t = th * jj / 12, rr = (Rd - .6) * Math.sin(t);
         P.push(rr * Math.cos(az), D.top - Rd + (Rd - .6) * Math.cos(t), rr * Math.sin(az) * zs); } }
       const lg = new T3.BufferGeometry(); lg.setAttribute('position', new T3.Float32BufferAttribute(P, 3)); G.add(new T3.LineSegments(lg, new T3.LineBasicMaterial({color: C(D.rib)})));
       const ring = new T3.Mesh(new T3.TorusGeometry(4.5, .35, 8, 40), std('#2a3448', {metalness: .5, roughness: .5})); ring.rotation.x = Math.PI / 2; ring.position.y = D.top - .9; G.add(ring); }
@@ -6299,7 +6328,9 @@ function buildArena(H) {
   } else {
   for (const s of [-1, 1]) { const w = new T3.Mesh(new T3.PlaneGeometry(depth, L.roof), wallM); w.rotation.y = -s * Math.PI / 2; w.position.set(s * L.wallX, L.roof / 2, (22 + L.wallZ) / 2); G.add(w); }
   const back = new T3.Mesh(new T3.PlaneGeometry(L.wallX * 2, L.roof), wallM); back.position.set(0, L.roof / 2, L.wallZ); G.add(back);
-  const roof = new T3.Mesh(new T3.PlaneGeometry(L.wallX * 2, depth), std('#0c1220', {roughness: .95})); roof.rotation.x = Math.PI / 2; roof.position.set(0, L.roof, (22 + L.wallZ) / 2); G.add(roof);
+  if (RM === 'kopula') domeRoof(L.wallX * 1.42, depth / 2 * 1.42, (22 + L.wallZ) / 2, L.roof, L.roof * .55);
+  else if (RM === 'luk') archRoof(L.wallX, L.wallZ, 22, L.roof, L.roof * .5);
+  else { const roof = new T3.Mesh(new T3.PlaneGeometry(L.wallX * 2, depth), std(RC, {roughness: .95})); roof.rotation.x = Math.PI / 2; roof.position.set(0, L.roof, (22 + L.wallZ) / 2); G.add(roof); }
   const lampG = new T3.BoxGeometry(2.2, .12, .7), pos = [], ly = L.roof - .2;
   const sx = L.wallX > 20 ? 5.3 : 4.2; for (let x = -Math.min(16, L.wallX - 3); x <= Math.min(16, L.wallX - 3); x += sx) for (let z = Math.max(L.wallZ + 4, -26); z <= 14; z += 5.6) pos.push([x, z]);
   const lamps = new T3.InstancedMesh(lampG, ARENA.lampM, pos.length); lamps.userData.sharedMat = 1; const m4 = new T3.Matrix4();
@@ -9398,8 +9429,20 @@ function lkWire() {
 // ---- hala w edytorze drużyny ----
 let edHall = null;
 const hlT = id => /^v_/.test(id || '') ? venueTeam(venueById(id)) : teamById(id);
+function hlXFill(H) { const F = $('hlXF');
+  if (!F.dataset.ok) { F.dataset.ok = 1;
+    F.innerHTML = Object.entries(HALL_X).map(([k, D]) => D.o ? `<label class="fld">${TR(D.l)}<select id="hx_${k}">${Object.entries(D.o).map(([v, t]) => `<option value="${v}">${TR(t)}</option>`).join('')}</select></label>`
+      : D.c ? `<label class="fld c">${TR(D.l)}<input type="color" id="hx_${k}"></label>` : D.b ? `<label class="fld chk"><input type="checkbox" id="hx_${k}"> ${TR(D.l)}</label>`
+      : `<label class="fld">${TR(D.l)}<input id="hx_${k}" maxlength="${D.t}"${D.ph ? ` placeholder="${esc(TR(D.ph))}"` : ''}></label>`).join('');
+    F.addEventListener('change', hlRead); }
+  for (const [k, D] of Object.entries(HALL_X)) { const el = $('hx_' + k);
+    if (D.o) el.value = H[k] || ''; else if (D.c) { el.value = H[k] || D.d(H); el.dataset.d = D.d(H); } else if (D.b) el.checked = H[k] !== 0; else el.value = H[k] || ''; } }
+function hlXRead() { const o = {};
+  for (const [k, D] of Object.entries(HALL_X)) { const el = $('hx_' + k); if (!el) continue;
+    o[k] = D.o || D.t ? el.value : D.c ? (el.value !== el.dataset.d ? el.value : '') : el.checked ? '' : 0; }
+  return o; }
 function hlFill(t) {
-  const H = {...autoHall(t), ...(edHall || {})};
+  const H = {...autoHall(t), ...(edHall || {})}; hlXFill(H);
   if (!$('hl_typ').options.length) { $('hl_typ').innerHTML = Object.entries(HALL_TYPES).map(([k, v]) => `<option value="${k}">${v}</option>`).join(''); $('hl_light').innerHTML = Object.entries(HALL_LIGHTS).map(([k, v]) => `<option value="${k}">${v}</option>`).join(''); $('hl_wz').innerHTML = Object.entries(FLOOR_WZ).map(([k, v]) => `<option value="${k}">${v}</option>`).join(''); }
   $('hl_name').value = H.name; $('hl_city').value = H.city || ''; $('hl_cap').value = H.cap; $('hl_typ').value = H.typ; $('hl_light').value = H.light;
   for (const k of ['seats', 'court', 'zone', 'out']) $('hl_' + k).value = H[k];
@@ -9447,7 +9490,7 @@ function hlSaveNow() {
 function hlRead() {
   const lg = edHall && edHall.logo, lgs = edHall && edHall.lg;
   edHall = normHall({name: $('hl_name').value, city: $('hl_city').value, cap: $('hl_cap').value, typ: $('hl_typ').value, light: $('hl_light').value,
-    seats: $('hl_seats').value, court: $('hl_court').value, zone: $('hl_zone').value, out: $('hl_out').value, wood: $('hl_wood').checked, wz: $('hl_wz').value, fsp: $('hl_fsp').value.trim() ? $('hl_fsp').value : undefined});
+    ...hlXRead(), seats: $('hl_seats').value, court: $('hl_court').value, zone: $('hl_zone').value, out: $('hl_out').value, wood: $('hl_wood').checked, wz: $('hl_wz').value, fsp: $('hl_fsp').value.trim() ? $('hl_fsp').value : undefined});
   if (edHall && !$('hl_fsp').value.trim()) edHall.fsa = true;
   if (edHall && lg) edHall.logo = lg;
   if (edHall && lgs) edHall.lg = lgs;
