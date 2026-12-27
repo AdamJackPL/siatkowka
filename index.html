@@ -1271,6 +1271,7 @@ const HALL_X = {
   sp: {l: 'Krzesełka – wzór', o: {'': 'Jeden kolor', pasy: 'Pasy (co kilka rzędów)', sektory: 'Sektory', mozaika: 'Mozaika', napis: 'Napis z krzesełek'}},
   seats2: {l: 'Drugi kolor krzesełek', c: 1, d: H => colDist(H.seats || '#c8102e', '#ffffff') > 160 ? '#ffffff' : '#c8102e'},
   sn: {l: 'Napis z krzesełek', t: 12, ph: 'np. POLSKA'},
+  jb: {l: 'Telebim', o: {'': 'Jak w typie hali', kostka: 'Kostka nad boiskiem', sciana: 'Ekran na ścianie', dwa: 'Dwa ekrany (za obiema liniami)', brak: 'Brak telebimu'}},
   roofC: {l: 'Kolor dachu', c: 1, d: H => H.roof === 'kopula' || (!H.roof && (ARENA_LAYOUT[H.typ] || {}).dome) ? ((ARENA_LAYOUT[H.typ] || {}).dome || {col: '#1a2438'}).col : '#0c1220'},
 };
 function normHallX(o) { const h = {};
@@ -6388,15 +6389,23 @@ function buildArena(H) {
   for (let z = Math.max(L.wallZ + 4, -26); z <= 14; z += 5.6) { const t = new T3.Mesh(new T3.BoxGeometry(L.wallX * 2 - 2, .25, .25), truss); t.position.set(0, ly - .2, z); G.add(t); }
   }
   // telebim: na ścianie za trybuną albo podwieszony pod dachem (wtedy z linkami)
-  const [jx, jy, jz, js, hung, cube] = L.jumbo;
-  if (cube) { // kostka nad boiskiem: cztery ekrany dookoła
+  // v2.95: rodzaj telebimu z edytora (kostka, ekran na ścianie, dwa ekrany, brak)
+  const backZ = L.oval ? -(L.oval.b + L.oval.n * L.oval.dx - 2) : L.wallZ + .5, frontZ = L.oval ? -backZ : 21.5;
+  // w misie pod kopułą ekran wisi nad ostatnimi rzędami (wyżej zasłoniłaby go kopuła)
+  const standTop = L.oval ? L.oval.n * L.oval.dy : Math.max(...L.tiers.map(T => T.y0 + T.dy * T.nb)), wallY = L.oval ? standTop + 2.2 : Math.min(L.roof - 2.4, Math.max(standTop + 3, L.roof * .55));
+  const JB = H.jb === 'kostka' ? [0, Math.min(L.roof - 4.5, 14), -5, 1.05, 1, 1] : H.jb === 'sciana' || H.jb === 'dwa' ? [0, wallY, backZ, 1.15, 0, 0] : L.jumbo;
+  const [jx, jy, jz, js, hung, cube] = JB;
+  if (H.jb === 'dwa') { const scr = new T3.Mesh(new T3.PlaneGeometry(8 * js, 3 * js), new T3.MeshBasicMaterial({map: JUMBO.tex, toneMapped: false})); scr.position.set(0, wallY, frontZ); scr.rotation.y = Math.PI; G.add(scr);
+    const fr = new T3.Mesh(new T3.BoxGeometry(8.5 * js, 3.5 * js, .3), std('#1b2333', {metalness: .4, roughness: .5})); fr.position.set(0, wallY, frontZ + .2); G.add(fr); }
+  if (H.jb === 'brak') {}
+  else if (cube) { // kostka nad boiskiem: cztery ekrany dookoła
     const sm = new T3.MeshBasicMaterial({map: JUMBO.tex, toneMapped: false}), w = 6 * js, hh = 2.6 * js;
     const fr = new T3.Mesh(new T3.BoxGeometry(w + .3, hh + .3, w + .3), std('#1b2333', {metalness: .4, roughness: .5})); fr.position.set(jx, jy, jz); G.add(fr);
     for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2, sc = new T3.Mesh(new T3.PlaneGeometry(w, hh), sm); sc.position.set(jx + Math.sin(a) * (w / 2 + .17), jy, jz + Math.cos(a) * (w / 2 + .17)); sc.rotation.y = a; G.add(sc); }
   } else {
   const scr = new T3.Mesh(new T3.PlaneGeometry(8 * js, 3 * js), new T3.MeshBasicMaterial({map: JUMBO.tex, toneMapped: false})); scr.position.set(jx, jy, jz); G.add(scr);
   const fr = new T3.Mesh(new T3.BoxGeometry(8.5 * js, 3.5 * js, .3), std('#1b2333', {metalness: .4, roughness: .5})); fr.position.set(jx, jy, jz - .2); G.add(fr); }
-  if (hung) for (const s of [-1, 1]) { const c = new T3.Mesh(new T3.CylinderGeometry(.03, .03, L.roof - jy), truss); c.position.set(s * 3.5 * js, (L.roof + jy) / 2 + 1.6 * js / 2, jz - .2); G.add(c); }
+  if (hung && H.jb !== 'brak') for (const s of [-1, 1]) { const c = new T3.Mesh(new T3.CylinderGeometry(.03, .03, L.roof - jy), truss); c.position.set(s * 3.5 * js, (L.roof + jy) / 2 + 1.6 * js / 2, jz - .2); G.add(c); }
   scene.fog.near = L.fog[0]; scene.fog.far = L.fog[1];
   return true;
 }
