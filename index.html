@@ -1018,6 +1018,15 @@ const DEFAULT_TEAMS = [
 ];
 // ---- Premium (v2.27): jednorazowy zakup w Google Play; wcześniejsi gracze (dane sprzed v2.27) mają Premium w prezencie ----
 if (localStorage.getItem('siatk-prem-early') === null) localStorage.setItem('siatk-prem-early', JSON.stringify(!!(localStorage.getItem('siatk-teams-v1') || localStorage.getItem('siatk-gablota-v1') || localStorage.getItem('siatk-teams-v1-k'))));
+// v2.96: ukryty kod właściciela – w repozytorium jest tylko skrót SHA-256, sam kod zna właściciel; wpisany w Gablocie (pole kodu polecającego) włącza Premium na tym urządzeniu
+const OWNER_H = 'f3b522c8983823f41e3e5787ae79a5c61f1005587e6a56730490c2907109b2f0';
+async function ownerCode(v) {
+  try { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(v).trim().toUpperCase()));
+    const h = [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+    if (h === OWNER_H) { LS.set('siatk-prem-early', true); try { premUI(); } catch (e) {} try { refreshMenu(); } catch (e) {} toast('⭐ ' + TRx('Premium aktywne – dziękujemy!'), 4500); return true; }
+  } catch (e) {}
+  toast(TRx('Nieprawidłowy kod.'), 3500); return false;
+}
 const premEarly = () => !!LS.get('siatk-prem-early', false);
 const premHas = () => !!LS.get('siatk-premium', false) || premEarly();
 let TEAMS = (LS.get('siatk-teams-v1', null) || JSON.parse(JSON.stringify(DEFAULT_TEAMS))).map(fixRoster);
@@ -9602,6 +9611,7 @@ $('helpBtn').onclick = () => { showOnly('help'); $('help').querySelector('.panel
   $('cabP').addEventListener('click', e => {
     if (e.target.closest('#refInv')) return refShare(refInvite());
     if (e.target.closest('#refThx')) return refShare(refThanks());
+    if (e.target.closest('#refGo') && /^WL-/i.test($('refIn').value.trim())) { ownerCode($('refIn').value); return; }
     if (e.target.closest('#refGo')) { const [ok, m] = refEnter($('refIn').value); toast(TR(m), 4500); if (ok) { styApply(); cabRedraw(); if (refGet().used && !refGet().thx) { const R = refGet(); R.thx = 1; LS.set(REF_KEY, R); setTimeout(() => refShare(refThanks()), 900); } } return; }
     const b = e.target.closest('[data-sty]'); if (!b || b.disabled) return; const [k, id] = b.dataset.sty.split(':');
     const G = LS.get(CAB_KEY, null) || {}; G.sty = {...(G.sty || {}), [k]: id}; LS.set(CAB_KEY, G); styApply(); cabRedraw(); });
