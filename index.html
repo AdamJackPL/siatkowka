@@ -2893,7 +2893,7 @@ function recTick() {
   if (demo || NET.live || REPLAY || state === 'menu') return;
   const s = makeSnap(); s.fx = REC.fx; REC.fx = [];
   const B = REC.buf; if (B.length && B[B.length - 1].n === s.n) return;
-  B.push(s); while (B.length && B[0].n < now - 8) B.shift();
+  B.push(s); while (B.length && B[0].n < now - 20) B.shift(); // 20 s: cała akcja do filmu (powtórka na ekranie bierze ostatnie ~3 s)
 }
 function wantReplay(team, why) {
   if (demo || NET.live) return; // ostatnia ciekawa akcja zostaje do udostępnienia także przy wyłączonych powtórkach
@@ -2904,7 +2904,7 @@ function startReplay() {
   const w = REC.want; REC.want = null;
   const t1 = w.t + .35, t0 = Math.max(REC.rallyT0 - .2, w.t - 2.7);
   if (!REC.buf.length || REC.buf[0].n > t0 + .5) return;
-  { const buf = REC.buf.filter(s => s.n >= t0 - .3 && s.n <= t1 + .3); LASTREP = buf.length > 5 ? {t0, t1, w, buf, sc: {score: [...score], sets: [...sets], setNo}} : null; }
+  { const a0 = Math.max(REC.rallyT0 - .3, w.t - 18, REC.buf[0].n), buf = REC.buf.filter(s => s.n >= a0 - .3 && s.n <= t1 + .3); LASTREP = buf.length > 5 ? {t0: a0, t1, w, buf, sc: {score: [...score], sets: [...sets], setNo}} : null; } // film: cała akcja od zagrywki
   if (!REC.on) return;
   REPLAY = {t0, t1, rt: t0, w, save: saveLive(), cam: null, fxT: t0};
   floats = []; banner = {t: '', sub: '', until: 0}; hideChoices();
@@ -2927,14 +2927,16 @@ function endReplay() {
 }
 function replayFrame(real) {
   const R = REPLAY;
-  R.rt += real * (R.slow || .45);
-  if (R.rt >= R.t1) return endReplay();
+  if (R.rec) { // film: chwila stopklatki na start (koder w telefonie rusza z opóźnieniem), akcja w normalnym tempie, końcówka w zwolnieniu, stopklatka na koniec
+    if (R.hold0 > 0) R.hold0 -= real; else R.rt = Math.min(R.t1, R.rt + real * (R.rt < R.w.t - 1.2 ? 1 : .45));
+    if (R.rt >= R.t1 && (R.hold1 -= real) <= 0) return endReplay();
+  } else { R.rt += real * (R.slow || .45); if (R.rt >= R.t1) return endReplay(); }
   const B = R.buf || REC.buf;
   let i = 0; while (i < B.length - 1 && B[i + 1].n <= R.rt) i++;
   const s0 = B[i], s1 = B[i + 1] && B[i + 1].n > s0.n ? B[i + 1] : null;
   now = R.rt;
   applySnap(s0, s1, s1 ? clamp((R.rt - s0.n) / (s1.n - s0.n), 0, 1) : 0, false);
-  { const S = R.sc || R.save; score = [...S.score]; sets = [...S.sets]; setNo = S.setNo; } // tablica wyników w powtórce: aktualny wynik (już z tym punktem)
+  if (!(R.rec && R.rt < R.w.t)) { const S = R.sc || R.save; score = [...S.score]; sets = [...S.sets]; setNo = S.setNo; } // film: wynik zmienia się w chwili punktu // tablica wyników w powtórce: aktualny wynik (już z tym punktem)
   for (const s of B) if (s.n > R.fxT && s.n <= R.rt) for (const e of s.fx) sfx(e[0], e[1]);
   R.fxT = R.rt;
 }
@@ -2968,7 +2970,7 @@ const RV = {rec: null};
 const repShareOK = () => !NET.live && !demo; // przycisk widać zawsze w powtórce; brak nagrywania w telefonie → komunikat zamiast cichego ukrycia
 function repShareStart() {
   if (RV.rec || !repShareOK()) return;
-  if (REPLAY && !REPLAY.ch && !REPLAY.rec) { const R = REPLAY; LASTREP = {t0: R.t0, t1: R.t1, w: R.w, buf: (R.buf || REC.buf).filter(s => s.n >= R.t0 - .3 && s.n <= R.t1 + .3), sc: R.sc || {score: [...R.save.score], sets: [...R.save.sets], setNo: R.save.setNo}}; }
+  if (REPLAY && !REPLAY.ch && !REPLAY.rec && !(LASTREP && LASTREP.w === REPLAY.w)) { const R = REPLAY; LASTREP = {t0: R.t0, t1: R.t1, w: R.w, buf: (R.buf || REC.buf).filter(s => s.n >= R.t0 - .3 && s.n <= R.t1 + .3), sc: R.sc || {score: [...R.save.score], sets: [...R.save.sets], setNo: R.save.setNo}}; }
   if (!LASTREP || LASTREP.buf.length < 2) { toast(TR('Brak akcji do nagrania')); return; }
   if (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) { toast(TR('Ten telefon nie potrafi nagrać filmu z gry')); return; }
   if (REPLAY) endReplay();
@@ -2984,9 +2986,9 @@ function repShareStart() {
   mr.onstop = repShareDone;
   $('pause').hidden = true; $('repShare').hidden = true;
   const L = LASTREP;
-  REPLAY = {t0: L.t0, t1: L.t1, rt: L.t0, w: L.w, save: saveLive(), cam: null, fxT: L.t0, buf: L.buf, sc: L.sc, rec: true};
+  REPLAY = {t0: L.t0, t1: L.t1, rt: L.t0, w: L.w, save: saveLive(), cam: null, fxT: L.t0, buf: L.buf, sc: L.sc, rec: true, hold0: .7, hold1: 1};
   floats = []; banner = {t: '', sub: '', until: 0}; hideChoices(); $('serveT').hidden = true;
-  repShareFrame(); mr.start(250);
+  mr.start(250);
 }
 function repShareFrame() { // po każdej klatce: obraz 3D i nakładka (tablica wyników, napis POWTÓRKA) w jednym kadrze
   const g = RV.g, W = RV.cv.width, H = RV.cv.height;
