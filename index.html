@@ -8569,8 +8569,11 @@ remindSync(); document.addEventListener('visibilitychange', () => { if (document
 // pierwsze uruchomienie: pytamy o kraj (gospodarza); wykryty z telefonu jest na górze listy
 if (!HOME) setTimeout(() => { if (!HOME && !$('menu').hidden) ctryOpen('menu'); }, 700);
 document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - LS.get('siatk-srv-t', 0) > 30 * 6e4) srvFetch(); });
-if (!TEAMS.find(t => t.id === opts.my)) opts.my = TEAMS[0].id;
-if (!TEAMS.find(t => t.id === opts.opp) || opts.opp === opts.my) opts.opp = TEAMS.find(t => t.id !== opts.my).id;
+// v2.89: pierwsze wejście (także pierwsze przełączenie na Kobiety – osobne ustawienia) albo brak zapisanej drużyny: gramy reprezentacją wybranego kraju, a nie pierwszą z listy (Polską)
+{ const nat = cc => HOME && HOME !== 'X' && TEAMS.find(t => !t.srv && natCode(t) === cc), oldMy = opts.my, oldOpp = opts.opp;
+  if (!TEAMS.find(t => t.id === opts.my) || !LS.get('siatk-opts', null) && nat(HOME)) { const n = nat(HOME); opts.my = (n || TEAMS.find(t => !t.srv) || TEAMS[0]).id; }
+  if (!TEAMS.find(t => t.id === opts.opp) || opts.opp === opts.my) opts.opp = (TEAMS.find(t => t.id !== opts.my && isNat(t) && natCode(t) !== HOME) || TEAMS.find(t => t.id !== opts.my)).id;
+  if (opts.my !== oldMy || opts.opp !== oldOpp) setTimeout(() => saveOpts(), 0); }
 let ctryFrom = 'menu';
 function ctryOpen(from) {
   ctryFrom = from; const cur = HOME ? homeCC() : homeGuess();
