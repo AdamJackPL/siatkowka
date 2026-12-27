@@ -559,7 +559,7 @@ body.photo #wrap > *:not(#gl):not(#photoBar):not(#photoPad) { visibility: hidden
   <p class="lbl" style="margin:0">Fikcyjne kluby z ligą i pucharem do pobrania. Co jakiś czas pojawiają się nowe.</p>
   <div class="panel" id="pkP"></div><div class="row"><button class="go" id="pkBack">Wróć</button></div></div>
 <div id="halls" class="ov" hidden><h1 style="font-size:clamp(22px,3.5vw,32px)">Hale</h1>
-  <div class="pick"><label>Gospodarz <select id="hlSel"></select></label></div>
+  <div class="pick"><label>Hala <select id="hlSel"></select></label><button id="hlNew" class="small">+ Nowa hala</button><button id="hlDel" class="small" hidden>Usuń halę</button></div>
   <div class="lbl" id="hlInfo" style="margin:0;opacity:.9"></div>
   <div id="hlSrv" class="srvNote" hidden>🌐 Klub z serwera – halę można tylko obejrzeć.</div>
   <div class="hlGrid">
@@ -628,7 +628,7 @@ const toW = (t, tx, tz) => t === 0 ? {x: tx, z: tz} : {x: -tx, z: -tz};
 const MEM = {};
 // siatkówka kobiet / mężczyzn: osobny „świat” zapisów (drużyny, rozgrywki, kariera, gablota); ustawienia wspólne
 const FEM = (() => { try { return localStorage.getItem('siatk-sex') === '"k"'; } catch (e) { return false; } })();
-const lsK = k => FEM && /^siatk-/.test(k) && !/^siatk-(lang|mute|voice|gfx|warm|anthem|pace|tut|replay|sex|challenge|remind|remind-ask|premium|prem-early|adstat|home|eco|eco-auto)$/.test(k) ? k + '-k' : k;
+const lsK = k => FEM && /^siatk-/.test(k) && !/^siatk-(lang|mute|voice|gfx|warm|anthem|pace|tut|replay|sex|challenge|remind|remind-ask|premium|prem-early|adstat|home|eco|eco-auto|venues)$/.test(k) ? k + '-k' : k;
 // brak miejsca w pamięci telefonu na zapis: dane zostają do zamknięcia gry – mówimy o tym graczowi (raz na minutę)
 let lsFullT = 0;
 function lsFull() { if (Date.now() - lsFullT < 60000) return; lsFullT = Date.now(); setTimeout(() => { try { toast('⚠ ' + TRx('Brak miejsca na zapis – usuń nieużywane drużyny lub logo, inaczej zmiany przepadną po zamknięciu gry.'), 6000); } catch (e) {} }, 0); }
@@ -1295,6 +1295,7 @@ function hallFor(team) {
   const st = team && /^srv_/.test(team.id || '') ? TEAMS.find(t => t.srv && t.id === team.id) : null;
   let own = st && st.sp && st.sp.length ? st.sp : null;
   const HC = hallCC(team), HW = HALL_WORD[HC] || HALL_WORD.POL;
+  if (!own && team && team.venue) own = [{t: team.name.toUpperCase(), bg: '#081226', fg: '#ffd84d'}];
   if (!own && team) own = team.id === 'pol' ? [{t: 'SIATKÓWKA', bg: '#081226', fg: '#ffffff'}, {t: 'BIAŁO-CZERWONI', bg: '#d4143a', fg: '#ffffff'}, {t: 'POLSKA', bg: '#081226', fg: '#ffd84d'}]
     : [{t: team.name.toUpperCase(), bg: team.shirt, fg: colDist(team.num, team.shirt) > 110 ? team.num : (colDist('#ffffff', team.shirt) > 110 ? '#ffffff' : '#111111')}, {t: HW[1] + ', ' + team.ab + '!', bg: '#081226', fg: '#ffffff'}];
   const camp = SRV.camp.filter(a => !a.img || (ADIMG[a.img] && ADIMG[a.img].ok) || a.t);
@@ -6340,15 +6341,23 @@ let hallSig = '', hallCur = null, LED_ITEMS = [], ledAcc = 0, HALL_COL = {court:
 function hallFill(H, team) { if (H.fill) return H.fill; const imp = (typeof COMP !== 'undefined' && COMP && !COMP.done && COMP.stage === 'ko') || (team && isNat(team)) ? .2 : 0;
   return clamp((({sala: .9, hala: .8, dwa: .72, arena: .62, talerz: .78, owal: .74})[H.typ] || .7) + Math.random() * .2 + imp, .3, 1); }
 // kopia klubu w karierze (k_…) bierze halę z oryginału, żeby zmiany z ekranu „Hale” działały też w trwającej karierze
+// v2.94: hale niezależne od drużyn (np. hala turnieju) – {id, hall, floor}; wspólne dla meczów mężczyzn i kobiet
+let VENUES = (LS.get('siatk-venues', []) || []).filter(v => v && v.id && v.hall), VENUE = null, VENUE_NEXT = null;
+const saveVenues = () => LS.set('siatk-venues', VENUES);
+const venueById = id => VENUES.find(v => v.id === id);
+// hala jako „drużyna” na potrzeby rysowania (barwy neutralne, napis na parkiecie z hali albo SIATKÓWKA w języku kraju gracza)
+function venueTeam(v) { if (!v) return null; const nm = (v.hall && v.hall.name) || TR('Nowa hala');
+  return {id: v.id, venue: 1, name: nm, ab: '', kind: 'club', ovr: 85, shirt: '#081226', shorts: '#081226', num: '#ffffff', hall: v.hall, floor: v.floor || (HALL_WORD[clubsCC()] || HALL_WORD.POL)[0]}; }
 function hallSrc(t) { if (!t || !t.car) return t; const o = TEAMS.find(x => x.id === t.id.slice(2) && !x.car); return o ? {...t, hall: o.hall, floor: o.floor} : t; }
 function setHall(team) {
   if (window.__hlPrevT) team = window.__hlPrevT; // podgląd hali z edytora: mecz w tle nie podmienia hali
   const T0 = team; team = hallSrc(team);
+  if (VENUE && T0 && !window.__hlPrevT && MT.includes(T0)) team = VENUE; // mecz w hali niezależnej od drużyn (turniej) – kibice dalej w barwach gospodarza
   HALL_NOW = team ? {H: hallOf(team), own: !!(team.hall && team.hall.name)} : null;
   if (team) { const H0 = hallOf(team); if (buildArena(H0)) { fanMeshes[0].sig = ''; } if (fanMeshes[0].setFill && fanMeshes[0].fillFor !== team.id + H0.typ) { fanMeshes[0].fillFor = team.id + H0.typ; fanMeshes[0].setFill(hallFill(H0, team) * gfxFill()); } }
-  if (team && fanMeshes[0].paint) { const guest = (MT[0] === T0 ? MT[1] : MT[0]) || DEFAULT_TEAMS[1]; const fs = team.id + '|' + team.shirt + team.shorts + '|' + guest.id + guest.shirt + guest.shorts + LANG;
+  if (team && fanMeshes[0].paint) { const guest = (MT[0] === T0 ? MT[1] : MT[0]) || DEFAULT_TEAMS[1]; if (team.venue) team = hallSrc(T0) || team; const fs = team.id + '|' + team.shirt + team.shorts + '|' + guest.id + guest.shirt + guest.shorts + LANG;
     if (fs !== fanMeshes[0].sig) { fanMeshes[0].sig = fs; fanMeshes[0].paint(team, guest); fanMeshes[0].flags(team); } }
-  hallCur = team && team.id; const H = hallFor(team), sig = JSON.stringify(H); if (sig === hallSig) return; hallSig = sig;
+  hallCur = T0 && T0.id; const HT = VENUE && T0 && !window.__hlPrevT && MT.includes(T0) ? VENUE : team; const H = hallFor(HT), sig = JSON.stringify(H); if (sig === hallSig) return; hallSig = sig;
   // v2.87: parkiet najpierw i każdy krok osobno – błąd przy tablicach LED (np. reklama z serwera) nie może zostawić parkietu „POLSKA” z innej hali
   FLOOR.cur = {w: H.floor, H: {...H.H, fads: H.fads, word2: H.word2}};
   if (FLOOR.tex) { const f = FLOOR.tex.image, g = f.getContext('2d');
@@ -8124,6 +8133,7 @@ function startMatch(isDemo, objs, resuming) {
   if (objs) setMatchTeamsObj(objs[0], objs[1]);
   else if (isDemo) { const ids = TEAMS.map(t => t.id); const a = ids.includes(opts.my) ? opts.my : ids[0]; setMatchTeams(a, ids.includes(opts.opp) && opts.opp !== a ? opts.opp : ids.find(x => x !== a)); }
   else setMatchTeams(opts.my, opts.opp);
+  VENUE = VENUE_NEXT; VENUE_NEXT = null; // v2.94: hala turnieju (albo null = hala gospodarza)
   setHall(MT.find(t => t && t.id === hallHost) || MT[0]); hallHost = null;
   newStats(); overDone = false; overAt = 0;
   BENCH = [benchFor(0), benchFor(1)]; CARDS = [0, 0]; resetSetMgmt(); streak = {team: -1, n: 0}; timeout = null; toReq = null; tiredWarn = {}; callout = {t: '', until: 0};
@@ -9361,6 +9371,7 @@ function lkWire() {
 }
 // ---- hala w edytorze drużyny ----
 let edHall = null;
+const hlT = id => /^v_/.test(id || '') ? venueTeam(venueById(id)) : teamById(id);
 function hlFill(t) {
   const H = {...autoHall(t), ...(edHall || {})};
   if (!$('hl_typ').options.length) { $('hl_typ').innerHTML = Object.entries(HALL_TYPES).map(([k, v]) => `<option value="${k}">${v}</option>`).join(''); $('hl_light').innerHTML = Object.entries(HALL_LIGHTS).map(([k, v]) => `<option value="${k}">${v}</option>`).join(''); $('hl_wz').innerHTML = Object.entries(FLOOR_WZ).map(([k, v]) => `<option value="${k}">${v}</option>`).join(''); }
@@ -9369,23 +9380,38 @@ function hlFill(t) {
   $('hl_logoP').hidden = $('hl_logoX').hidden = !H.logo; if (H.logo) $('hl_logoP').src = H.logo;
   const LG = H.lg || {}; $('hlLogos').innerHTML = LOGO_POS.map(([k, n]) => `<div class="lgSlot"><b>${TR(n)}</b>${LG[k] ? `<img src="${LG[k]}" alt="">` : ''}<label class="btn small">📁 ${TR(LG[k] ? 'Zmień' : 'Dodaj logo')}<input type="file" accept="image/*" data-lg="${k}" hidden></label>${LG[k] ? `<button class="small" data-lgx="${k}">${TR('Usuń')}</button>` : ''}</div>`).join('');
   $('hl_wz').value = H.wz || 'gl'; $('hl_fsp').value = H.fsp ? (H.fsp.length ? H.fsp.join(', ') : '-') : '';
-  $('hl_wood').checked = !!H.wood; $('hl_floor').value = t.floor || ''; $('hl_floor').placeholder = t.id === 'pol' ? 'POLSKA' : String(t.name || '').toUpperCase();
-  $('hlInfo').textContent = (edHall ? 'Własna hala' : 'Hala automatyczna (dobrana do drużyny)') + ' · ' + hallLine(H);
+  const V = t.venue ? venueById(t.id) : null;
+  $('hl_wood').checked = !!H.wood; $('hl_floor').value = V ? V.floor || '' : t.floor || ''; $('hl_floor').placeholder = V ? (HALL_WORD[clubsCC()] || HALL_WORD.POL)[0] : t.id === 'pol' ? 'POLSKA' : String(t.name || '').toUpperCase();
+  $('hlInfo').textContent = (V ? TR('Hala bez drużyny – do wyboru w formacie turnieju') : edHall ? 'Własna hala' : 'Hala automatyczna (dobrana do drużyny)') + ' · ' + hallLine(H);
 }
 let hlId = null, hlFrom = 'menu';
 function openHalls(id, from = 'menu') {
   hlFrom = from; showOnly('halls'); $('hlMsg').textContent = '';
-  $('hlSel').innerHTML = TEAMS.filter(vis).map(x => `<option value="${esc(x.id)}">${x.srv ? '🌐 ' : ''}${esc(x.name)}</option>`).join('');
-  hlLoad(id && TEAMS.some(t => t.id === id) ? id : opts.my);
+  hlSelFill(); hlLoad(id && (TEAMS.some(t => t.id === id) || venueById(id)) ? id : opts.my);
 }
+function hlSelFill() {
+  $('hlSel').innerHTML = (VENUES.length ? `<optgroup label="${esc(TR('Hale bez drużyny'))}">` + VENUES.map(v => `<option value="${esc(v.id)}">🏟 ${esc(v.hall.name || TR('Nowa hala'))}${v.hall.city ? ' · ' + esc(v.hall.city) : ''}</option>`).join('') + '</optgroup>' : '')
+    + `<optgroup label="${esc(TR('Hale drużyn (gospodarz)'))}">` + TEAMS.filter(vis).map(x => `<option value="${esc(x.id)}">${x.srv ? '🌐 ' : ''}${esc(x.name)}</option>`).join('') + '</optgroup>';
+}
+function hlNew() {
+  if (!premGate('halls', TRx('Własne hale są w Premium. Możesz je projektować i oglądać w podglądzie – zapis wymaga Premium.'))) return;
+  const R = Math.random, typ = ['arena', 'dwa', 'hala'][R() * 3 | 0], n = VENUES.length + 1;
+  const v = {id: 'v_' + Date.now().toString(36), hall: normHall({...autoHall({id: 'v' + R(), name: '', shirt: '#081226', shorts: '#081226', ovr: 88, kind: 'club'}), name: TR('Hala') + ' ' + n, city: '', typ, fsa: true})};
+  VENUES.push(v); saveVenues(); hlSelFill(); hlLoad(v.id); $('hl_name').focus(); $('hl_name').select();
+  $('hlMsg').textContent = TR('Nowa hala – nadaj nazwę i miasto, potem wybierzesz ją w formacie turnieju.'); $('hlMsg').style.color = '#9dffb5';
+}
+function hlDelNow() { const V = venueById(hlId); if (!V || !confirm(TR('Usunąć halę') + ' „' + (V.hall.name || '') + '”?')) return;
+  VENUES = VENUES.filter(v => v !== V); saveVenues(); hlSelFill(); hlLoad(opts.my); }
 function hlLoad(id) {
-  hlId = id; const t = teamById(id); $('hlSel').value = id;
-  edHall = t.hall ? {...t.hall} : null; hlFill(t);
+  hlId = id; const t = hlT(id); $('hlSel').value = id;
+  edHall = t.hall ? {...t.hall} : null; hlFill(t); $('hlDel').hidden = !t.venue;
   $('hlSrv').hidden = !t.srv; $('hlSave').disabled = !!t.srv; $('hlMsg').textContent = '';
 }
 function hlSaveNow() {
-  const t = teamById(hlId); if (!t || t.srv) return;
+  const t = hlT(hlId); if (!t || t.srv) return;
   if (!premGate('halls', TRx('Własne hale są w Premium. Możesz je projektować i oglądać w podglądzie – zapis wymaga Premium.'))) return;
+  if (t.venue) { const V = venueById(hlId), f = $('hl_floor').value.trim(); V.floor = f; hlRead(); if (edHall) V.hall = edHall; if (f) V.floor = f; else delete V.floor; saveVenues(); hlSelFill(); $('hlSel').value = hlId;
+    $('hlMsg').textContent = TR('Zapisano halę') + ': ' + (V.hall.name || '') + ' — ' + TR('wybierz ją w formacie turnieju (grupy, półfinały, finał)'); $('hlMsg').style.color = '#9dffb5'; return; }
   const n = {...t, hall: edHall || undefined, floor: $('hl_floor').value.trim() || undefined}; for (const k of ['hall', 'floor']) if (n[k] === undefined) delete n[k];
   const i = TEAMS.findIndex(x => x.id === hlId); TEAMS[i] = n; saveTeams();
   const kc = K && K.teams && K.teams.find(x => x.id === 'k_' + hlId); if (kc) { kc.hall = n.hall; kc.floor = n.floor; if (!n.hall) delete kc.hall; if (!n.floor) delete kc.floor; carSave(); }
@@ -9399,11 +9425,11 @@ function hlRead() {
   if (edHall && !$('hl_fsp').value.trim()) edHall.fsa = true;
   if (edHall && lg) edHall.logo = lg;
   if (edHall && lgs) edHall.lg = lgs;
-  hlFill({...teamById(hlId), floor: $('hl_floor').value.trim()}); $('hlMsg').textContent = '';
+  hlFill({...hlT(hlId), floor: $('hl_floor').value.trim()}); $('hlMsg').textContent = '';
 }
 function hlPreview(on) {
   document.body.classList.toggle('hallPrev', on); $('hlBack').hidden = !on;
-  const t = {...teamById(hlId), floor: $('hl_floor').value.trim() || undefined, hall: edHall || undefined};
+  const t = {...hlT(hlId), floor: $('hl_floor').value.trim() || undefined, hall: edHall || undefined}; if (t.venue && !t.floor) t.floor = venueTeam(venueById(hlId)).floor;
   window.__hlPrevT = on ? t : null;
   if (on) { window.__camOvSave = window.__camOv; window.__camOv = {p: [0, 8.5, 15.5], l: [0, .3, -3.5], f: 58}; setHall(t); }
   else { window.__camOv = window.__camOvSave; setHall(MT[0] && MT[0].id ? MT[0] : teamById(opts.my)); }
@@ -9536,20 +9562,20 @@ $('helpBtn').onclick = () => { showOnly('help'); $('help').querySelector('.panel
   $('edHallB').onclick = () => openHalls(edId, 'teams');
   $('hallsBtn').onclick = () => openHalls(opts.my, 'menu');
   $('hlSel').onchange = () => hlLoad($('hlSel').value);
-  $('hlSave').onclick = hlSaveNow;
+  $('hlSave').onclick = hlSaveNow; $('hlNew').onclick = hlNew; $('hlDel').onclick = hlDelNow;
   $('hl_logoF').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return;
-    try { const u = await logoConvert(f); hlRead(); edHall = {...(edHall || {}), logo: u}; hlFill(teamById(hlId)); $('hlMsg').textContent = TR('Logo dodane – zapisz halę.'); $('hlMsg').style.color = '#9dffb5'; }
+    try { const u = await logoConvert(f); hlRead(); edHall = {...(edHall || {}), logo: u}; hlFill(hlT(hlId)); $('hlMsg').textContent = TR('Logo dodane – zapisz halę.'); $('hlMsg').style.color = '#9dffb5'; }
     catch (_) { $('hlMsg').textContent = TR('Nie mogę odczytać tego pliku – wybierz obraz PNG, JPG albo SVG.'); $('hlMsg').style.color = '#ff8a8a'; } };
   $('hlLogos').addEventListener('change', async e => { const k = e.target.dataset.lg, f = e.target.files && e.target.files[0]; e.stopPropagation(); if (!k || !f) return; e.target.value = '';
-    try { const big = k[0] === 'c', u = await logoConvert(f, big ? 720 : 560, big ? 420 : 300, 240000); hlRead(); edHall = {...(edHall || {}), lg: {...((edHall && edHall.lg) || {}), [k]: u}}; hlFill(teamById(hlId)); $('hlMsg').textContent = TR('Logo dodane – zapisz halę.'); $('hlMsg').style.color = '#9dffb5'; }
+    try { const big = k[0] === 'c', u = await logoConvert(f, big ? 720 : 560, big ? 420 : 300, 240000); hlRead(); edHall = {...(edHall || {}), lg: {...((edHall && edHall.lg) || {}), [k]: u}}; hlFill(hlT(hlId)); $('hlMsg').textContent = TR('Logo dodane – zapisz halę.'); $('hlMsg').style.color = '#9dffb5'; }
     catch (_) { $('hlMsg').textContent = TR('Nie mogę odczytać tego pliku – wybierz obraz PNG, JPG albo SVG.'); $('hlMsg').style.color = '#ff8a8a'; } });
-  $('hlLogos').addEventListener('click', e => { const k = e.target.dataset && e.target.dataset.lgx; if (!k || !edHall || !edHall.lg) return; const n = {...edHall.lg}; delete n[k]; edHall.lg = Object.keys(n).length ? n : undefined; if (!edHall.lg) delete edHall.lg; hlFill(teamById(hlId)); });
-  $('hl_logoX').onclick = () => { if (edHall) { delete edHall.logo; } hlFill(teamById(hlId)); };
+  $('hlLogos').addEventListener('click', e => { const k = e.target.dataset && e.target.dataset.lgx; if (!k || !edHall || !edHall.lg) return; const n = {...edHall.lg}; delete n[k]; edHall.lg = Object.keys(n).length ? n : undefined; if (!edHall.lg) delete edHall.lg; hlFill(hlT(hlId)); });
+  $('hl_logoX').onclick = () => { if (edHall) { delete edHall.logo; } hlFill(hlT(hlId)); };
   $('hlClose').onclick = () => { if (hlFrom === 'teams') showOnly('teams'); else { showOnly('menu'); refreshMenu(); } };
   $('hl_typ').addEventListener('change', () => { const r = {sala: [500, 3000], hala: [2500, 7000], dwa: [3500, 8000], arena: [7000, 20000]}[$('hl_typ').value]; if (r) $('hl_cap').value = clamp(+$('hl_cap').value || r[0], r[0], r[1]); });
   document.querySelectorAll('#halls .hlGrid input, #halls .hlGrid select').forEach(el => el.addEventListener('change', hlRead));
-  $('hlRand').onclick = () => { const t = teamById(hlId); edHall = {...autoHall(t, t.id + Math.random()), name: $('hl_name').value || undefined, city: $('hl_city').value || undefined, logo: edHall && edHall.logo || undefined, lg: edHall && edHall.lg || undefined}; for (const k in edHall) if (edHall[k] === undefined) delete edHall[k]; hlFill(t); };
-  $('hlAuto').onclick = () => { edHall = null; hlFill(teamById(hlId)); };
+  $('hlRand').onclick = () => { const t = hlT(hlId); edHall = {...autoHall(t, t.id + Math.random()), name: $('hl_name').value || undefined, city: $('hl_city').value || undefined, logo: edHall && edHall.logo || undefined, lg: edHall && edHall.lg || undefined}; for (const k in edHall) if (edHall[k] === undefined) delete edHall[k]; hlFill(t); };
+  $('hlAuto').onclick = () => { edHall = null; hlFill(hlT(hlId)); };
   $('hlPrev').onclick = () => hlPreview(true); $('hlBack').onclick = () => hlPreview(false);
   // suwak „Siła” przesuwa wszystkie cechy o tyle samo; ręczna zmiana cechy przelicza siłę drużyny
   $('edOvr').oninput = e => { const v = +e.target.value, d = v - edOvrPrev; edOvrPrev = v; $('edOvrV').textContent = v;
