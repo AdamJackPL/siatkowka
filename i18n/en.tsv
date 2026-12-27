@@ -1779,3 +1779,45 @@
 1778	At the match host
 1779	Same as tournament
 1780	Group
+1781	Arena structure
+1782	Empty fields = as in the chosen stand type. Use this to recreate a real arena.
+1783	Roof
+1784	As in arena type
+1785	Flat with trusses
+1786	Dome
+1787	Arched
+1788	Roof colour
+1789	Left stand
+1790	Right stand
+1791	Stand behind the court (opposite)
+1792	Stand behind the camera
+1793	Number of rows
+1794	Few rows
+1795	Fewer rows
+1796	More rows
+1797	Lots of rows
+1798	Stand steepness
+1799	Gentle
+1800	Steep
+1801	Very steep
+1802	Seats – pattern
+1803	One colour
+1804	Stripes (every few rows)
+1805	Sectors
+1806	Mosaic
+1807	Lettering in seats
+1808	Second seat colour
+1809	e.g. ARENA
+1810	Video screen
+1811	Cube above the court
+1812	Screen on the wall
+1813	Two screens (behind both end lines)
+1814	No screen
+1815	Wall colour
+1816	LED ribbon around the stands
+1817	Yes
+1818	No
+1819	Daylight
+1820	High windows on the walls
+1821	Skylights in the roof
+1822	Windows and skylights
