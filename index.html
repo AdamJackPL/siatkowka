@@ -622,7 +622,7 @@ const toW = (t, tx, tz) => t === 0 ? {x: tx, z: tz} : {x: -tx, z: -tz};
 const MEM = {};
 // siatkówka kobiet / mężczyzn: osobny „świat” zapisów (drużyny, rozgrywki, kariera, gablota); ustawienia wspólne
 const FEM = (() => { try { return localStorage.getItem('siatk-sex') === '"k"'; } catch (e) { return false; } })();
-const lsK = k => FEM && /^siatk-/.test(k) && !/^siatk-(lang|mute|voice|gfx|warm|anthem|pace|tut|replay|sex|challenge|remind|remind-ask|premium|prem-early|adstat)$/.test(k) ? k + '-k' : k;
+const lsK = k => FEM && /^siatk-/.test(k) && !/^siatk-(lang|mute|voice|gfx|warm|anthem|pace|tut|replay|sex|challenge|remind|remind-ask|premium|prem-early|adstat|home)$/.test(k) ? k + '-k' : k;
 // brak miejsca w pamięci telefonu na zapis: dane zostają do zamknięcia gry – mówimy o tym graczowi (raz na minutę)
 let lsFullT = 0;
 function lsFull() { if (Date.now() - lsFullT < 60000) return; lsFullT = Date.now(); setTimeout(() => { try { toast('⚠ ' + TRx('Brak miejsca na zapis – usuń nieużywane drużyny lub logo, inaczej zmiany przepadną po zamknięciu gry.'), 6000); } catch (e) {} }, 0); }
