@@ -4522,7 +4522,7 @@ function anthPlay(b) {
 function anthTick() {
   const A = ANTH; if (!A) return;
   const tt = anthT();
-  if (A.ph === 'intro' && tt > 3.2) anthNext();
+  if (A.ph === 'intro' && tt > 3.2 && (!VOICE.busy && !VOICE.q.length || tt > 9)) anthNext(); // v2.78: hymn czeka, aż spiker skończy zapowiedź (było ucinane „Prosimy wszystkich o powstanie…”)
   else if (A.ph === 'wait') { const b = A.buf[A.k]; if (b !== null || tt > 5) anthPlay(b === -1 ? -1 : b || null); }
   else if (A.ph === 'play' && tt > A.dur + .2) { anthStopSrc(.3); A.ph = 'clap'; A.t0 = anthClock(); crowdTo(.5, .3); for (let i = 0; i < 6; i++) crowdClap(ac ? ac.currentTime + i * .12 : 0, .14); }
   else if (A.ph === 'clap' && tt > 2.2) { crowdTo(.06, .8); anthNext(); }
