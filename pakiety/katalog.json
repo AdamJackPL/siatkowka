@@ -8,7 +8,10 @@
    "opis": "8 fikcyjnych kobiecych klubów z gór, liga i puchar.",
    "druzyn": 8,
    "kobiety": true,
-   "data": "2026-12-23"
+   "data": "2026-12-23",
+   "kraje": [
+    "POL"
+   ]
   },
   {
    "id": "pkb",
@@ -17,7 +20,10 @@
    "opis": "8 fikcyjnych klubów znad morza, liga i puchar.",
    "druzyn": 8,
    "kobiety": false,
-   "data": "2026-12-23"
+   "data": "2026-12-23",
+   "kraje": [
+    "POL"
+   ]
   },
   {
    "id": "pk",
@@ -26,7 +32,10 @@
    "opis": "Przykładowy pakiet – 8 fikcyjnych klubów, liga i puchar.",
    "druzyn": 8,
    "kobiety": false,
-   "data": "2026-11-01"
+   "data": "2026-11-01",
+   "kraje": [
+    "POL"
+   ]
   }
  ]
 }
