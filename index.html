@@ -6537,6 +6537,11 @@ function femGeo() {
   if (G.morphAttributes.position) { N.morphAttributes.position = G.morphAttributes.position; N.morphTargetsRelative = true; }
   const P = N.attributes.position.array, moved = new Uint8Array(P.length / 3);
   const ss = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, gs = (d, s) => Math.exp(-d * d / (2 * s * s));
+  const si = G.attributes.skinIndex, sw = G.attributes.skinWeight, BN = MIX.bones, SH = 6;
+  const dom = v => { let bi = si.getX(v), bw = sw.getX(v); for (const [i, w] of [[si.getY(v), sw.getY(v)], [si.getZ(v), sw.getZ(v)], [si.getW(v), sw.getW(v)]]) if (w > bw) { bw = w; bi = i; } return bi; };
+  const ARM = new Set(), SHO = new Set(), ARMSEG = {};
+  BN.forEach((b, i) => { if (/^(Left|Right)(Arm|ForeArm|Hand)/.test(b.n)) ARM.add(i); else if (/^(Left|Right)Shoulder$/.test(b.n)) SHO.add(i); });
+  for (const i of ARM) { const ch = BN.find(c => c.p === i && !/Thumb|Index|Middle|Ring|Pinky/.test(c.n)); if (ch && /(Arm|ForeArm)$/.test(BN[i].n)) ARMSEG[i] = [BN[i].wp, ch.wp]; }
   for (let v = 0; v < P.length / 3; v++) {
     let x = P[v * 3], y = P[v * 3 + 1], z = P[v * 3 + 2]; const ax = Math.abs(x), sx = Math.sign(x) || 1;
     if (MIX.HF) { // twarz kobieca z MakeHuman (baza bez celów męskich)
@@ -6564,13 +6569,27 @@ function femGeo() {
       if (Math.abs(nx - x) + Math.abs(ny - y) + Math.abs(nz - z) > 1e-3) { P[v * 3] = nx; P[v * 3 + 1] = ny; P[v * 3 + 2] = nz; moved[v] = 1; }
       continue;
     }
-    if (y < 60 || y > 175) continue;
-    const m = 1 - ss(26, 34, ax); if (m <= 0) continue;
-    const bw = gs(ax - 9.5, 6) * gs(y - 149, 6.5) * ss(6, 15, z) * 1.15;           // biust
+    if (y < 60 || y > 178) continue;
+    // v2.83: węższe barki – ramię, przedramię i dłoń przesunięte do środka w całości, staw barkowy i góra tułowia płynnie; ramiona szczuplejsze
+    let ox = 0, oy = 0, oz = 0; const db = dom(v);
+    if (ARM.has(db)) { ox = -sx * SH * (.25 + .75 * ss(118, 166, y)); // przy barku pełne przesunięcie, dłoń mniej (nie wchodzi w biodra)
+       const A = ARMSEG[db]; if (A) { // szczuplejsze ramię: zbliżenie do osi kości
+        const [a, b2] = A, abx = b2.x - a.x, aby = b2.y - a.y, abz = b2.z - a.z, L2 = abx * abx + aby * aby + abz * abz || 1;
+        const t = clamp(((x - a.x) * abx + (y - a.y) * aby + (z - a.z) * abz) / L2, 0, 1), qx = a.x + abx * t, qy = a.y + aby * t, qz = a.z + abz * t;
+        ox += (qx - x) * .13; oy += (qy - y) * .13; oz += (qz - z) * .13; } }
+    else if (SHO.has(db)) ox = -sx * SH * ss(4, 26, ax);
+    else if (y > 140) ox = -sx * SH * ss(6, 28, ax) * ss(142, 164, y);
+    const m = 1 - ss(26, 34, ax);
+    if (m <= 0 || ARM.has(db)) { if (ox || oy || oz) { P[v * 3] = x + ox; P[v * 3 + 1] = y + oy; P[v * 3 + 2] = z + oz; moved[v] = 1; } continue; }
+    // biust: jedna łagodna, okrągła linia pod koszulką (bez ostrych stożków i głębokiego rowka); spód krótszy niż góra
+    const yb = y - 144.5, yp = yb > 0 ? gs(yb, 7.2) : gs(yb, 4.3), fz = ss(6, 15, z);
+    const bw = gs(ax - 8.3, 5) * yp * fz, br = gs(ax, 5.5) * yp * fz * .62;
+    const bb = bw + br * (1 - bw);
     const ww = gs(y - 121, 9) * m, hw = gs(y - 93, 11) * (1 - ss(30, 38, ax)), tw = gs(y - 78, 9) * (1 - ss(22, 30, ax));  // talia, biodra
-    const nx = x * (1 - .12 * ww + .13 * hw + .06 * tw) + sx * .6 * bw;
-    const nz = 5 + (z - 5) * (1 - .08 * ww + .05 * tw) + 4.2 * bw - (z < -2 ? 2.6 * hw : 0);
-    const ny = y - 1.2 * bw;
+    const cr = gs(ax, 3.2) * gs(y - 90, 4.5) * ss(13, 18, z);                       // bez męskiego zarysu w kroku spodenek
+    const nx = x * (1 - .12 * ww + .13 * hw + .06 * tw) + sx * .35 * bw + ox;
+    const nz = 5 + (z - 5) * (1 - .08 * ww + .05 * tw) + 3.3 * bb - (z < -2 ? 2.6 * hw : 0) - 2.4 * cr;
+    const ny = y - .5 * bw;
     if (Math.abs(nx - x) + Math.abs(ny - y) + Math.abs(nz - z) > 1e-3) { P[v * 3] = nx; P[v * 3 + 1] = ny; P[v * 3 + 2] = nz; moved[v] = 1; }
   }
   N.computeVertexNormals();
