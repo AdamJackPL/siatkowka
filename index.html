@@ -1274,6 +1274,7 @@ const HALL_X = {
   jb: {l: 'Telebim', o: {'': 'Jak w typie hali', kostka: 'Kostka nad boiskiem', sciana: 'Ekran na ścianie', dwa: 'Dwa ekrany (za obiema liniami)', brak: 'Brak telebimu'}},
   wallC: {l: 'Kolor ścian', c: 1, d: H => (ARENA_LAYOUT[H.typ] || ARENA_LAYOUT.hala).walls},
   ring: {l: 'Pas LED dookoła trybun', o: {'': 'Jak w typie hali', on: 'Tak', off: 'Nie'}},
+  win: {l: 'Światło dzienne', o: {'': 'Brak', okna: 'Okna wysoko na ścianach', swietliki: 'Świetliki w dachu', oba: 'Okna i świetliki'}},
   roofC: {l: 'Kolor dachu', c: 1, d: H => H.roof === 'kopula' || (!H.roof && (ARENA_LAYOUT[H.typ] || {}).dome) ? ((ARENA_LAYOUT[H.typ] || {}).dome || {col: '#1a2438'}).col : '#0c1220'},
 };
 function normHallX(o) { const h = {};
@@ -6399,6 +6400,17 @@ function buildArena(H) {
   for (let z = Math.max(L.wallZ + 4, -26); z <= 14; z += 5.6) { const t = new T3.Mesh(new T3.BoxGeometry(L.wallX * 2 - 2, .25, .25), truss); t.position.set(0, ly - .2, z); G.add(t); }
   }
   // telebim: na ścianie za trybuną albo podwieszony pod dachem (wtedy z linkami)
+  // v2.95: okna wysoko na ścianach i świetliki w dachu (jasne tafle, do tego więcej światła rozproszonego w applyHallLight)
+  if (H.win) { const glass = new T3.MeshBasicMaterial({color: C('#d8ebff'), toneMapped: false, side: T3.DoubleSide}), wins = H.win !== 'swietliki', sky = H.win !== 'okna';
+    if (wins) { if (L.dome) { const O = L.oval, ao = O.a + O.n * O.dx + 1.2, bo = O.b + O.n * O.dx + 1.2, y = L.dome.rim - 1.4, N = 36;
+        for (let i = 0; i < N; i++) { if (i % 3 === 2) continue; const t = i / N * Math.PI * 2, x = Math.cos(t) * (ao - .15), z = Math.sin(t) * (bo - .15); const w = new T3.Mesh(new T3.PlaneGeometry(2.6, 1.8), glass); w.position.set(x, y, z); w.lookAt(0, y, 0); G.add(w); } }
+      else { const y = L.roof * .8, h = Math.min(3, L.roof * .14);
+        for (const sx of [-1, 1]) for (let z = L.wallZ + 3; z < 20; z += 4) { const w = new T3.Mesh(new T3.PlaneGeometry(2.6, h), glass); w.position.set(sx * (L.wallX - .06), y, z); w.rotation.y = -sx * Math.PI / 2; G.add(w); }
+        for (let x = -L.wallX + 3; x < L.wallX - 2; x += 4) { const w = new T3.Mesh(new T3.PlaneGeometry(2.6, h), glass); w.position.set(x, y, L.wallZ + .06); G.add(w); } } }
+    if (sky) { const RM2 = H.roof || (L.dome ? 'kopula' : 'plaski');
+      if (L.dome || RM2 === 'kopula') { const top = L.dome ? (RM2 === 'plaski' ? L.dome.top - 3.05 : L.dome.top - .25) : L.roof + L.roof * .55 - .3, d = new T3.Mesh(new T3.CircleGeometry(4.2, 32), glass); d.rotation.x = Math.PI / 2; d.position.set(0, top, L.dome ? 0 : (22 + L.wallZ) / 2); G.add(d); }
+      else if (RM2 === 'luk') { const len = 22 - L.wallZ - 4, p = new T3.Mesh(new T3.PlaneGeometry(3.2, len), glass); p.rotation.x = Math.PI / 2; p.position.set(0, L.roof + L.roof * .5 - .15, (22 + L.wallZ) / 2); G.add(p); }
+      else for (const x of [-8, 0, 8]) { const len = 22 - L.wallZ - 6, p = new T3.Mesh(new T3.PlaneGeometry(1.6, len), glass); p.rotation.x = Math.PI / 2; p.position.set(x, L.roof - .03, (22 + L.wallZ) / 2); G.add(p); } } }
   // v2.95: rodzaj telebimu z edytora (kostka, ekran na ścianie, dwa ekrany, brak)
   const backZ = L.oval ? -(L.oval.b + L.oval.n * L.oval.dx - 2) : L.wallZ + .5, frontZ = L.oval ? -backZ : 21.5;
   // w misie pod kopułą ekran wisi nad ostatnimi rzędami (wyżej zasłoniłaby go kopuła)
@@ -6424,7 +6436,7 @@ const LIGHT_SET = {neutralne: {key: '#fff6e8', k: 1.05, hemi: '#cfe0ff', lamp: '
 ARENA.lampM = new T3.MeshBasicMaterial({color: C('#fff4dc'), toneMapped: false});
 function applyHallLight(H) {
   const S = LIGHT_SET[H.light] || LIGHT_SET.neutralne, L = ARENA_LAYOUT[H.typ] || ARENA_LAYOUT.hala;
-  key.color.copy(C(S.key)); key.intensity = S.k; HEMI.color.copy(C(S.hemi)); HEMI.intensity = L.hemi; ARENA.lampM.color.copy(C(S.lamp)); renderer.toneMappingExposure = S.exp;
+  key.color.copy(C(S.key)); key.intensity = S.k; HEMI.color.copy(C(S.hemi)); HEMI.intensity = L.hemi + (H.win ? .14 : 0); // światło dzienne z okien rozjaśnia halę ARENA.lampM.color.copy(C(S.lamp)); renderer.toneMappingExposure = S.exp;
 }
 function hallTick() {
   if (!MT[0] || !teams) return;
