@@ -3814,7 +3814,9 @@ function offMoves(t, setter, att, w, T, ch, o) {
     if (k === 'P' && Math.random() < .4) continue;
     const sp = SETS[k] || SETS.L, peak = tPk + (k === 'M' ? -.3 : k === 'P' ? .12 : .04) + Math.random() * .1;
     const tw = toW(t, sp.x + rnd() * .3, Math.max(.45, sp.z) + (k === 'P' ? .2 : .15));
-    if (k === 'P') { pipeAppr(p, t, toW(t, sp.x + rnd() * .3, sp.z), peak, .9); p.decoy = peak; continue; }
+    // zasłona nie wyskakuje w to samo miejsce co atakujący (np. krótka obok pipe) – min. 1,2 m odstępu wzdłuż siatki
+    { const dx = tw.x - w.x; if (Math.abs(dx) < 1.2 && Math.hypot(dx, tw.z - w.z) < 1.6) tw.x = clamp(w.x + (Math.sign(dx) || (w.x > 0 ? -1 : 1)) * 1.2, -4.2, 4.2); }
+    if (k === 'P') { const pw = toW(t, 0, sp.z); pipeAppr(p, t, {x: tw.x, z: pw.z}, peak, .9); p.decoy = peak; continue; }
     p.gx = tw.x; p.gz = tw.z; p.spd = clamp(hd(p, tw) / Math.max(.3, peak - now - .1), 2, 7.5);
     p.jumpPeak = peak; p.jumpH = .85; p.decoy = peak;
   }
@@ -5474,8 +5476,13 @@ function movePl(p, dt) {
 // zawodnicy jednej drużyny nie przenikają się: stojący na parkiecie trzymają ok. 0,5 m odstępu (np. dwaj blokujący, mijanie się przy zmianie miejsc)
 const SEP_D = .5;
 function sepPl() {
-  for (const T of teams) for (let i = 0; i < T.length; i++) { const a = T[i]; if (a.appr || a.y > .05) continue;
-    for (let j = i + 1; j < T.length; j++) { const b = T[j]; if (b.appr || b.y > .05) continue;
+  for (const T of teams) for (let i = 0; i < T.length; i++) { const a = T[i]; if (a.y > .05) continue;
+    for (let j = i + 1; j < T.length; j++) { const b = T[j]; if (b.y > .05) continue;
+      // zawodnik w dobiegu do ataku ma pierwszeństwo: stojący kolega mu ustępuje (wcześniej przebiegał „przez” rozgrywającego)
+      if (a.appr || b.appr) { if (a.appr && b.appr) continue; const m = a.appr ? b : a, r = a.appr ? a : b;
+        let dx = m.x - r.x, dz = m.z - r.z, d = Math.hypot(dx, dz); if (d >= SEP_D) continue;
+        if (d < 1e-3) { dx = m.t === 0 ? 1 : -1; dz = 0; d = 1; }
+        const k = (SEP_D - d) * .5; m.x += dx / d * k; m.z += dz / d * k; continue; }
       let dx = b.x - a.x, dz = b.z - a.z, d = Math.hypot(dx, dz); if (d >= SEP_D) continue;
       if (Math.abs(a.z) < 1.6 && Math.abs(b.z) < 1.6) { dx = Math.sign(dx) || (i % 2 ? 1 : -1); dz = 0; } // przy siatce (blok) obok siebie wzdłuż siatki, nie jeden za drugim
       else if (d < 1e-3) { dx = a.t === 0 ? 1 : -1; dz = 0; d = 1; } else { dx /= d; dz /= d; }
