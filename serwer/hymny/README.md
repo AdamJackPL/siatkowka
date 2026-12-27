@@ -16,6 +16,7 @@ Gra pobiera `KOD.mp3` (np. `POL.mp3`). Gdy pliku tu nie ma, gra pobiera orygina�
 | GER.mp3 | German_national_anthem_performed_by_the_US_Navy_Band.ogg (wykonanie PD-USGov-Military-Navy; sprawdzono 2026-12-27) | Joseph Haydn (zm. 1809) |
 | ITA.mp3 | National_anthem_of_Italy_-_U.S._Navy_Band_(short_version).ogg (PD-USGov-Navy, kompozycja PD-old-70; sprawdzono 2026-12-27) | Michele Novaro (zm. 1885) |
 | SRB.mp3 | Serbian_national_anthem,_performed_by_the_United_States_Navy_Band.mp3 (PD-USGov-Navy, kompozycja PD; sprawdzono 2026-12-27) | Davorin Jenko (zm. 1914) |
+| JPN.mp3 | Kimi_ga_Yo_instrumental.ogg (US Navy Ceremonial Band, ok. 1997; PD-USGov-Military-Navy, kompozycja PD; sprawdzono 2026-12-27) | Hayashi Hiromori / Franz Eckert (zm. 1916) |
 | USA.mp3 | "The_Star-Spangled_Banner"_performed_by_the_United_States_Navy_Band.mp3 | John Stafford Smith (zm. 1836) |
 
 Słowenia (SLO) celowo nie jest tu skopiowana: muzykę „Zdravljicy” skomponował Stanko Premrl (zm. 1965),
