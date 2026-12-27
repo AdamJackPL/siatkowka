@@ -6098,14 +6098,15 @@ const drawFlagBig = (g, w, h) => {
   g.textAlign = 'center'; g.textBaseline = 'middle';
   let fs = 86; g.font = fs + 'px "Disp", sans-serif'; while (fs > 30 && g.measureText(FL.name).width > w * .92) { fs -= 4; g.font = fs + 'px "Disp", sans-serif'; }
   g.fillStyle = Math.abs(flLum(FL.a) - flLum(FL.b)) > .25 ? FL.b : flLum(FL.a) > .5 ? '#111' : '#fff'; g.fillText(FL.name, w / 2, h / 4 + 4);
-  g.font = '86px "Disp", sans-serif'; g.fillStyle = flLum(FL.b) > .6 ? '#111' : '#fff'; g.fillText(LANG === 'pl' ? 'DO BOJU!' : 'ALLEZ!', w / 2, h * .75 + 4);
+  g.font = '86px "Disp", sans-serif'; g.fillStyle = flLum(FL.b) > .6 ? '#111' : '#fff'; g.fillText(FL.cheer || 'DO BOJU!', w / 2, h * .75 + 4); // okrzyk w języku gospodarza (jak w hali)
 };
 const drawFlagSmall = (g, w, h) => { g.fillStyle = FL.a; g.fillRect(0, 0, w, h / 2); g.fillStyle = FL.b; g.fillRect(0, h / 2, w, h / 2); };
 const flagTex = canvasTex(512, 256, drawFlagBig), flagTex2 = canvasTex(256, 160, drawFlagSmall);
 fanMeshes[0].flags = host => {
   const a = host.shirt, b = host.shorts && Math.abs(flLum(host.shorts) - flLum(a)) > .12 ? host.shorts : (host.sock && Math.abs(flLum(host.sock) - flLum(a)) > .12 ? host.sock : (flLum(a) > .5 ? '#1b2233' : '#f4f4f4'));
   const name = String(isNat(host) ? (NATS[natCode(host)] ? NATS[natCode(host)].n : host.name) : host.name).toUpperCase();
-  if (FL.a === a && FL.b === b && FL.name === name && FL.lang === LANG) return; Object.assign(FL, {a, b, name, lang: LANG});
+  let cheer = 'DO BOJU!'; try { cheer = (HALL_WORD[hallCC(host)] || HALL_WORD.POL)[1] + '!'; } catch (e) {}
+  if (FL.a === a && FL.b === b && FL.name === name && FL.lang === LANG && FL.cheer === cheer) return; Object.assign(FL, {a, b, name, lang: LANG, cheer});
   for (const [t, d] of [[flagTex, drawFlagBig], [flagTex2, drawFlagSmall]]) { const c = t.image, g = c.getContext('2d'); g.clearRect(0, 0, c.width, c.height); d(g, c.width, c.height); t.needsUpdate = true; }
 };
 JUMBO.tex = canvasTex(512, 192, (g, w, h) => { g.fillStyle = '#05080f'; g.fillRect(0, 0, w, h); });
