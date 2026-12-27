@@ -12,6 +12,7 @@ Gra pobiera `KOD.mp3` (np. `POL.mp3`). Gdy pliku tu nie ma, gra pobiera orygina�
 | CAN.mp3 | United_States_Navy_Band_-_O_Canada.ogg | Calixa Lavallée (zm. 1891) |
 | FRA.mp3 | La_Marseillaise.ogg | Rouget de Lisle (zm. 1836) |
 | NED.mp3 | United_States_Navy_Band_-_Het_Wilhelmus_(tempo_corrected).ogg | melodia z XVI w. |
+| POL.mp3 | Mazurek_Dabrowskiego.ogg (US Navy Band, ok. 1994; licencja wykonania PD-USGov-Military-Navy, kompozycja PD-old-assumed; sprawdzono 2026-12-27) | melodia ludowa (XVIII w.), opracowanie Kazimierza Sikorskiego – urzędowa wersja hymnu RP (załącznik do ustawy o godle, barwach i hymnie), która zgodnie z art. 4 polskiego prawa autorskiego nie jest przedmiotem prawa autorskiego |
 | USA.mp3 | "The_Star-Spangled_Banner"_performed_by_the_United_States_Navy_Band.mp3 | John Stafford Smith (zm. 1836) |
 
 Słowenia (SLO) celowo nie jest tu skopiowana: muzykę „Zdravljicy” skomponował Stanko Premrl (zm. 1965),
