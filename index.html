@@ -8016,7 +8016,12 @@ function resize() {
 const ro = new ResizeObserver(resize); ro.observe(ov);
 let last = performance.now(), acc = 0, overAt = 0;
 const STEP = 1 / 120, repShareEl = document.getElementById('repShare');
+// v2.77: limit klatek – telefony z ekranem 90/120 Hz rysowały 120 klatek na sekundę i mocno się grzały (po nagrzaniu GPU zwalnia i miga);
+// w grze najwyżej 60 kl./s, w menu i na pauzie 30 (tam nic szybko się nie rusza)
+let frNext = 0;
 function frame(t) {
+  { const iv = (state === 'menu' || paused) && !REPLAY && !RV.rec ? 33.3 : 16.67;
+    if (t < frNext - 2) { requestAnimationFrame(frame); return; } frNext = Math.max(frNext + iv, t); if (frNext > t + iv * 2) frNext = t + iv; }
   const real = Math.min(.1, (t - last) / 1000); last = t; prTick(real);
   if (NET.role === 'guest' && NET.live) guestFrame();
   else if (REPLAY) replayFrame(real);
