@@ -5906,6 +5906,9 @@ const FLOOR = {tex: null, draw: null};
 // logo firmy (z pliku): obraz w pamięci; po wczytaniu parkiet rysuje się od nowa
 const LOGO_IMG = {};
 function logoImg(src) {
+  // v2.88: obrazki z sieci (reklamy z serwera) przez fetch → blob (adImg), nie <img src=URL> – inaczej „zatruwają” płótno parkietu
+  // i karta graficzna odrzuca każdą nową wersję parkietu (zostawał napis POLSKA, nie było widać dodanych logo)
+  if (/^https?:/i.test(src)) { const e = adImg(src); return e.ok && e.frames && e.frames[0] ? e.frames[0].c : null; }
   const c = LOGO_IMG[src]; if (c) return c.ok ? c.im : null;
   const im = new Image(), e = LOGO_IMG[src] = {im, ok: false};
   im.onload = () => { e.ok = true; hallSig = ''; try { setHall(window.__hlPrevT || MT.find(t => t && t.id === hallCur) || MT[0]); } catch (_) {} };
@@ -6890,7 +6893,7 @@ function kitC2(k, lib) { const base = lib ? k.lib : k.shirt; return [k.num, k.sh
 const LOGO_TEX = new Map(); let KIT_GEN = 0; // KIT_GEN: po wczytaniu logo stroje odświeżają się same
 function logoTex(src) {
   let T = LOGO_TEX.get(src); if (T) return T.image && T.image.complete && T.image.naturalWidth ? T : null;
-  const im = new Image(); T = new T3.Texture(im); T.anisotropy = 4; LOGO_TEX.set(src, T);
+  const im = new Image(); if (/^https?:/i.test(src)) im.crossOrigin = 'anonymous'; T = new T3.Texture(im); T.anisotropy = 4; LOGO_TEX.set(src, T);
   im.onload = () => { T.needsUpdate = true; KIT_GEN++; };
   im.src = src; return null;
 }
