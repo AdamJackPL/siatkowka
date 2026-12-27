@@ -122,7 +122,7 @@ table.fx td{border:0;padding:1px 6px}
 .carStats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:8px}.carStats span{background:#ffffff10;border-radius:12px;padding:6px 8px;font-size:12px;opacity:.95}.carStats b{display:block;font-size:15px;margin-top:2px}
 .carMsg{background:#ffd84d1f;border:1px solid #ffd84d55;border-radius:12px;padding:8px 10px;font-size:13.5px;margin-bottom:8px}.carMsg ul{margin:4px 0 0;padding-left:18px}
 .carT td,.carT th{padding:3px 6px}.carT tr.sep td{border-top:2px solid #ffffff33}#carP{max-height:74vh;overflow-y:auto;text-align:left}#carP .row,#carP .tabs{justify-content:center}.carClubs{max-height:44vh}.carClubs button{opacity:1}
-button.backTop{position:sticky;top:0;align-self:flex-start;z-index:6;flex:none;margin:0 0 -42px;min-height:38px;padding:4px 14px;background:#16243df2;box-shadow:0 2px 10px #0006}
+button.ov.scr .backTop::before{content:'';position:absolute;left:-100vw;right:-100vw;top:-40px;bottom:-14px;background:linear-gradient(#0a1222 72%,#0a122200);z-index:-1;pointer-events:none}.backTop{position:sticky;top:0;align-self:flex-start;z-index:6;flex:none;margin:0 0 -42px;min-height:38px;padding:4px 14px;background:#16243df2;box-shadow:0 2px 10px #0006}
 .shead{position:sticky;top:-12px;z-index:6;background:#15223a;margin-left:-6px;margin-right:-6px;padding:6px;border-radius:14px}
 #tutCard{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(440px,88vw);background:#0f1b31f5;color:#fff;border:2px solid #ffd84d;border-radius:18px;padding:14px 18px 16px;z-index:60;text-align:center;box-shadow:0 10px 40px #000a}
 #tutBar{position:fixed;left:50%;top:calc(6px + env(safe-area-inset-top));transform:translateX(-50%);background:#0f1b31e6;color:#ffd84d;border:1.5px solid #ffd84d;border-radius:12px;padding:3px 14px;font:800 14px Nunito,sans-serif;z-index:40;pointer-events:none}
@@ -8422,6 +8422,8 @@ function addBackButtons() {
   for (const [ov, lbl] of [['settings', '‹ Wróć'], ['help', '‹ Wróć'], ['cabS', '‹ Menu'], ['teams', '‹ Menu'], ['halls', '‹ Wróć'], ['net', '‹ Wróć'], ['stats', '‹ Wróć'], ['hub', '‹ Menu'], ['pkS', '‹ Wróć'], ['premS', '‹ Wróć']]) {
     const e = $(ov); if (!e || e.querySelector('.backTop')) continue;
     const b = document.createElement('button'); b.className = 'backTop back'; b.textContent = lbl; b.onclick = () => $(BACKS[ov]).click(); e.prepend(b);
+    // v2.90: po przewinięciu pod przyciskiem ciemny pas – przewijana treść nie miesza się z „‹ Wróć”
+    e.addEventListener('scroll', () => e.classList.toggle('scr', e.scrollTop > 8), {passive: true});
     // dolny przycisk powrotu dublowałby ten u góry: chowamy go (zostaje w DOM, bo obsługuje go też systemowy „wstecz”)
     const bb = $(BACKS[ov]), row = bb && bb.parentElement;
     if (bb) { if (row && row.classList.contains('row') && row.children.length === 1) row.style.display = 'none'; else bb.style.display = 'none'; } }
