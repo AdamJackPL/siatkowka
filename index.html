@@ -1475,7 +1475,7 @@ function playerName(p) {
 // przypisanie punktu do zawodnika: wywoływane w award() przed zmianą stanu
 // błąd techniczny odgwizdany przez sędziego (siatka, linia środkowa, stopy przy zagrywce, podwójne odbicie)
 function techFault(t, why, pl) {
-  if (state !== 'rally' || NET.live) return false;
+  if (state !== 'rally' || NET.live || TUT.on) return false;
   ball.dead = true; pending = null; hideChoices(); sfx('whistle');
   if (pl) floatTxt(pl, why + '!'); award(1 - t, why); return true;
 }
@@ -3332,7 +3332,7 @@ function chJudge(b, truthTeam, truthWhy) {
   return [calledTeam, calledWhy];
 }
 function chSnapshot() { return {score: [...score], sets: [...sets], serveTeam, lastWinner, zones: teams.map(T => T.map(p => p.zone)), st: ST && JSON.stringify(ST), streak: {...streak}, toReq}; }
-function chCan(t) { return CH.on && !demo && !NET.live && CH.last && CH.last.pre && CH.last.calledTeam !== t && CH.left[t] > 0 && !CH.rev && (state === 'point' || state === 'setover' || state === 'over') && now < CH.offerUntil + (t === 0 ? .7 : 0); } // gracz: chwila zapasu na dotknięcie
+function chCan(t) { return CH.on && !demo && !TUT.on && !NET.live && CH.last && CH.last.pre && CH.last.calledTeam !== t && CH.left[t] > 0 && !CH.rev && (state === 'point' || state === 'setover' || state === 'over') && now < CH.offerUntil + (t === 0 ? .7 : 0); } // gracz: chwila zapasu na dotknięcie
 const chOpts = L => [L.kind === 'line' && 'line', L.kind === 'touch' && 'touch', L.net && 'net'].filter(Boolean);
 // trener wybiera, co sprawdzamy (gdy jest więcej niż jedna możliwość)
 function chMenu(opts) {
@@ -3408,7 +3408,7 @@ function chTick() {
 }
 const chHold = () => state === 'challenge' || now < CH.offerUntil && !!CH.last || !!CH.aiAt;
 function chAfterAward() {
-  const L = CH.last; if (!L) return;
+  const L = CH.last; if (!L || TUT.on) return; // samouczek: bez challenge'ów
   L.pre = L.pre || null;
   if (!L.pre) return;
   const loser = 1 - L.calledTeam;
@@ -3442,7 +3442,7 @@ function drawChallenge() {
       ctx.fillText(L.inC ? (cm <= 0 ? 'Piłka dotknęła linii' : `${cm} cm od linii, w boisku`) : `${Math.max(1, cm)} cm za linią`, 500, 461 + yo); }
   }
 }
-function canTimeout(t) { return !demo && !NET.live && TO[t] < 2 && !timeout && toReq == null && (state === 'point' || (state === 'serve' && !charging)); }
+function canTimeout(t) { return !demo && !TUT.on && !NET.live && TO[t] < 2 && !timeout && toReq == null && (state === 'point' || (state === 'serve' && !charging)); }
 function askTimeout(t) {
   if (!canTimeout(t)) return false;
   toReq = t; if (state === 'serve') startTimeout();
@@ -3541,7 +3541,7 @@ function giveCard(t, why) {
   REF.k = 'card'; REF.t0 = now; REF.side = t; REF.red = true;
 }
 function aiManage() {
-  if (demo || NET.live) return;
+  if (demo || NET.live || TUT.on) return; // samouczek: bez czasów, zmian i kartek komputera
   if (lastWinner === 0 && Math.random() < .005) giveCard(1, pick(['protest', 'opóźnianie gry']));
   // komputer bierze czas, gdy gracz ma serię
   if (streak.team === 0 && streak.n >= (TO[1] ? 4 : 3) && TO[1] < 2 && toReq == null && Math.random() < .75) toReq = 1;
