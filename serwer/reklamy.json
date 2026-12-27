@@ -69,7 +69,8 @@
       "*"
      ]
     }
-   ]
+   ],
+   "aktywny": false
   },
   {
    "id": "sokoly",
@@ -89,7 +90,8 @@
      "tlo": "#0f7a3a",
      "kolor": "#ffffff"
     }
-   ]
+   ],
+   "aktywny": false
   }
  ]
 }
