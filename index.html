@@ -1272,6 +1272,8 @@ const HALL_X = {
   seats2: {l: 'Drugi kolor krzesełek', c: 1, d: H => colDist(H.seats || '#c8102e', '#ffffff') > 160 ? '#ffffff' : '#c8102e'},
   sn: {l: 'Napis z krzesełek', t: 12, ph: 'np. POLSKA'},
   jb: {l: 'Telebim', o: {'': 'Jak w typie hali', kostka: 'Kostka nad boiskiem', sciana: 'Ekran na ścianie', dwa: 'Dwa ekrany (za obiema liniami)', brak: 'Brak telebimu'}},
+  wallC: {l: 'Kolor ścian', c: 1, d: H => (ARENA_LAYOUT[H.typ] || ARENA_LAYOUT.hala).walls},
+  ring: {l: 'Pas LED dookoła trybun', o: {'': 'Jak w typie hali', on: 'Tak', off: 'Nie'}},
   roofC: {l: 'Kolor dachu', c: 1, d: H => H.roof === 'kopula' || (!H.roof && (ARENA_LAYOUT[H.typ] || {}).dome) ? ((ARENA_LAYOUT[H.typ] || {}).dome || {col: '#1a2438'}).col : '#0c1220'},
 };
 function normHallX(o) { const h = {};
@@ -6219,7 +6221,7 @@ function buildArena(H) {
       seatBoxes.push([half * 2 - .2, .14, T.dx * .5, 0, top + .07, -z + T.dx * .12, r]);
       for (let x = -half + .4; x < half - .3; x += step) spots.push([x + rnd() * .1, top, -z + rnd() * .1, Math.PI + rnd() * .5, r + (hang ? 20 : 0), 2]);
     }
-    if (T.ring) {
+    if (T.ring && H.ring !== 'off') {
       // balustrada górnej kondygnacji z pasem LED dookoła (jak w halach dwupoziomowych)
       const y = T.y0 - .2, xr = T.xs - T.dx / 2 - .05, zr = T.zb - T.dx / 2 - .05;
       for (const s of [-1, 1]) { if (!standOn(H, s < 0 ? 'stL' : 'stR')) continue; box(.3, 1.9, T.zTo + zr, s * (xr - .15), y - .45, (T.zTo - zr) / 2);
@@ -6345,7 +6347,15 @@ function buildArena(H) {
   for (const [x, r] of [[-5, 1], [6, 3]]) { if (r >= T0.nb || !standOn(H, 'stB')) continue;
     const f = new T3.Mesh(new T3.PlaneGeometry(2.6, 1.6), new T3.MeshStandardMaterial({map: flagTex2, roughness: .9, side: T3.DoubleSide})); f.position.set(x, ry(r) + .95, -(T0.zb + r * T0.dx) - .2); G.add(f); }
   // ściany, dach, kratownice z lampami
-  const wallTex = canvasTex(64, 256, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#0a0f1c'); gr.addColorStop(.7, L.walls); gr.addColorStop(1, L.walls); g.fillStyle = gr; g.fillRect(0, 0, w, h); }); wallTex.arenaTex = true; /* zwalniana razem z halą */
+  const WC = H.wallC || L.walls;
+  // v2.95: pas LED dookoła górnej krawędzi trybun (w halach bez balkonu), z tymi samymi reklamami co bandy
+  if (H.ring === 'on' && !(L.tiers || []).some(T => T.ring)) {
+    if (L.oval) { const O = L.oval, ra = O.a + O.n * O.dx + .1, k = (O.b + O.n * O.dx + .1) / ra, g = new T3.CylinderGeometry(ra, ra, .75, 72, 1, true); g.scale(1, 1, k);
+      const m = new T3.Mesh(g, new T3.MeshBasicMaterial({map: ledTex, toneMapped: false, side: T3.DoubleSide})); m.position.y = O.n * O.dy + .55; G.add(m); }
+    else { const T = L.tiers[L.tiers.length - 1], y = T.y0 + T.dy * T.n + .55, xr = T.xs + T.n * T.dx - T.dx / 2 + .05, zr = T.zb + T.nb * T.dx - T.dx / 2 + .05, zTo = Math.max(T.zTo + STAND_EXT, T.zb);
+      for (const s of [-1, 1]) if (standOn(H, s < 0 ? 'stL' : 'stR')) { const m = new T3.Mesh(new T3.BoxGeometry(.06, .75, zTo + zr), ledMat); m.position.set(s * xr, y, (zTo - zr) / 2); m.userData.sharedMat = 1; G.add(m); }
+      if (standOn(H, 'stB')) { const m = new T3.Mesh(new T3.BoxGeometry(xr * 2, .75, .06), ledMat); m.position.set(0, T.y0 + T.dy * T.nb + .55, -zr); m.userData.sharedMat = 1; G.add(m); } } }
+  const wallTex = canvasTex(64, 256, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#0a0f1c'); gr.addColorStop(.7, WC); gr.addColorStop(1, WC); g.fillStyle = gr; g.fillRect(0, 0, w, h); }); wallTex.arenaTex = true; /* zwalniana razem z halą */
   const wallM = new T3.MeshStandardMaterial({map: wallTex, roughness: .95}), depth = -L.wallZ + 22;
   const truss = std('#232c3d', {metalness: .5, roughness: .6});
   // dach (v2.95): płaski, kopuła albo łuk – niezależnie od typu trybun
@@ -6362,7 +6372,7 @@ function buildArena(H) {
   if (L.dome) { const D = L.dome, O = L.oval, ao = O.a + O.n * O.dx + 1.2, bo = O.b + O.n * O.dx + 1.2, zs = bo / ao;
     // ściana zewnętrzna misy (walec) i płaska kopuła; promieniste żebra zbiegają się w pierścieniu nad środkiem boiska
     const FT = D.top - 3, WH = RM === 'plaski' ? FT : D.rim + .6;
-    const wall = new T3.Mesh(new T3.CylinderGeometry(ao, ao, WH, 64, 1, true), std(D.wall, {roughness: .95, side: T3.BackSide})); wall.scale.z = zs; wall.position.y = WH / 2; G.add(wall);
+    const wall = new T3.Mesh(new T3.CylinderGeometry(ao, ao, WH, 64, 1, true), std(H.wallC || D.wall, {roughness: .95, side: T3.BackSide})); wall.scale.z = zs; wall.position.y = WH / 2; G.add(wall);
     const h = D.top - D.rim, Rd = (ao * ao + h * h) / (2 * h), th = Math.asin(Math.min(1, ao / Rd));
     if (RM === 'kopula') { const dome = new T3.Mesh(new T3.SphereGeometry(Rd, 64, 14, 0, Math.PI * 2, 0, th), std(RC, {roughness: .9, side: T3.BackSide})); dome.scale.z = zs; dome.position.y = D.top - Rd; G.add(dome); }
     else if (RM === 'luk') archRoof(ao, -bo, bo, D.rim + .6, h + 3);
