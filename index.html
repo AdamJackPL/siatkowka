@@ -647,7 +647,16 @@ let LANG = LS.get('siatk-lang', null) || langDetect();
 if (!LANGS[LANG]) LANG = 'pl';
 let LD = null; const TRC = new Map();
 // siatkówka kobiet po polsku: formy żeńskie w tekstach gry (zawodniczki, rozgrywająca…)
-const FEM_PL = [[/Sprzedany zawodnik zostaje zastąpiony wychowankiem/g, 'Sprzedana zawodniczka zostaje zastąpiona wychowanką'], [/Dwóch zawodników/g, 'Dwie zawodniczki'],
+const FEM_PL = [
+  // czasowniki i przymiotniki przy zawodniczce (napisy nad boiskiem i komentarz) – całe zwroty, żeby nie zmienić np. „Sędzia nie wytrzymał”
+  [/^Nie sięgnął$/, 'Nie sięgnęła'], [/^Nie dobiegł$/, 'Nie dobiegła'], [/^Nie opanował piłki!$/, 'Nie opanowała piłki!'], [/^Spóźniony po przyjęciu$/, 'Spóźniona po przyjęciu'],
+  [/^Nabrany!$/, 'Nabrana!'], [/^Wygrał przepychankę!$/, 'Wygrała przepychankę!'], [/^Zabrał ręce!$/, 'Zabrała ręce!'], [/^W atakującego!$/, 'W atakującą!'],
+  [/Blokujący zahaczył/g, 'Blokująca zahaczyła'], [/Blokujący wylądował/g, 'Blokująca wylądowała'], [/Blokujący sprytnie/g, 'Blokująca sprytnie'], [/Najlepiej blokujący/g, 'Najlepiej blokująca'],
+  [/Zagrywający nadepnął/g, 'Zagrywająca nadepnęła'], [/przytrzymał piłkę/g, 'przytrzymała piłkę'], [/obrońca nie opanował/g, 'obrończyni nie opanowała'],
+  [/w obrońcę/g, 'w obrończynię'], [/od obrońcy/g, 'od obrończyni'], [/dał się nabrać/g, 'dała się nabrać'], [/za środkowym/g, 'za środkową'],
+  [/ miał czystą siatkę/g, ' miała czystą siatkę'], [/ szukał obicia/g, ' szukała obicia'], [/jest zmęczony/g, 'jest zmęczona'], [/ mocniejszy w powietrzu/g, ' mocniejsza w powietrzu'],
+  [/– lepszy /g, '– lepsza '], [/najskuteczniejszy zawodnik/g, 'najskuteczniejsza zawodniczka'], [/Przyjmujący nie mieli szans/g, 'Przyjmujące nie miały szans'],
+  [/Sprzedany zawodnik zostaje zastąpiony wychowankiem/g, 'Sprzedana zawodniczka zostaje zastąpiona wychowanką'], [/Dwóch zawodników/g, 'Dwie zawodniczki'],
   [/zawodnik rezerwowy wchodzi za gracza/g, 'zawodniczka rezerwowa wchodzi za zawodniczkę'], [/Młodzi zawodnicy/g, 'Młode zawodniczki'], [/wolni zawodnicy/g, 'wolne zawodniczki'],
   [/Twoi zawodnicy/g, 'Twoje zawodniczki'], [/Twój zawodnik/g, 'Twoja zawodniczka'], [/Najlepszy/g, 'Najlepsza'], [/od zawodnika/g, 'od zawodniczki'], [/rozwoju zawodników/g, 'rozwoju zawodniczek'],
   [/(Z|z)awodnikami/g, '$1awodniczkami'], [/(Z|z)awodnikom/g, '$1awodniczkom'], [/(Z|z)awodników/g, '$1awodniczek'], [/(Z|z)awodnicy/g, '$1awodniczki'], [/(Z|z)awodnikiem/g, '$1awodniczką'],
