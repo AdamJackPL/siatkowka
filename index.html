@@ -8372,7 +8372,7 @@ let overDone = false, inComp = false;
 function showOver() {
   if (overDone) return; overDone = true; document.getElementById('again').classList.remove('pulse');
   if (!demo) clearResume();
-  if (!demo) ADS.afterMatch();
+  if (!demo && !TUT.on) ADS.afterMatch(); // v3.13: samouczek i treningi nie przybliżają reklamy
   LAST_MXP = 0;
   if (!demo && !TUT.on && !ASG) try { cabMatch(); } catch (e) { console.warn("cabMatch", e); }
   if ($('overX2')) $('overX2').hidden = true; if (!demo) ADS.rewardOffer();
