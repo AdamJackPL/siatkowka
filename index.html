@@ -9015,15 +9015,22 @@ function edLockUI() { const e = $('edLock'); if (!e) return; const lk = !premHas
   e.hidden = !lk; if (lk) e.innerHTML = '🔒 ' + esc(TRx('Podgląd. W wersji darmowej edytujesz jedną drużynę') + ': „' + teamById(freeTeam()).name + '”.') + ' <button class="small" id="edLockP">⭐ Premium</button>'; }
 // v2.98: wersja robocza drużyny – zmiany w edytorze zapisują się same jako szkic; po powrocie wracają (Zapisz – zatwierdza, Odrzuć – wraca do zapisanej)
 const ED_DRAFT = 'siatk-team-drafts';
+// v3.07: szkice nie mogą zapchać pamięci telefonu (loga to setki KB) – razem najwyżej ok. 1,2 MB na rodzaj, najstarsze odpadają;
+// gdy i tak brak miejsca, szkic po prostu się nie zapisuje (bez ostrzeżenia – prawdziwe zapisy drużyn i hal mają pierwszeństwo)
+function draftPut(key, D) {
+  const ks = Object.keys(D).sort((a, b) => (D[b].at || 0) - (D[a].at || 0)); let j = JSON.stringify(D);
+  while (j.length > 1.2e6 && ks.length) { delete D[ks.pop()]; j = JSON.stringify(D); }
+  const k = lsK(key); MEM[k] = D; try { localStorage.setItem(k, j); } catch (e) { try { localStorage.removeItem(k); } catch (_) {} }
+}
 let edDraftT = 0, edLoading = false, edBase = '';
 function edDraftSync() { if (!edId || edLoading || !$('teams') || $('teams').hidden) return; const t0 = teamById(edId); if (!t0 || t0.srv) return;
   let n; try { n = edCollect(); } catch (e) { return; } const D = LS.get(ED_DRAFT, {}) || {};
   if (edBase && JSON.stringify(n) !== edBase) { D[edId] = {t: n, base: edBase, at: Date.now()}; const ks = Object.keys(D).sort((a, b) => D[b].at - D[a].at); ks.slice(4).forEach(k => delete D[k]); }
   else delete D[edId];
-  LS.set(ED_DRAFT, D);
+  draftPut(ED_DRAFT, D);
   const o = [...$('edSel').options].find(x => x.value === edId); if (o) o.textContent = (D[edId] ? '📝 ' : '') + o.textContent.replace(/^📝 /, ''); }
 const edDraftLater = () => { clearTimeout(edDraftT); edDraftT = setTimeout(edDraftSync, 500); };
-function edDraftDrop(id) { const D = LS.get(ED_DRAFT, {}) || {}; if (D[id]) { delete D[id]; LS.set(ED_DRAFT, D); } }
+function edDraftDrop(id) { const D = LS.get(ED_DRAFT, {}) || {}; if (D[id]) { delete D[id]; draftPut(ED_DRAFT, D); } }
 function edLoad(id, fresh) {
   const Dr = !fresh && (LS.get(ED_DRAFT, {}) || {})[id], t0 = teamById(id);
   edId = id; const t = Dr && t0 && !t0.srv ? {...Dr.t, id} : t0; setTimeout(edLockUI, 0); edLoading = true; edBase = '';
@@ -9643,7 +9650,7 @@ function hlDelNow() { const V = venueById(hlId); if (!V) return;
   const used = [...LIGI.filter(L => L.cf && inV(L.cf.ven)).map(L => L.name), ...(C && !C.done && inV(C.ven) ? [TR('trwający turniej')] : []), ...(inV(opts.cf && opts.cf.ven) ? [TR('ustawienia turnieju')] : [])];
   if (!confirm(TR('Usunąć halę') + ' „' + (V.hall.name || '') + '”?' + (used.length ? '\n\n' + TR('Hala jest przypisana do') + ': ' + used.join(', ') + '. ' + TR('Te mecze odbędą się w hali gospodarza.') : ''))) return;
   if (inV(opts.cf && opts.cf.ven)) { for (const k in opts.cf.ven) if (opts.cf.ven[k] === ref) delete opts.cf.ven[k]; saveOpts(); }
-  VENUES = VENUES.filter(v => v !== V); saveVenues(); { const D = LS.get(HL_DRAFT, {}) || {}; delete D[V.id]; LS.set(HL_DRAFT, D); } hlSelFill(); hlLoad(opts.my); }
+  VENUES = VENUES.filter(v => v !== V); saveVenues(); { const D = LS.get(HL_DRAFT, {}) || {}; delete D[V.id]; draftPut(HL_DRAFT, D); } hlSelFill(); hlLoad(opts.my); }
 // v2.98: wersja robocza hali – każda zmiana zapisuje się sama (osobno dla każdej hali), także bez Premium;
 // po powrocie do edytora niezapisana wersja wraca. Znika po „Zapisz halę” albo „Automatyczna”.
 const HL_DRAFT = 'siatk-hall-drafts';
@@ -9653,7 +9660,7 @@ const hlDirty = () => hlId && JSON.stringify(hlCur()) !== JSON.stringify(hlSaved
 function hlDraftSync() { if (!hlId) return; const D = LS.get(HL_DRAFT, {}) || {};
   if (hlDirty()) { D[hlId] = {...hlCur(), at: Date.now()}; const ks = Object.keys(D).sort((a, b) => D[b].at - D[a].at); ks.slice(6).forEach(k => delete D[k]); }
   else delete D[hlId];
-  LS.set(HL_DRAFT, D);
+  draftPut(HL_DRAFT, D);
   // znaczek 📝 przy hali z niezapisaną wersją roboczą na liście hal
   const o = [...$('hlSel').options].find(x => x.value === hlId); if (o) o.textContent = (D[hlId] ? '📝 ' : '') + o.textContent.replace(/^📝 /, ''); }
 function hlLoad(id) {
