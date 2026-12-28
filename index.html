@@ -4532,7 +4532,7 @@ function natIntro() {
   const A = kit(0).name, B = kit(1).name;
   if (bothNat()) {
     say(`${A} – ${B}`, 3, 2, pick([`Mecz reprezentacji! ${A} kontra ${B}. Zaczynamy!`, `Wielkie święto siatkówki! ${A} podejmuje drużynę ${B}.`, `Reprezentacje gotowe! ${A} przeciwko ${B}, emocje gwarantowane!`]));
-    const f = natFact(natCode(MT[1])); if (f) speakSoon(f); coachTalk();
+    const f = natFact(natCode(MT[1])); if (f) speakSoon(f); { const hf = hallFact(); if (hf) speakSoon(hf); } coachTalk();
   } else { say(`${A} – ${B}`, 3, 2, pick([`Witamy na meczu ${A} – ${B}! Zapowiada się wielkie widowisko!`, `Dobry wieczór! Hala pełna, a przed nami mecz ${A} – ${B}!`, `Zaczynamy! ${A} kontra ${B}, wszystko może się zdarzyć!`])); clubIntro(); coachTalk(); }
 }
 // okrzyk komentatora przy efektownych akcjach
@@ -9599,9 +9599,9 @@ function openHalls(id, from = 'menu') {
   hlFrom = from; showOnly('halls'); $('hlMsg').textContent = '';
   hlSelFill(); hlLoad(id && (TEAMS.some(t => t.id === id) || venueById(id)) ? id : opts.my);
 }
-function hlSelFill() {
-  $('hlSel').innerHTML = (VENUES.length ? `<optgroup label="${esc(TR('Hale bez drużyny'))}">` + VENUES.map(v => `<option value="${esc(v.id)}">🏟 ${esc(v.hall.name || TR('Nowa hala'))}${v.hall.city ? ' · ' + esc(v.hall.city) : ''}</option>`).join('') + '</optgroup>' : '')
-    + `<optgroup label="${esc(TR('Hale drużyn (gospodarz)'))}">` + TEAMS.filter(vis).map(x => `<option value="${esc(x.id)}">${x.srv ? '🌐 ' : ''}${esc(x.name)}</option>`).join('') + '</optgroup>';
+function hlSelFill() { const D = LS.get(HL_DRAFT, {}) || {}, dm = id => D[id] ? '📝 ' : '';
+  $('hlSel').innerHTML = (VENUES.length ? `<optgroup label="${esc(TR('Hale bez drużyny'))}">` + VENUES.map(v => `<option value="${esc(v.id)}">${dm(v.id)}🏟 ${esc(v.hall.name || TR('Nowa hala'))}${v.hall.city ? ' · ' + esc(v.hall.city) : ''}</option>`).join('') + '</optgroup>' : '')
+    + `<optgroup label="${esc(TR('Hale drużyn (gospodarz)'))}">` + TEAMS.filter(vis).map(x => `<option value="${esc(x.id)}">${dm(x.id)}${x.srv ? '🌐 ' : ''}${esc(x.name)}</option>`).join('') + '</optgroup>';
 }
 function hlNew() {
   if (!premGate('halls', TRx('Własne hale są w Premium. Możesz je projektować i oglądać w podglądzie – zapis wymaga Premium.'))) return;
@@ -9611,7 +9611,7 @@ function hlNew() {
   $('hlMsg').textContent = TR('Nowa hala – nadaj nazwę i miasto, potem wybierzesz ją w formacie turnieju.'); $('hlMsg').style.color = '#9dffb5';
 }
 function hlDelNow() { const V = venueById(hlId); if (!V || !confirm(TR('Usunąć halę') + ' „' + (V.hall.name || '') + '”?')) return;
-  VENUES = VENUES.filter(v => v !== V); saveVenues(); hlSelFill(); hlLoad(opts.my); }
+  VENUES = VENUES.filter(v => v !== V); saveVenues(); { const D = LS.get(HL_DRAFT, {}) || {}; delete D[V.id]; LS.set(HL_DRAFT, D); } hlSelFill(); hlLoad(opts.my); }
 // v2.98: wersja robocza hali – każda zmiana zapisuje się sama (osobno dla każdej hali), także bez Premium;
 // po powrocie do edytora niezapisana wersja wraca. Znika po „Zapisz halę” albo „Automatyczna”.
 const HL_DRAFT = 'siatk-hall-drafts';
@@ -9621,7 +9621,9 @@ const hlDirty = () => hlId && JSON.stringify(hlCur()) !== JSON.stringify(hlSaved
 function hlDraftSync() { if (!hlId) return; const D = LS.get(HL_DRAFT, {}) || {};
   if (hlDirty()) { D[hlId] = {...hlCur(), at: Date.now()}; const ks = Object.keys(D).sort((a, b) => D[b].at - D[a].at); ks.slice(6).forEach(k => delete D[k]); }
   else delete D[hlId];
-  LS.set(HL_DRAFT, D); }
+  LS.set(HL_DRAFT, D);
+  // znaczek 📝 przy hali z niezapisaną wersją roboczą na liście hal
+  const o = [...$('hlSel').options].find(x => x.value === hlId); if (o) o.textContent = (D[hlId] ? '📝 ' : '') + o.textContent.replace(/^📝 /, ''); }
 function hlLoad(id) {
   hlId = id; const t = hlT(id); $('hlSel').value = id;
   edHall = t.hall ? {...t.hall} : null; hlFill(t); $('hlDel').hidden = !t.venue;
