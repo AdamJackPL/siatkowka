@@ -4020,11 +4020,12 @@ function doPass(P, q) {
   const pl = P.pl, t = P.team, b = ballPos();
   const d = hd(pl, b);
   if (ball.kind === 'serve') { ball.recBy = pl; stAdd(pl, 'rec'); }
-  if (q >= 0 && d <= 1.4 && shank(P, q, d)) return;
+  const cln = tutClean() && !P.user && ball.kind === 'serve'; // v3.21: w samouczku komputer zawsze czysto przyjmuje zagrywkę
+  if (!cln && q >= 0 && d <= 1.4 && shank(P, q, d)) return;
   // piłka leci prosto w zawodnika, a przyjęcie się nie udało: nie przelatuje „przez” niego, tylko odbija się od rąk/ciała
   if (q < 0 && d <= .75 && ball.kind !== 'pass' && ball.kind !== 'set' && shank(P, q, d, true)) return;
   const reach = ball.kind === 'attack' || ball.kind === 'tip' ? 1.44 : 1.4;
-  if (q < 0 || d > reach) { pl.anim = 'dive'; pl.animT = now; sfx('squeak', pl.x); if (P.user || d > reach) floatTxt(pl, d > reach ? 'Nie sięgnął' : 'Pudło'); return; }
+  if (q < 0 || (d > reach && !cln)) { pl.anim = 'dive'; pl.animT = now; sfx('squeak', pl.x); if (P.user || d > reach) floatTxt(pl, d > reach ? 'Nie sięgnął' : 'Pudło'); return; }
   pl.anim = d > .8 ? 'dive' : 'pass'; pl.animT = now;
   if (P.user) q = clamp(q + aD(pl, 'rec'), 0, 1);
   if (d > .8) q *= .65;
@@ -4250,6 +4251,8 @@ function doAttack(P, o) {
   }
   const minDeep = (type === 'P' ? .9 : 1.2) + Math.abs(b.z) * .9;
   if (tg.z * sgn < minDeep) tg.z = sgn * minDeep;
+  if (o.blkAim && blockUp && Math.abs(b.z) > .05) { // v3.21: lekcja bloku – tor piłki przechodzi nad siatką tuż przy pierwszym blokującym
+    const bx = bp.blockers[0].gx ?? bp.blockers[0].x, k = (tg.z - b.z) / (0 - b.z); tg.x = clamp(b.x + (bx - b.x) * k, -4.2, 4.2); }
   if (o.miss === 'out') { const l = toW(opp, tg.x, tg.z), w2 = Math.random() < .6 ? toW(opp, clamp(l.x, -4.3, 4.3), 9.4 + Math.random() * 1.2) : toW(opp, (Math.sign(l.x) || 1) * (4.75 + Math.random() * .8), clamp(l.z, 2, 8.5)); tg = {x: w2.x, z: w2.z}; }
   // idealne trafienie: szybciej, z rotacją górną i tuż nad taśmą (płaski tor)
   const pf = type === 'P' ? 0 : clamp((q - .78) / .22, 0, 1), spin = type === 'P' ? G : G * (1 + .25 * q + .95 * pf);
@@ -4287,7 +4290,7 @@ function doAttack(P, o) {
   // chowanie rąk (v2.63): piłka lecąca w aut, która zahaczy o ręce, to obicie bloku – blokujący może ręce zabrać
   const outT = Math.abs(tg.x) > HW + .05 || Math.abs(tg.z) > HL + .05;
   const hands = !!(blockUp && c && c.y > NET_H && c.y < NET_H + .62 && bp.blockers.some(p => Math.abs(p.x - c.x) < .5 && Math.abs(p.z) < 1.1));
-  const wdUser = hands && bp.user && !NET.live && !demo && !NET.role && type !== 'P';
+  const wdUser = hands && bp.user && !NET.live && !demo && !NET.role && type !== 'P' && !tutClean();
   if (hands && !bp.user && !ball.ev && (tool || outT)) { // komputer czyta piłkę w aut i zabiera ręce (lepszy poziom – częściej)
     const pw = (tool ? .06 : .4) + opts.level * (tool ? .04 : .1);
     if (Math.random() < pw) { ball.wd = opp; const wt = now + Math.max(0, c.tau - .12); for (const p of bp.blockers) p.wdT = wt; if (!demo) setTimeout(() => { if (ball.wd === opp && state === 'rally') floatTxtAt('Zabrał ręce!', c.x, 3.5, 0); }, Math.max(0, c.tau - .05) * 1000 / Math.max(.3, timeScale())); planNext(); return; }
@@ -4296,8 +4299,9 @@ function doAttack(P, o) {
   if (bp && bp.team === opp && c && c.y > NET_H && !ball.ev) {
     const bq = bp.user ? (bp.tap != null ? timingQ(Math.abs(bp.tap - bp.tA + BLK_LEAD)) : .12) : bp.q;
     const top = NET_H + .05 + bq * .5;
-    if (c.y < top && Math.random() < (.3 + bq * .55) * bm * (bp.user ? 1 : BLK_T)) for (const p of bp.blockers) {
-      if (Math.abs(p.x - c.x) < .48 && Math.abs(p.z) < 1.1) {
+    const tl = o.blkAim && bp.user && bq >= .5; // v3.21: w lekcji bloku dobre wyczucie = pewny blok
+    if ((c.y < top || tl) && (tl || Math.random() < (.3 + bq * .55) * bm * (bp.user ? 1 : BLK_T))) for (const p of bp.blockers) {
+      if (Math.abs(p.x - c.x) < (tl ? .75 : .48) && Math.abs(p.z) < 1.1) {
         ball.ev = {t: ball.t0 + c.tau, type: 'block', x: c.x, y: c.y, q: bq, by: opp, blocker: p};
         pending = null; if (wdUser) wdOffer(opp, c, outT, bp.blockers); return;
       }
@@ -4332,7 +4336,7 @@ function setterJump(P) {
   const o = isFront(pl) ? attackOptions(P.team, pl) : {}; // z drugiej linii też wystawia z wyskoku, ale bez kiwki
   let dump = false;
   if (P.user) dump = (P.team === 0 ? userChoice : NET.rChoice) === 'D' && !!o.D;
-  else { dump = !!o.D && Math.random() < .08 + lvl(P.team).att * .06; P.forceD = dump; }
+  else { dump = !!o.D && !tutClean() && Math.random() < .08 + lvl(P.team).att * .06; P.forceD = dump; }
   if (dump || Math.random() < .5) { pl.jumpPeak = P.tC + .03; pl.jumpH = dump ? .62 : .48; }
 }
 function processPending() {
@@ -4348,13 +4352,15 @@ function processPending() {
         // as: im trudniejsza zagrywka (mocna z wyskoku, przy linii, w lukę), tym większa szansa, że przyjęcie się nie uda
         const aceT = ball.kind === 'serve' ? ACE_K * ball.serveDiff * ball.serveDiff + (ball.srvK === 'jump' ? ACE_J * ball.pw : 0) : 0;
         if (q < .12 + aceT) q = -1;
+        if (tutClean() && ball.kind === 'serve') q = Math.max(q, .78);
         doPass(P, q);
       } else {
         const r = Math.random(), ub = blockPlan && blockPlan.team === 0;
-        const ty = r < .1 ? 'T' : r < .24 ? 'P' : r < .29 && ub ? 'O' : 'S';
+        const tb = tutClean() && TUT_L[TUT.step] && TUT_L[TUT.step].id === 'block' && P.team === 1;
+        const ty = tb ? 'S' : r < .1 ? 'T' : r < .24 ? 'P' : r < .29 && ub ? 'O' : 'S';
         // błąd w ataku komputera (aut albo siatka) – w siatkówce ok. 8–10% ataków; częściej w końcówce seta
-        const eA = ATK_E - lvl(P.team).att * .06 + clutchErr(P.team), miss = ty !== 'T' && !NET.live && Math.random() < eA ? (Math.random() < .6 ? 'out' : 'net') : null;
-        doAttack(P, ty === 'T' ? {q: .6, tip: true} : {q: clamp(lvl(P.team).att + rnd() * .3 - clutchErr(P.team) * 1.5, .2, 1), type: ty, miss});
+        const eA = ATK_E - lvl(P.team).att * .06 + clutchErr(P.team), miss = ty !== 'T' && !NET.live && !tutClean() && Math.random() < eA ? (Math.random() < .6 ? 'out' : 'net') : null;
+        doAttack(P, ty === 'T' ? {q: .6, tip: true} : {q: clamp(lvl(P.team).att + rnd() * .3 - clutchErr(P.team) * 1.5, .2, 1), type: ty, miss, blkAim: tb});
       }
     }
     return;
@@ -5909,6 +5915,8 @@ function step(dt) {
 const PACES = [[1, 'Spokojne'], [1.1, 'Normalne'], [1.21, 'Szybkie +10%'], [1.32, 'Bardzo szybkie +20%']];
 let PACE = LS.get('siatk-pace', 1); if (!PACES[PACE]) PACE = 1;
 // samouczek (v1.47): krótki set z łatwym rywalem; gra zatrzymuje się przy pierwszym wystąpieniu każdego elementu
+// v3.21: samouczek (lekcje, nie treningi) gra „czysto” – komputer nie psuje przyjęcia, rozegrania ani ataku; w lekcji bloku rywal atakuje prosto w blok
+const tutClean = () => TUT.on && !TUT.drill && !demo;
 const TUT = {on: false, card: null, seen: {}, prev: null, step: 0, ok: 0, tries: 0, rallies: 0, att: null, done: false, pv: 0, cut: 0};
 function timeScale() { if (TUT.card) return 0; const pc = state === 'intro' || state === 'anthem' ? 1 : NET.live ? NET.pace || 1 : PACES[PACE][0], t0 = timeScale0();
   // w szybszym tempie słabsze też spowolnienie przy własnym zagraniu – mniej czasu na decyzję przy ataku, bloku i przyjęciu
