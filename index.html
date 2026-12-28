@@ -8435,7 +8435,8 @@ function toMenu() {
   startMatch(true);
 }
 function begin(comp) {
-  if (!guestPlay(opts.my)) return;
+  // liga / turniej drużyną od znajomego: cała rozgrywka to jeden mecz gościnny (nie blokujemy jej w połowie)
+  if (comp === true && typeof COMP !== 'undefined' && COMP && COMP.gst) {} else { if (!guestPlay(opts.my)) return; if (comp === true && COMP && guestLeft(opts.my) != null) { COMP.gst = 1; saveComp(); } }
   initAudio(); paused = false; inComp = comp === true;
   showOnly(null);
   startMatch(false);
