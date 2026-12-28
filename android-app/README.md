@@ -30,7 +30,7 @@ skopiuje grę do `www/`, podmieniając odnośniki internetowe na pliki lokalne.
 
 ## Publikacja w Google Play (w skrócie)
 
-1. Zmień `appId` w `capacitor.config.json` (teraz `pl.siatkowka.szesc`) na własny, np. `pl.twojanazwa.siatkowka`.
+1. Zmień `appId` w `capacitor.config.json` (teraz `com.spikesix.volleyball`; pakiet Java zostaje pl.siatkowka.szesc) na własny, np. `pl.twojanazwa.siatkowka`.
    **Po pierwszej publikacji nie da się go już zmienić.** Zmień go też w `android/app/build.gradle` (`applicationId`, `namespace`)
    i przenieś `MainActivity.java` do folderu pasującego do nowej nazwy (zmieniając też linię `package` w pliku).
 2. Android Studio → Build → Generate Signed App Bundle → utwórz klucz (keystore). **Zachowaj go bezpiecznie,

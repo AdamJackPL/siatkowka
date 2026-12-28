@@ -4,7 +4,7 @@ android {
     namespace = "pl.siatkowka.szesc"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "pl.siatkowka.szesc"
+        applicationId "com.spikesix.volleyball"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 223

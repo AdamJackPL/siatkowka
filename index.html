@@ -9985,7 +9985,7 @@ $('helpBtn').onclick = () => { showOnly('help'); drillFill(); $('help').querySel
   $('netCopy').onclick = async () => { const L = inviteLink(NET.code); try { await navigator.clipboard.writeText(L); netStatus('Skopiowano link. Wklej go w wiadomości.'); } catch (e) { netStatus('Link: ' + L); } };
   $('invShare').onclick = () => shareInvite();
   document.querySelectorAll('[data-inv]').forEach(b => b.onclick = () => sendInvite(b.dataset.inv));
-  $('netAppLink').onclick = e => { e.preventDefault(); const c = NET.code || pendingInvite; netClose(); location.href = `intent://mecz/${c}#Intent;scheme=siatkowka;package=pl.siatkowka.szesc;S.browser_fallback_url=${encodeURIComponent(inviteLink(c))};end`; };
+  $('netAppLink').onclick = e => { e.preventDefault(); const c = NET.code || pendingInvite; netClose(); location.href = `intent://mecz/${c}#Intent;scheme=siatkowka;package=com.spikesix.volleyball;S.browser_fallback_url=${encodeURIComponent(inviteLink(c))};end`; };
   setTimeout(checkInvite, 300); setTimeout(checkIncoming, 1200);
   $('selMy').onchange = e => { opts.my = e.target.value; refreshMenu(); };
   $('selOpp').onchange = e => { opts.opp = e.target.value; refreshMenu(); };
