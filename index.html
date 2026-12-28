@@ -9008,7 +9008,8 @@ function edDraftSync() { if (!edId || edLoading || !$('teams') || $('teams').hid
   let n; try { n = edCollect(); } catch (e) { return; } const D = LS.get(ED_DRAFT, {}) || {};
   if (edBase && JSON.stringify(n) !== edBase) { D[edId] = {t: n, base: edBase, at: Date.now()}; const ks = Object.keys(D).sort((a, b) => D[b].at - D[a].at); ks.slice(4).forEach(k => delete D[k]); }
   else delete D[edId];
-  LS.set(ED_DRAFT, D); }
+  LS.set(ED_DRAFT, D);
+  const o = [...$('edSel').options].find(x => x.value === edId); if (o) o.textContent = (D[edId] ? '📝 ' : '') + o.textContent.replace(/^📝 /, ''); }
 const edDraftLater = () => { clearTimeout(edDraftT); edDraftT = setTimeout(edDraftSync, 500); };
 function edDraftDrop(id) { const D = LS.get(ED_DRAFT, {}) || {}; if (D[id]) { delete D[id]; LS.set(ED_DRAFT, D); } }
 function edLoad(id, fresh) {
@@ -9018,7 +9019,7 @@ function edLoad(id, fresh) {
   setTimeout(() => { edLoading = false; try { edBase = Dr && Dr.base ? Dr.base : JSON.stringify(edCollect()); } catch (e) { edBase = ''; } }, 0);
   if (Dr && t0 && !t0.srv) setTimeout(() => { $('edMsg').innerHTML = '📝 ' + esc(TR('Wersja robocza – przywrócono niezapisane zmiany.')) + ` <button class="small" id="edDraftX">${esc(TR('Odrzuć'))}</button>`; $('edMsg').style.color = '#ffd84d';
     $('edDraftX').onclick = () => { edDraftDrop(id); edLoad(id, true); edMsg('Przywrócono zapisaną wersję drużyny.'); }; }, 0);
-  $('edSel').innerHTML = TEAMS.filter(vis).map(x => `<option value="${esc(x.id)}"${x.id === id ? ' selected' : ''}>${x.srv ? '🌐 ' : ''}${esc(x.name)}</option>`).join('');
+  { const DD = LS.get(ED_DRAFT, {}) || {}; $('edSel').innerHTML = TEAMS.filter(vis).map(x => `<option value="${esc(x.id)}"${x.id === id ? ' selected' : ''}>${DD[x.id] && x.id !== id || DD[x.id] && Dr ? '📝 ' : ''}${x.srv ? '🌐 ' : ''}${esc(x.name)}</option>`).join(''); }
   $('edName').value = t.name; $('edAb').value = t.ab; $('edCoach').value = t.coach || ''; $('edAsst').value = t.asst || ''; $('edCoachF').value = t.coachF ? '1' : '0'; $('edAsstF').value = t.asstF ? '1' : '0'; edKindFill(natCode(t) || 'club'); $('edOvr').value = t.ovr; $('edOvrV').textContent = t.ovr;
   for (const k of ['shirt', 'shorts', 'num', 'lib', 'sock', 'libNum']) $('ed_' + k).value = t[k];
   $('ed_pat').value = t.pat || 'plain'; edLP = t.lp ? [...t.lp] : null; $('kitLB').checked = !!t.lb;
