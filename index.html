@@ -8131,7 +8131,7 @@ function drawCues() {
   else if (state === 'serve' && serveTeam === 0 && !tutAuto('serve')) {
     const q = groundMark(aim.x, aim.z, .55, '#ffd84d');
     ctx.strokeStyle = '#ffd84d'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(q.x - 12, q.y); ctx.lineTo(q.x + 12, q.y); ctx.moveTo(q.x, q.y - 7); ctx.lineTo(q.x, q.y + 7); ctx.stroke();
-    const tired = teams[1].find(p => p.role === 'OH' && isFront(p));
+    const tired = !(TUT.on && TUT.drill && TUT.drill.id === 'tgt') && teams[1].find(p => p.role === 'OH' && isFront(p)); // v3.11: w Tarczach rywala nie ma – bez podpowiedzi o nim
     if (tired && !charging) {
       groundMark(tired.x, tired.z, .7, '#ff9f43', true);
       const lp = proj(tired.x, 2.35, tired.z);
@@ -8541,7 +8541,7 @@ const DRILL_TALK = {
 // v3.09: Tarcze – tarcza na boisku rywala (współrzędne strony rywala: x w poprzek, z od siatki), pierścienie 50/25/10
 const TGT = {x: 0, z: 5, g: null};
 const TGT_R = [[.55, 50], [1.1, 25], [1.8, 10]];
-function tgtNew() { TGT.x = (Math.random() * 2 - 1) * 3.2; TGT.z = 2.2 + Math.random() * 5.8; }
+function tgtNew() { TGT.x = (Math.random() * 2 - 1) * 3.2; TGT.z = 3 + Math.random() * 5; }
 function tgtScore(b = ballPos()) { const l = toL(1, b), d = Math.hypot(l.x - TGT.x, l.z - TGT.z);
   if (l.z < 0 || Math.abs(l.x) > HW + BV || l.z > HL + BV) return 0; const r = TGT_R.find(x => d <= x[0]); return r ? r[1] : 0; }
 function tgtDraw() {
