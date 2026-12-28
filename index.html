@@ -8778,7 +8778,9 @@ function ctrySet(cc) {
   showOnly(ctryFrom); if (ctryFrom === 'menu') refreshMenu();
 }
 const saveOpts = () => LS.set('siatk-opts', {my: opts.my, opp: opts.opp, level: opts.level, len: opts.len, mode: opts.mode, cf: opts.cf});
-const teamOptions = sel => TEAMS.filter(vis).map(t => `<option value="${esc(t.id)}"${t.id === sel ? ' selected' : ''}>${t.srv ? '🌐 ' : ''}${esc(t.name)} (${t.ovr})</option>`).join('');
+// v3.02: drużyna od znajomego bez Premium – przy nazwie ile meczów gościnnych zostało (wspólna pula)
+const teamOptions = sel => { const gl = TEAMS.length && !premHas() ? Math.max(0, GUEST_N - guestSum()) : 0;
+  return TEAMS.filter(vis).map(t => `<option value="${esc(t.id)}"${t.id === sel ? ' selected' : ''}>${t.srv ? '🌐 ' : ''}${esc(t.name)} (${t.ovr})${guestLeft(t.id) != null ? ' · 🎟 ' + gl + '/' + GUEST_N : ''}</option>`).join(''); };
 // opis formatu w jednej linii, np. „16 drużyn · 4 grupy po 4 · drabinka 8”
 function cfText(cf, m) {
   const pl = (n, a, b, c) => n === 1 ? a : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? b : c;
