@@ -1841,3 +1841,7 @@
 1840	the arena “{0}”
 1841	arenas: {0}
 1842	an arena for Spike Six 🏐 Have the app? Tap the file and choose Spike Six – the arena is added automatically. In the browser: Teams and rosters → Import / export → “From file” → Import.
+1843	Custom arenas:
+1844	in “Arenas” you can recreate any arena: stand shape, roof, screens, seat colours, floor, logos and trivia read by the commentator. Arenas without a team can be assigned to tournament groups, semi-finals and the final. “📨 Send to a friend” sends the arena as a file.
+1845	Draft:
+1846	changes in the team and arena editors are kept automatically as a draft (📝 in the list). If you leave without “Save”, they come back next time; “Discard” restores the saved version.

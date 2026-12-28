@@ -1841,3 +1841,7 @@
 1840	die Halle „{0}“
 1841	Hallen: {0}
 1842	eine Halle für Spike Six 🏐 Du hast die App? Tippe auf die Datei und wähle Spike Six – die Halle wird automatisch hinzugefügt. Im Browser: Teams und Kader → Import / Export → „Aus Datei“ → Importieren.
+1843	Eigene Hallen:
+1844	unter „Hallen“ baust du jede Halle nach: Tribünenform, Dach, Bildschirme, Sitzfarben, Boden, Logos und Wissenswertes für den Kommentator. Hallen ohne Team weist du Gruppen, Halbfinals und dem Finale eines Turniers zu. „📨 An Freund senden“ verschickt die Halle als Datei.
+1845	Entwurf:
+1846	Änderungen in den Team- und Hallen-Editoren werden automatisch als Entwurf gespeichert (📝 in der Liste). Verlässt du ohne „Speichern“, kommen sie beim nächsten Öffnen zurück; „Verwerfen“ stellt die gespeicherte Version wieder her.

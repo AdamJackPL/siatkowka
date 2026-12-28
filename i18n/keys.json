@@ -1841,5 +1841,9 @@
 "Wybierzesz je w formacie turnieju (🏟 Hale i miasta) i w edytorze hal.",
 "halę „{0}”",
 "hale: {0}",
-"hala do gry Spike Six 🏐 Masz aplikację? Stuknij plik i wybierz Spike Six – hala doda się sama. W przeglądarce: Drużyny i składy → Import / eksport → „Z pliku” → Importuj."
+"hala do gry Spike Six 🏐 Masz aplikację? Stuknij plik i wybierz Spike Six – hala doda się sama. W przeglądarce: Drużyny i składy → Import / eksport → „Z pliku” → Importuj.",
+"Własne hale:",
+"w „Hale” odtworzysz dowolną halę: kształt trybun, dach, ekrany, kolory krzesełek, parkiet, loga i ciekawostki, które przeczyta komentator. Hale bez drużyny przypiszesz do grup, półfinałów i finału turnieju. „📨 Przekaż znajomemu” wysyła halę jako plik.",
+"Wersja robocza:",
+"zmiany w edytorze drużyn i hal zapisują się same jako szkic (📝 na liście). Gdy wyjdziesz bez „Zapisz”, wrócą przy następnym otwarciu; „Odrzuć” przywraca zapisaną wersję."
 ]
