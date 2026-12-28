@@ -606,7 +606,7 @@ if (!window.THREE) { document.getElementById('load').textContent = 'Nie udało s
 // ================= stałe =================
 const G = 9.81, NET_H = 2.43, BR = 0.105, HW = 4.5, HL = 9, BV = .16; // BV: promień piłki na ekranie (do sędziowania linii: to, co widać)
 // realizm (v2.37): progi asów dla przyjęcia komputera
-const ACE_K = .3, ACE_J = .16, ATK_E = .13, BLK_T = 1.3, BLK_S = .14;
+const ACE_K = .2, ACE_J = .1, /* v3.18: mniej asów po mocnej zagrywce – częściej słabe przyjęcie zamiast punktu */ ATK_E = .13, BLK_T = 1.3, BLK_S = .14;
 const LV = [
   {pass: .52, dig: .26, att: .42, blk: .22, srv: .35, win: 1.7},
   {pass: .64, dig: .4, att: .62, blk: .44, srv: .6, win: 1.0},
@@ -4039,7 +4039,7 @@ function doPass(P, q) {
   // asekuracja: piłka odbita od bloku wraca na stronę atakujących i ktoś ją podbija – akcja trwa
   if (ball.kind === 'block' && ball.lastTeam !== t && q >= .25 && !demo) { floatTxt(pl, 'Asekuracja!'); if (Math.random() < .45) say('Asekuracja!', 1.4, 0, pick(['Świetna asekuracja!', `${sur(pl)} ratuje piłkę odbitą od bloku!`, 'Asekuracja i gramy dalej!'])); }
   let tx, tz;
-  if (q < .22 && Math.random() < .5) {
+  if (q < .22 && Math.random() < (ball.kind === 'serve' && !P.user ? .25 : .5)) {
     tx = (Math.random() < .5 ? -1 : 1) * (3 + Math.random() * 5); tz = Math.random() < .15 ? -2 - Math.random() * 4 : 2 + Math.random() * 7;
   } else { tx = 1.2 + rnd() * (1 - q) * 3.2; tz = Math.max(.6, 1.5 + rnd() * (1 - q) * 2.2); }
   // piłka przechodząca: za mocne przyjęcie/obrona leci prosto nad siatką – rywal z pierwszej linii zbija ją z powietrza
@@ -4063,7 +4063,7 @@ function shank(P, q, d, force = false) {
   const spd = Math.hypot(ball.v0.x, ball.v0.z), lim = k === 'serve' ? 18 : 14;
   if (window.__shk) window.__shk.push([k, Math.round(spd)]);
   if (spd < lim) return false;
-  let risk = clamp((spd - lim) * .07, 0, .5) * (d < .55 ? 1 : d < 1 ? .6 : .3) * (k === 'serve' ? .6 : 1);
+  let risk = clamp((spd - lim) * .07, 0, .5) * (d < .55 ? 1 : d < 1 ? .6 : .3) * (k === 'serve' ? (P.user ? .6 : .35) : 1);
   risk *= P.user ? (q >= 1 ? .25 : q >= .7 ? .7 : 1.2) : 1.2 - clamp(lvl(t).dig, 0, 1) * .6 - aD(pl, 'rec');
   const hit = Math.random() < risk; if (window.__shk) window.__shk.push([k, Math.round(spd), +d.toFixed(2), +risk.toFixed(3), hit]);
   if (!hit) return false;
@@ -4086,8 +4086,10 @@ function deflect(P, k) {
   pl.anim = 'pass'; pl.animT = now; ball.lastToucher = pl;
   const lx = toL(t, b), sdL = Math.sign(lx.x - toL(t, pl).x) || sd;
   let w, T, y = BR;
-  if (r < .55) { w = toW(t, sdL * (5.2 + Math.random() * 1.8), lx.z + rnd() * 2.5); T = .55 + Math.random() * .25; y = 1.2 + Math.random(); }
-  else if (r < .8) { w = toW(t, lx.x + rnd() * 3, 10 + Math.random() * 1.6); T = .6 + Math.random() * .25; y = 1 + Math.random(); }
+  // v3.18: komputer przy mocnej zagrywce częściej „odrzuca” piłkę wysoko nad swoje boisko (trudne rozegranie) niż w trybuny
+  const sv = k === 'serve' && !P.user, rs = sv ? .35 : .55, rb = sv ? .5 : .8;
+  if (r < rs) { w = toW(t, sdL * (5.2 + Math.random() * 1.8), lx.z + rnd() * 2.5); T = .55 + Math.random() * .25; y = 1.2 + Math.random(); }
+  else if (r < rb) { w = toW(t, lx.x + rnd() * 3, 10 + Math.random() * 1.6); T = .6 + Math.random() * .25; y = 1 + Math.random(); }
   else { w = toW(t, lx.x + rnd() * 2.5, clamp(lx.z + rnd() * 2, 1, 8.5)); T = 1.3 + Math.random() * .4; }
   launch(b, {x: w.x, y, z: w.z}, T, t, 'shank');
   ball.ck = k; ball.shankFrom = k;
