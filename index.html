@@ -8803,8 +8803,8 @@ function addBackButtons() {
 // za nagrodę: „obejrzyj reklamę – podwójne XP za ten mecz” (dobrowolna). Nigdy w trakcie meczu.
 const ADS = {
   every: 2, gap: 240000, minMatches: 3, st: null,
-  // TESTOWE identyfikatory Google – przed wydaniem podmień na własne z konta AdMob (także APPLICATION_ID w AndroidManifest.xml)
-  ids: {inter: 'ca-app-pub-3940256099942544/1033173712', reward: 'ca-app-pub-3940256099942544/5224354917'},
+  // v3.26: własne jednostki z konta AdMob (aplikacja Spike Six): „po meczu” (pełnoekranowa) i „nagroda” (z nagrodą)
+  ids: {inter: 'ca-app-pub-8897994891355044/2969694402', reward: 'ca-app-pub-8897994891355044/7993065570'},
   get plug() { return window.Capacitor?.Plugins?.Ads || null; },
   on() { return !!this.plug && !premHas(); },
   async init() {
