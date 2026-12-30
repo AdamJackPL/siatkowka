@@ -5595,10 +5595,17 @@ function initAudio() {
       for (const [k, url] of Object.entries(SND_FILES))
         fetch(url).then(r => r.arrayBuffer()).then(b => ac.decodeAudioData(b)).then(bf => { sndBufs[k] = bf; }).catch(() => {});
       startCrowd();
+      try { ac.onstatechange = () => setTimeout(acWake, 200); } catch (e) {}
     }
     if (!paused) ac.resume?.();
   } catch (e) { ac = null; }
 }
+// v3.25: strażnik dźwięku – po podłączeniu/odłączeniu Bluetooth (głośnik, samochód) Android potrafi wstrzymać dźwięk gry;
+// wtedy wznawiamy go sami (co 1,5 s, po zmianie urządzenia audio i przy każdym dotknięciu ekranu)
+function acWake() { try { if (ac && ac.state !== 'running' && ac.state !== 'closed' && !paused && !document.hidden) ac.resume().catch(() => {}); } catch (e) {} }
+setInterval(acWake, 1500);
+addEventListener('pointerdown', acWake, true);
+try { navigator.mediaDevices && navigator.mediaDevices.addEventListener && navigator.mediaDevices.addEventListener('devicechange', () => setTimeout(acWake, 300)); } catch (e) {}
 function hallIR(sec) {
   const sr = ac.sampleRate, n = Math.floor(sr * sec), b = ac.createBuffer(2, n, sr);
   for (let c = 0; c < 2; c++) {
