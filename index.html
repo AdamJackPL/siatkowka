@@ -3304,7 +3304,7 @@ const VOICE = {on: LS.get('siatk-voice', true), q: [], busy: false, plv: null, t
 function speakSoon(text) { if (!text || !voiceOK()) return; if (VOICE.busy && VOICE.q.length >= 2) { VOICE.later.push(text); if (VOICE.later.length > 4) VOICE.later.shift(); } else speak(text, 1); }
 function voiceInit() {
   const P = window.Capacitor && window.Capacitor.Plugins;
-  VOICE.tts = (P && P.TextToSpeech) || null;
+  VOICE.tts = (P && (P.Komentator || P.TextToSpeech)) || null; // v3.27: własna wtyczka (mowa jako multimedia – działa też na Bluetooth)
   if (!VOICE.tts && window.speechSynthesis) {
     const pickV = () => {
       const vs = speechSynthesis.getVoices().filter(v => v.lang.toLowerCase().startsWith(LANG));
