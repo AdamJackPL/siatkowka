@@ -4473,7 +4473,7 @@ function land() {
   const side = b.z > 0 ? 0 : 1;
   if (!inC) return call(1 - ball.lastTeam, ball.wd === 1 - ball.lastTeam && (ball.kind === 'attack' || ball.kind === 'tip') ? 'Ręce zabrane – aut!' : 'Aut');
   let why = 'Piłka w boisku';
-  if (ball.kind === 'serve') why = 'As serwisowy!';
+  if (ball.kind === 'serve') why = side === ball.lastTeam ? 'Piłka w siatce' : 'As serwisowy!'; // v3.27: zagrywka, która nie przeszła na drugą stronę (spadła przed siatką), to błąd – nie as
   else if ((ball.kind === 'attack' || ball.kind === 'tip') && side !== ball.lastTeam) why = ball.jw ? 'Wygrana przepychanka' : ball.kind === 'tip' ? 'Sprytna kiwka' : 'Skuteczny atak!';
   else if (ball.kind === 'block' && side !== ball.lastTeam) why = 'Blok punktowy!';
   else if (side === ball.lastTeam) why = 'Piłka nieodebrana';
