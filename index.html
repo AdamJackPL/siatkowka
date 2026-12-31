@@ -3439,7 +3439,7 @@ function sideTalk() {
   const ac = top(o => o.ace, 2); if (ac) L.push(`${surname(ac.name)} groźnie zagrywa, ma już na koncie ${ac.ace} ${plN(ac.ace, 'asa', 'asy', 'asów')}!`);
   const dg = top(o => o.dig, 4); if (dg) L.push(`${surname(dg.name)} broni dziś jak w transie, już ${dg.dig} ${plN(dg.dig, 'obrona', 'obrony', 'obron')}!`);
   const w = score[0] > score[1] ? 0 : 1; if (score[w] - score[1 - w] >= 4) L.push(`${kit(w).name} prowadzi już ${score[w]}:${score[1 - w]}, rywale muszą coś zmienić.`);
-  const H = HALL_NOW ? HALL_NOW.H : hallOf(hallSrc(MT.find(t => t && t.id === hallCur) || MT[0])); if (H && H.name) { L.push(`Pozdrawiamy wszystkich kibiców w hali ${H.name}!`); if (H.cap) L.push(`Na trybunach blisko ${H.cap} kibiców!`); }
+  const H = HALL_NOW ? HALL_NOW.H : hallOf(hallSrc(MT.find(t => t && t.id === hallCur) || MT[0])); if (H && H.name) { L.push(hallWord(TRx(H.name)) ? `${H.name} wita kibiców!` : `Pozdrawiamy wszystkich kibiców w hali ${H.name}!`); if (H.cap) L.push(`Na trybunach blisko ${H.cap} kibiców!`); }
   for (const f of (HALL_NOW && HALL_NOW.H.facts) || []) if (!factUsed.has(f)) L.push(f);
   for (const f of compFacts()) if (!factUsed.has(f)) L.push(f);
   L.push(...SIDE_GEN);
@@ -3447,6 +3447,8 @@ function sideTalk() {
   const stats = free.filter(x => !SIDE_GEN.includes(x)), f = stats.length && Math.random() < .5 ? pick(stats) : pick(free);
   sideUsed.add(f); speak(f, 0);
 }
+// v3.27: czy nazwa hali zawiera już słowo „hala/arena/salle…” (wtedy nie mówimy „w hali Hala…”)
+function hallWord(n) { return /(hala|hali|arena|salle|halle|\bsala\b|palazzetto|palasport|palazzo|gin[aá]sio|pavilh[aã]o|pabell[oó]n|palacio|\bgym|\bhall\b|\bdome\b|salonu|gelanggang)/i.test(n); }
 // ================= czas i zmiany =================
 let timeout = null, toReq = null, TO = [0, 0], SUBS = [0, 0], BENCH = [[], []], tiredWarn = {};
 function benchFor(t) { return MT[t].players.slice(7).map((p, i) => ({no: p.no, role: ROSTER_ALL[7 + i], st: 1})); }
@@ -5098,7 +5100,7 @@ function tourStart() {
   crowdTo(.5, 1);
   const n = TRx(H.name) + (H.city ? ', ' + H.city : ''), ty = TOUR_TYP[H.typ === 'dwa' && H.wood ? 'dwaW' : H.typ];
   // v3.27: nazwa już zawiera słowo „hala/arena/salle…” – nie mówimy „w hali Hala…”, tylko „Hala … wita kibiców!”
-  const hw = /(hala|hali|arena|salle|halle|\bsala\b|palazzetto|palasport|palazzo|gin[aá]sio|pavilh[aã]o|pabell[oó]n|palacio|\bgym|\bhall\b|\bdome\b|salonu|gelanggang)/i.test(TRx(H.name));
+  const hw = hallWord(TRx(H.name));
   const v = (hw ? TR(`${n} wita kibiców!`) : TR(`Witamy w hali ${n}!`)) + (ty ? ' ' + TR(ty) : '') + ' ' + TR(`Na trybunach jest miejsce dla ${H.cap} kibiców.`);
   setTimeout(() => { if (state === 'tour') { say('', 5, 2, v); const hf = hallFact(); if (hf) speakSoon(hf); } }, 600);
 }
