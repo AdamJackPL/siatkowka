@@ -672,6 +672,7 @@ let LD = null; const TRC = new Map();
 const FEM_PL = [
   // czasowniki i przymiotniki przy zawodniczce (napisy nad boiskiem i komentarz) – całe zwroty, żeby nie zmienić np. „Sędzia nie wytrzymał”
   [/^Nie sięgnął$/, 'Nie sięgnęła'], [/^Nie dobiegł$/, 'Nie dobiegła'], [/^Nie opanował piłki!$/, 'Nie opanowała piłki!'], [/^Spóźniony po przyjęciu$/, 'Spóźniona po przyjęciu'],
+  [/ gotowi! Zaczynamy!/g, ' gotowe! Zaczynamy!'], [/Rezerwowi na ławce stoją i oklaskują kolegów/g, 'Rezerwowe na ławce stoją i oklaskują koleżanki'],
   [/^Nabrany!$/, 'Nabrana!'], [/^Wygrał przepychankę!$/, 'Wygrała przepychankę!'], [/^Zabrał ręce!$/, 'Zabrała ręce!'], [/^W atakującego!$/, 'W atakującą!'],
   [/Blokujący zahaczył/g, 'Blokująca zahaczyła'], [/Blokujący wylądował/g, 'Blokująca wylądowała'], [/Blokujący sprytnie/g, 'Blokująca sprytnie'], [/Najlepiej blokujący/g, 'Najlepiej blokująca'],
   [/Zagrywający nadepnął/g, 'Zagrywająca nadepnęła'], [/przytrzymał piłkę/g, 'przytrzymała piłkę'], [/obrońca nie opanował/g, 'obrończyni nie opanowała'],
