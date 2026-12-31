@@ -1,0 +1,1972 @@
+0	(S – tosser, OH – open spiker, MB – middle blocker, OPP – opposite, L – libero). 7 pemain pertama adalah enam starter dan libero, 4 berikutnya pemain cadangan. Data hanya disimpan di perangkatmu.
+1	(pendek, tepat di belakang blok; ketuk persis di belakang net) atau
+2	(cepat, tapi mudah diblok),
+3	(hanya saat tosser bermain di lini depan).
+4	(bola dipantulkan ke tangan luar pemain blok hingga keluar, dan itu poin; berisiko). Saat lingkaran di sekitar bola menutup, ketuk satu titik di lapangan lawan.
+5	(lebih lambat dan presisi, ke celah di pertahanan),
+6	(middle melompat untuk quick, lalu bola melaju cepat ke sayap, jadi blok lawan terlambat) dan
+7	+ Baru
+8	, mis.
+9	. Iklan ini muncul di papan LED sekeliling lapangan saat tim ini bermain kandang (timmu di pertandingan cepat, tim tuan rumah di liga dan turnamen). Kosong = iklan bawaan dengan warna tim. Sponsor yang sama untuk semua arena ada di Pengaturan.
+10	. Ditampilkan di papan LED setelah iklan tim tuan rumah. Iklan untuk tim tertentu diatur di "Tim & skuad".
+11	1 set
+12	1 set sampai 15
+13	1 set sampai 25
+14	1. letakkan jarimu (atau kursor) di titik sasaran di lapangan lawan, lalu tahan. 2. bar kekuatan naik turun – lepaskan di zona hijau (merah terlalu keras, gampang out). 3. pemain melambungkan bola: ketuk saat lingkaran di sekitar bola menutup. Servis float lebih aman dan "menari", jump serve lebih cepat tapi berisiko. Servis ke celah antar-penerima atau ke garis menyulitkan receive.
+15	6 lawan 6
+16	8 tim: dua grup isi 4, dua teratas tiap grup main di semifinal, lalu final.
+17	SERANGAN
+18	SERANGAN ({0})! Ketuk satu titik di lapangan lawan
+19	Ace servis!
+20	Ace servis! Servis {0} tak bisa dikembalikan!
+21	Ace/Err
+22	{0} mencetak ace!
+23	Ace servis
+24	Serangan (poin)
+25	Serangan:
+26	Atribut pemain:
+27	Out!
+28	BOLA MENYENTUH BLOK
+29	BLOK!
+30	BLOK! Ketuk saat lawan menyerang
+31	Blok mematikan!
+32	Blok! {0} membangun tembok!
+33	Blok:
+34	Lapangan voli
+35	Bom dari garis servis – {0}!
+36	Bom!
+37	Tidak ada koneksi ke server game. Cek internet lalu coba lagi.
+38	Kesalahan koneksi.
+39	Kesalahan koneksi:
+40	Kesalahan serangan – {0}.
+41	Kesalahan pada data tim:
+42	Kesalahan servis – {0}.
+43	Challenge (tinjauan video):
+44	Challenge! {0} meminta tinjauan video.
+45	Challenge: {0}
+46	Reli yang luar biasa!
+47	Reli yang luar biasa! {0} {1} dalam permainan
+48	Time-out untuk {0}.
+49	Time-out dan pergantian pemain:
+50	AYO!
+51	AYO,
+52	Keputusan wasit tetap.
+53	Keputusan tetap
+54	Keputusan tetap · {0} masih punya {1} challenge
+55	Keputusan dibatalkan!
+56	Keputusan dibatalkan! Poin untuk {0}.
+57	Keputusan dibatalkan! Poin: {0}
+58	{0} melakukan servis.
+59	Tim baru ditambahkan: isi nama dan pemain, lalu "Simpan".
+60	Tim bawaan
+61	Ketuk untuk lewati
+62	Gabung
+63	Pemain lain meninggalkan pertandingan.
+64	Tim
+65	Tim ada di kotak di atas. Salin dan kirim ke teman-teman.
+66	Tim & skuad
+67	Dua pemain punya nomor yang sama – perbaiki nomornya.
+68	Durasi pertandingan
+69	E-mail
+70	Ekspor tim
+71	Ekspor semua
+72	Fase grup · putaran {0} dari 3
+73	Final
+74	Final dan perebutan juara 3
+75	Float
+76	Selesai
+77	Selesai: {0} ditambahkan, {1} diperbarui.
+78	Main
+79	Lanjut main
+80	Main: {0} – {1}
+81	Selamat!
+82	Grup A
+83	Grup B
+84	Grup · putaran {0}
+85	Sempurna!
+86	Nama
+87	Impor / ekspor
+88	Impor
+89	Versi game berbeda – kalian berdua perlu update.
+90	Cara bermain?
+91	Satu iklan per baris:
+92	TIP! Ketuk satu titik tepat di belakang net lawan
+93	Tip
+94	Dump tosser
+95	Dump tosser!
+96	Tip – {0} menemukan celah!
+97	Putaran {0}
+98	Putaran {0} dari {1}
+99	Komputer:
+100	Pertandingan selesai! {0} menang, {1}-{2} dalam set!
+101	Lanjutkan ·
+102	Salin
+103	Salin tautan
+104	Kaus
+105	Cepat
+106	Ada yang bergabung…
+107	Libero
+108	Terbaik
+109	Liga
+110	Liga dan turnamen:
+111	Liga butuh minimal 4 tim.
+112	MVP: {0} ({1}) · {2} poin
+113	Punya aplikasi Android? Buka pertandingan di aplikasi
+114	Rasio poin
+115	Perebutan juara 3
+116	Pertandingan online
+117	Pertandingan voli
+118	Pertandingan: {0} (tuan rumah mengatur durasinya di menu).
+119	Menu
+120	Messenger
+121	Kekuatan
+122	Minimal harus tersisa dua tim.
+123	Di lapangan
+124	Tempel skuad dulu atau pilih file.
+125	Teks di lantai lapangan
+126	Nama
+127	Tidak sampai
+128	Tidak ada pertandingan dengan kode ini. Cek kodenya.
+129	Tidak bisa membaca JSON:
+130	Tidak terjangkau
+131	Gagal terhubung. Coba di jaringan Wi-Fi yang sama atau tukar peran.
+132	Gagal memuat grafis 3D. Muat ulang halaman.
+133	Gagal memuat modul jaringan. Cek internet.
+134	Tidak ada pemain di teks ini.
+135	Tak ada yang menjangkau bola!
+136	Tim baru
+137	Liga baru
+138	Turnamen baru
+139	Nomor
+140	BLOCK-OUT! Ketuk sekarang (bidik tangan pemain blok)
+141	ONLINE · {0} ms
+142	Block-out
+143	Block-out!
+144	Kena blok, keluar!
+145	Bertahan! Ketuk saat lingkaran menutup
+146	Putar ponselmu ke posisi mendatar,
+147	Online
+148	Online (main pakai kode):
+149	Jeda
+150	Pertandingan penuh
+151	Servis pertama:
+152	Bola mengarah padamu…
+153	Match point untuk
+154	Match point:
+155	Bola tidak dikembalikan
+156	Set point untuk
+157	Set point:
+158	Bola jatuh di antara para pemain.
+159	Bola masuk
+160	Bola nyangkut di net
+161	Pukulan
+162	Pukulan terarah!
+163	Toss…
+164	Serangan keras – {0}!
+165	Di luar antena
+166	Level
+167	Koneksi terputus lebih dari 30 detik.
+168	Koneksi terputus.
+169	Terhubung! Menunggu dimulai…
+170	Siap menyerang: {0} (ganti di kanan)
+171	Receive (% sempurna)
+172	Receive dan pertahanan
+173	Receive dan pertahanan:
+174	Receive! Ketuk saat lingkaran menutup (out? jangan disentuh)
+175	Tahan jarimu di lapangan lawan (sasaran), lepaskan di zona kekuatan hijau
+176	Kembalikan tim bawaan? Perubahan dan tim yang kamu tambahkan akan hilang.
+177	Tim bawaan dikembalikan.
+178	Kembalikan bawaan
+179	Meleset
+180	Blok telak – {0}!
+181	Lepaskan di zona hijau!
+182	Semifinal
+183	Semifinal
+184	Total (+{0} dari kesalahan lawan)
+185	Tanding ulang
+186	Toss (taktik):
+187	Lawan
+188	Lawan membaca toss-nya!
+189	Lawan memutus rentetan poinmu
+190	Lawan sudah membacanya!
+191	SET {0}
+192	VOLI 6 LAWAN 6
+193	SMS
+194	Rentetan {0} poin: {1}
+195	Servis (3 langkah):
+196	Lawan melakukan servis…
+197	{0} melakukan servis.
+198	Set untuk {0}, {1}-{2}!
+199	Set {0}:{1} ({2})
+200	Set: {0}
+201	Net!
+202	Voli
+203	Voli 6 lawan 6
+204	Kekuatan
+205	Kekuatan {0}
+206	Kekuatan
+207	Disalin ke clipboard.
+208	Tautan disalin. Tempel di pesan.
+209	Undangan disalin – tempel di messenger atau e-mail.
+210	Pendek
+211	Servis pendek!
+212	Serangan berhasil – {0}.
+213	Serangan berhasil!
+214	Celana
+215	Tip yang cerdik
+216	Cerdik! {0} memanfaatkan blok lawan.
+217	Terlambat!
+218	Terlambat setelah receive
+219	Statistik
+220	Statistik pertandingan
+221	Statistik akan muncul setelah putaran pertama.
+222	Pertandingan cepat
+223	Koneksi lemah
+224	Koneksi lemah…
+225	Lemah
+226	Slovenia
+227	IKLANMU DI SINI
+228	Tim ini sedang bermain di liga atau turnamen yang berjalan – tidak bisa dihapus.
+229	Browser ini tidak mendukung main online.
+230	Klasemen
+231	Pertandingan ini sudah punya dua pemain.
+232	Jadwal dan hasil
+233	Pelatih menenangkan permainan
+234	Sulit
+235	Turnamen
+236	Turnamen butuh minimal 8 tim. Tambahkan di "Tim & skuad".
+237	Koneksi diblokir di sini (di pratinjau Claude). Main online bisa di aplikasi Android dan di halaman game yang dibuka di browser biasa, juga di iPhone.
+238	Timmu
+239	Timmu:
+240	Pukul! Ketuk saat lingkaran menutup
+241	Pengaturan
+242	Dihapus.
+243	Hapus tim
+244	Hapus
+245	VS
+246	MASUK
+247	Ke arah penyerang!
+248	Toss cepat ke kiri
+249	Toss cepat ke kanan
+250	Toss cepat ke sayap
+251	Toss cepat!
+252	{0} pemain dimuat ke skuad {1}. Periksa lalu klik "Simpan".
+253	Memuat arena…
+254	WhatsApp
+255	Tempel skuad: file JSON hasil ekspor atau satu pemain per baris
+256	Masukkan kode dari tuan rumah.
+257	Kembali
+258	Semua tim ada di kotak di atas. Salin dan kirim ke teman-teman.
+259	Pilih toss (bawah) dan jenis serangan (kanan)
+260	Bisukan
+261	Skor {0}:{1}
+262	Kirim undangan
+263	Kirim undangan atau berikan kode, lalu tunggu pemain lain bergabung.
+264	Kirim undangan – orang lain cukup klik tautan dan langsung bergabung:
+265	Melanjutkan pertandingan
+266	Skuad sendiri:
+267	Italia
+268	Suara aktif
+269	Dari file
+270	Jump serve
+271	3:0 dan 3:1 memberi 3 poin, 3:2 memberi 2, dan yang kalah 2:3 dapat 1.
+272	Terlalu keras!
+273	Kemenangan bernilai 3 poin.
+274	Mulai dari awal? Progres saat ini akan dihapus.
+275	Ayo main Voli 6 lawan 6! 🏐 Klik untuk bergabung di pertandinganku: {0} (kode: {1})
+276	{0} melakukan servis.
+277	Servis taktis:
+278	Servis {0} – {1}.
+279	Servis: {0} {1} ({2})
+280	Tutup impor
+281	Tim disimpan
+282	Simpan
+283	Undangan pertandingan
+284	Undangan pertandingan voli
+285	Pemain berjalan ke garis servis…
+286	Pilih teksnya dan salin secara manual.
+287	Buat pertandingan
+288	Pergantian pemain untuk {0}. {1} masuk.
+289	Pergantian: {0} – {1} {2} masuk, {3} keluar
+290	Cadangan
+291	Pergantian di set ini: {0} dari 6 · pemain cadangan menggantikan pemain di posisi yang sama
+292	Pemenang:
+293	atau masukkan kode
+294	memukul bola keluar
+295	memukul bola ke net
+296	opposite
+297	menyerang
+298	sampai 15 poin
+299	sampai 25 poin
+300	best of 3 set
+301	siapa cepat 3 set
+302	ketuk saat lawan menyerang.
+303	grup dan final
+304	satu pemain memilih "Online" lalu "Buat pertandingan", yang lain memasukkan kode yang muncul dan memilih "Gabung". Masing-masing memainkan timnya sendiri dan melihat lapangan dari sisinya. Paling lancar di Wi-Fi.
+305	round robin
+306	setiap pemain punya 6 atribut (30–99): ATK – serangan (kekuatan dan efektivitas), BLK – blok, SRV – servis, REC – receive dan pertahanan, SET – toss (akurasi), STA – stamina (seberapa cepat lelah). Atribut yang penting untuk suatu posisi disorot, dan OVR adalah rating pemain di posisinya. Kekuatan tim adalah rata-rata rating tujuh pemain pertama; slider "Kekuatan" menaikkan atau menurunkan semua atribut sekaligus.
+307	tip
+308	dump tosser
+309	libero menggantikan middle
+310	liga
+311	main pakai kode
+312	di antara reli kamu bisa meminta time-out (2 per set) – ini memutus momentum lawan dan memberi waktu istirahat – atau mengganti pemain yang lelah (6 pergantian per set). Pemain yang lelah menyerang lebih lemah. Setelah reli yang keren kamu akan melihat replay – ketuk untuk melewatinya (matikan di menu jeda).
+313	kekuatan
+314	mouse sebagai pengganti jari. Spasi: tahan dan lepas (kekuatan servis), lalu tekan di saat yang tepat. Tombol 1–6 memilih toss, Q/W/E/R jenis serangan, P untuk jeda.
+315	pakai kode
+316	di awal
+317	mis. nama arena atau kota
+318	nomor; nama depan dan belakang; posisi
+319	block-out
+320	pukulan terarah
+321	open spiker
+322	receive
+323	poin
+324	tosser
+325	mengecek sentuhan blok
+326	mengecek apakah bola masuk
+327	wasit kadang salah menilai bola tepat di garis atau yang menyentuh blok. Saat tombol emas "📹 Challenge" muncul, kamu bisa meminta tinjauan. Kamu punya 2 challenge per set; challenge yang berhasil tidak hangus. Komputer juga bisa meminta tinjauan.
+328	itulah cara terbaik untuk bermain.
+329	teks; warna latar; warna teks
+330	ini bukan tim
+331	memukul bola di luar antena
+332	out
+333	ke net
+334	di "Tim & skuad" kamu bisa mengubah nama, nomor, pemain, warna, dan kekuatan tim. Kamu juga bisa menempel skuad (JSON atau baris "nomor; nama depan dan belakang; posisi") dan mengekspornya untuk teman.
+335	toss cepat ke sayap
+336	pilih timmu, dan pertandingan lain di putaran itu berjalan sendiri. Progres tersimpan otomatis, jadi kamu bisa kembali nanti ("Lanjutkan").
+337	menang!
+338	imbang
+339	bola tinggi ke sayap (aman, tapi blok ganda menanti), quick di tengah (cepat, butuh passing bagus), sayap kanan, pipe dari lini belakang,
+340	challenge
+341	lawan komputer
+342	di kanan pilih jenisnya:
+343	pemain berlari sendiri ke arah bola, dan kamu ketuk saat lingkaran menutup. Jangan sentuh bola yang akan out!
+344	ubah ▾
+345	{0} tim, setengah kompetisi. {1}
+346	{0} kelelahan – lakukan pergantian (⇄)
+347	{0} menuntaskan serangan!
+348	{0} sudah {1} {2} beruntun!
+349	{0} tak terbendung!
+350	{0} memanfaatkan blok!
+351	{0} mulai kehabisan tenaga.
+352	Servis {0} gagal.
+353	{0} mencetak poin lewat servis!
+354	{0} dengan tip yang cerdik!
+355	{0} di garis servis.
+356	{0} menghentikan serangan dengan blok!
+357	{0} – juara!
+358	{0}. Poin untuk {1}.
+359	{0}: sentuhan {1}/3
+360	· (tanpa iklan sendiri – bawaan)
+361	· Posisimu: {0}
+362	· liga
+363	· turnamen
+364	Mudah
+365	Menghubungkan ke server…
+366	Menghubungkan…
+367	Menyambungkan ulang ke pemain lain ({0} dtk)
+368	Sedang
+369	middle blocker
+370	– bergabung…
+371	"Pendek" adalah servis pendek tepat di belakang net, saat para penerima berdiri jauh di belakang. Lingkaran oranye menunjukkan penerima di lini depan: kalau kamu servis ke arahnya, serangannya melemah setelah receive dan dia lebih jarang dapat bola.
+372	‹ Kembali
+373	⇄ Ganti pemain
+374	⏱ Time-out
+375	⏱ Time-out ({0})
+376	▶ Selesaikan pertandingan yang terputus
+377	▶ Main
+378	⚙ Pengaturan
+379	❓ Cara bermain?
+380	🎙 Komentar suara
+381	🏟 Iklan arena (saat tim ini jadi tuan rumah)
+382	🏟 Sponsor arena (di semua pertandingan)
+383	👕 Tim & skuad
+384	📨 Bagikan…
+385	📹 CHALLENGE
+386	📹 Challenge
+387	📹 Challenge (tinjauan video)
+388	📹 Challenge ({0})
+389	🔁 Replay
+390	🔊 Suara
+391	ATK
+392	BLK
+393	SRV
+394	REC
+395	SET
+396	STA
+397	OVR
+398	Main
+399	M
+400	K
+401	Poin
+402	Set
+403	Atribut
+404	Cadangan
+405	Stamina
+406	Poin
+407	Serangan
+408	Blok
+409	Servis
+410	Toss
+411	Serangan: poin / percobaan
+412	Ace servis / kesalahan servis
+413	Blok poin
+414	Dig
+415	Receive: % sempurna / kesalahan
+416	Efisiensi serangan (poin − kesalahan − terblok) / percobaan
+417	Rasio poin
+418	Rating keseluruhan di posisi ini
+419	Efs.
+420	Dig
+421	Rec.
+422	Kiri
+423	Kanan
+424	Pipe
+425	Out
+426	Lanjutkan · {0}
+427	{0} · Putaran {1} dari {2} · {3}
+428	Lantai: {0}
+429	Lantai: {0} · (tanpa iklan sendiri – bawaan)
+430	Tim {0} tersimpan.
+431	cadangan: {0}
+432	cad.
+433	ON
+434	OFF
+435	DEMO
+436	PUTIH DAN MERAH
+437	VOLI
+438	AYO, {0}!
+439	Servis pertama: {0}
+440	Hapus tim {0}?
+441	Lanjutkan
+442	Lanjutkan liga
+443	Lanjutkan turnamen
+444	▶ Lanjutkan liga
+445	▶ Mulai liga
+446	▶ Mulai turnamen
+447	▶ Lanjutkan turnamen
+448	Servis: {0}
+449	poin
+450	poin
+451	Timmu: {0}
+452	Pos.
+453	No.
+454	libero
+455	Berikutnya
+456	· Putaran {0} dari {1} · {2}
+457	Pukulan {0} out.
+458	Pukulan {0} menyangkut di net.
+459	Pukulan {0} keluar dari antena.
+460	Poin: {0}
+461	Time-out: {0}
+462	putaran {0} dari {1}
+463	Fase grup
+464	RUANG IKLAN · 320×50
+465	⏩ Kecepatan game
+466	Santai
+467	Normal
+468	Cepat
+469	Bagus
+470	Buruk sekali
+471	Lewat net
+472	Pertandingan
+473	set {0} ({1})
+474	📢 Iklan dari server
+475	negara: {0}
+476	kampanye: {0}
+477	klub: {0}
+478	offline ({0})
+479	offline
+480	🌐 Klub server – hanya baca. Skuad dan sponsor diatur oleh admin game.
+481	Klub server – tidak bisa diubah atau dihapus.
+482	Jenis
+483	Klub
+484	Timnas: {0}
+485	🎺 Lagu kebangsaan sebelum laga tim nasional
+486	LAGU KEBANGSAAN
+487	Lagu kebangsaan
+488	Lagu kebangsaan: {0} dan {1}
+489	Memuat lagu kebangsaan…
+490	(tidak ada rekaman – cek internetmu)
+491	Selamat datang di arena! Sebentar lagi lagu kebangsaan. Para pemain sudah berbaris.
+492	Atmosfernya luar biasa! Hadirin dimohon berdiri untuk lagu kebangsaan.
+493	Emosi besar menanti! Pertama, lagu kebangsaan.
+494	Duel antartimnas! {0} melawan {1}. Kita mulai!
+495	Hari yang luar biasa untuk voli! {0} menjamu {1}.
+496	Kedua tim sudah siap! {0} melawan {1}, dijamin seru!
+497	Selamat datang di laga {0} – {1}! Ini bakal jadi tontonan hebat!
+498	Selamat malam! Arena penuh sesak, dan di hadapan kita {0} – {1}!
+499	Kita mulai! {0} melawan {1}, apa pun bisa terjadi!
+500	Yes!
+501	Itu dia poinnya!
+502	Bravo!
+503	Fantastis!
+504	Luar biasa!
+505	Aksi yang hebat!
+506	Brilian!
+507	Indah sekali!
+508	Mantap!
+509	Reli yang luar biasa! Arena bergemuruh!
+510	Reli yang luar biasa, penonton sampai berdiri!
+511	Imbang {0}:{1}!
+512	Imbang {0}:{1}! Ketegangan menyelimuti arena!
+513	{0}:{1}! Emosi memuncak di fase akhir!
+514	Imbang! Pertandingan dimulai lagi!
+515	Skor imbang, siapa yang lebih dulu menjauh?
+516	Polandia tiga kali juara dunia: tahun 1974, 2014, dan 2018.
+517	Polandia meraih emas Olimpiade di Montreal tahun 1976 di bawah asuhan Hubert Wagner.
+518	Ibu kota Polandia adalah Warsawa, dan voli adalah salah satu olahraga paling populer di negara itu.
+519	Brasil juara dunia tiga kali berturut-turut: tahun 2002, 2006, dan 2010.
+520	Brasil punya tiga medali emas Olimpiade: dari Barcelona, Athena, dan Rio de Janeiro.
+521	Brasil adalah negara terbesar di Amerika Selatan, dan ibu kotanya Brasília.
+522	Di era sembilan puluhan, Italia juara dunia tiga kali berturut-turut.
+523	Meski meraih banyak sukses, Italia masih menanti emas Olimpiade voli putra.
+524	Ibu kota Italia adalah Roma, dan Superlega Italia termasuk liga terkuat di dunia.
+525	Prancis meraih emas Olimpiade di Tokyo dan mempertahankannya di Paris tahun 2024.
+526	Ibu kota Prancis adalah Paris, dan timnas Prancis terkenal dengan pertahanannya yang luar biasa.
+527	Amerika Serikat punya tiga medali emas Olimpiade: dari Los Angeles, Seoul, dan Beijing.
+528	Bola voli diciptakan tahun 1895 oleh William Morgan di Holyoke, Amerika Serikat.
+529	Jepang meraih emas Olimpiade di Munich tahun 1972.
+530	Ibu kota Jepang adalah Tokyo, dan timnas Jepang terkenal dengan permainannya yang cepat dan teknis.
+531	Slovenia tiga kali tampil di final Kejuaraan Eropa: tahun 2015, 2019, dan 2021.
+532	Penduduk Slovenia hanya sedikit di atas dua juta jiwa, dan ibu kotanya Ljubljana.
+533	Argentina meraih perunggu Olimpiade di Seoul tahun 1988 dan di Tokyo tahun 2021.
+534	Ibu kota Argentina adalah Buenos Aires, negeri tango dan gairah olahraga yang besar.
+535	Sebagai Yugoslavia, Serbia meraih emas Olimpiade di Sydney tahun 2000.
+536	Ibu kota Serbia adalah Beograd, tempat Sungai Sava bertemu Danube.
+537	Jerman meraih medali perunggu kejuaraan dunia tahun 2014 di Polandia.
+538	Ibu kota Jerman adalah Berlin, dan timnas Jerman terkenal dengan servisnya yang keras.
+539	Kanada adalah negara terbesar kedua di dunia, dan ibu kotanya Ottawa.
+540	Kanada meraih medali perunggu World League tahun 2017.
+541	Belanda meraih emas Olimpiade di Atlanta tahun 1996.
+542	Ibu kota Belanda adalah Amsterdam, meski pemerintahannya berada di Den Haag.
+543	Set · poin per set
+544	1 set sampai {0} poin
+545	best of: menang {0} set lebih dulu, set sampai {1} poin
+546	Menang 2:0 memberi 3 poin, 2:1 memberi 2, dan yang kalah 1:2 dapat 1.
+547	poin
+548	set
+549	set
+550	set
+551	▶ Lanjutkan
+552	▶ Mulai
+553	‹ Liga saat ini
+554	‹ Turnamen saat ini
+555	Efisiensi serangan: poin / percobaan
+556	Receive: jumlah · % sempurna (✗ = kesalahan)
+557	Penampilan:
+558	Wajah – geser di pratinjau untuk memutar.
+559	Seluruh badan
+560	Wajah
+561	Warna kulit
+562	Gaya rambut
+563	Warna rambut
+564	Brewok tipis
+565	Fitur wajah
+566	Acak
+567	Bawaan
+568	Batal
+569	Warna kustom
+570	Penampilan
+571	Pendek
+572	Botak
+573	Panjang di atas
+574	Afro
+575	Lebih panjang
+576	Klimis
+577	Janggut
+578	Rahang
+579	Dagu
+580	Tulang alis
+581	Hidung
+582	Lebar wajah
+583	Langsung ke badan pemain!
+584	Mantul dari badan!
+585	Tak bisa dikontrol!
+586	Mantul dari pemain bertahan
+587	Langsung ke badan pemain bertahan – mustahil dikontrol!
+588	Bola memantul dari pemain bertahan dan lepas!
+589	Smash keras sekali, pemain bertahan tak bisa mengontrolnya!
+590	{0} km/jam!
+591	Cepak
+592	Jambul
+593	Keriting
+594	Mohawk
+595	Man bun
+596	Gimbal
+597	Janggut kambing
+598	Kumis
+599	Kumis dan brewok tipis
+600	Janggut tanpa kumis
+601	Bagan
+602	Format dan tim
+603	ubah ›
+604	Format liga
+605	Format turnamen
+606	Jumlah tim
+607	Jumlah grup
+608	Tim per grup
+609	Pertandingan
+610	Pertandingan grup
+611	Satu pertandingan
+612	Kandang dan tandang
+613	semua tim saling bertemu sekali
+614	kandang dan tandang
+615	Fase gugur (bagan)
+616	Tanpa bagan
+617	Peringkat 1 juara
+618	{0} per grup
+619	terbaik dari grup
+620	{0} tim
+621	{0} tim
+622	‹ Selesai
+623	🎲 Semua otomatis
+624	Timmu selalu ikut bermain.
+625	Batas {0} tim – tambah jumlah tim atau batalkan satu pilihan.
+626	Dipilih:
+627	komputer memilih {0} lainnya
+628	satu pertandingan
+629	kandang dan tandang
+630	{0} putaran
+631	{0} putaran
+632	{0} putaran
+633	{0} grup berisi {1}
+634	{0} grup berisi {1}
+635	{0} grup ({1} tim)
+636	tanpa bagan
+637	final
+638	bagan mulai semifinal
+639	bagan mulai perempat final
+640	bagan mulai babak 16 besar
+641	Perempat final
+642	16 besar
+643	32 besar
+644	Babak gugur
+645	Grup {0}
+646	{0} tim lolos ke babak gugur ({1} dari setiap grup).
+647	{0} tim lolos ke babak gugur (juara grup dulu, lalu yang terbaik dari peringkat berikutnya).
+648	Bagan: yang kalah tersingkir, dan ada juga perebutan juara 3.
+649	Tanpa bagan: juara grup jadi juara.
+650	Minimal butuh 3 tim. Tambahkan di “Tim & skuad”.
+651	grup dan bagan
+652	Peringkatmu: {0}
+653	🎲 Tim acak
+654	Hapus
+655	Gedung kecil
+656	Satu tribun mengelilingi
+657	Dua tingkat
+658	Arena besar dengan boks VIP
+659	Netral
+660	Dingin (LED)
+661	Hangat
+662	{0} kursi
+663	🏟 GOR {0}
+664	🏟 Arena {0}
+665	Arena kustom
+666	Arena otomatis (disesuaikan dengan tim)
+667	🏟 Arena
+668	🏟 Arena kandang – tampilan gedung saat tim ini bermain kandang
+669	Nama arena
+670	Kota
+671	Kapasitas
+672	Tribun
+673	Kursi
+674	Pencahayaan
+675	Lapangan
+676	Zona serang
+677	Zona bebas
+678	Lantai kayu
+679	👁 Pratinjau arena
+680	🎲 Arena acak
+681	Otomatis
+682	‹ Kembali ke edit arena
+683	Liga dan turnamen siap pakai
+684	Kamu bermain sebagai
+685	💾 Simpan sebagai liga
+686	📦 Paket contoh
+687	Mengunduh paket…
+688	Tidak bisa mengunduh paket – cek internetmu.
+689	Nations League
+690	Kejuaraan Eropa
+691	Liga juara dunia – TOP 6
+692	{0} tidak ada di liga ini – kamu bermain sebagai {1}. Kamu bisa menggantinya di “Kamu bermain sebagai”.
+693	Pilih dulu minimal 3 tim.
+694	Tersimpan: {0}. Juga akan disertakan dalam ekspor paket.
+695	Selesai: {0} ditambahkan, {1} diperbarui, liga dan turnamen: {2}.
+696	🏆 {0}
+697	📋 {0}
+698	Liga Imajiner
+699	Piala Imajiner
+700	Liga Polandia
+701	Piala Nasional
+702	🏆 Lemari trofi
+703	Kosongkan lemari
+704	Kosongkan lemari? Trofi dan rekor akan hilang.
+705	gelar
+706	peringkat kedua
+707	peringkat ketiga
+708	kompetisi
+709	Rekor
+710	Pertandingan (menang – kalah)
+711	Rentetan kemenangan terpanjang
+712	(sekarang {0})
+713	Poin · ace · blok pemainmu
+714	Poin terbanyak dalam satu pertandingan
+715	Trofi dan peringkat
+716	Piala dan medali dari liga dan turnamen yang selesai akan muncul di sini.
+717	Peringkat ke-{0}
+718	tersingkir
+719	juara: {0}
+720	🏅 Penghargaan individu
+721	MVP kompetisi
+722	Pencetak poin terbanyak
+723	Spiker terbaik
+724	Blocker terbaik
+725	Server terbaik
+726	Libero terbaik
+727	{0} poin
+728	{0} kill
+729	{0} blok
+730	{0} ace
+731	{0} dig & receive
+732	🏅 {0}: {1} ({2})
+733	🏅 MVP: {0}
+734	Karier
+735	pelatih klub
+736	Musim {0}
+737	💼 Karier pelatih
+738	‹ Menu
+739	Pilih klub. Manajemen menetapkan target musim dan kamu memimpin tim selama bertahun-tahun: pertandingan, perkembangan pemain, transfer, dan anggaran.
+740	Musim
+741	Pendek
+742	satu laga lawan tiap tim
+743	Penuh
+744	Durasi pertandingan dan tingkat kesulitan diambil dari pengaturan game terakhirmu.
+745	📋 Kantor
+746	👥 Skuad
+747	🔁 Transfer
+748	📜 Riwayat
+749	🎯 Target manajemen
+750	💰 Anggaran
+751	⭐ Reputasi
+752	📅 Musim
+753	Liga Polandia {0}
+754	kekuatan {0}
+755	Perebutan gelar (peringkat 1–2)
+756	Podium (peringkat 1–3)
+757	Hindari degradasi (peringkat {0} atau lebih tinggi)
+758	Peringkat {0} atau lebih tinggi
+759	▶ Lanjutkan musim
+760	▶ Mulai musim {0}
+761	🔁 Bursa transfer
+762	Sebelum musim dimulai kamu bisa membeli dan menjual pemain.
+763	#
+764	Pemain
+765	Usia
+766	Rating
+767	Nilai
+768	Harga
+769	Jual
+770	Beli
+771	7 pemain pertama adalah enam starter dan libero, di bawahnya pemain cadangan. Pemain muda berkembang, setelah usia tiga puluh menurun. Pemain yang dijual diganti pemain junior.
+772	Bursa transfer hanya dibuka di antara musim.
+773	Siapa yang dia gantikan di skuad?
+774	Anggaran: {0}
+775	{0} rb PLN
+776	{0} jt PLN
+777	Akhiri karier
+778	Riwayat akan muncul setelah musim pertama.
+779	Peringkat
+780	Target
+781	Juara
+782	Karier baru
+783	Masa baktimu di {0} telah berakhir
+784	Ringkasan musim ›
+785	Manajemen puas – target “{0}” tercapai.
+786	Target “{0}” tidak tercapai.
+787	Pendapatan musim: {0}.
+788	Manajemen mengharapkan peningkatan musim depan.
+789	Peringatan terakhir – satu musim buruk lagi berarti dipecat!
+790	Manajemen memecat pelatih setelah tiga musim buruk berturut-turut.
+791	🏆 Juara!
+792	{0} pensiun – pemain muda {1} ({2}) bergabung
+793	{0} dikontrak. {1} pergi.
+794	Akhiri karier? Progres akan hilang (trofi tetap ada di lemari).
+795	 · karier
+796	Undercut
+797	Belah samping
+798	Kuncir kuda
+799	Berdiri runcing
+800	Cornrows
+801	Tekan “Kembali” sekali lagi untuk keluar
+802	🖥 Kualitas grafis
+803	Rendah (hemat baterai)
+804	Sedang
+805	Tinggi
+806	🎓 Pertama kali? Mainkan tutorial
+807	🎓 Mainkan tutorial
+808	Mengerti ›
+809	🎓 Tutorial
+810	Kamu akan memainkan satu set pendek sampai 15 poin melawan lawan yang mudah. Game berhenti di setiap skill baru dan menjelaskan apa yang harus dilakukan. Momen saat kamu harus bereaksi dibuat lebih lambat.
+811	🎯 Servis: sasaran dan kekuatan
+812	Letakkan jarimu di lapangan lawan, di tempat yang ingin dituju bola, lalu tahan. Bar kekuatan naik turun: lepaskan di zona hijau. Merah artinya terlalu keras (gampang out).
+813	🏐 Servis: pukulan
+814	Pemain melambungkan bola. Ketuk layar saat lingkaran di sekitar bola menutup.
+815	🙌 Receive
+816	Pemainmu otomatis berlari ke arah bola. Ketuk saat lingkaran menutup. Penanda putih menunjukkan tempat bola akan jatuh: kalau out, jangan disentuh!
+817	🛡 Pertahanan
+818	Sama seperti receive: ketuk saat lingkaran menutup. Makin presisi, makin bagus bola untuk tossermu.
+819	🎛 Toss
+820	Di bawah pilih siapa yang dapat bola ("Kiri", bola tinggi ke sayap, paling aman), dan di kanan jenis serangan: keras, terarah, tip, atau block-out.
+821	💥 Serangan
+822	Saat lingkaran di sekitar bola menutup, ketuk titik di lapangan lawan yang ingin kamu pukul. Incar celah di antara pemain bertahan.
+823	✋ Blok
+824	Saat lawan menyerang, ketuk layar tepat ketika mereka memukul bola. Pemain blokmu akan melompat.
+825	🎓 Tutorial selesai! Sekarang coba pertandingan cepat, liga, atau karier.
+826	Main lagi
+827	Pencapaian
+828	Tantangan harian:
+829	Tantangan selesai: #
+830	Pencapaian baru
+831	Tantangan harian selesai!
+832	Pemula
+833	Selesaikan tutorial
+834	Kemenangan pertama
+835	Menangkan satu pertandingan
+836	Pemain tetap
+837	Mainkan 10 pertandingan
+838	Pemenang
+839	Menangkan 25 pertandingan
+840	Veteran
+841	Mainkan 100 pertandingan
+842	Beruntun
+843	Menangkan 5 pertandingan berturut-turut
+844	Raja ace
+845	Cetak 3 ace dalam satu pertandingan
+846	Tembok
+847	Cetak 5 poin blok dalam satu pertandingan
+848	Bintang laga
+849	Satu pemain mencetak 20 poin dalam satu pertandingan
+850	Pesta poin
+851	Menangkan satu set dengan selisih minimal 10 poin
+852	Sapu bersih
+853	Menangkan laga best of five tanpa kehilangan set
+854	Comeback
+855	Menangkan pertandingan setelah kalah di set pertama
+856	Mental baja
+857	Menangkan tie-break (set ke-5)
+858	Tanpa ampun
+859	Menangkan pertandingan di level Sulit
+860	Juara liga
+861	Juarai liga
+862	Juara piala
+863	Juarai turnamen
+864	Kolektor medali
+865	Raih 5 medali di liga dan turnamen
+866	Suka bergaul
+867	Main pertandingan online bersama teman
+868	Latihan harian
+869	Selesaikan 7 tantangan harian
+870	Cetak minimal 2 ace dalam satu pertandingan
+871	Cetak minimal 3 poin blok dalam satu pertandingan
+872	Salah satu pemainmu mencetak minimal 10 poin dalam satu pertandingan
+873	Menangkan satu set dengan selisih minimal 5 poin
+874	Menangkan pertandingan di level Sedang atau Sulit
+875	Menangkan pertandingan tanpa kehilangan set
+876	Kebijakan privasi
+877	Piala Nasional ›
+878	Piala Nasional #/#
+879	🏆 {0} sedang berlangsung.
+880	Pergi tanpa kontrak
+881	Anggaran tidak cukup
+882	⚖ Seimbang
+883	🛡 Receive dan pertahanan
+884	🎯 Servis
+885	🧱 Blok
+886	🌱 Pemain muda
+887	🏋 Latihan musim ini
+888	Area yang dipilih berkembang lebih cepat saat pemain berkembang di akhir musim.
+889	Kontrak yang akan habis: #.
+890	Putuskan di tab Skuad
+891	Kontrak
+892	habis
+893	sampai #
+894	Perpanjang: {0}
+895	Lepas
+896	Kontrak habis setelah musim terakhirnya. ✍ memperpanjang 2 tahun, 👋 melepas pemain. Kalau kamu tidak memutuskan sebelum musim dimulai, pemain itu pergi.
+897	Lepas {0}? Seorang pemain muda akan mengisi tempatnya.
+898	✍ {0}: kontrak berakhir – perpanjang atau lepas di tab Skuad
+899	👋 {0} pensiun – pemain muda {1} (# th) bergabung
+900	Piala Nasional: {0}.
+901	🏆 Piala Nasional!
+902	juara
+903	semifinal
+904	fase grup
+905	tidak ikut
+906	Lari dan peregangan
+907	Passing berpasangan
+908	Latihan smash
+909	Pemanasan selesai
+910	PEMANASAN
+911	Lewati ›
+912	Tepat sasaran: #/#
+913	Tepat sasaran!
+914	Pemainmu memukul bergantian – ketuk lapangan lawan saat lingkaran menutup
+915	Servis ke sasaran kuning: ketuk saat lingkaran menutup
+916	Sudah panas! 🔥
+917	Pemanasan lumayan
+918	Tangan masih dingin…
+919	timing lebih baik di set ke-#
+920	Tim siap bertanding
+921	🏃 Pemanasan sebelum laga
+922	Interaktif
+923	Tonton saja
+924	Mati
+925	Para pemain keluar untuk pemanasan. Sebentar lagi kita lihat mereka di depan net.
+926	Pemanasan sedang berlangsung. Kedua tim bersiap untuk pertandingan.
+927	Saatnya pemanasan! Lari dulu, lalu bola.
+928	Sekarang latihan smash. Ketuk lapangan lawan saat lingkaran menutup!
+929	Sekarang latihan smash di depan net.
+930	Terakhir, servis. Ketuk saat lingkaran di sekitar bola menutup.
+931	Untuk menutup pemanasan, servis.
+932	Pemanasan yang mantap! Tim sudah siap.
+933	Pemanasan selesai, sebentar lagi kita mulai.
+934	Tangan masih agak dingin, tapi pertandingan baru dimulai.
+935	SERANG! Ketuk satu titik di lapangan lawan
+936	♂ Putra
+937	♀ Putri
+938	Warna mata
+939	Kuncir kuda berponi
+940	Kepang
+941	Telinga
+942	Pilih warna
+943	Rona
+944	Saturasi
+945	Kecerahan
+946	Terapkan
+947	tim untuk Spike Six 🏐 Di dalam game: Tim & skuad → Impor / ekspor → tempel seluruh pesan ini → Impor.
+948	Kirim ke teman
+949	📤 Kirim ke teman
+950	Tim terkirim.
+951	Disalin – tempel ke temanmu di messenger atau email.
+952	Tidak bisa membuka menu berbagi – gunakan “Salin”.
+953	Pola sekeliling
+954	Polos
+955	Garis-garis
+956	Berbayang
+957	Bingkai di sekitar lapangan
+958	Papan catur
+959	Busur
+960	Sponsor lantai
+961	mis. PERUSAHAAN, TOKO (kosong = sama seperti di papan, “-” = tidak ada)
+962	🏟 Arena
+963	Arena
+964	Tim tuan rumah
+965	🌐 Klub server – arena hanya bisa dilihat.
+966	💡 Tribun dan pencahayaan
+967	🏐 Lantai
+968	📣 Iklan lantai
+969	Sponsor (maks. 4, pisahkan dengan koma)
+970	mis. PERUSAHAAN, TOKO
+971	Kosong – iklan sama seperti di papan. Ketik “-” untuk lantai tanpa iklan.
+972	Simpan arena
+973	👁 Pratinjau
+974	🎲 Acak
+975	Arena disimpan
+976	📁 Logo perusahaan dari file
+977	Hapus logo
+978	Logo akan diperkecil dan ditempatkan di lantai (bergantian dengan nama sponsor).
+979	Logo ditambahkan – simpan arenanya.
+980	File ini tidak bisa dibaca – pilih gambar PNG, JPG, atau SVG.
+981	muncul saat tim ini bermain kandang (tuan rumah)
+982	🖼 Logo di posisi tetap
+983	Dua di dekat garis samping kiri dan tiga di lapangan. Logo di lapangan sedikit transparan agar garis tetap terlihat.
+984	Samping – separuh dekat
+985	Samping – separuh jauh
+986	Lapangan – separuh dekat
+987	Lapangan – tengah (di bawah net)
+988	Lapangan – separuh jauh
+989	Ubah
+990	Tambah logo
+991	🗣 Suara komentator
+992	bawaan
+993	pria
+994	Serangan dahsyat! Poin untuk Polandia!
+995	{0} jadi pencetak poin terbanyak hari ini, sudah # {1}.
+996	{0} jadi tembok di depan net hari ini – sudah # {1} dari blok!
+997	Servis {0} berbahaya, sudah mengoleksi # {1}!
+998	{0} bertahan seperti kesetanan, sudah # {1}!
+999	{0} kini unggul #:#, lawan harus mengubah sesuatu.
+1000	Salam untuk semua suporter di {0}!
+1001	Hampir # penonton memadati tribun!
+1002	ace
+1003	ace
+1004	ace
+1005	dig
+1006	dig
+1007	dig
+1008	Para suporter terus menyemangati pemain mereka!
+1009	Genderang bertalu di tribun, rasanya seperti final besar!
+1010	Para pelatih mengikuti setiap reli dengan saksama dari pinggir lapangan.
+1011	Tosser sedang mencari cara untuk mengecoh blok lawan.
+1012	Receive harus akurat, kalau tidak toss akan sangat sulit.
+1013	Servis jadi senjata kunci di pertandingan hari ini.
+1014	Para pemain cadangan berdiri dan bertepuk tangan untuk rekan setimnya.
+1015	Kedua tim bertahan dengan penuh determinasi.
+1016	Penonton membuat gelombang Meksiko!
+1017	Para middle blocker harus sangat waspada di depan net hari ini.
+1018	Fakta menarik: libero tidak boleh menyerang bola dari atas tinggi net.
+1019	Fakta menarik: voli tidak punya batas waktu, permainan berlangsung sampai set terakhir selesai.
+1020	Fakta menarik: setelah smash keras, bola bisa melaju lebih dari seratus kilometer per jam.
+1021	Fakta menarik: di voli putra, tinggi net dua meter empat puluh tiga.
+1022	Fakta menarik: lapangan voli panjangnya delapan belas meter dan lebarnya sembilan meter.
+1023	Fakta menarik: satu tim boleh menyentuh bola paling banyak tiga kali, tidak termasuk blok.
+1024	Fakta menarik: di pertandingan standar, tie-break hanya dimainkan sampai lima belas poin.
+1025	Fakta menarik: spiker terbaik bisa menjangkau lebih dari tiga setengah meter di atas lantai.
+1026	Servis pendek yang cerdik – {0}! Lawan sama sekali tak menduganya!
+1027	{0} mengecoh mereka dengan servis pendek tipis di atas net!
+1028	Servis pendek dari {0} dan tak ada yang sempat menjangkaunya!
+1029	Cerdik sekali! {0} menjatuhkan bola tipis di balik net.
+1030	Ace! Servis float {0} mengecoh para penerima!
+1031	{0} mencetak poin dari servis! Bolanya menari di udara.
+1032	Servis float dari {0} – mustahil diterima!
+1033	🤖 Latihan online dengan bot
+1034	Koneksi bagus
+1035	Koneksi sedang
+1036	Koneksi buruk (lag)
+1037	Lawan bot
+1038	Menjalankan bot…
+1039	Bot gagal dijalankan. Coba lagi.
+1040	LATIHAN DENGAN BOT
+1041	Pemain lain meninggalkan game
+1042	Tidak ada koneksi ke pemain lain
+1043	Game dijeda – menunggu dia kembali (# dtk)
+1044	Game dijeda – menghubungkan ulang (# dtk)
+1045	Pemain lain tidak kembali ke pertandingan.
+1046	Pemain lain meninggalkan pertandingan atau koneksi internetnya terputus.
+1047	📢 Perkenalan tim
+1048	Bapak-bapak dan ibu-ibu, saatnya memperkenalkan kedua tim! {0} dan {1}!
+1049	Saatnya berkenalan dengan enam pemain utama! Pertama tim tamu, {0}.
+1050	Selamat datang di pertandingan! Berikutnya perkenalan tim, dimulai dari tim tamu.
+1051	Dan sekarang tuan rumah, {0}!
+1052	Dengan nomor punggung #, {0}!
+1053	{0}, nomor #, {1}!
+1054	Nomor #, {0}.
+1055	PERKENALAN
+1056	pertandingan
+1057	pertandingan
+1058	pertandingan
+1059	poin per laga
+1060	efisiensi serangan
+1061	blok per laga
+1062	ace per laga
+1063	receive sempurna
+1064	dig per laga
+1065	kekuatan utama
+1066	Kedua tim siap!
+1067	Perkenalan tim
+1068	Ketuk – pemain berikutnya
+1069	Lewati
+1070	{0} sudah siap! Ayo!
+1071	Semua sudah di lapangan, suasana makin memanas!
+1072	Ahli
+1073	untuk pemain mahir
+1074	Menangkan pertandingan di level Sulit atau Ahli
+1075	Menangkan pertandingan di level Sedang atau lebih tinggi
+1076	Tinggi dalam cm
+1077	📋 Simulasikan pertandingan
+1078	Mainkan sendiri: {0} – {1}
+1079	PEMAIN TERBAIK
+1080	PEMAIN TERBAIK
+1081	Penghargaan dari panitia
+1082	serangan
+1083	blok
+1084	👕 Motif
+1085	Warna motif
+1086	👟 Sepatu
+1087	Sol
+1088	📁 Logo dada
+1089	Logo dada
+1090	Ganti logo
+1091	👁 Pratinjau jersey
+1092	Jersey
+1093	Logo ditambahkan – simpan timnya agar tersimpan.
+1094	Gambar ini tidak bisa dibaca.
+1095	Polos
+1096	Polos dengan list
+1097	Garis vertikal
+1098	Garis horizontal
+1099	Pita dada
+1100	Selempang diagonal
+1101	Panel samping
+1102	Lengan kontras
+1103	Bahu dan lengan
+1104	Chevron
+1105	Setengah-setengah
+1106	Gradien
+1107	Garis tipis
+1108	Desain jersey:
+1109	👕 Desain jersey
+1110	Warna
+1111	Kaus kaki
+1112	Nomor libero
+1113	Motif:
+1114	Logo sponsor di dada
+1115	✂ Hapus latar
+1116	◧ Kiri
+1117	▣ Tengah
+1118	◨ Kanan
+1119	Horizontal
+1120	Tinggi
+1121	Ukuran
+1122	Logo juga di punggung (di atas nomor)
+1123	Sepatu
+1124	Depan
+1125	Belakang
+1126	↻ Belakang
+1127	Close-up
+1128	Perempuan
+1129	Laki-laki
+1130	Jersey tim disimpan.
+1131	logo
+1132	Titik halftone
+1133	Garis diagonal
+1134	🏠 Jersey kandang
+1135	✈ Jersey tandang
+1136	Tim otomatis memakai jersey tandang saat kausnya mirip dengan lawan. Libero, sepatu, dan logo sama untuk keduanya.
+1137	Hapus jersey tandang
+1138	Jersey kandang
+1139	Jersey tandang
+1140	Logo punggung
+1141	📁 Logo punggung
+1142	Logo sama seperti di dada
+1143	▲ Di atas nomor
+1144	▼ Di bawah nomor
+1145	{0} didirikan pada tahun {1}.
+1146	{0} – begitulah suporter menjuluki {1}.
+1147	Kapten {0} adalah {1}.
+1148	{0} berpenduduk sekitar {1} juta jiwa.
+1149	{0} berpenduduk sekitar {1} ribu jiwa.
+1150	Sungai {1} mengalir melewati {0}.
+1151	{0} mewakili wilayah {1}.
+1152	{0} adalah ibu kota.
+1153	{0} menempuh perjalanan sekitar {1} kilometer untuk bermain di sini hari ini.
+1154	{0} menyambut para penggemar voli!
+1155	Ini derbi! Tribun lebih panas dari biasanya.
+1156	Hari derbi! Suporter sudah menandai laga ini dengan tinta merah.
+1157	Derbi – tak ada yang mau melepas satu bola pun!
+1158	Profil klub:
+1159	🏛 Profil klub
+1160	📍 Kota di peta
+1161	Didirikan
+1162	Julukan
+1163	Rival derbi
+1164	Kapten
+1165	Tentang klub dan kota
+1166	Fakta untuk komentator – satu per baris
+1167	Beberapa kalimat – komentator membacakannya selama pertandingan
+1168	🔍 Cari kota…
+1169	Ketuk kota di peta atau cari namanya. Kamu juga bisa mengetuk tempat mana pun dan mengetik nama sendiri.
+1170	Nama tempat
+1171	Pilih
+1172	Tempat kustom
+1173	Komentator juga akan mengatakan:
+1174	Profil klub disimpan.
+1175	m
+1176	rb
+1177	sekitar
+1178	tidak ada
+1179	belum dipilih
+1180	Perbesar
+1181	Perkecil
+1182	mis. Garuda Muda
+1183	Putar ponselmu ke samping
+1184	Spike Six dimainkan dalam mode lanskap.
+1185	⛶ Layar penuh lanskap
+1186	Penerima lemah
+1187	Bola nyebrang!
+1188	Bola nyebrang langsung dihajar!
+1189	Bola gratis!
+1190	Sentuh net
+1191	Sentuh net!
+1192	Pelanggaran garis tengah
+1193	Pelanggaran garis tengah!
+1194	Foot fault saat servis
+1195	Foot fault saat servis!
+1196	Double touch
+1197	Double touch!
+1198	Wasit menyatakan sentuh net! Poin untuk lawan.
+1199	Pemain blok menyentuh net – pelanggaran!
+1200	Sentuh net saat blok, sayang sekali reli itu.
+1201	Pelanggaran garis tengah! Kakinya masuk ke area lawan.
+1202	Pemain blok mendarat melewati garis tengah – pelanggaran.
+1203	Foot fault! Server menginjak garis belakang.
+1204	Hakim garis mengangkat bendera – kaki menginjak garis saat servis.
+1205	Double touch! Wasit tidak meloloskan toss itu.
+1206	Tosser menahan bola – peluit berbunyi.
+1207	Pertahanan lawan sudah membaca seranganmu!
+1208	Statistik set
+1209	Poin serangan
+1210	Efektivitas serangan
+1211	Poin blok
+1212	Receive positif
+1213	Kesalahan sendiri
+1214	Terbaik di set ini
+1215	penerima – menyerang berikutnya
+1216	Jump float
+1217	Jump float:
+1218	awalan pendek dan pukulan tanpa putaran – bola bergoyang seperti servis float, tapi melaju lebih cepat. Lebih aman dari jump serve, lebih berbahaya dari float sambil berdiri.
+1219	Pengganti servis: {0} – {1} {2} masuk
+1220	Pergantian khusus servis. {0} masuk hanya untuk melakukan servis.
+1221	{0}: {1} {2} kembali
+1222	Kesalahan posisi
+1223	Kesalahan posisi!
+1224	Kesalahan posisi! Urutan pemain kacau saat receive.
+1225	Wasit kedua meniup peluit kesalahan posisi – poin tanpa reli.
+1226	Kebingungan saat receive – urutan pemain salah, kesalahan posisi.
+1227	Duel di atas net!
+1228	Menang duel di atas net!
+1229	Duel net dimenangkan
+1230	{0} memenangi duel di atas net!
+1231	Adu kuat di atas pita net – {0} lebih kuat!
+1232	Duel di atas net dan poin – {0} lebih unggul di udara!
+1233	Tertipu!
+1234	Middle blocker memukul quick – {0} menuntaskannya melawan single block!
+1235	Toss yang hebat! Blok mengikuti middle dan {0} mendapat net yang bersih.
+1236	Slide
+1237	Libero memberi toss
+1238	Opposite memberi toss
+1239	Open spiker memberi toss
+1240	Middle blocker memberi toss
+1241	TIDAK TERSENTUH – OUT
+1242	Pergantian ganda: {0} – {1} {2} dan {3} {4} masuk
+1243	Pergantian ganda untuk {0}. Tiga penyerang di depan net.
+1244	{0}: tosser dan opposite utama kembali
+1245	🟨 Kartu kuning: {0} – {1}
+1246	Kartu kuning untuk {0} karena {1}.
+1247	🟥 Kartu merah: {0} – poin untuk lawan
+1248	Kartu merah! {0} kehilangan satu poin.
+1249	protes
+1250	mengulur waktu
+1251	Kartu merah
+1252	Kartu merah! Wasit sudah habis kesabaran – poin untuk lawan.
+1253	Sanksi kedua di pertandingan ini, dan kali ini merah – poin penalti.
+1254	Cepat +10%
+1255	Sangat cepat +20%
+1256	Pergantian: {0} – {1} {2} menggantikan {3} {4}. Jumlah pemain bernama {5} di lapangan tetap sama 😄
+1257	Pergantian antara dua pemain dengan nama keluarga yang sama. Jumlah pemain bernama {0} di lapangan tetap sama.
+1258	Pelatih
+1259	Asisten
+1260	nama depan dan belakang
+1261	{0} dilatih oleh {1}, dengan {2} sebagai asisten.
+1262	Di bangku {0}: pelatih {1} dan asisten {2}.
+1263	{0} dilatih oleh {1}.
+1264	Di bangku {0}, pelatih {1}.
+1265	Pelatih {0} mengumpulkan timnya.
+1266	Pelatih {0} punya sesuatu untuk disampaikan kepada para pemain.
+1267	{0} menggambar sesuatu di papan taktik.
+1268	📹 Challenge · {0} · {1} dtk
+1269	terakhir di set ini
+1270	sisa 2
+1271	Keputusan tetap · {0}: sisa 1 challenge di set ini
+1272	Keputusan tetap · {0}: tidak ada challenge tersisa di set ini
+1273	Keputusan wasit tetap. {0} sudah memakai kedua challenge di set ini.
+1274	Sisa challenge:
+1275	kotak kuning 📹 di samping singkatan tim di papan skor. Setiap challenge yang gagal memakai satu kotak; setelah dua challenge gagal, kamu tidak bisa meminta tinjauan sampai set berakhir. Setiap set baru dimulai lagi dengan dua.
+1276	Pelatih
+1277	Asisten
+1278	{0} dilatih oleh {1}, dengan {2} sebagai asisten.
+1279	{0} dilatih oleh {1}, dengan {2} sebagai asisten.
+1280	{0} dilatih oleh {1}, dengan {2} sebagai asisten.
+1281	{0} dilatih oleh {1}.
+1282	Di bangku {0}, pelatih {1}.
+1283	Pelatih {0} mengumpulkan timnya.
+1284	Pelatih {0} punya sesuatu untuk disampaikan kepada tim.
+1285	Terkirim: {0}.
+1286	Timku
+1287	📤 Bagikan semua
+1288	Gagal membuka berbagi – gunakan “Salin” di Impor / ekspor.
+1289	tim untuk Spike Six 🏐 Di dalam game: Tim & skuad → Impor / ekspor → “Dari file” (atau tempel seluruh pesan) → Impor.
+1290	turnamen untuk Spike Six 🏐 Di dalam game: Tim & skuad → Impor / ekspor → “Dari file” (atau tempel seluruh pesan) → Impor. Lalu pilih dari daftar siap pakai di Turnamen.
+1291	liga untuk Spike Six 🏐 Di dalam game: Tim & skuad → Impor / ekspor → “Dari file” (atau tempel seluruh pesan) → Impor. Lalu pilih dari daftar siap pakai di Liga.
+1292	Selesai: {0}.
+1293	rendah
+1294	sedang
+1295	tinggi
+1296	Pemula
+1297	Amatir
+1298	Pemain liga
+1299	Pro
+1300	Internasional
+1301	Bintang
+1302	Legenda
+1303	Klasik
+1304	Putih-biru
+1305	Putih-merah
+1306	Pantai
+1307	Malam
+1308	Emas
+1309	Merah muda
+1310	Pelangi
+1311	Cerah
+1312	Api
+1313	Es
+1314	Ungu
+1315	Hijau
+1316	Pelangi
+1317	bola
+1318	jejak
+1319	gelar
+1320	level
+1321	Terbuka
+1322	menuju level
+1323	berikutnya
+1324	lv
+1325	Bola
+1326	Jejak setelah pukulan keras
+1327	menang
+1328	pertandingan online
+1329	liga
+1330	turnamen
+1331	Mainkan satu pertandingan
+1332	Cetak minimal 4 ace servis dalam satu pertandingan
+1333	Cetak minimal 5 poin blok dalam satu pertandingan
+1334	Salah satu pemainmu mencetak minimal 15 poin dalam satu pertandingan
+1335	Menangkan pertandingan best of 3 atau best of 5
+1336	Menangkan 5 pertandingan
+1337	Mainkan 8 pertandingan
+1338	Cetak 15 ace servis
+1339	Cetak 20 poin blok
+1340	Menangkan 3 pertandingan di level Sulit atau Ahli
+1341	Menangkan 12 set
+1342	Selesaikan satu liga atau turnamen
+1343	hari
+1344	hari
+1345	hari berturut-turut
+1346	tantangan mingguan
+1347	Tantangan mingguan selesai!
+1348	tantangan harian
+1349	semua tantangan
+1350	Semua tantangan harian selesai!
+1351	Tantangan harian
+1352	Tantangan selesai
+1353	Ketiganya
+1354	Tantangan mingguan
+1355	Hari beruntun
+1356	Mainkan minimal satu pertandingan setiap hari – setiap hari beruntun memberi XP lebih banyak (hingga 200).
+1357	Terbaik
+1358	Sudah panas
+1359	Main 3 hari berturut-turut
+1360	Seminggu voli
+1361	Main 7 hari berturut-turut
+1362	Tak terbendung
+1363	Main 30 hari berturut-turut
+1364	Rencana mingguan
+1365	Selesaikan satu tantangan mingguan
+1366	Capai level 10
+1367	⭐ Level
+1368	🔥 Rekor kemenangan beruntun
+1369	📅 Rekor hari beruntun
+1370	🏐 Poin terbanyak satu pemain dalam satu pertandingan
+1371	🎯 Ace terbanyak dalam satu pertandingan
+1372	🧱 Blok terbanyak dalam satu pertandingan
+1373	💥 Kemenangan set terbesar
+1374	🏆 Pertandingan dimenangkan
+1375	🥇 Liga dan turnamen dimenangkan
+1376	Teman
+1377	Kamu
+1378	Bersaing dengan teman
+1379	Nama panggilanmu
+1380	mis. Rina
+1381	Tantang teman
+1382	Muat rekor teman
+1383	Kamu unggul di
+1384	dari
+1385	rekor
+1386	Kirim rekormu ke teman – saat dia mengirim balik rekornya, kamu akan melihatnya berdampingan di sini.
+1387	Masukkan nama panggilan dulu.
+1388	rekor Spike Six-ku. Bisa kalahkan? Muat di Ruang trofi.
+1389	Ini bukan rekor Spike Six.
+1390	Rekor dimuat
+1391	Tidak ada koneksi – daftar paket akan muncul saat ponselmu online.
+1392	Memuat daftar paket…
+1393	BARU
+1394	tim
+1395	terbaik di mode Putri
+1396	Unduh lagi
+1397	Unduh
+1398	Mengunduh…
+1399	🌐 Paket tim
+1400	Klub fiktif dengan liga dan piala untuk diunduh. Paket baru muncul dari waktu ke waktu.
+1401	8 klub putri fiktif dari pegunungan, satu liga dan satu piala.
+1402	8 klub pesisir fiktif, satu liga dan satu piala.
+1403	Paket contoh – 8 klub fiktif, satu liga dan satu piala.
+1404	🔔 Pengingat tantangan
+1405	Aktifkan notifikasi untuk Spike Six di pengaturan ponselmu.
+1406	setiap hari pukul
+1407	pertahankan! Tantangan harian baru sudah menunggu.
+1408	3 tantangan harian baru dan satu tantangan mingguan sudah menunggu. Main satu pertandingan?
+1409	Ingatkan sekali sehari tentang tantangan baru dan hari beruntunmu? (Bisa diubah di Pengaturan.)
+1410	Pengingat: setiap hari pukul
+1411	🔔 Pengingat
+1412	Lihat di Ruang trofi
+1413	Tanpa iklan
+1414	Tim dan pemain sendiri tanpa batas
+1415	Desainer jersey dan logo untuk setiap tim
+1416	Arena milikmu sendiri
+1417	Liga dan turnamen milikmu sendiri
+1418	Paket liga dan semua tim untuk dikirim ke teman
+1419	Bola dan jejak platinum
+1420	Gratis selamanya: seluruh game – pertandingan, liga, turnamen, online, tantangan, level, unduhan paket tim, dan satu tim milikmu sendiri.
+1421	Premium tersedia di aplikasi Android Spike Six (Google Play).
+1422	Beli Premium
+1423	Pulihkan pembelian
+1424	Privasi iklan
+1425	aktif
+1426	Kamu punya Premium. Terima kasih!
+1427	Premium adalah hadiah dari kami – terima kasih sudah bermain sejak awal!
+1428	Membuka Google Play…
+1429	Pembayaran tertunda – Premium aktif setelah Google mengonfirmasinya.
+1430	Pembelian tidak selesai.
+1431	Google Play sedang tidak tersedia – coba lagi nanti.
+1432	Memeriksa pembelian…
+1433	Premium aktif.
+1434	Tidak ditemukan pembelian Premium di akun Google ini.
+1435	Premium aktif – terima kasih!
+1436	Tanpa iklan dengan Premium – lihat Pengaturan
+1437	Tonton iklan
+1438	XP ganda
+1439	Di versi gratis kamu punya satu tim milikmu sendiri
+1440	Mengedit lebih banyak tim adalah bagian dari Premium.
+1441	Tim tambahan bisa dibuat dengan Premium.
+1442	Di versi gratis kamu bisa mengedit satu tim. Jadikan ini timmu
+1443	Hanya pratinjau. Di versi gratis kamu mengedit satu tim
+1444	Arena kustom adalah bagian dari Premium. Kamu bisa mendesain dan melihat pratinjaunya – menyimpan butuh Premium.
+1445	Liga dan turnamen kustom adalah bagian dari Premium. Liga siap pakai dan paket yang diunduh gratis.
+1446	Mengirim liga dan turnamen milikmu sendiri adalah bagian dari Premium.
+1447	Mengirim semua tim sekaligus adalah bagian dari Premium. Satu tim bisa dikirim gratis.
+1448	Desainer jersey untuk tim tambahan adalah bagian dari Premium.
+1449	Profil klub untuk tim tambahan adalah bagian dari Premium.
+1450	Platinum
+1451	Kuncir kuda tinggi
+1452	Dua kepang
+1453	Cepol atas
+1454	Bob
+1455	Panjang, terurai
+1456	Perlengkapan pemain
+1457	Pelindung lutut
+1458	Gelang tangan
+1459	Manset lengan
+1460	Tim
+1461	Hitam
+1462	Putih
+1463	Hitam
+1464	Standar
+1465	Tinggi
+1466	Tidak ada
+1467	Panjang
+1468	Lengan kiri
+1469	Lengan kanan
+1470	Kedua lengan
+1471	Crop bertekstur
+1472	Disisir ke belakang
+1473	Belah tengah
+1474	Acak-acakan
+1475	Faux hawk
+1476	Keriting fade
+1477	Tanpa Premium kamu bisa memainkan tim temanmu dalam
+1478	pertandingan (sebagai lawan – tanpa batas).
+1479	Jatah pertandingan tamu dengan tim temanmu sudah habis
+1480	Dengan Premium kamu bisa memainkannya tanpa batas.
+1481	Kamu juga bisa menjadikannya satu tim gratismu. Lakukan?
+1482	Tim teman – pertandingan tamu
+1483	Nomor dan nama
+1484	Gaya nomor
+1485	Bergaris tepi
+1486	Bayangan 3D
+1487	Polos
+1488	Garis tepi
+1489	Nama di punggung
+1490	TAYANGAN ULANG
+1491	Berikutnya
+1492	Sebelumnya
+1493	Mati
+1494	Penyimpanan penuh – hapus tim atau logo yang tidak dipakai, atau perubahanmu akan hilang saat game ditutup.
+1495	Blok monster! {0} menutup net!
+1496	Bola menyentuh garis
+1497	# cm dari garis, masuk
+1498	# cm di luar garis
+1499	Apa yang kita cek?
+1500	📏 Masuk / out
+1501	✋ Sentuhan blok
+1502	🕸 Sentuh net
+1503	mengecek sentuhan net
+1504	SENTUH NET
+1505	TIDAK SENTUH NET
+1506	CHALLENGE · BLOK
+1507	CHALLENGE · NET
+1508	Challenge time-out: {0}
+1509	Challenge time-out! Pelatih {0} meminta tinjauan meski semuanya tampak jelas – mungkin hanya untuk memutus rentetan poin lawan.
+1510	Challenge time-out! Pelatih {0} meminta tinjauan meski semuanya tampak jelas – mungkin hanya untuk memutus rentetan poin lawan.
+1511	Sepertinya itu challenge time-out – pelatih {0} memberi timnya waktu bernapas.
+1512	Sepertinya itu challenge time-out – pelatih {0} memberi timnya waktu bernapas.
+1513	Kena pita net!
+1514	Bola menyerempet pita net!
+1515	Kena pita net… dan jatuh!
+1516	Ace lewat pita net! Keberuntungan berpihak pada {0}.
+1517	Bola menggelinding di pita net lalu jatuh – poin untuk {0}!
+1518	Pita net membantu – ace untuk {0}! Para penerima tak punya peluang.
+1519	Kamu dari mana?
+1520	Negaramu jadi tuan rumah: timnas yang kamu pakai di awal, suporter dengan warnanya, peta di profil klub, dan hall. Bahasa diatur terpisah.
+1521	🌍 Negara lain
+1522	Negara lain
+1523	🏳 Negaramu
+1524	Piring terbang (mangkuk bundar di bawah kubah)
+1525	Arena oval (kawah)
+1526	📷 Foto
+1527	Geser untuk memutar kamera; dua jari atau roda mouse untuk zoom
+1528	📸 Simpan foto
+1529	Simpan foto
+1530	Foto tersimpan
+1531	Gagal menyimpan foto
+1532	Persahabatan
+1533	Skuad
+1534	Sahabat
+1535	Rekomendasikan game
+1536	Kodemu
+1537	teman direkomendasikan
+1538	Bola “Persahabatan”
+1539	Jejak “Sahabat”
+1540	Bola “Skuad”
+1541	Rekomendasikan ke teman
+1542	Kirim ucapan terima kasih
+1543	Kode dari teman (SPK-… atau DZK-…)
+1544	Masukkan kode
+1545	Temanmu memasukkan kodemu dan mendapat hadiah. Lalu dia mengirimimu kode terima kasih – setelah kamu memasukkannya, rekomendasi itu dihitung untukmu.
+1546	Tersalin – tempel di aplikasi pesan.
+1547	Main Spike Six – voli 6 lawan 6 – bareng aku! 🏐 Masukkan kodeku {0} di Lemari trofi → Rekomendasikan game, dan kita berdua dapat hadiah.
+1548	Terima kasih sudah merekomendasikan Spike Six! 🏐 Masukkan kode terima kasihku di Lemari trofi → Rekomendasikan game: {0}
+1549	Itu kodemu sendiri – kirim ke teman-temanmu.
+1550	Kode teman hanya bisa dimasukkan sekali.
+1551	Terima kasih! Kamu mendapat bola “Persahabatan”. Kirim ucapan terima kasih ke temanmu – dia juga akan dapat hadiah.
+1552	Ucapan terima kasih ini untuk pemain lain.
+1553	Kode tidak valid.
+1554	Rekomendasi ini sudah dihitung.
+1555	Rekomendasi dihitung! Teman yang direkomendasikan: {0}.
+1556	kursi
+1557	Selamat datang di Flying Saucer! Arena bundar di bawah kubah datar ini adalah legenda – saat penuh, dindingnya bergetar karena gemuruh penonton.
+1558	Selamat datang di Ginásio do Sol! Kawah oval dan enam belas ribu suara – di sini voli terdengar seperti karnaval.
+1559	Selamat datang di Palazzetto Azzurro! Hall dua tingkat yang rapat dengan lantai kayu – suporter duduk tepat di atas lapangan.
+1560	Selamat datang di Arena Sakura! Arena modern yang terang dan penonton yang bertepuk tangan untuk setiap dig.
+1561	Selamat datang di {0}! Tribunnya menampung {1} penonton.
+1562	Flying Saucer
+1563	Selamat datang di {0}!
+1564	Tribunnya menampung {0} penonton.
+1565	Arena bundar di bawah kubah datar – saat penuh, dindingnya bergetar karena gemuruh penonton.
+1566	Kawah oval tempat sorakan terdengar seperti karnaval.
+1567	Dua tingkat tribun tepat di atas lapangan – suasana makin panas di setiap reli.
+1568	Dua tingkat tribun dan lantai kayu – suporter duduk tepat di atas lapangan.
+1569	Arena raksasa yang modern – ini bakal jadi tontonan seru.
+1570	Hall yang intim, setiap kata pelatih terdengar jelas.
+1571	Teman
+1572	Buat profil untuk menambah teman dan melihat level, rekor, dan pertandingan terbaru mereka secara langsung. Rekomendasi juga akan dihitung otomatis.
+1573	Buat profil
+1574	Server game hanya menyimpan nama panggilan, negara, dan statistik game-mu – tanpa email dan tanpa nama asli. Hanya teman yang kamu tambahkan yang bisa melihatnya. Kamu bisa menghapus profilmu kapan saja. Jika usiamu di bawah 16 tahun, minta izin orang tua.
+1575	Sudah punya profil di ponsel lain?
+1576	Kode akun
+1577	Pindahkan profil
+1578	offline – data terakhir yang diketahui
+1579	Undang teman
+1580	Muat ulang
+1581	Kode teman (SPK-…)
+1582	Tambah teman
+1583	ingin menambahkanmu sebagai teman
+1584	Terima
+1585	Undangan terkirim yang menunggu diterima: {0}
+1586	terakhir main
+1587	Belum ada teman. Kirim kodemu ke seseorang atau masukkan kode teman.
+1588	Profil dan kode akun
+1589	Sembunyikan
+1590	Tampilkan
+1591	Simpan di tempat aman – kode ini memungkinkanmu memindahkan profil ke ponsel baru. Jangan tunjukkan ke siapa pun.
+1592	Hapus profil dari server
+1593	Masukkan kode temanmu dengan format SPK-XXXXX.
+1594	Kalian sekarang berteman!
+1595	Kalian sudah berteman.
+1596	Undangan terkirim – temanmu akan melihatnya di Lemari trofi.
+1597	Hapus dari teman?
+1598	Hapus profil online-mu? Teman dan profilmu akan dihapus dari server. Lemari trofi di ponselmu tetap ada.
+1599	Profil dihapus dari server.
+1600	Profil online-mu telah dihapus dari server.
+1601	Nama panggilan: 2–16 huruf atau angka, tanpa kata kasar.
+1602	Tidak ada pemain dengan kode itu.
+1603	Daftar teman penuh (100).
+1604	Terlalu banyak percobaan – coba lagi sebentar lagi.
+1605	Kode akun tidak valid.
+1606	Terjadi kesalahan – silakan coba lagi.
+1607	Profil dibuat! Kirim kodemu ke teman-temanmu.
+1608	Profil dipindahkan: {0}
+1609	Permintaan pertemanan dari: {0}
+1610	hari ini
+1611	kemarin
+1612	{0} hari lalu
+1613	Bersama teman
+1614	pertandingan online · undangan
+1615	🤝 Teman
+1616	Gagal membuka file.
+1617	Ini bukan file Spike Six.
+1618	liga / turnamen “{0}”
+1619	liga dan turnamen: {0}
+1620	(tim: {0})
+1621	tim “{0}”
+1622	tim: {0}
+1623	Temanmu mengirimimu {0}. Tambahkan ke game?
+1624	Selesaikan dulu pertandingan online.
+1625	File dari temanmu menunggu – kami akan menanyakannya setelah pertandingan.
+1626	tim untuk Spike Six 🏐 Punya aplikasinya? Ketuk file dan pilih Spike Six – tim langsung ditambahkan. Di browser: Tim & skuad → Impor / ekspor → tempel seluruh pesan ini → Impor.
+1627	tim untuk Spike Six 🏐 Punya aplikasinya? Ketuk file dan pilih Spike Six – tim langsung ditambahkan. Di browser: Tim & skuad → Impor / ekspor → “Dari file” → Impor.
+1628	turnamen untuk Spike Six 🏐 Punya aplikasinya? Ketuk file dan pilih Spike Six – turnamen langsung ditambahkan. Di browser: Tim & skuad → Impor / ekspor → “Dari file” → Impor. Lalu pilih di Turnamen dari daftar siap pakai.
+1629	liga untuk Spike Six 🏐 Punya aplikasinya? Ketuk file dan pilih Spike Six – liga langsung ditambahkan. Di browser: Tim & skuad → Impor / ekspor → “Dari file” → Impor. Lalu pilih di Liga dari daftar siap pakai.
+1630	Tarik tangan
+1631	Tangan ditarik
+1632	Tangan ditarik!
+1633	Tangan ditarik – out!
+1634	Tarik tangan yang jitu! {0} mengincar block-out dan pukulannya out.
+1635	Pemain blok dengan cerdik menarik tangannya – pukulan {0} out!
+1636	Tangan terangkat… lalu ditarik! Pukulan {0} out.
+1637	Tarik tangan:
+1638	saat lawan memukul ke arah blokmu, permainan melambat sebentar dan muncul tombol “✋ Tarik tangan”. Jika bola menuju out, tarik tanganmu: tanpa sentuhan blok, itu kesalahan penyerang. Jika bola menuju ke dalam, tetap angkat tangan, blok bisa menghentikannya. Komputer kadang juga menarik tangannya.
+1639	BLOK
+1640	Normal
+1641	Tutup diagonal
+1642	Tutup lurus
+1643	Arah blok:
+1644	saat lawan membangun serangan, panel BLOK muncul di kanan: “Tutup diagonal” atau “Tutup lurus” menggeser blok ke arah itu. Serangan ke arah yang ditutup lebih mudah diblok, dan ke arah yang terbuka pertahananmu sudah menunggu. Komputer kadang membacanya dan memukul ke arah lain.
+1645	🔁 Tanding ulang?
+1646	🔁 Lawanmu minta tanding ulang – main!
+1647	Menunggu lawanmu…
+1648	Pemainmu – musim ini
+1649	Mainkan pertandingan dengan timmu – statistik pemainmu sepanjang musim akan terkumpul di sini.
+1650	Musim lalu
+1651	poin terbanyak
+1652	serangan
+1653	blok
+1654	MVP pertandingan
+1655	Ace
+1656	Retro
+1657	Meriah
+1658	Sang Juara
+1659	tantangan harian
+1660	juarai liga atau turnamen
+1661	Bola baru
+1662	pilih di Lemari trofi.
+1663	Cover!
+1664	Cover yang hebat!
+1665	{0} menyelamatkan bola pantulan blok!
+1666	Ter-cover – lanjut main!
+1667	Cover! Bola memantul dari blok – ketuk saat lingkaran menutup
+1668	Bola melenceng ke samping!
+1669	Hampir {0} penonton di tribun!
+1670	{0} cm dari garis, masuk
+1671	{0} cm out
+1672	Pemain terbaik pertandingan adalah {0}! Panitia menyerahkan penghargaan.
+1673	Pemain terbaik pertandingan adalah {0}! Panitia menyerahkan penghargaan.
+1674	Nomor {0}, {1}.
+1675	Dengan nomor punggung {0}, {1}!
+1676	Permainan dijeda – menunggu pemain lain ({0} dtk)
+1677	Permainan dijeda – menyambungkan ulang ({0} dtk)
+1678	Kena target: {0}/{1}
+1679	Ligaku
+1680	Turnamenku
+1681	Nama liga / turnamen:
+1682	Rekor dimuat: {0} – lihat di Lemari trofi.
+1683	Rekor tidak bisa dibaca.
+1684	Tidak terjangkau
+1685	Tidak sampai
+1686	Tertipu!
+1687	Gagal dikontrol!
+1688	Tepat ke arah penyerang!
+1689	Terlambat setelah receive
+1690	Langsung ke arah pemain bertahan – mustahil dikontrol!
+1691	Bola memantul dari pemain bertahan dan lepas!
+1692	Smash keras, pemain bertahan tak bisa mengontrolnya!
+1693	Pemblok terbaik
+1694	Penyerang terbaik
+1695	Terbaik di set ini
+1696	Pemain blok menyentuh net – pelanggaran!
+1697	Pemain blok mendarat melewati garis tengah – pelanggaran.
+1698	Foot fault! Server menginjak garis belakang.
+1699	Tosser menahan bola – peluit berbunyi.
+1700	Adu kuat di atas pita net – {0} lebih kuat!
+1701	Duel di atas net dan poin – {0} lebih unggul di udara!
+1702	Middle blocker memukul quick – {0} menuntaskannya melawan single block!
+1703	Pita net membantu – ace untuk {0}! Para penerima tak punya peluang.
+1704	Pemain blok dengan cerdik menarik tangannya – pukulan {0} out!
+1705	{0} kelelahan – lakukan pergantian (⇄)
+1706	Toss yang hebat! Blok mengikuti middle dan {0} mendapat net yang bersih.
+1707	Tarik tangan yang jitu! {0} mengincar block-out dan pukulannya out.
+1708	{0} menang!
+1709	Set point: {0}
+1710	Match point: {0}
+1711	Set point untuk {0}!
+1712	Match point untuk {0}!
+1713	🎬 Bagikan
+1714	🎬 Reli terakhir
+1715	Bagikan tayangan ulang
+1716	Ponsel ini tidak bisa merekam video permainan
+1717	Video tersimpan
+1718	Gagal menyimpan video
+1719	Tidak ada reli untuk direkam
+1720	Liga Italia
+1721	Liga Brasil
+1722	Liga Argentina
+1723	Liga Amerika
+1724	Liga Prancis
+1725	Liga Jerman
+1726	Liga Jepang
+1727	Liga Slovenia
+1728	Liga Serbia
+1729	Liga Kanada
+1730	Liga Belanda
+1731	Paket tim untuk negaramu segera hadir.
+1732	🎓 Pelajaran 1/5: Servis
+1733	Setiap reli dimulai dengan servis. Servis dua kali hingga bola jatuh di lapangan lawan. Komputer memainkan sisa reli untukmu.
+1734	🎓 Pelajaran 2/5: Serangan
+1735	Lawan melakukan servis, timmu melakukan receive dan toss sendiri. Kamu menyerang: pukul dua kali hingga bola menyeberang ke area lawan.
+1736	🎓 Pelajaran 3/5: Blok
+1737	Sekarang kamu bertahan dari serangan lawan. Ketuk layar tepat saat pukulan dan pemain blokmu akan melompat. Sentuh bola dengan blok minimal sekali.
+1738	🎓 Pelajaran 4/5: Receive servis
+1739	Lawan melakukan servis ke arahmu. Arahkan 2 receive dengan akurat ke tosser: ketuk saat lingkaran di sekitar bola menutup.
+1740	🎓 Pelajaran 5/5: Kecepatan game
+1741	Permainan bisa dipercepat. Tonton 3 reli pendek: normal, cepat, dan sangat cepat. Lalu pilih kecepatan yang kamu suka (bisa diubah nanti di Pengaturan).
+1742	Receive servis
+1743	Kecepatan game
+1744	Bagus!
+1745	Hebat! Pelajaran selesai
+1746	Sekali lagi – kamu pasti bisa!
+1747	Tidak apa-apa – kamu akan berlatih di pertandingan. Lanjut!
+1748	Kecepatan mana yang cocok untukmu?
+1749	Pilih kecepatan game. Kami sarankan Normal untuk awal. Kamu bisa mengubahnya kapan saja di Pengaturan.
+1750	🧹 Mulai dari awal
+1751	Menghapus tim, progres, dan pengaturan
+1752	Mulai dari awal? Tim, hall, liga, trofi, level, dan pengaturanmu akan dihapus (Premium tetap ada). Tindakan ini tidak bisa dibatalkan.
+1753	rival berat
+1754	Simpan dengan Premium
+1755	Suka jersey ini? Simpan dan bermainlah dengannya bersama Premium.
+1756	👀 Pratinjau – coba semuanya. Menyimpan jersey dan logo butuh Premium.
+1757	⭐ Premium
+1758	⭐ Simpan dengan Premium
+1759	berat
+1760	🔋 Hemat baterai
+1761	Hemat baterai
+1762	Otomatis
+1763	aktif
+1764	Ponselmu kewalahan – mengaktifkan hemat baterai (30 fps). Kamu bisa mengubahnya di Pengaturan.
+1765	Arena baru
+1766	Arena
+1767	+ Arena baru
+1768	Hapus arena
+1769	Hapus arena
+1770	Arena tanpa tim
+1771	Arena tim (tuan rumah)
+1772	Arena tanpa tim – pilih di format turnamen
+1773	Arena baru – beri nama dan kota, lalu pilih di format turnamen.
+1774	pilih di format turnamen (grup, semifinal, final)
+1775	Arena timku
+1776	Arena dan kota
+1777	Seluruh turnamen
+1778	Di kandang tuan rumah
+1779	Sama seperti turnamen
+1780	Grup
+1781	Struktur arena
+1782	Kolom kosong = sesuai tipe tribun yang dipilih. Gunakan ini untuk membuat ulang arena sungguhan.
+1783	Atap
+1784	Sesuai tipe arena
+1785	Datar dengan rangka
+1786	Kubah
+1787	Melengkung
+1788	Warna atap
+1789	Tribun kiri
+1790	Tribun kanan
+1791	Tribun di belakang lapangan (seberang)
+1792	Tribun di belakang kamera
+1793	Jumlah baris
+1794	Sedikit baris
+1795	Lebih sedikit baris
+1796	Lebih banyak baris
+1797	Banyak sekali baris
+1798	Kemiringan tribun
+1799	Landai
+1800	Curam
+1801	Sangat curam
+1802	Kursi – pola
+1803	Satu warna
+1804	Garis (setiap beberapa baris)
+1805	Sektor
+1806	Mozaik
+1807	Tulisan di kursi
+1808	Warna kursi kedua
+1809	mis. ARENA
+1810	Layar video
+1811	Kubus di atas lapangan
+1812	Layar di dinding
+1813	Dua layar (di belakang kedua garis belakang)
+1814	Tanpa layar
+1815	Warna dinding
+1816	Pita LED mengelilingi tribun
+1817	Ya
+1818	Tidak
+1819	Cahaya alami
+1820	Jendela tinggi di dinding
+1821	Jendela atap
+1822	Jendela dan jendela atap
+1823	Draf – perubahan yang belum disimpan dipulihkan. Simpan arena untuk bermain di sana.
+1824	Perubahan arena yang belum disimpan disimpan sebagai draf – akan kembali saat kamu membuka arena ini.
+1825	Draf – perubahan yang belum disimpan dipulihkan.
+1826	Buang
+1827	Versi tim yang tersimpan dipulihkan.
+1828	Fakta arena untuk komentator – satu per baris
+1829	Jatah pertandingan tamu dengan tim teman sudah habis
+1830	Mainkan tanpa batas dengan Premium.
+1831	Kamu juga bisa menjadikan tim ini satu tim gratismu
+1832	Jadikan?
+1833	Tim teman – pertandingan tamu
+1834	Arena teman: jatah pertandingan tamu habis – bermain di arena otomatis. Semua arena dengan Premium.
+1835	Arena teman – pertandingan tamu
+1836	Tanpa Premium kamu bisa memainkan tim dan arena teman dengan total
+1837	📨 Kirim ke teman
+1838	Selesai: arena ditambahkan
+1839	Pilih di format turnamen (🏟 Arena dan kota) dan di editor arena.
+1840	arena “{0}”
+1841	arena: {0}
+1842	arena untuk Spike Six 🏐 Punya aplikasinya? Ketuk file dan pilih Spike Six – arena ditambahkan otomatis. Di browser: Tim & skuad → Impor / ekspor → “Dari file” → Impor.
+1843	Arena kustom:
+1844	di “Arena” kamu bisa membuat ulang arena apa pun: bentuk tribun, atap, layar, warna kursi, lantai, logo, dan fakta yang dibacakan komentator. Arena tanpa tim bisa ditetapkan untuk grup turnamen, semifinal, dan final. “📨 Kirim ke teman” mengirim arena sebagai file.
+1845	Draf:
+1846	perubahan di editor tim dan arena otomatis disimpan sebagai draf (📝 di daftar). Jika kamu keluar tanpa “Simpan”, perubahan akan kembali lain kali; “Buang” memulihkan versi yang tersimpan.
+1847	🤝 Pertandingan tanpa batas dengan tim dan arena teman
+1848	Sisa pertandingan tamu dengan tim teman
+1849	Setelah itu, sisa kompetisi ini butuh Premium, atau jadikan tim ini tim gratismu. Mulai?
+1850	Tim teman hanya bisa dijadikan tim gratismu sekali – pilihan itu sudah dipakai. Mengedit ada di Premium.
+1851	Salin dari…
+1852	Tampilan arena disalin – nama dan kota tetap. Ubah sesukamu lalu simpan.
+1853	turnamen yang sedang berjalan
+1854	pengaturan turnamen
+1855	Arena ditetapkan untuk
+1856	Pertandingan tersebut akan dimainkan di arena tuan rumah.
+1857	All-Stars – Putih
+1858	All-Stars – Biru tua
+1859	All-Star Game
+1860	Kembali ke liga
+1861	Selamat datang di All-Star Game! Pemain-pemain terbaik {0} dalam satu arena!
+1862	Pesta voli yang meriah – All-Star Game! Hanya bintang-bintang liga yang bermain di sini.
+1863	🎯 Latihan
+1864	🎯 Latihan – 10 percobaan satu teknik, poin dan bintang. Pecahkan rekormu!
+1865	– 10 percobaan satu teknik, poin dan bintang. Pecahkan rekormu!
+1866	Latihan
+1867	Latihan
+1868	Latihan selesai
+1869	Bintang: 4, 6, dan 8 percobaan berhasil dari 10.
+1870	rekor
+1871	Rekor baru
+1872	Rekor baru!
+1873	percobaan
+1874	Poin!
+1875	Servis 10 kali. Satu poin untuk setiap bola masuk, ekstra satu untuk ace. Lawan melakukan receive sungguhan!
+1876	Lawan melakukan servis seperti di pertandingan – keras dan ke titik lemah. Satu poin untuk receive minimal “Bagus”, ekstra satu untuk “Sempurna!”.
+1877	10 serangan. Satu poin untuk setiap bola di area lawan, ekstra satu untuk kill. Tembus blok!
+1878	Lawan menyerang 10 kali. Ketuk tepat saat mereka memukul – satu poin untuk setiap blok.
+1879	Target
+1880	Sebuah target menyala di lapangan lawan. Servis ke arahnya 10 kali: tengah 50 poin, lingkaran 25 dan 10. Lawan tidak melakukan receive – yang dihitung adalah tempat bola jatuh.
+1881	Tepat sasaran!
+1882	Meleset dari target
+1883	kena
+1884	Terima servis sampai kamu membuat kesalahan – receive minimal harus “Bagus”. Setiap bola, servis lawan makin keras. Seberapa panjang rentetanmu?
+1885	Rentetan berakhir
+1886	receive
+1887	Bintang: 100, 200, dan 300 poin.
+1888	Bintang: rentetan 3, 6, dan 10.
+1889	Latihan servis. Sepuluh percobaan – bidik lapangan dan kejar ace!
+1890	Latihan receive. Servisnya keras – tangan tenang, langsung ke tosser!
+1891	Latihan serangan. Sepuluh toss dari tosser – tembus blok!
+1892	Latihan blok. Perhatikan spiker dan lompat tepat saat pukulan!
+1893	Latihan akurasi! Target menunggu di seberang – tunjukkan bidikanmu.
+1894	Rentetan receive! Mari lihat seberapa lama kamu bertahan tanpa kesalahan.
+1895	Waktunya latihan – ayo!
+1896	Mantap!
+1897	Begitu caranya!
+1898	Bagus sekali!
+1899	Tenang dan percaya diri.
+1900	Belum kali ini.
+1901	Santai, coba lagi.
+1902	Sayang sekali – tetap semangat!
+1903	Lagi – fokus.
+1904	Ace servis! Lawan tak punya peluang!
+1905	Ace! Begitulah cara servis!
+1906	Kill! Langsung menghujam lantai!
+1907	Poin dari serangan – pukulan yang indah!
+1908	Receive sempurna! Tosser punya semua opsi.
+1909	Sempurna – tepat sasaran!
+1910	Tepat di tengah target! Servis sempurna!
+1911	Pas di tengah! Penembak jitu!
+1912	Dekat dengan tengah – servis yang sangat bagus.
+1913	Dua puluh lima poin, hampir sempurna!
+1914	Di tepi target, tapi tetap dihitung!
+1915	Sepuluh poin – baru menyerempet target.
+1916	Meleset dari target – bidik lebih baik lain kali.
+1917	Meleset. Santai – bidik bagian tengah.
+1918	Tiga receive beruntun!
+1919	Lima beruntun – lawan menaikkan tempo!
+1920	Delapan! Servis makin keras dan kamu masih kokoh!
+1921	Sepuluh beruntun! Itu level timnas!
+1922	Lima belas! Rentetan yang luar biasa!
+1923	Dua puluh beruntun! Legenda receive!
+1924	Rentetan berakhir. Lebih panjang lain kali!
+1925	Rentetan terputus – tapi itu perjuangan yang bagus!
+1926	Latihan selesai. Coba lagi – bintang sudah di depan mata!
+1927	Kamu dapat satu bintang! Terus berlatih.
+1928	Bagus sekali – dua bintang!
+1929	Latihan yang luar biasa – tiga bintang!
+1930	Nyangkut di net! Percobaan itu hangus.
+1931	Net – percobaan hangus
+1932	Arenamu – seluruh arena beserta nama
+1933	Template – hanya tampilan
+1934	Arena ditetapkan
+1935	Ketuk “Simpan arena” untuk menerapkannya.
+1936	Arena bawaan tim
+1937	Arenamu
+1938	Arena bawaan dari
+1939	Arena otomatis dari
+1940	Tim tuan rumah
+1941	Lepaskan
+1942	tanpa tim – arena untuk turnamen
+1943	Tetapkan tim…
+1944	Tim kembali bermain di arenanya sendiri
+1945	bermain kandang di
+1946	Arena bawaan tim
+1947	Jadikan arena terpisah
+1948	Selesai: arena sekarang terpisah dan
+1949	bermain kandang di sana. Kamu juga bisa menetapkannya untuk tim lain.
+1950	tim tuan rumah
+1951	Arena milik tim
+1952	Fakta untuk komentator
+1953	Fakta tentang kompetisi untuk komentator – satu per baris
+1954	Simpan fakta
+1955	Fakta tersimpan
+1956	Tersimpan
+1957	Kompetisi tersimpan
+1958	Lanjutkan
+1959	Kompetisi tersimpan dimuat
+1960	Hapus kompetisi tersimpan
+1961	Mulai kompetisi baru? Kompetisi saat ini akan disimpan – kamu bisa kembali ke sana dari “📂 Tersimpan”.
+1962	Terlalu lambat? Tutorial sengaja dibuat lebih santai. Di akhir kamu akan memilih kecepatan game, dan bisa mengubahnya kapan saja di Pengaturan.
+1963	🏛 Profil tim & fakta
+1964	OUT
+1965	POWER
+1966	Versi baru game sudah diunduh.
+1967	Mulai ulang
+1968	Nanti
+1969	Liga Turki
+1970	Ibu kota Turki adalah Ankara, sedangkan kota terbesarnya, Istanbul, terletak di dua benua.
+1971	Tim putri Turki menjuarai Liga Bangsa-Bangsa dan Kejuaraan Eropa pada 2023.

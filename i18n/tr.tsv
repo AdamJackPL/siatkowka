@@ -1,0 +1,1972 @@
+0	(S – pasör, OH – smaçör, MB – orta oyuncu, OPP – pasör çaprazı, L – libero). İlk 7 oyuncu ilk altı ve libero, sonraki 4 oyuncu yedektir. Veriler yalnızca cihazında kalır.
+1	(kısa, bloğun hemen arkasına; filenin hemen arkasına dokun) veya
+2	(hızlı ama bloğa takılması kolay),
+3	(yalnızca pasör ön hatta oynarken).
+4	(blokçunun dış eline vurup auta çıkarır, sayı getirir; riskli). Topun etrafındaki halka kapanınca rakip sahada bir noktaya dokun.
+5	(daha yavaş ve isabetli, savunmadaki boşluğa),
+6	(orta oyuncu kısa top için sıçrar, top hızla kanat oyuncusuna gider, böylece rakip blok geç kalır) ve
+7	+ Yeni
+8	, örn.
+9	. Bu takım evinde oynarken sahanın etrafındaki LED panolarda görünürler (hızlı maçta senin takımın, lig ve turnuvada ev sahibi takım). Boş = takım renklerinde varsayılan reklamlar. Tüm salonlarda ortak sponsorlar Ayarlar'da.
+10	. LED panolarda ev sahibi takımın reklamlarından sonra gösterilir. Belirli bir takımın reklamları “Takımlar ve kadrolar” bölümünden ayarlanır.
+11	1 set
+12	15'lik 1 set
+13	25'lik 1 set
+14	1. parmağını (veya imleci) rakip sahada hedeflediğin noktaya koy ve basılı tut. 2. güç çubuğu yükselip alçalır – yeşil bölgede bırak (kırmızı fazla sert, aut riski yüksek). 3. oyuncu topu havaya atar: topun etrafındaki halka kapanınca dokun. Float servis daha güvenli ve “dans eder”, smaç servis daha hızlı ama riskli. İki karşılayıcının arasına veya çizgiye atılan servis karşılamayı zorlaştırır.
+15	6'ya 6
+16	8 takım: 4'erli iki grup, her grubun ilk ikisi yarı finalde oynar, sonra final.
+17	HÜCUM
+18	HÜCUM ({0})! Rakip sahada bir noktaya dokun
+19	Servis sayısı!
+20	Servis sayısı! {0} karşılanamaz bir servis attı!
+21	Ace/Hata
+22	{0} ace atıyor!
+23	Servis sayıları
+24	Hücum (sayı)
+25	Hücum:
+26	Oyuncu özellikleri:
+27	Aut!
+28	BLOK TOPA DEĞDİ
+29	BLOK!
+30	BLOK! Rakip hücum ettiğinde dokun
+31	Blok sayısı!
+32	Blok! {0} duvar örüyor!
+33	Blok:
+34	Voleybol sahası
+35	Servis çizgisinden bomba – {0}!
+36	Bomba!
+37	Oyun sunucusuna bağlantı yok. İnterneti kontrol edip tekrar dene.
+38	Bağlantı hatası.
+39	Bağlantı hatası:
+40	Hücum hatası – {0}.
+41	Takım verilerinde hata:
+42	Servis hatası – {0}.
+43	Challenge (video itiraz):
+44	Challenge! {0} video inceleme istiyor.
+45	Challenge: {0}
+46	Ne ralli ama!
+47	Ne ralli ama! {0} {1} oyunda
+48	Mola: {0}.
+49	Molalar ve oyuncu değişiklikleri:
+50	HADİ!
+51	HADİ,
+52	Hakem kararı geçerli.
+53	Karar değişmedi
+54	Karar geçerli · {0} için {1} challenge hakkı kaldı
+55	Karar değişti!
+56	Karar değişti! Sayı: {0}.
+57	Karar değişti! Sayı: {0}
+58	Servis sırası: {0}.
+59	Yeni takım eklendi: adı ve oyuncuları gir, sonra “Kaydet”e bas.
+60	Varsayılan takımlar
+61	Geçmek için dokun
+62	Katıl
+63	Diğer oyuncu maçtan ayrıldı.
+64	Takım
+65	Takım yukarıdaki kutuda. Kopyala ve arkadaşlarına gönder.
+66	Takımlar ve kadrolar
+67	İki oyuncunun numarası aynı – numaraları düzelt.
+68	Maç uzunluğu
+69	E-posta
+70	Takımı dışa aktar
+71	Tümünü dışa aktar
+72	Grup aşaması · tur {0}/3
+73	Final
+74	Final ve 3.lük maçı
+75	Float
+76	Tamam
+77	Tamam: {0} eklendi, {1} güncellendi.
+78	Oyna
+79	Devam
+80	Oyna: {0} – {1}
+81	Tebrikler!
+82	A Grubu
+83	B Grubu
+84	Gruplar · tur {0}
+85	Mükemmel!
+86	Ad soyad
+87	İçe / dışa aktar
+88	İçe aktar
+89	Oyun sürümleri farklı – ikiniz de güncellemelisiniz.
+90	Nasıl oynanır?
+91	Her satıra bir reklam:
+92	PLASE! Rakip tarafta filenin hemen arkasına dokun
+93	Plase
+94	Pasör plasesi
+95	Pasör plasesi!
+96	Plase – {0} boşluğu buluyor!
+97	Tur {0}
+98	Tur {0}/{1}
+99	Bilgisayar:
+100	Maç bitti! Kazanan {0}, setler {1}-{2}!
+101	Devam et ·
+102	Kopyala
+103	Bağlantıyı kopyala
+104	Forma
+105	Hızlı
+106	Biri katılıyor…
+107	Libero
+108	Liderler
+109	Lig
+110	Lig ve turnuva:
+111	Lig için en az 4 takım gerekir.
+112	MVP: {0} ({1}) · {2} sayı
+113	Android uygulaman var mı? Maçı uygulamada aç
+114	Sayı oranı
+115	3.lük maçı
+116	Online maç
+117	Voleybol maçı
+118	Maç: {0} (süreyi ev sahibi menüden belirler).
+119	Menü
+120	Messenger
+121	Sert
+122	En az iki takım kalmalı.
+123	Sahada
+124	Önce bir kadro yapıştır veya dosya seç.
+125	Saha zemini yazısı
+126	Ad
+127	Yetişemedi
+128	Bu kodla bir maç yok. Kodu kontrol et.
+129	JSON okunamıyor:
+130	Uzanamadı
+131	Bağlanılamadı. Aynı Wi-Fi ağında dene veya rolleri değiştir.
+132	3D grafikler yüklenemedi. Sayfayı yenile.
+133	Ağ modülü yüklenemedi. İnterneti kontrol et.
+134	Metinde oyuncu bulunamadı.
+135	Topa kimse yetişemedi!
+136	Yeni takım
+137	Yeni lig
+138	Yeni turnuva
+139	Numaralar
+140	BLOK-AUT! Şimdi dokun (blokçunun eline nişan al)
+141	ONLINE · {0} ms
+142	Blok-aut
+143	Blok-aut!
+144	Bloktan auta!
+145	Savunma! Halka kapanınca dokun
+146	Telefonunu yan çevir,
+147	Online
+148	Online (kodla maç):
+149	Duraklat
+150	Tam maç
+151	İlk servis:
+152	Top sana geliyor…
+153	Maç topu:
+154	Maç topu:
+155	Top karşılanamadı
+156	Set topu:
+157	Set topu:
+158	Top oyuncuların arasına düşüyor.
+159	Top içeride
+160	Top filede
+161	Yerleştirme
+162	Yerleştirme!
+163	Atış…
+164	Güçlü hücum – {0}!
+165	Antenin dışından
+166	Seviye
+167	Bağlantı 30 saniyeden uzun süre koptu.
+168	Bağlantı kesildi.
+169	Bağlandı! Başlama bekleniyor…
+170	Hücuma hazırlan: {0} (sağdan değiştir)
+171	Karşılama (mükemmel %)
+172	Karşılama ve savunma
+173	Karşılama ve savunma:
+174	Karşılama! Halka kapanınca dokun (aut mu? dokunma)
+175	Parmağını rakip sahada (hedef) tut, yeşil güç bölgesinde bırak
+176	Varsayılan takımlar geri yüklensin mi? Değişikliklerin ve eklediğin takımlar silinecek.
+177	Varsayılan takımlar geri yüklendi.
+178	Varsayılana dön
+179	Iska
+180	Tam blok – {0}!
+181	Yeşil bölgede bırak!
+182	Yarı final
+183	Yarı finaller
+184	Toplam (rakip hatalarından +{0})
+185	Rövanş
+186	Pas (taktik):
+187	Rakip
+188	Rakip pası okudu!
+189	Rakip serini bozuyor
+190	Rakip okudu!
+191	SET {0}
+192	VOLEYBOL 6'YA 6
+193	SMS
+194	{0} sayılık seri: {1}
+195	Servis (3 adım):
+196	Rakip servis atıyor…
+197	{0} servis atıyor.
+198	Seti {0} aldı, {1}-{2}!
+199	Setler {0}:{1} ({2})
+200	Setler: {0}
+201	File!
+202	Voleybol
+203	Voleybol 6'ya 6
+204	Güç
+205	Güç {0}
+206	Güç
+207	Panoya kopyalandı.
+208	Bağlantı kopyalandı. Bir mesaja yapıştır.
+209	Davet kopyalandı – bir mesajlaşma uygulamasına veya e-postaya yapıştır.
+210	Kısa
+211	Kısa servis!
+212	Başarılı hücum – {0}.
+213	Başarılı hücum!
+214	Şort
+215	Akıllıca plase
+216	Akıllıca! {0} rakibin bloğunu kullanıyor.
+217	Çok geç!
+218	Karşılamadan sonra geç kaldı
+219	İstatistikler
+220	Maç istatistikleri
+221	İstatistikler ilk turdan sonra görünecek.
+222	Hızlı maç
+223	Zayıf bağlantı
+224	Zayıf bağlantı…
+225	Zayıf
+226	Slovenya
+227	REKLAMIN BURADA
+228	Bu takım devam eden bir lig veya turnuvada oynuyor – silinemez.
+229	Bu tarayıcı online oyunu desteklemiyor.
+230	Puan durumu
+231	Bu maçta zaten iki oyuncu var.
+232	Fikstür ve sonuçlar
+233	Antrenör oyunu sakinleştiriyor
+234	Zor
+235	Turnuva
+236	Turnuva için en az 8 takım gerekir. Onları “Takımlar ve kadrolar” bölümünden ekle.
+237	Burada (Claude önizlemesinde) bağlantılar engelli. Online oyun Android uygulamasında ve oyunun normal bir tarayıcıda açılan sayfasında çalışır, iPhone'da da.
+238	Takımın
+239	Takımın:
+240	Vur! Halka kapanınca dokun
+241	Ayarlar
+242	Silindi.
+243	Takımı sil
+244	Sil
+245	VS
+246	İÇERİDE
+247	Hücumcuya!
+248	Sola hızlı pas
+249	Sağa hızlı pas
+250	Hızlı kanat pası
+251	Hızlı pas!
+252	{1} kadrosuna {0} oyuncu yüklendi. Kontrol et ve "Kaydet"e tıkla.
+253	Salon yükleniyor…
+254	WhatsApp
+255	Kadro yapıştır: dışa aktarılmış bir JSON dosyası veya her satıra bir oyuncu
+256	Ev sahibinden aldığın kodu gir.
+257	Geri
+258	Tüm takımlar yukarıdaki kutuda. Kopyala ve arkadaşlarına gönder.
+259	Pası (altta) ve hücum türünü (sağda) seç
+260	Sesi kapat
+261	Skor {0}:{1}
+262	Davet gönder
+263	Davet gönder veya kodu ver ve diğer oyuncunun katılmasını bekle.
+264	Davet gönder – karşıdaki kişi bağlantıya tıklayıp hemen katılır:
+265	Maça devam ediliyor
+266	Kendi kadroların:
+267	İtalya
+268	Ses açık
+269	Dosyadan
+270	Smaç servis
+271	3:0 ve 3:1 galibiyet 3 puan, 3:2 galibiyet 2 puan getirir; 2:3 kaybeden 1 puan alır.
+272	Çok sert!
+273	Galibiyet 3 puan değerinde.
+274	Baştan başlansın mı? Mevcut ilerleme silinecek.
+275	Hadi 6'ya 6 voleybol oynayalım! 🏐 Maçıma katılmak için tıkla: {0} (kod: {1})
+276	{0} servis atıyor.
+277	Taktik servis:
+278	Servis {0} – {1}.
+279	Servis: {0} {1} ({2})
+280	İçe aktarmayı kapat
+281	Takım kaydedildi
+282	Kaydet
+283	Maç daveti
+284	Voleybol maçı daveti
+285	Oyuncu servis çizgisine yürüyor…
+286	Metni seç ve elle kopyala.
+287	Maç oluştur
+288	Oyuncu değişikliği: {0}. {1} oyuna giriyor.
+289	Değişiklik: {0} – {1} {2} giriyor, {3} çıkıyor
+290	Değişiklikler
+291	Bu setteki değişiklikler: {0}/6 · yedek, aynı pozisyondaki oyuncunun yerine girer
+292	Kazanan:
+293	veya kodu gir
+294	auta vuruyor
+295	fileye vuruyor
+296	pasör çaprazı
+297	hücum ediyor
+298	15 sayıya
+299	25 sayıya
+300	3 setin 2'si
+301	3 set alan kazanır
+302	rakip hücum ettiğinde dokun.
+303	gruplar ve final
+304	bir oyuncu “Online” ve “Maç oluştur”u seçer, diğeri gösterilen kodu girip “Katıl”ı seçer. Herkes kendi takımını oynar ve sahayı kendi tarafından görür. En iyi Wi-Fi'da çalışır.
+305	herkes herkesle
+306	her oyuncunun 6 özelliği vardır (30–99): HÜC – hücum (güç ve etkinlik), BLK – blok, SRV – servis, KRŞ – karşılama ve savunma, PAS – pas (isabet), DAY – dayanıklılık (ne kadar çabuk yorulduğu). Pozisyon için önemli özellikler vurgulanır, GNL ise oyuncunun kendi pozisyonundaki reytingidir. Takım gücü ilk yedinin ortalama reytingidir; “Güç” kaydırıcısı tüm özellikleri aynı anda yükseltir veya düşürür.
+307	plase
+308	pasör plasesi
+309	orta oyuncu yerine libero
+310	lig
+311	kodla maç
+312	ralliler arasında mola alabilirsin (set başına 2) – rakibin serisini bozar ve dinlendirir – ya da yorgun bir oyuncuyu değiştirebilirsin (set başına 6 değişiklik). Yorgun oyuncular daha zayıf hücum eder. Güzel rallilerden sonra tekrar izlersin – geçmek için dokun (duraklatma menüsünden kapatabilirsin).
+313	sert
+314	parmak yerine fare. Boşluk: basılı tut ve bırak (servis gücü), sonra doğru anda bas. 1–6 tuşları pası, Q/W/E/R hücum türünü seçer, P duraklatır.
+315	kodla
+316	başlangıçta
+317	örn. salon veya şehir adı
+318	numara; ad soyad; pozisyon
+319	blok-aut
+320	yerleştirme
+321	smaçör
+322	karşılama
+323	sayı
+324	pasör
+325	blok teması kontrol ediliyor
+326	topun içeride olup olmadığı kontrol ediliyor
+327	hakem çizgideki veya bloktan çıkan toplarda bazen yanılır. Altın renkli “📹 Challenge” düğmesi görününce inceleme isteyebilirsin. Set başına 2 challenge hakkın var; başarılı olan hak kaybolmaz. Bilgisayar da inceleme isteyebilir.
+328	en iyi böyle oynanır.
+329	yazı; arka plan rengi; yazı rengi
+330	bu bir takım değil
+331	antenin dışına vuruyor
+332	aut
+333	fileye
+334	“Takımlar ve kadrolar” bölümünde adları, numaraları, oyuncuları, renkleri ve takım gücünü değiştirebilirsin. Ayrıca bir kadro yapıştırabilir (JSON veya “numara; ad soyad; pozisyon” satırları) ve arkadaşların için dışa aktarabilirsin.
+335	hızlı kanat pası
+336	takımını seç, turun diğer maçları kendiliğinden oynanır. İlerleme otomatik kaydedilir, sonra geri dönebilirsin (“Devam et”).
+337	kazanıyor!
+338	dengeli
+339	yüksek kanat pası (güvenli ama çift blok bekler), ortadan kısa top (hızlı, iyi karşılama gerekir), sağ kanat, arka hattan pipe,
+340	challenge
+341	bilgisayara karşı
+342	sağda türü seç:
+343	oyuncu topa kendisi koşar, sen halka kapanınca dokunursun. Auta giden topa dokunma!
+344	değiştir ▾
+345	{0} takım, herkes herkesle. {1}
+346	{0} yoruldu – oyuncu değiştir (⇄)
+347	{0} hücumu bitiriyor!
+348	{0} üst üste {1} {2}!
+349	{0} durdurulamıyor!
+350	{0} bloğu kullanıyor!
+351	{0} yorulmaya başladı.
+352	{0} servisi kaçırıyor.
+353	{0} servisten sayı alıyor!
+354	{0} akıllıca bir plase yapıyor!
+355	Servis çizgisinde {0}.
+356	{0} hücumu blokla durduruyor!
+357	{0} – şampiyon!
+358	{0}. Sayı: {1}.
+359	{0}: dokunuş {1}/3
+360	· (kendi reklamı yok – varsayılanlar)
+361	· Pozisyonun: {0}
+362	· lig
+363	· turnuva
+364	Kolay
+365	Sunucuya bağlanılıyor…
+366	Bağlanılıyor…
+367	Diğer oyuncuya yeniden bağlanılıyor ({0} sn)
+368	Orta
+369	orta oyuncu
+370	– katılıyor…
+371	“Kısa”, filenin hemen arkasına atılan kısa servistir; karşılayıcılar ise geride durur. Turuncu daire ön hattaki karşılayıcıyı gösterir: servisi ona atarsan karşılamadan sonra daha zayıf hücum eder ve topu daha az alır.
+372	‹ Geri
+373	⇄ Değişiklik
+374	⏱ Mola
+375	⏱ Mola ({0})
+376	▶ Yarım kalan maçı bitir
+377	▶ Oyna
+378	⚙ Ayarlar
+379	❓ Nasıl oynanır?
+380	🎙 Sesli anlatım
+381	🏟 Salon reklamları (bu takım ev sahibiyken)
+382	🏟 Salon sponsorları (tüm maçlarda)
+383	👕 Takımlar ve kadrolar
+384	📨 Paylaş…
+385	📹 CHALLENGE
+386	📹 Challenge
+387	📹 Challenge (video itiraz)
+388	📹 Challenge ({0})
+389	🔁 Tekrarlar
+390	🔊 Ses
+391	HÜC
+392	BLK
+393	SRV
+394	KRŞ
+395	PAS
+396	DAY
+397	GNL
+398	O
+399	G
+400	M
+401	P
+402	Setler
+403	Özellikler
+404	Yedek
+405	Dayanıklılık
+406	Sayılar
+407	Hücum
+408	Blok
+409	Servis
+410	Pas
+411	Hücum: sayı / deneme
+412	Servis sayıları / servis hataları
+413	Blok sayıları
+414	Savunmalar
+415	Karşılama: mükemmel % / hatalar
+416	Hücum etkinliği (sayı − hata − bloklanan) / deneme
+417	Sayı oranı
+418	Bu pozisyondaki genel reyting
+419	Etk.
+420	Sav.
+421	Karş.
+422	Sol
+423	Sağ
+424	Pipe
+425	Aut
+426	Devam · {0}
+427	{0} · Tur {1}/{2} · {3}
+428	Zemin: {0}
+429	Zemin: {0} · (kendi reklam yok – varsayılanlar)
+430	Takım kaydedildi: {0}.
+431	yedek: {0}
+432	yedek
+433	AÇIK
+434	KAPALI
+435	DEMO
+436	BEYAZ-KIRMIZI
+437	VOLEYBOL
+438	HADİ {0}!
+439	İlk servis: {0}
+440	Takım silinsin mi: {0}?
+441	Devam et
+442	Lige devam et
+443	Turnuvaya devam et
+444	▶ Lige devam et
+445	▶ Ligi başlat
+446	▶ Turnuvayı başlat
+447	▶ Turnuvaya devam et
+448	Servis: {0}
+449	sayı
+450	sayı
+451	Takımın: {0}
+452	Poz.
+453	No
+454	libero
+455	İleri
+456	· Tur {0}/{1} · {2}
+457	{0} topu auta vuruyor.
+458	{0} topu fileye vuruyor.
+459	{0} topu antenin dışına vuruyor.
+460	Sayı: {0}
+461	Mola: {0}
+462	tur {0}/{1}
+463	Grup aşaması
+464	REKLAM ALANI · 320×50
+465	⏩ Oyun hızı
+466	Sakin
+467	Normal
+468	Hızlı
+469	İyi
+470	Berbat
+471	Fileden geçen top
+472	Maç
+473	set {0} ({1})
+474	📢 Sunucudan reklamlar
+475	ülke: {0}
+476	kampanyalar: {0}
+477	kulüpler: {0}
+478	çevrimdışı ({0})
+479	çevrimdışı
+480	🌐 Sunucu kulübü – yalnızca görüntülenebilir. Kadroyu ve sponsorları oyun yöneticisi belirler.
+481	Sunucu kulübü – düzenlenemez veya silinemez.
+482	Tür
+483	Kulüp
+484	Milli takım: {0}
+485	🎺 Milli maçlardan önce milli marşlar
+486	MİLLİ MARŞ
+487	Milli marşlar
+488	Milli marşlar: {0} ve {1}
+489	Marş yükleniyor…
+490	(kayıt yok – internetini kontrol et)
+491	Salona hoş geldiniz! Birazdan milli marşlar çalınacak. Oyuncular sıraya giriyor.
+492	Ne atmosfer ama! Milli marşlar için lütfen ayağa kalkalım.
+493	Büyük heyecan bizi bekliyor! Önce milli marşlar.
+494	Milli takımların kapışması! {0} – {1}. Başlıyoruz!
+495	Voleybol için büyük gün! Ev sahibi {0}, konuk {1}.
+496	Takımlar hazır! {0} – {1}, heyecan garantili!
+497	{0} – {1} maçına hoş geldiniz! Büyük bir şov bizi bekliyor!
+498	İyi akşamlar! Salon tıklım tıklım, önümüzde {0} – {1} maçı var!
+499	Başlıyoruz! {0} – {1}, her şey olabilir!
+500	Evet!
+501	İşte sayı!
+502	Bravo!
+503	Fantastik!
+504	İnanılmaz!
+505	Ne oyun ama!
+506	Harika!
+507	Muhteşem!
+508	Nefis!
+509	Ne ralli ama! Salon yıkılıyor!
+510	İnanılmaz bir ralli, taraftarlar ayakta!
+511	Eşitlik {0}:{1}!
+512	Eşitlik {0}:{1}! Salonda gerilim tırmanıyor!
+513	{0}:{1}! Son bölümde müthiş heyecan!
+514	Eşitlik! Maç yeniden başlıyor!
+515	Eşitiz, bakalım kim önce kaçacak?
+516	Polonya üç kez dünya şampiyonu oldu: 1974, 2014 ve 2018'de.
+517	Polonya, 1976'da Montreal'de Hubert Wagner yönetiminde olimpiyat altın madalyası kazandı.
+518	Polonya'nın başkenti Varşova'dır ve voleybol ülkenin en popüler sporlarından biridir.
+519	Brezilya üst üste üç kez dünya şampiyonu oldu: 2002, 2006 ve 2010'da.
+520	Brezilya'nın üç olimpiyat altın madalyası var: Barselona, Atina ve Rio de Janeiro'dan.
+521	Brezilya, Güney Amerika'nın en büyük ülkesidir ve başkenti Brasília'dır.
+522	Doksanlı yıllarda İtalya üst üste üç dünya şampiyonluğu kazandı.
+523	Pek çok başarıya rağmen İtalya hâlâ erkekler voleybolunda olimpiyat altınını bekliyor.
+524	İtalya'nın başkenti Roma'dır ve İtalyan Superlega dünyanın en güçlü liglerinden biridir.
+525	Fransa, Tokyo'da olimpiyat altın madalyası kazandı ve 2024'te Paris'te unvanını korudu.
+526	Fransa'nın başkenti Paris'tir ve Fransız takımı müthiş savunmasıyla ünlüdür.
+527	ABD'nin üç olimpiyat altın madalyası var: Los Angeles, Seul ve Pekin'den.
+528	Voleybol 1895'te William Morgan tarafından ABD'nin Holyoke şehrinde icat edildi.
+529	Japonya, 1972'de Münih'te olimpiyat altın madalyası kazandı.
+530	Japonya'nın başkenti Tokyo'dur ve Japon takımı hızlı, teknik oyunuyla ünlüdür.
+531	Slovenya üç kez Avrupa Şampiyonası finaline yükseldi: 2015, 2019 ve 2021'de.
+532	Slovenya'nın nüfusu iki milyonun biraz üzerindedir ve başkenti Ljubljana'dır.
+533	Arjantin, 1988'de Seul'de ve 2021'de Tokyo'da olimpiyat bronz madalyası kazandı.
+534	Arjantin'in başkenti, tangonun ve büyük spor tutkusunun ülkesi Buenos Aires'tir.
+535	Sırbistan, Yugoslavya olarak 2000'de Sidney'de olimpiyat altın madalyası kazandı.
+536	Sırbistan'ın başkenti, Sava Nehri'nin Tuna'ya kavuştuğu Belgrad'dır.
+537	Almanya, 2014'te Polonya'da dünya şampiyonasında bronz madalya kazandı.
+538	Almanya'nın başkenti Berlin'dir ve Alman takımı güçlü servisiyle ünlüdür.
+539	Kanada dünyanın en büyük ikinci ülkesidir ve başkenti Ottawa'dır.
+540	Kanada, 2017'de Dünya Ligi'nde bronz madalya kazandı.
+541	Hollanda, 1996'da Atlanta'da olimpiyat altın madalyası kazandı.
+542	Hollanda'nın başkenti Amsterdam'dır, ancak hükümet Lahey'de bulunur.
+543	Setler · set başına sayı
+544	{0} sayılık 1 set
+545	{0} set kazanan alır, setler {1} sayılık
+546	2:0 galibiyet 3 puan, 2:1 galibiyet 2 puan getirir; 1:2 kaybeden 1 puan alır.
+547	sayı
+548	set
+549	set
+550	set
+551	▶ Devam et
+552	▶ Başla
+553	‹ Mevcut lig
+554	‹ Mevcut turnuva
+555	Hücum etkinliği: sayı / deneme
+556	Karşılama: sayı · mükemmel % (✗ = hatalar)
+557	Görünüm:
+558	Yüz – döndürmek için önizlemede sürükle.
+559	Tüm vücut
+560	Yüz
+561	Ten rengi
+562	Saç modeli
+563	Saç rengi
+564	Kirli sakal
+565	Yüz hatları
+566	Rastgele
+567	Varsayılan
+568	İptal
+569	Özel renk
+570	Görünüm
+571	Kısa
+572	Kel
+573	Üstü uzun
+574	Afro
+575	Uzun
+576	Sinekkaydı tıraş
+577	Sakal
+578	Çene hattı
+579	Çene
+580	Kaş kemeri
+581	Burun
+582	Yüz genişliği
+583	Tam oyuncunun üstüne!
+584	Vücuttan sekti!
+585	Kontrol edemedi!
+586	Savunmacıdan sekti
+587	Tam savunmacının üstüne – kontrol etmek imkânsız!
+588	Top savunmacıdan sekip uzaklaşıyor!
+589	Müthiş smaç, savunmacı kontrol edemedi!
+590	{0} km/sa!
+591	Asker tıraşı
+592	Kabarık perçem
+593	Kıvırcık
+594	Mohikan
+595	Topuz
+596	Rasta
+597	Keçi sakalı
+598	Bıyık
+599	Bıyık ve kirli sakal
+600	Bıyıksız sakal
+601	Eleme tablosu
+602	Format ve takımlar
+603	değiştir ›
+604	Lig formatı
+605	Turnuva formatı
+606	Takım sayısı
+607	Grup sayısı
+608	Grup başına takım
+609	Maçlar
+610	Grup maçları
+611	Tek maç
+612	İç saha ve deplasman
+613	herkes herkesle bir kez oynar
+614	iç sahada ve deplasmanda
+615	Eleme aşaması (tablo)
+616	Eleme yok
+617	1. sıra kazanır
+618	grup başına {0}
+619	gruplardan en iyiler
+620	{0} takım
+621	{0} takım
+622	‹ Tamam
+623	🎲 Tümü otomatik
+624	Senin takımın her zaman oynar.
+625	Sınır {0} takım – takım sayısını artır veya birinin seçimini kaldır.
+626	Seçilen:
+627	diğer {0} takımı bilgisayar seçer
+628	tek maç
+629	iç saha ve deplasman
+630	{0} tur
+631	{0} tur
+632	{0} tur
+633	{0} grup, grupta {1} takım
+634	{0} grup, grupta {1} takım
+635	{0} grup ({1} takım)
+636	eleme yok
+637	final
+638	yarı finalden eleme
+639	çeyrek finalden eleme
+640	son 16'dan eleme
+641	Çeyrek finaller
+642	Son 16
+643	Son 32
+644	Eleme turu
+645	Grup {0}
+646	Eleme tablosuna {0} takım çıkar (her gruptan {1}).
+647	Eleme tablosuna {0} takım çıkar (önce grup birincileri, sonra sonraki sıraların en iyileri).
+648	Eleme: kaybeden elenir, ayrıca 3.lük maçı da oynanır.
+649	Eleme yok: grup birincisi kazanır.
+650	En az 3 takım gerekir. Onları “Takımlar ve kadrolar” bölümünden ekle.
+651	gruplar ve eleme
+652	Sıran: {0}
+653	🎲 Rastgele takımlar
+654	Temizle
+655	Küçük spor salonu
+656	Çepeçevre tek tribün
+657	İki katlı
+658	Locaları olan büyük salon
+659	Nötr
+660	Soğuk (LED)
+661	Sıcak
+662	{0} koltuk
+663	🏟 Salon {0}
+664	🏟 Arena {0}
+665	Özel salon
+666	Otomatik salon (takıma uygun)
+667	🏟 Salon
+668	🏟 İç saha salonu – bu takım evinde oynarken salonun görünümü
+669	Salon adı
+670	Şehir
+671	Kapasite
+672	Tribünler
+673	Koltuklar
+674	Aydınlatma
+675	Saha
+676	Hücum bölgesi
+677	Serbest bölge
+678	Ahşap zemin
+679	👁 Salonu önizle
+680	🎲 Rastgele salon
+681	Otomatik
+682	‹ Salon düzenlemeye dön
+683	Hazır ligler ve turnuvalar
+684	Oynadığın takım
+685	💾 Lig olarak kaydet
+686	📦 Örnek paket
+687	Paket indiriliyor…
+688	Paket indirilemiyor – internetini kontrol et.
+689	Milletler Ligi
+690	Avrupa Şampiyonası
+691	Dünya şampiyonları ligi – TOP 6
+692	{0} bu ligde yok – {1} olarak oynuyorsun. Bunu “Oynadığın takım” bölümünden değiştirebilirsin.
+693	Önce en az 3 takım seç.
+694	Kaydedildi: {0}. Paket dışa aktarımına da dahil edilecek.
+695	Tamam: {0} eklendi, {1} güncellendi, lig ve turnuvalar: {2}.
+696	🏆 {0}
+697	📋 {0}
+698	Hayali Lig
+699	Hayali Kupa
+700	Polonya Ligi
+701	Ulusal Kupa
+702	🏆 Kupa dolabı
+703	Dolabı boşalt
+704	Dolap boşaltılsın mı? Kupalar ve rekorlar silinecek.
+705	şampiyonluk
+706	ikincilik
+707	üçüncülük
+708	turnuva
+709	Rekorlar
+710	Maçlar (galibiyet – mağlubiyet)
+711	En uzun galibiyet serisi
+712	(şu an {0})
+713	Oyuncularının sayıları · servis sayıları · blokları
+714	Bir maçta en çok sayı
+715	Kupalar ve dereceler
+716	Biten lig ve turnuvalardan kazanılan kupalar ve madalyalar burada görünecek.
+717	{0}. sıra
+718	elendi
+719	şampiyon: {0}
+720	🏅 Bireysel ödüller
+721	Turnuva MVP'si
+722	En skorer
+723	En iyi smaçör
+724	En iyi blokçu
+725	En iyi servisçi
+726	En iyi libero
+727	{0} sayı
+728	{0} hücum sayısı
+729	{0} blok
+730	{0} ace
+731	{0} savunma ve karşılama
+732	🏅 {0}: {1} ({2})
+733	🏅 MVP: {0}
+734	Kariyer
+735	kulüp antrenörü
+736	Sezon {0}
+737	💼 Antrenör kariyeri
+738	‹ Menü
+739	Bir kulüp seç. Yönetim bir sezon hedefi belirler ve takımı yıllarca sen yönetirsin: maçlar, oyuncu gelişimi, transferler ve bütçe.
+740	Sezon
+741	Kısa
+742	herkesle bir maç
+743	Tam
+744	Maç uzunluğu ve zorluk, son oyun ayarlarından alınır.
+745	📋 Ofis
+746	👥 Kadro
+747	🔁 Transferler
+748	📜 Geçmiş
+749	🎯 Yönetimin hedefi
+750	💰 Bütçe
+751	⭐ İtibar
+752	📅 Sezon
+753	Polonya Ligi {0}
+754	güç {0}
+755	Şampiyonluk yarışı (1.–2. sıra)
+756	Podyum (1.–3. sıra)
+757	Küme düşme (en az {0}. sıra)
+758	En az {0}. sıra
+759	▶ Sezona devam et
+760	▶ {0} sezonunu başlat
+761	🔁 Transfer dönemi
+762	Sezon başlamadan önce oyuncu alıp satabilirsin.
+763	#
+764	Oyuncu
+765	Yaş
+766	Reyting
+767	Değer
+768	Fiyat
+769	Sat
+770	Satın al
+771	İlk 7 oyuncu ilk altı ve libero, altındakiler yedek. Genç oyuncular gelişir, otuzdan sonra düşüşe geçer. Satılan oyuncunun yerine altyapıdan bir oyuncu gelir.
+772	Transfer dönemi yalnızca sezonlar arasında açıktır.
+773	Kadroda kimin yerine geçecek?
+774	Bütçe: {0}
+775	{0} bin PLN
+776	{0} mn PLN
+777	Kariyeri bitir
+778	Geçmiş ilk sezondan sonra görünecek.
+779	Sıra
+780	Hedef
+781	Şampiyon
+782	Yeni kariyer
+783	Görevin sona erdi: {0}
+784	Sezon özeti ›
+785	Yönetim memnun – “{0}” hedefine ulaşıldı.
+786	“{0}” hedefine ulaşılamadı.
+787	Sezon geliri: {0}.
+788	Yönetim gelecek sezon gelişme bekliyor.
+789	Son uyarı – bir kötü sezon daha kovulmak demek!
+790	Yönetim, üst üste üç kötü sezondan sonra antrenörü kovar.
+791	🏆 Şampiyon!
+792	{0} emekli oluyor – altyapıdan {1} ({2} yaş) katılıyor
+793	Transfer: {0}. {1} ayrılıyor.
+794	Kariyer bitirilsin mi? İlerleme silinecek (kupalar dolapta kalır).
+795	 · kariyer
+796	Undercut
+797	Yandan ayrık
+798	At kuyruğu
+799	Diken diken
+800	Mısır örgüsü
+801	Çıkmak için tekrar “Geri”ye bas
+802	🖥 Grafik kalitesi
+803	Düşük (pil tasarrufu)
+804	Orta
+805	Yüksek
+806	🎓 İlk kez mi? Eğitimi oyna
+807	🎓 Eğitimi oyna
+808	Anladım ›
+809	🎓 Eğitim
+810	Kolay bir rakibe karşı 15 sayılık kısa bir set oynayacaksın. Oyun her yeni beceride durur ve ne yapacağını anlatır. Tepki verdiğin anlar yavaşlatılır.
+811	🎯 Servis: hedef ve güç
+812	Parmağını rakip sahada topun gitmesini istediğin yere koy ve basılı tut. Güç çubuğu yükselip alçalır: yeşil bölgede bırak. Kırmızı fazla sert demek (aut riski yüksek).
+813	🏐 Servis: vuruş
+814	Oyuncu topu havaya atar. Topun etrafındaki halka kapanınca ekrana dokun.
+815	🙌 Karşılama
+816	Oyuncun topa otomatik olarak koşar. Halka kapanınca dokun. Beyaz işaret topun nereye düşeceğini gösterir: aut ise dokunma!
+817	🛡 Savunma
+818	Karşılamadaki gibi: halka kapanınca dokun. Ne kadar isabetli olursan pasörün için top o kadar iyi olur.
+819	🎛 Pas
+820	Altta topun kime gideceğini seç (yüksek kanat pası olan “Sol” en güvenlisidir), sağda ise hücum türünü: sert, yerleştirme, plase veya blok-aut.
+821	💥 Hücum
+822	Topun etrafındaki halka kapanınca rakip sahada vurmak istediğin noktaya dokun. Savunmacıların arasındaki boşluklara nişan al.
+823	✋ Blok
+824	Rakip hücum ettiğinde, topa vurduğu anda ekrana dokun. Blokçuların sıçrar.
+825	🎓 Eğitim tamamlandı! Şimdi hızlı maç, lig veya kariyer dene.
+826	Tekrar oyna
+827	Başarımlar
+828	Günlük görev:
+829	Tamamlanan görevler: #
+830	Yeni başarım
+831	Günlük görev tamamlandı!
+832	Çaylak
+833	Eğitimi tamamla
+834	İlk galibiyet
+835	Bir maç kazan
+836	Müdavim
+837	10 maç oyna
+838	Kazanan
+839	25 maç kazan
+840	Kıdemli
+841	100 maç oyna
+842	Seri
+843	Üst üste 5 maç kazan
+844	Servis ustası
+845	Bir maçta 3 servis sayısı yap
+846	Duvar
+847	Bir maçta 5 blok sayısı yap
+848	Maçın yıldızı
+849	Bir oyuncu bir maçta 20 sayı yapsın
+850	Ezici galibiyet
+851	Bir seti en az 10 sayı farkla kazan
+852	Kayıpsız zafer
+853	5 setlik bir maçı set kaybetmeden kazan
+854	Geri dönüş
+855	İlk seti kaybettikten sonra maçı kazan
+856	Çelik sinirler
+857	Bir tie-break kazan (5. set)
+858	Acıma yok
+859	Zor seviyede bir maç kazan
+860	Lig şampiyonu
+861	Bir lig kazan
+862	Kupa sahibi
+863	Bir turnuva kazan
+864	Madalya koleksiyoncusu
+865	Lig ve turnuvalarda 5 madalya kazan
+866	Sosyal
+867	Bir arkadaşınla online maç oyna
+868	Günlük antrenman
+869	7 günlük görev tamamla
+870	Bir maçta en az 2 servis sayısı yap
+871	Bir maçta en az 3 blok sayısı yap
+872	Oyuncularından biri bir maçta en az 10 sayı yapsın
+873	Bir seti en az 5 sayı farkla kazan
+874	Orta veya Zor seviyede bir maç kazan
+875	Set kaybetmeden bir maç kazan
+876	Gizlilik politikası
+877	Ulusal Kupa ›
+878	Ulusal Kupa #/#
+879	🏆 {0} devam ediyor.
+880	Sözleşmesiz ayrılıyor
+881	Bütçe yetersiz
+882	⚖ Dengeli
+883	🛡 Karşılama ve savunma
+884	🎯 Servis
+885	🧱 Blok
+886	🌱 Gençler
+887	🏋 Bu sezonki antrenman
+888	Seçilen alan, sezon sonunda oyuncular geliştiğinde daha hızlı gelişir.
+889	Sözleşmesi bitenler: #.
+890	Kadro sekmesinde karar ver
+891	Sözleşme
+892	bitiyor
+893	# yılına kadar
+894	Sözleşme uzat: {0}
+895	Serbest bırak
+896	Sözleşme son sezonundan sonra sona erer. ✍ 2 yıl uzatır, 👋 oyuncuyu serbest bırakır. Sezon başlamadan karar vermezsen oyuncu ayrılır.
+897	Serbest bırakılsın mı: {0}? Yerini bir altyapı oyuncusu alacak.
+898	✍ {0}: sözleşme bitiyor – Kadro sekmesinde uzat veya serbest bırak
+899	👋 {0} emekli oluyor – altyapıdan {1} (# yaş) katılıyor
+900	Ulusal Kupa: {0}.
+901	🏆 Ulusal Kupa!
+902	kazanıldı
+903	yarı final
+904	grup aşaması
+905	katılmadı
+906	Koşu ve esneme
+907	İkili pas çalışması
+908	Smaç sırası
+909	Isınma sona erdi
+910	ISINMA
+911	Geç ›
+912	İsabet: #/#
+913	Tam isabet!
+914	Oyuncuların sırayla vuruyor – halka kapanınca rakip sahaya dokun
+915	Servisi sarı hedefe at: halka kapanınca dokun
+916	Isındık! 🔥
+917	Fena olmayan ısınma
+918	Eller soğuk…
+919	#. sette daha iyi zamanlama
+920	Takımlar oyuna hazır
+921	🏃 Maç öncesi ısınma
+922	Etkileşimli
+923	Sadece izle
+924	Kapalı
+925	Oyuncular ısınmaya çıkıyor. Birazdan onları filede göreceğiz.
+926	Isınma sürüyor. İki takım da maça hazırlanıyor.
+927	Isınma zamanı! Önce koşu, sonra top.
+928	Şimdi smaç sırası. Halka kapanınca rakip sahaya dokun!
+929	Şimdi filede smaç sırası.
+930	Son olarak servis. Topun etrafındaki halka kapanınca dokun.
+931	Isınmanın sonunda servis çalışması.
+932	Harika ısınma! Takım hazır.
+933	Isınma bitti, birazdan başlıyoruz.
+934	Eller biraz soğuk ama maç daha yeni başlıyor.
+935	HÜCUM! Rakip sahada bir noktaya dokun
+936	♂ Erkekler
+937	♀ Kadınlar
+938	Göz rengi
+939	Kâküllü at kuyruğu
+940	Örgü
+941	Kulaklar
+942	Renk seç
+943	Ton
+944	Doygunluk
+945	Parlaklık
+946	Uygula
+947	takımı, Spike Six için 🏐 Oyunda: Takımlar ve kadrolar → İçe / dışa aktar → bu mesajın tamamını yapıştır → İçe aktar.
+948	Arkadaşına gönder
+949	📤 Arkadaşına gönder
+950	Takım gönderildi.
+951	Kopyalandı – arkadaşına bir mesajlaşma uygulamasında veya e-postada yapıştır.
+952	Paylaşım açılamadı – “Kopyala”yı kullan.
+953	Çevre deseni
+954	Düz
+955	Çizgili
+956	Gölgeli
+957	Saha çevresinde çerçeve
+958	Dama
+959	Yaylar
+960	Zemin sponsorları
+961	örn. ŞİRKET, MAĞAZA (boş = panolardaki gibi, “-” = yok)
+962	🏟 Salonlar
+963	Salonlar
+964	Ev sahibi takım
+965	🌐 Sunucu kulübü – salon yalnızca görüntülenebilir.
+966	💡 Tribünler ve aydınlatma
+967	🏐 Zemin
+968	📣 Zemin reklamı
+969	Sponsorlar (en fazla 4, virgülle ayır)
+970	örn. ŞİRKET, MAĞAZA
+971	Boş – panolardakiyle aynı reklamlar. Reklamsız zemin için “-” yaz.
+972	Salonu kaydet
+973	👁 Önizleme
+974	🎲 Rastgele
+975	Salon kaydedildi
+976	📁 Dosyadan şirket logosu
+977	Logoyu kaldır
+978	Logo küçültülüp zemine yerleştirilecek (sponsor adlarıyla dönüşümlü).
+979	Logo eklendi – salonu kaydet.
+980	Bu dosya okunamıyor – PNG, JPG veya SVG bir görsel seç.
+981	bu takım evinde oynarken görünür (ev sahibi)
+982	🖼 Sabit yerlerde logolar
+983	İkisi sol kenar çizgisinin yanında, üçü sahanın üzerinde. Saha logoları hafif şeffaftır, böylece çizgiler görünür kalır.
+984	Kenar – yakın yarı
+985	Kenar – uzak yarı
+986	Saha – yakın yarı
+987	Saha – orta (filenin altı)
+988	Saha – uzak yarı
+989	Değiştir
+990	Logo ekle
+991	🗣 Spiker sesi
+992	varsayılan
+993	erkek
+994	Müthiş hücum! Sayı Polonya'ya!
+995	{0} bugünün en skorer oyuncusu, şimdiden # {1}.
+996	{0} bugün filede duvar gibi – blokla şimdiden # {1}!
+997	{0} servislerde çok tehlikeli, şimdiden # {1}!
+998	{0} bugün kendinden geçmiş gibi savunma yapıyor, şimdiden # {1}!
+999	{0} artık #:# önde, rakip bir şeyleri değiştirmek zorunda.
+1000	{0} salonundaki tüm taraftarlara selamlar!
+1001	Tribünlerde yaklaşık # taraftar var!
+1002	servis sayısı
+1003	servis sayısı
+1004	servis sayısı
+1005	savunma
+1006	savunma
+1007	savunma
+1008	Taraftarlar oyuncularını coşkuyla desteklemeye devam ediyor!
+1009	Tribünlerde davullar, büyük bir final havası var!
+1010	Antrenörler kenardan her ralliyi dikkatle takip ediyor.
+1011	Pasör, rakip bloğu atlatmanın yolunu arıyor.
+1012	Karşılama isabetli olmalı, yoksa pas çok zorlaşır.
+1013	Servis bugün bu maçın kilit silahı.
+1014	Yedekler ayağa kalkmış, takım arkadaşlarını alkışlıyor.
+1015	İki takım da büyük bir kararlılıkla savunma yapıyor.
+1016	Taraftarlar dalga yapıyor!
+1017	Orta oyuncular bugün filede çok uyanık olmalı.
+1018	İlginç bilgi: libero, topa filenin üst kenarından yüksekte hücum edemez.
+1019	İlginç bilgi: voleybolda süre sınırı yoktur, son set bitene kadar oynanır.
+1020	İlginç bilgi: sert bir smaçtan sonra top saatte yüz kilometrenin üzerinde hıza ulaşabilir.
+1021	İlginç bilgi: erkekler voleybolunda file yüksekliği iki metre kırk üç santimdir.
+1022	İlginç bilgi: voleybol sahası on sekiz metre uzunluğunda ve dokuz metre genişliğindedir.
+1023	İlginç bilgi: bir takım, blok hariç topa en fazla üç kez dokunabilir.
+1024	İlginç bilgi: standart bir maçta tie-break yalnızca on beş sayıya oynanır.
+1025	İlginç bilgi: en iyi smaçörler yerden üç buçuk metrenin üzerine ulaşır.
+1026	Akıllıca kısa servis – {0}! Rakip hiç beklemiyordu!
+1027	{0} filenin hemen üstünden kısa servisle rakibi avlıyor!
+1028	{0} kısa servis attı ve kimse zamanında yetişemedi!
+1029	Ne kadar akıllıca! {0} topu filenin hemen arkasına bırakıyor.
+1030	Ace! {0} float servisle karşılayanları kandırdı!
+1031	{0} servisten sayı alıyor! Top havada dans etti.
+1032	{0} float servis atıyor – karşılamak imkânsız!
+1033	🤖 Botla online antrenman
+1034	İyi bağlantı
+1035	Orta bağlantı
+1036	Zayıf bağlantı (gecikme sıçramaları)
+1037	Bota karşı oyna
+1038	Bot başlatılıyor…
+1039	Bot başlamadı. Tekrar dene.
+1040	BOT ANTRENMANI
+1041	Diğer oyuncu oyundan ayrıldı
+1042	Diğer oyuncuyla bağlantı yok
+1043	Oyun duraklatıldı – geri dönmesi bekleniyor (# sn)
+1044	Oyun duraklatıldı – yeniden bağlanılıyor (# sn)
+1045	Diğer oyuncu maça geri dönmedi.
+1046	Diğer oyuncu maçtan ayrıldı veya internet bağlantısı koptu.
+1047	📢 Takım tanıtımı
+1048	Bayanlar baylar, takımları takdim etme zamanı! {0} ve {1}!
+1049	İlk altıyı tanıma zamanı! Önce konuk takım: {0}.
+1050	Maça hoş geldiniz! Sırada takım tanıtımı var, önce konuk takımla başlıyoruz.
+1051	Ve şimdi ev sahibi: {0}!
+1052	# numarayla, {0}!
+1053	{0}, # numara, {1}!
+1054	# numara, {0}.
+1055	TANITIM
+1056	maç
+1057	maç
+1058	maç
+1059	maç başına sayı
+1060	hücum etkinliği
+1061	maç başına blok
+1062	maç başına servis sayısı
+1063	mükemmel karşılama
+1064	maç başına savunma
+1065	güçlü yönleri
+1066	Takımlar hazır!
+1067	Takım tanıtımı
+1068	Dokun – sonraki oyuncu
+1069	Geç
+1070	{0} hazır! Hadi başlayalım!
+1071	Herkes sahada, heyecan yükseliyor!
+1072	Uzman
+1073	deneyimli oyuncular için
+1074	Zor veya Uzman seviyede bir maç kazan
+1075	Orta veya daha yüksek seviyede bir maç kazan
+1076	Boy (cm)
+1077	📋 Maçı simüle et
+1078	Kendin oyna: {0} – {1}
+1079	MAÇIN OYUNCUSU
+1080	MAÇIN OYUNCUSU
+1081	Ödülü organizatör takdim ediyor
+1082	hücum
+1083	blok
+1084	👕 Desen
+1085	Desen rengi
+1086	👟 Ayakkabılar
+1087	Taban
+1088	📁 Göğüs logosu
+1089	Göğüs logosu
+1090	Logoyu değiştir
+1091	👁 Forma önizlemesi
+1092	Forma
+1093	Logo eklendi – korumak için takımı kaydet.
+1094	Bu görsel okunamıyor.
+1095	Düz
+1096	Düz, kenar şeritli
+1097	Dikey çizgili
+1098	Yatay çizgili
+1099	Göğüs bandı
+1100	Çapraz kuşak
+1101	Yan paneller
+1102	Kontrast kollar
+1103	Omuzlar ve kollar
+1104	V şeritli
+1105	Yarım yarım
+1106	Renk geçişli
+1107	İnce çizgili
+1108	Forma tasarımcısı:
+1109	👕 Forma tasarımcısı
+1110	Renkler
+1111	Çoraplar
+1112	Libero numaraları
+1113	Desen:
+1114	Göğüste sponsor logosu
+1115	✂ Arka planı kaldır
+1116	◧ Sol
+1117	▣ Orta
+1118	◨ Sağ
+1119	Yatay
+1120	Yükseklik
+1121	Boyut
+1122	Logo sırtta da olsun (numaranın üstünde)
+1123	Ayakkabılar
+1124	Ön
+1125	Arka
+1126	↻ Arka
+1127	Yakın plan
+1128	Kadın
+1129	Erkek
+1130	Takım forması kaydedildi.
+1131	logo
+1132	Raster noktalar
+1133	Çapraz çizgili
+1134	🏠 İç saha forması
+1135	✈ Deplasman forması
+1136	Takım, forması rakibinkine benzediğinde deplasman formasını otomatik giyer. Libero forması, ayakkabılar ve logo ortaktır.
+1137	Deplasman formasını kaldır
+1138	İç saha forması
+1139	Deplasman forması
+1140	Sırt logosu
+1141	📁 Sırt logosu
+1142	Göğüstekiyle aynı logo
+1143	▲ Numaranın üstünde
+1144	▼ Numaranın altında
+1145	{0}, {1} yılında kuruldu.
+1146	{0} – taraftarlar {1} takımına böyle diyor.
+1147	{0} takımının kaptanı {1}.
+1148	{0} yaklaşık {1} milyon nüfusa sahip.
+1149	{0} yaklaşık {1} bin nüfusa sahip.
+1150	{0} şehrinden {1} nehri geçiyor.
+1151	{0}, {1} bölgesini temsil ediyor.
+1152	{0} başkent.
+1153	{0} bugün burada oynamak için yaklaşık {1} kilometre yol yaptı.
+1154	{0} voleybolseverleri ağırlıyor!
+1155	Bu bir derbi! Tribünler her zamankinden sıcak.
+1156	Derbi günü! Taraftarlar bu maçları dört gözle bekler.
+1157	Derbi – kimse tek bir topu bile bırakmayacak!
+1158	Kulüp profili:
+1159	🏛 Kulüp profili
+1160	📍 Haritada şehir
+1161	Kuruluş
+1162	Lakap
+1163	Derbi rakibi
+1164	Kaptan
+1165	Kulüp ve şehir hakkında
+1166	Spiker için bilgiler – her satıra bir tane
+1167	Birkaç cümle – spiker maç sırasında okur
+1168	🔍 Şehir ara…
+1169	Haritada bir şehre dokun veya ara. Herhangi bir yere dokunup kendi adını da yazabilirsin.
+1170	Yer adı
+1171	Seç
+1172	Özel yer
+1173	Spiker ayrıca şunu söyleyecek:
+1174	Kulüp profili kaydedildi.
+1175	mn
+1176	bin
+1177	yakl.
+1178	yok
+1179	seçilmedi
+1180	Yakınlaştır
+1181	Uzaklaştır
+1182	ör. Kartallar
+1183	Telefonunu yan çevir
+1184	Spike Six yatay ekranda oynanır.
+1185	⛶ Yatay tam ekran
+1186	Zayıf manşetçi
+1187	Top karşıya geçti!
+1188	Geçen top cezalandırıldı!
+1189	Kolay top!
+1190	Fileye temas
+1191	Fileye temas!
+1192	Orta çizgi hatası
+1193	Orta çizgi hatası!
+1194	Serviste ayak hatası
+1195	Serviste ayak hatası!
+1196	Çift vuruş
+1197	Çift vuruş!
+1198	Hakem fileye temas diyor! Sayı rakibe.
+1199	Blokçu fileye dokundu – hata!
+1200	Blokta fileye temas, o ralli için yazık oldu.
+1201	Orta çizgi hatası! Ayak karşı alanda.
+1202	Blokçu orta çizginin üzerine indi – hata.
+1203	Ayak hatası! Servisçi dip çizgiye bastı.
+1204	Çizgi hakemi bayrağı kaldırıyor – serviste ayak çizgide.
+1205	Çift vuruş! Hakem o pası affetmedi.
+1206	Pasör topu tuttu – düdük çalıyor.
+1207	Savunma hücumunu okudu!
+1208	Set istatistikleri
+1209	Hücum sayıları
+1210	Hücum verimi
+1211	Blok sayıları
+1212	Olumlu manşet
+1213	Kendi hataları
+1214	Setin en iyisi
+1215	manşetçi – sıradaki hücum onda
+1216	Sıçrayarak float
+1217	Sıçrayarak float:
+1218	kısa bir koşu ve falsosuz vuruş – top float servis gibi dalgalanır ama daha hızlı gider. Sıçrayarak servisten daha güvenli, yerden float servisten daha tehlikeli.
+1219	Servis değişikliği: {0} – {1} {2} oyuna giriyor
+1220	Servis için oyuncu değişikliği. {0} sadece servis atmak için oyuna giriyor.
+1221	{0}: {1} {2} geri dönüyor
+1222	Pozisyon hatası
+1223	Pozisyon hatası!
+1224	Pozisyon hatası! Oyuncular karşılamada sırayı karıştırdı.
+1225	İkinci hakem pozisyon hatası çalıyor – ralli olmadan sayı.
+1226	Karşılamada karışıklık, oyuncu sırası yanlış – pozisyon hatası.
+1227	Filede düello!
+1228	Düelloyu kazandı!
+1229	Düello kazanıldı
+1230	{0} file üstündeki düelloyu kazanıyor!
+1231	File bandının üstünde mücadele – {0} daha güçlü!
+1232	Düello ve sayı – havada {0} daha güçlü!
+1233	Kandırdı!
+1234	Orta oyuncu çabuk topta – {0} tek bloğa karşı bitiriyor!
+1235	Harika pas! Blok ortayı takip etti ve {0} önünde blok olmadan vurdu.
+1236	Slide
+1237	Pası libero atıyor
+1238	Pası pasör çaprazı atıyor
+1239	Pası smaçör atıyor
+1240	Pası orta oyuncu atıyor
+1241	TEMAS YOK – AUT
+1242	Çift değişiklik: {0} – {1} {2} ve {3} {4} oyuna giriyor
+1243	Çift değişiklik: {0}. Filede üç hücumcu.
+1244	{0}: ilk altıdaki pasör ve pasör çaprazı geri dönüyor
+1245	🟨 Sarı kart: {0} – {1}
+1246	Sarı kart: {0}, sebep: {1}.
+1247	🟥 Kırmızı kart: {0} – sayı rakibe
+1248	Kırmızı kart! {0} bir sayı kaybediyor.
+1249	itiraz
+1250	oyunu geciktirme
+1251	Kırmızı kart
+1252	Kırmızı kart! Hakemin sabrı taştı – sayı rakibe.
+1253	Maçtaki ikinci ceza ve bu kez kırmızı – ceza sayısı.
+1254	Hızlı +%10
+1255	Çok hızlı +%20
+1256	Oyuncu değişikliği: {0} – {3} {4} yerine {1} {2}. Sahadaki {5} soyadlı oyuncu sayısı değişmiyor 😄
+1257	Aynı soyadlı iki oyuncu arasında değişiklik. Sahadaki {0} soyadlı oyuncu sayısı değişmiyor.
+1258	Antrenör
+1259	Yardımcı antrenör
+1260	ad ve soyad
+1261	{0} takımının antrenörü {1}, yardımcısı {2}.
+1262	{0} kulübesinde: antrenör {1} ve yardımcı antrenör {2}.
+1263	{0} takımının antrenörü {1}.
+1264	{0} kulübesinde antrenör {1}.
+1265	Antrenör {0} takımı topluyor.
+1266	Antrenör {0} oyunculara bir şeyler söylemek istiyor.
+1267	{0} tahtaya bir şeyler çiziyor.
+1268	📹 Challenge · {0} · {1} sn
+1269	bu setteki son hak
+1270	2 hak kaldı
+1271	Karar geçerli · {0}: bu sette 1 challenge hakkı kaldı
+1272	Karar geçerli · {0}: bu sette challenge hakkı kalmadı
+1273	Hakemin kararı geçerli. {0} bu setteki iki challenge hakkını da kullandı.
+1274	Kalan challenge:
+1275	skorun yanında, takım kısaltmasının yanındaki sarı 📹 kareler. Her başarısız challenge bir hak götürür; iki başarısızdan sonra set sonuna kadar video inceleme isteyemezsin. Her yeni set yine iki hakla başlar.
+1276	Antrenör
+1277	Yardımcı antrenör
+1278	{0} takımının antrenörü {1}, yardımcısı {2}.
+1279	{0} takımının antrenörü {1}, yardımcısı {2}.
+1280	{0} takımının antrenörü {1}, yardımcısı {2}.
+1281	{0} takımının antrenörü {1}.
+1282	{0} kulübesinde antrenör {1}.
+1283	Antrenör {0} takımı topluyor.
+1284	Antrenör {0} takıma bir şeyler söylemek istiyor.
+1285	Gönderildi: {0}.
+1286	Takımlarım
+1287	📤 Hepsini paylaş
+1288	Paylaşım açılamadı – İçe / dışa aktar bölümünde “Kopyala”yı kullan.
+1289	Spike Six takımları 🏐 Oyunda: Takımlar ve kadrolar → İçe / dışa aktar → “Dosyadan” (veya mesajın tamamını yapıştır) → İçe aktar.
+1290	Spike Six turnuvası 🏐 Oyunda: Takımlar ve kadrolar → İçe / dışa aktar → “Dosyadan” (veya mesajın tamamını yapıştır) → İçe aktar. Sonra Turnuva bölümündeki hazır listeden seç.
+1291	Spike Six ligi 🏐 Oyunda: Takımlar ve kadrolar → İçe / dışa aktar → “Dosyadan” (veya mesajın tamamını yapıştır) → İçe aktar. Sonra Lig bölümündeki hazır listeden seç.
+1292	Tamam: {0}.
+1293	düşük
+1294	orta
+1295	yüksek
+1296	Çaylak
+1297	Amatör
+1298	Lig oyuncusu
+1299	Profesyonel
+1300	Milli oyuncu
+1301	Yıldız
+1302	Efsane
+1303	Klasik
+1304	Beyaz-mavi
+1305	Beyaz-kırmızı
+1306	Plaj
+1307	Gece
+1308	Altın
+1309	Pembe
+1310	Gökkuşağı
+1311	Güneşli
+1312	Ateş
+1313	Buz
+1314	Mor
+1315	Yeşil
+1316	Gökkuşağı
+1317	top
+1318	iz
+1319	unvan
+1320	seviye
+1321	Açıldı
+1322	seviyeye kadar
+1323	sonraki
+1324	sv.
+1325	Top
+1326	Sert vuruştan sonraki iz
+1327	galibiyet
+1328	online maç
+1329	lig
+1330	turnuva
+1331	Bir maç oyna
+1332	Bir maçta en az 4 servis sayısı at
+1333	Bir maçta en az 5 blok sayısı al
+1334	Bir oyuncun bir maçta en az 15 sayı atsın
+1335	3 veya 5 setlik bir maç kazan
+1336	5 maç kazan
+1337	8 maç oyna
+1338	15 servis sayısı at
+1339	20 blok sayısı al
+1340	Zor veya Uzman seviyesinde 3 maç kazan
+1341	12 set kazan
+1342	Bir lig veya turnuvayı bitir
+1343	gün
+1344	gün
+1345	gün üst üste
+1346	haftalık görev
+1347	Haftalık görev tamamlandı!
+1348	günlük görev
+1349	tüm görevler
+1350	Tüm günlük görevler tamamlandı!
+1351	Günlük görevler
+1352	Tamamlanan görevler
+1353	Üçü birden
+1354	Haftalık görev
+1355	Gün serisi
+1356	Her gün en az bir maç oyna – üst üste geçen her gün daha fazla XP verir (en fazla 200).
+1357	Rekor
+1358	Isındın
+1359	3 gün üst üste oyna
+1360	Bir hafta voleybol
+1361	7 gün üst üste oyna
+1362	Durdurulamaz
+1363	30 gün üst üste oyna
+1364	Haftalık plan
+1365	Bir haftalık görevi tamamla
+1366	10. seviyeye ulaş
+1367	⭐ Seviye
+1368	🔥 En uzun galibiyet serisi
+1369	📅 En uzun gün serisi
+1370	🏐 Bir oyuncunun bir maçta en çok sayısı
+1371	🎯 Bir maçta en çok servis sayısı
+1372	🧱 Bir maçta en çok blok
+1373	💥 En farklı set galibiyeti
+1374	🏆 Kazanılan maçlar
+1375	🥇 Kazanılan lig ve turnuvalar
+1376	Arkadaş
+1377	Sen
+1378	Arkadaşlarınla yarış
+1379	Takma adın
+1380	ör. Elif
+1381	Arkadaşına meydan oku
+1382	Arkadaşının rekorlarını yükle
+1383	Öndesin:
+1384	/
+1385	rekor
+1386	Rekorlarını bir arkadaşına gönder – o da kendininkileri gönderince burada yan yana göreceksin.
+1387	Önce bir takma ad gir.
+1388	Spike Six rekorlarım. Geçebilir misin? Kupa Odası'nda yükle.
+1389	Bunlar Spike Six rekorları değil.
+1390	Rekorlar yüklendi
+1391	Bağlantı yok – telefonun çevrimiçi olunca paket listesi görünecek.
+1392	Paket listesi yükleniyor…
+1393	YENİ
+1394	takım
+1395	en iyisi Kadınlar modunda
+1396	Yeniden indir
+1397	İndir
+1398	İndiriliyor…
+1399	🌐 Takım paketleri
+1400	İndirilebilir lig ve kupalı kurgusal kulüpler. Zaman zaman yenileri eklenir.
+1401	Dağlardan 8 kurgusal kadın kulübü, bir lig ve bir kupa.
+1402	8 kurgusal sahil kulübü, bir lig ve bir kupa.
+1403	Örnek paket – 8 kurgusal kulüp, bir lig ve bir kupa.
+1404	🔔 Görev hatırlatıcısı
+1405	Telefon ayarlarından Spike Six bildirimlerini aç.
+1406	her gün saat
+1407	seriyi bozma! Yeni günlük görevler seni bekliyor.
+1408	3 yeni günlük görev ve bir haftalık görev seni bekliyor. Bir maça ne dersin?
+1409	Yeni görevleri ve gün serini günde bir kez hatırlatalım mı? (Ayarlar'dan değiştirebilirsin.)
+1410	Hatırlatıcı: her gün saat
+1411	🔔 Hatırlatıcılar
+1412	Kupa Odası'nda gör
+1413	Reklamsız
+1414	Sınırsız kendi takımın ve oyuncun
+1415	Her takım için forma ve logo tasarımcısı
+1416	Kendi salonların
+1417	Kendi lig ve turnuvaların
+1418	Arkadaşlara gönderilecek lig ve tüm takım paketleri
+1419	Platin top ve iz
+1420	Sonsuza dek ücretsiz: oyunun tamamı – maçlar, lig, turnuva, online, görevler, seviyeler, takım paketi indirme ve kendine ait bir takım.
+1421	Premium, Spike Six Android uygulamasında (Google Play) mevcut.
+1422	Premium satın al
+1423	Satın alımı geri yükle
+1424	Reklam gizliliği
+1425	aktif
+1426	Premium'un var. Teşekkürler!
+1427	Premium bizden hediye – en başından beri oynadığın için teşekkürler!
+1428	Google Play açılıyor…
+1429	Ödeme bekleniyor – Google onaylayınca Premium açılacak.
+1430	Satın alma tamamlanmadı.
+1431	Google Play şu an kullanılamıyor – daha sonra tekrar dene.
+1432	Satın alımlar kontrol ediliyor…
+1433	Premium aktif.
+1434	Bu Google hesabında Premium satın alımı bulunamadı.
+1435	Premium aktif – teşekkürler!
+1436	Premium ile reklam yok – Ayarlar'a bak
+1437	Reklam izle
+1438	çift XP
+1439	Ücretsiz sürümde kendine ait bir takımın var
+1440	Daha fazla takım düzenlemek Premium'a dahil.
+1441	Daha fazla takım Premium ile oluşturulabilir.
+1442	Ücretsiz sürümde bir takım düzenleyebilirsin. Bunu takımın yap
+1443	Yalnızca önizleme. Ücretsiz sürümde bir takım düzenlersin
+1444	Özel salonlar Premium'a dahil. Tasarlayıp önizleyebilirsin – kaydetmek için Premium gerekir.
+1445	Özel lig ve turnuvalar Premium'a dahil. Hazır ligler ve indirilen paketler ücretsiz.
+1446	Kendi lig ve turnuvalarını göndermek Premium'a dahil.
+1447	Tüm takımları tek seferde göndermek Premium'a dahil. Tek bir takım ücretsiz gönderilebilir.
+1448	Daha fazla takım için forma tasarımcısı Premium'a dahil.
+1449	Daha fazla takım için kulüp profili Premium'a dahil.
+1450	Platin
+1451	Yüksek at kuyruğu
+1452	İki örgü
+1453	Topuz
+1454	Küt kesim
+1455	Uzun, açık
+1456	Oyuncu ekipmanı
+1457	Dizlik
+1458	Bileklik
+1459	Kolluk
+1460	Takım renkleri
+1461	Siyah
+1462	Beyaz
+1463	Siyah
+1464	Standart
+1465	Yüksek
+1466	Yok
+1467	Uzun
+1468	Sol kol
+1469	Sağ kol
+1470	İki kol
+1471	Dokulu kısa kesim
+1472	Geriye taranmış
+1473	Ortadan ayrılmış
+1474	Dağınık
+1475	Sahte mohikan
+1476	Kıvırcık, yanlar kısa
+1477	Premium olmadan arkadaşının takımıyla
+1478	maç oynayabilirsin (rakip olarak – sınırsız).
+1479	Arkadaşının takımıyla misafir maç hakkın bitti
+1480	Premium ile sınırsız oynayabilirsin.
+1481	Onu ücretsiz tek takımın da yapabilirsin. Yapalım mı?
+1482	Arkadaşın takımı – misafir maç
+1483	Numara ve isim
+1484	Numara stili
+1485	Dış hatlı
+1486	3D gölge
+1487	Düz
+1488	Dış hat
+1489	Sırtta isim
+1490	TEKRAR
+1491	Sonraki
+1492	Önceki
+1493	Kapalı
+1494	Depolama alanı doldu – kullanılmayan takımları veya logoları sil, yoksa oyunu kapatınca değişikliklerin kaybolur.
+1495	Canavar blok! {0} fileyi kapatıyor!
+1496	Top çizgiye değdi
+1497	çizgiden # cm içeride
+1498	çizginin # cm dışında
+1499	Neyi kontrol ediyoruz?
+1500	📏 İçeri / aut
+1501	✋ Blok teması
+1502	🕸 Fileye temas
+1503	fileye temas kontrol ediliyor
+1504	FİLEYE TEMAS
+1505	FİLEYE TEMAS YOK
+1506	CHALLENGE · BLOK
+1507	CHALLENGE · FİLE
+1508	Mola challenge'ı: {0}
+1509	Mola challenge'ı! {0} antrenörü her şey açık görünse de video inceleme istiyor – muhtemelen sadece rakibin serisini bölmek için.
+1510	Mola challenge'ı! {0} antrenörü her şey açık görünse de video inceleme istiyor – muhtemelen sadece rakibin serisini bölmek için.
+1511	Bu bir mola challenge'ına benziyor – {0} antrenörü takımına nefes aldırıyor.
+1512	Bu bir mola challenge'ına benziyor – {0} antrenörü takımına nefes aldırıyor.
+1513	Fileye çarptı!
+1514	Top file bandını sıyırdı!
+1515	Fileye çarptı… ve düşüyor!
+1516	Fileden ace! Şans {0} tarafında.
+1517	Top file bandında yuvarlandı ve düştü – sayı: {0}!
+1518	File yardım etti – ace: {0}! Karşılayanların hiç şansı yoktu.
+1519	Nerelisin?
+1520	Ülken ev sahibi olur: başladığın milli takım, onun renklerindeki taraftarlar, kulüp profilindeki harita ve salon. Dil ayrıca ayarlanır.
+1521	🌍 Başka ülke
+1522	Başka ülke
+1523	🏳 Ülken
+1524	Uçan daire (kubbe altında yuvarlak kase)
+1525	Oval arena (kazan)
+1526	📷 Fotoğraf
+1527	Kamerayı döndürmek için sürükle; yakınlaştırmak için iki parmak veya fare tekerleği
+1528	📸 Fotoğrafı kaydet
+1529	Fotoğrafı kaydet
+1530	Fotoğraf kaydedildi
+1531	Fotoğraf kaydedilemedi
+1532	Dostluk
+1533	Ekip
+1534	Arkadaşlar
+1535	Oyunu öner
+1536	Kodun
+1537	önerilen arkadaş
+1538	“Dostluk” topu
+1539	“Arkadaşlar” izi
+1540	“Ekip” topu
+1541	Bir arkadaşına öner
+1542	Teşekkür gönder
+1543	Arkadaşından kod (SPK-… veya DZK-…)
+1544	Kodu gir
+1545	Arkadaşın senin kodunu girer ve ödül kazanır. Sonra sana bir teşekkür kodu gönderir – onu girdiğinde öneri senin hesabına sayılır.
+1546	Kopyalandı – bir mesajlaşma uygulamasına yapıştır.
+1547	Benimle Spike Six – 6'ya 6 voleybol – oyna! 🏐 Kupa Odası → Oyunu öner bölümüne {0} kodumu gir, ikimiz de ödül kazanalım.
+1548	Spike Six'i önerdiğin için teşekkürler! 🏐 Teşekkür kodumu Kupa Odası → Oyunu öner bölümüne gir: {0}
+1549	Bu senin kendi kodun – arkadaşlarına gönder.
+1550	Bir arkadaş kodu yalnızca bir kez girilebilir.
+1551	Teşekkürler! “Dostluk” topunu kazandın. Arkadaşına bir teşekkür gönder – o da ödül kazansın.
+1552	Bu teşekkür başka bir oyuncu için.
+1553	Geçersiz kod.
+1554	Bu öneri zaten sayıldı.
+1555	Öneri sayıldı! Önerilen arkadaşlar: {0}.
+1556	koltuk
+1557	Uçan Daire'ye hoş geldiniz! Düz kubbesinin altındaki bu yuvarlak arena bir efsane – dolduğunda duvarlar gürültüden titriyor.
+1558	Ginásio do Sol'a hoş geldiniz! Oval bir kazan ve on altı bin ses – burada voleybol karnaval gibi duyuluyor.
+1559	Palazzetto Azzurro'ya hoş geldiniz! Ahşap zeminli, iki katlı, sıkışık bir salon – taraftarlar sahanın hemen üstünde.
+1560	Arena Sakura'ya hoş geldiniz! Aydınlık, modern bir arena ve her savunmayı alkışlayan bir seyirci.
+1561	Hoş geldiniz, burası {0}! Tribünler {1} taraftar alıyor.
+1562	Uçan Daire
+1563	Hoş geldiniz, burası {0}!
+1564	Tribünler {0} taraftar alıyor.
+1565	Düz kubbe altında yuvarlak bir arena – dolduğunda duvarlar gürültüden titriyor.
+1566	Tezahüratların karnaval gibi duyulduğu oval bir kazan.
+1567	Sahanın hemen üstünde iki kat tribün – atmosfer her rallide yükseliyor.
+1568	İki kat tribün ve ahşap zemin – taraftarlar sahanın hemen üstünde.
+1569	Devasa, modern bir arena – tam bir şov olacak gibi.
+1570	Antrenörün her sözünü duyabileceğin samimi bir salon.
+1571	Arkadaşlar
+1572	Arkadaş eklemek ve onların seviyesini, rekorlarını ve son maçlarını anında görmek için bir profil oluştur. Öneriler de otomatik olarak sayılır.
+1573	Profil oluştur
+1574	Oyun sunucusu yalnızca takma adını, ülkeni ve oyun istatistiklerini saklar – e-posta ve gerçek isim yok. Bunları yalnızca eklediğin arkadaşlar görebilir. Profilini istediğin zaman silebilirsin. 16 yaşından küçüksen bir ebeveyninden izin iste.
+1575	Başka bir telefonda profilin mi var?
+1576	Hesap kodu
+1577	Profili taşı
+1578	çevrimdışı – bilinen son veriler
+1579	Arkadaş davet et
+1580	Yenile
+1581	Arkadaşın kodu (SPK-…)
+1582	Arkadaş ekle
+1583	seni arkadaş olarak eklemek istiyor
+1584	Kabul et
+1585	Kabul bekleyen gönderilmiş davetler: {0}
+1586	son oynama
+1587	Henüz arkadaşın yok. Birine kodunu gönder veya bir arkadaşının kodunu gir.
+1588	Profil ve hesap kodu
+1589	Gizle
+1590	Göster
+1591	Güvenli bir yerde sakla – profilini yeni bir telefona taşımanı sağlar. Kimseye gösterme.
+1592	Profili sunucudan sil
+1593	Arkadaşının kodunu SPK-XXXXX biçiminde gir.
+1594	Artık arkadaşsınız!
+1595	Zaten arkadaşsınız.
+1596	Davet gönderildi – arkadaşın bunu Kupa Odası'nda görecek.
+1597	Arkadaşlardan çıkarılsın mı?
+1598	Online profilin silinsin mi? Arkadaşların ve profilin sunucudan kaldırılacak. Telefonundaki Kupa Odası kalır.
+1599	Profil sunucudan silindi.
+1600	Online profilin sunucudan kaldırıldı.
+1601	Takma ad: 2–16 harf veya rakam, küfür yok.
+1602	Bu kodla bir oyuncu yok.
+1603	Arkadaş listesi dolu (100).
+1604	Çok fazla deneme – biraz sonra tekrar dene.
+1605	Geçersiz hesap kodu.
+1606	Bir şeyler ters gitti – lütfen tekrar dene.
+1607	Profil oluşturuldu! Kodunu arkadaşlarına gönder.
+1608	Profil taşındı: {0}
+1609	Arkadaşlık isteği: {0}
+1610	bugün
+1611	dün
+1612	{0} gün önce
+1613	Arkadaşlarla
+1614	online maç · davet et
+1615	🤝 Arkadaşlar
+1616	Dosya açılamadı.
+1617	Bu bir Spike Six dosyası değil.
+1618	“{0}” ligi / turnuvası
+1619	lig ve turnuvalar: {0}
+1620	(takımlar: {0})
+1621	“{0}” takımı
+1622	takımlar: {0}
+1623	Bir arkadaşından geldi: {0}. Oyuna eklensin mi?
+1624	Önce online maçı bitir.
+1625	Arkadaşının dosyası bekliyor – maçtan sonra soracağız.
+1626	Spike Six takımı 🏐 Uygulama sende var mı? Dosyaya dokun ve Spike Six'i seç – takım kendiliğinden eklenir. Tarayıcıda: Takımlar ve kadrolar → İçe / dışa aktar → bu mesajın tamamını yapıştır → İçe aktar.
+1627	Spike Six takımları 🏐 Uygulama sende var mı? Dosyaya dokun ve Spike Six'i seç – takımlar kendiliğinden eklenir. Tarayıcıda: Takımlar ve kadrolar → İçe / dışa aktar → “Dosyadan” → İçe aktar.
+1628	Spike Six turnuvası 🏐 Uygulama sende var mı? Dosyaya dokun ve Spike Six'i seç – turnuva kendiliğinden eklenir. Tarayıcıda: Takımlar ve kadrolar → İçe / dışa aktar → “Dosyadan” → İçe aktar. Sonra Turnuva bölümündeki hazır listeden seç.
+1629	Spike Six ligi 🏐 Uygulama sende var mı? Dosyaya dokun ve Spike Six'i seç – lig kendiliğinden eklenir. Tarayıcıda: Takımlar ve kadrolar → İçe / dışa aktar → “Dosyadan” → İçe aktar. Sonra Lig bölümündeki hazır listeden seç.
+1630	Elleri çek
+1631	Eller çekildi
+1632	Eller çekildi!
+1633	Eller çekildi – aut!
+1634	Eller harika çekildi! {0} blok-aut denedi ve topu auta vurdu.
+1635	Blokçu ellerini akıllıca çekiyor – {0} auta vuruyor!
+1636	Eller yukarıda… ve çekildi! {0} auta vuruyor.
+1637	Elleri çek:
+1638	rakip bloğuna vurduğunda oyun kısa bir süre yavaşlar ve “✋ Elleri çek” düğmesi çıkar. Top auta gidiyorsa ellerini çek: blok teması olmazsa hata hücumcunundur. İçeri gidiyorsa ellerini yukarıda tut, blok durdurabilir. Bilgisayar da bazen ellerini çeker.
+1639	BLOK
+1640	Normal
+1641	Çaprazı kapat
+1642	Paraleli kapat
+1643	Blok yönü:
+1644	rakip hücum kurarken sağda bir BLOK paneli çıkar: “Çaprazı kapat” veya “Paraleli kapat” bloğu o yöne kaydırır. Kapalı yöne yapılan hücum daha kolay bloklanır, açık yönde ise savunman zaten bekliyor. Bilgisayar bazen bunu görüp öbür tarafa vurur.
+1645	🔁 Rövanş?
+1646	🔁 Rakibin rövanş istiyor – oyna!
+1647	Rakip bekleniyor…
+1648	Oyuncuların – sezon
+1649	Takımınla bir maç oyna – oyuncularının tüm sezon istatistikleri burada toplanacak.
+1650	Önceki sezon
+1651	en çok sayı
+1652	hücum
+1653	blok
+1654	maçın MVP'si
+1655	Servis sayıları
+1656	Retro
+1657	Bayram
+1658	Şampiyon
+1659	günlük görev
+1660	bir lig veya turnuva kazan
+1661	Yeni top
+1662	Kupa Odası'nda seç.
+1663	Destek!
+1664	Harika destek!
+1665	{0} topu bloktan kurtarıyor!
+1666	Destek geldi – oyun devam!
+1667	Destek! Top bloktan döndü – halka kapanınca dokun
+1668	Top yana kaçtı!
+1669	Tribünlerde yaklaşık {0} taraftar!
+1670	çizgiden {0} cm içeride
+1671	{0} cm dışarıda
+1672	Maçın oyuncusu {0}! Organizatörler ödülü takdim ediyor.
+1673	Maçın oyuncusu {0}! Organizatörler ödülü takdim ediyor.
+1674	{0} numara, {1}.
+1675	{0} numarayla, {1}!
+1676	Oyun duraklatıldı – diğer oyuncu bekleniyor ({0} sn)
+1677	Oyun duraklatıldı – yeniden bağlanılıyor ({0} sn)
+1678	Hedefte: {0}/{1}
+1679	Ligim
+1680	Turnuvam
+1681	Lig / turnuva adı:
+1682	Rekorlar yüklendi: {0} – Kupa Odası'nda gör.
+1683	Rekorlar okunamıyor.
+1684	Yetişemedi
+1685	Ulaşamadı
+1686	Kandırdı!
+1687	Kontrol edemedi!
+1688	Hücumcunun üstüne!
+1689	Karşılamadan sonra geç kaldı
+1690	Doğrudan savunmacıya – kontrol etmek imkânsız!
+1691	Top savunmacıdan sekip uzaklaşıyor!
+1692	Müthiş smaç, savunmacı kontrol edemedi!
+1693	En iyi blokçu
+1694	En iyi hücumcu
+1695	Setin en iyisi
+1696	Blokçu fileye dokundu – hata!
+1697	Blokçu orta çizginin üzerine indi – hata.
+1698	Ayak hatası! Servisçi dip çizgiye bastı.
+1699	Pasör topu tuttu – düdük çalıyor.
+1700	File bandının üstünde mücadele – {0} daha güçlü!
+1701	Düello ve sayı – havada {0} daha güçlü!
+1702	Orta oyuncu çabuk topta – {0} tek bloğa karşı bitiriyor!
+1703	File yardım etti – ace: {0}! Karşılayanların hiç şansı yoktu.
+1704	Blokçu ellerini akıllıca çekiyor – {0} auta vuruyor!
+1705	{0} yoruldu – oyuncu değiştir (⇄)
+1706	Harika pas! Blok ortayı takip etti ve {0} önünde blok olmadan vurdu.
+1707	Eller harika çekildi! {0} blok-aut denedi ve topu auta vurdu.
+1708	{0} kazandı!
+1709	Set topu: {0}
+1710	Maç topu: {0}
+1711	{0} için set topu!
+1712	{0} için maç topu!
+1713	🎬 Paylaş
+1714	🎬 Son ralli
+1715	Tekrarı paylaş
+1716	Bu telefon oyunun videosunu kaydedemiyor
+1717	Video kaydedildi
+1718	Video kaydedilemedi
+1719	Kaydedilecek ralli yok
+1720	İtalya Ligi
+1721	Brezilya Ligi
+1722	Arjantin Ligi
+1723	ABD Ligi
+1724	Fransa Ligi
+1725	Almanya Ligi
+1726	Japonya Ligi
+1727	Slovenya Ligi
+1728	Sırbistan Ligi
+1729	Kanada Ligi
+1730	Hollanda Ligi
+1731	Ülkene özel takım paketleri yakında geliyor.
+1732	🎓 Ders 1/5: Servis
+1733	Her ralli servisle başlar. Top rakip sahaya düşecek şekilde iki servis at. Rallinin geri kalanını bilgisayar senin yerine oynar.
+1734	🎓 Ders 2/5: Hücum
+1735	Rakip servis atar, takımın kendi kendine karşılar ve pas verir. Sen hücum edersin: top rakip sahaya geçecek şekilde iki kez vur.
+1736	🎓 Ders 3/5: Blok
+1737	Şimdi rakibin hücumuna karşı savunma yapıyorsun. Vuruş anında ekrana dokun, blokçuların sıçrasın. Topa blokla en az bir kez dokun.
+1738	🎓 Ders 4/5: Servis karşılama
+1739	Rakip sana servis atıyor. 2 servisi pasöre düzgün karşıla: topun etrafındaki halka kapanınca dokun.
+1740	🎓 Ders 5/5: Oyun hızı
+1741	Oyun hızlandırılabilir. 3 kısa ralli izle: normal, hızlı ve çok hızlı. Sonra beğendiğin hızı seç (daha sonra Ayarlar'dan değiştirebilirsin).
+1742	Servis karşılama
+1743	Oyun hızı
+1744	İyi!
+1745	Harika! Ders tamamlandı
+1746	Bir kez daha – yapabilirsin!
+1747	Sorun değil – maçta pratik yaparsın. Devam!
+1748	Hangi hız sana uygun?
+1749	Oyun hızını seç. Başlangıç için Normal öneriyoruz. İstediğin zaman Ayarlar'dan değiştirebilirsin.
+1750	🧹 Baştan başla
+1751	Takımları, ilerlemeyi ve ayarları siler
+1752	Baştan başlansın mı? Takımların, salonların, liglerin, kupaların, seviyen ve ayarların silinecek (Premium kalır). Bu işlem geri alınamaz.
+1753	zorlu rakip
+1754	Premium ile kaydet
+1755	Bu formayı beğendin mi? Premium ile kaydet ve onunla oyna.
+1756	👀 Önizleme – her şeyi dene. Formayı ve logoyu kaydetmek için Premium gerekir.
+1757	⭐ Premium
+1758	⭐ Premium ile kaydet
+1759	zorlu
+1760	🔋 Pil tasarrufu
+1761	Pil tasarrufu
+1762	Otomatik
+1763	açık
+1764	Telefonun yetişemiyor – pil tasarrufu açılıyor (30 fps). Bunu Ayarlar'dan değiştirebilirsin.
+1765	Yeni salon
+1766	Salon
+1767	+ Yeni salon
+1768	Salonu sil
+1769	Salonu sil
+1770	Takımsız salonlar
+1771	Takım salonları (ev sahibi)
+1772	Takımsız salon – turnuva formatında seç
+1773	Yeni salon – bir ad ve şehir ver, sonra turnuva formatında seç.
+1774	turnuva formatında seç (gruplar, yarı finaller, final)
+1775	Takımımın salonu
+1776	Salonlar ve şehirler
+1777	Tüm turnuva
+1778	Ev sahibinin salonunda
+1779	Turnuvadaki gibi
+1780	Grup
+1781	Salon yapısı
+1782	Boş alanlar = seçilen tribün tipindeki gibi. Gerçek bir salonu yeniden yaratmak için kullan.
+1783	Çatı
+1784	Salon tipindeki gibi
+1785	Kafes kirişli düz
+1786	Kubbe
+1787	Kemerli
+1788	Çatı rengi
+1789	Sol tribün
+1790	Sağ tribün
+1791	Sahanın arkasındaki tribün (karşı)
+1792	Kameranın arkasındaki tribün
+1793	Sıra sayısı
+1794	Az sıra
+1795	Daha az sıra
+1796	Daha çok sıra
+1797	Çok sıra
+1798	Tribün eğimi
+1799	Hafif
+1800	Dik
+1801	Çok dik
+1802	Koltuklar – desen
+1803	Tek renk
+1804	Şeritler (birkaç sırada bir)
+1805	Bölümler
+1806	Mozaik
+1807	Koltuklarda yazı
+1808	İkinci koltuk rengi
+1809	ör. ARENA
+1810	Video ekranı
+1811	Sahanın üstünde küp
+1812	Duvarda ekran
+1813	İki ekran (iki dip çizginin arkasında)
+1814	Ekran yok
+1815	Duvar rengi
+1816	Tribünlerin çevresinde LED şerit
+1817	Evet
+1818	Hayır
+1819	Gün ışığı
+1820	Duvarlarda yüksek pencereler
+1821	Çatıda tavan pencereleri
+1822	Pencereler ve tavan pencereleri
+1823	Taslak – kaydedilmemiş değişiklikler geri yüklendi. Salonda oynamak için onu kaydet.
+1824	Kaydedilmemiş salon değişiklikleri taslak olarak saklandı – bu salonu açtığında geri gelir.
+1825	Taslak – kaydedilmemiş değişiklikler geri yüklendi.
+1826	Vazgeç
+1827	Takımın kayıtlı sürümü geri yüklendi.
+1828	Spiker için salon bilgileri – her satıra bir tane
+1829	Arkadaş takımlarıyla misafir maç hakların bitti
+1830	Premium ile sınırsız oyna.
+1831	Bu takımı ücretsiz tek takımın olarak da ayarlayabilirsin
+1832	Ayarlansın mı?
+1833	Arkadaş takımları – misafir maç
+1834	Arkadaş salonları: misafir maç hakların bitti – otomatik bir salonda oynanıyor. Premium ile tüm salonlar.
+1835	Arkadaşın salonu – misafir maç
+1836	Premium olmadan arkadaşlarının takım ve salonlarıyla toplam
+1837	📨 Arkadaşına gönder
+1838	Tamam: salonlar eklendi
+1839	Onları turnuva formatında (🏟 Salonlar ve şehirler) ve salon editöründe seç.
+1840	“{0}” salonu
+1841	salonlar: {0}
+1842	Spike Six salonu 🏐 Uygulama sende var mı? Dosyaya dokun ve Spike Six'i seç – salon otomatik olarak eklenir. Tarayıcıda: Takımlar ve kadrolar → İçe / dışa aktar → “Dosyadan” → İçe aktar.
+1843	Özel salonlar:
+1844	“Salonlar” bölümünde herhangi bir salonu yeniden yaratabilirsin: tribün şekli, çatı, ekranlar, koltuk renkleri, zemin, logolar ve spikerin okuduğu bilgiler. Takımsız salonlar turnuva gruplarına, yarı finallere ve finale atanabilir. “📨 Arkadaşına gönder” salonu dosya olarak gönderir.
+1845	Taslak:
+1846	takım ve salon editörlerindeki değişiklikler otomatik olarak taslak olarak saklanır (listede 📝). “Kaydet” demeden çıkarsan bir dahaki sefere geri gelir; “Vazgeç” kayıtlı sürümü geri yükler.
+1847	🤝 Arkadaş takımları ve salonlarıyla sınırsız maç
+1848	Arkadaş takımlarıyla kalan misafir maç:
+1849	Bundan sonra bu turnuvanın devamı için Premium gerekir ya da bu takımı ücretsiz takımın olarak ayarla. Başlansın mı?
+1850	Bir arkadaşın takımı ücretsiz takımın olarak yalnızca bir kez ayarlanabilir – bu hak kullanıldı. Düzenleme Premium'da.
+1851	Şuradan kopyala…
+1852	Salon görünümü kopyalandı – ad ve şehir korundu. İstediğini değiştir ve kaydet.
+1853	devam eden turnuva
+1854	turnuva ayarları
+1855	Salonun atandığı yer:
+1856	Bu maçlar ev sahibinin salonunda oynanacak.
+1857	All-Stars – Beyaz
+1858	All-Stars – Lacivert
+1859	All-Star Maçı
+1860	Lige dön
+1861	All-Star Maçı'na hoş geldiniz! {0} yıldızları tek salonda!
+1862	Büyük bir voleybol şöleni – All-Star Maçı! Burada yalnızca ligin yıldızları oynar.
+1863	🎯 Antrenmanlar
+1864	🎯 Antrenmanlar – tek bir beceride 10 deneme, puan ve yıldız. Rekorunu kır!
+1865	– tek bir beceride 10 deneme, puan ve yıldız. Rekorunu kır!
+1866	Antrenmanlar
+1867	Antrenman
+1868	Antrenman tamamlandı
+1869	Yıldızlar: 10 denemede 4, 6 ve 8 başarılı.
+1870	rekor
+1871	Yeni rekor
+1872	Yeni rekor!
+1873	deneme
+1874	Sayı!
+1875	10 servis at. İçeri düşen her top için bir puan, servis sayısı için bir puan daha. Rakip gerçekten karşılıyor!
+1876	Rakip maçtaki gibi servis atar – sert ve zayıf noktalara. En az “İyi” olan her karşılama için bir puan, “Mükemmel!” için bir puan daha.
+1877	10 hücum. Rakip sahaya geçen her top için bir puan, sayıyla biten hücum için bir puan daha. Bloğu geç!
+1878	Rakip 10 kez hücum eder. Vurduğu anda dokun – her blok için bir puan.
+1879	Hedefler
+1880	Rakip sahada bir hedef parlıyor. Ona 10 servis at: merkez 50 puan, halkalar 25 ve 10. Rakip karşılamaz – önemli olan topun düştüğü yer.
+1881	Tam isabet!
+1882	Hedef ıskalandı
+1883	isabet
+1884	Hata yapana kadar servis karşıla – karşılama en az “İyi” olmalı. Her topta rakip daha sert servis atar. Serin ne kadar uzun olacak?
+1885	Seri bitti
+1886	karşılama
+1887	Yıldızlar: 100, 200 ve 300 puan.
+1888	Yıldızlar: 3, 6 ve 10'luk seri.
+1889	Servis antrenmanı. On deneme – sahayı hedefle ve servis sayısı için zorla!
+1890	Karşılama antrenmanı. Servisler sert geliyor – sakin eller, doğrudan pasöre!
+1891	Hücum antrenmanı. Pasörden on pas – bloğu geç!
+1892	Blok antrenmanı. Smaçörü izle ve vuruş anında sıçra!
+1893	İsabet antrenmanı! Hedef karşı tarafta bekliyor – nişancılığını göster.
+1894	Karşılama serisi! Bakalım hatasız ne kadar dayanacaksın.
+1895	Antrenman zamanı – hadi başlayalım!
+1896	Güzel!
+1897	İşte böyle!
+1898	Çok iyi!
+1899	Sakin ve kendinden emin.
+1900	Bu sefer olmadı.
+1901	Sakin ol, sıradaki deneme.
+1902	Yazık – moralini bozma!
+1903	Tekrar – odaklan.
+1904	Servis sayısı! Rakibe hiç şans yok!
+1905	Ace! İşte servis böyle atılır!
+1906	Sayı! Doğrudan yere çaktı!
+1907	Hücumdan sayı – müthiş vuruş!
+1908	Mükemmel karşılama! Pasörün tüm seçenekleri açık!
+1909	Mükemmel – tam isabet!
+1910	Tam isabet! Kusursuz bir servis!
+1911	Tam merkez! Keskin nişancı!
+1912	Merkeze yakın – çok iyi servis.
+1913	Yirmi beş puan, neredeyse kusursuz!
+1914	Hedefin kenarında ama sayılır!
+1915	On puan – hedefi ancak sıyırdı.
+1916	Hedef dışı – bir dahakine daha iyi nişan al.
+1917	Iska. Sakin ol – ortayı hedefle.
+1918	Üst üste üç karşılama!
+1919	Üst üste beş – rakip temposunu artırıyor!
+1920	Sekiz! Servisler sertleşiyor ve sen hâlâ sağlamsın!
+1921	Üst üste on! İşte milli takım seviyesi!
+1922	On beş! İnanılmaz bir seri!
+1923	Üst üste yirmi! Bir karşılama efsanesi!
+1924	Seri bitti. Bir dahakine daha uzun!
+1925	Seri bozuldu – ama iyi mücadeleydi!
+1926	Antrenman tamamlandı. Tekrar dene – yıldız çok yakın!
+1927	Bir yıldız kazandın! Çalışmaya devam.
+1928	Çok iyi – iki yıldız!
+1929	Muhteşem antrenman – üç yıldız!
+1930	File! Bu deneme yandı.
+1931	File – deneme yandı
+1932	Salonların – adıyla birlikte tüm salon
+1933	Şablonlar – yalnızca görünüm
+1934	Salon atandı
+1935	Uygulamak için “Salonu kaydet”e dokun.
+1936	Takımların yerleşik salonları
+1937	Senin salonun
+1938	Yerleşik salon:
+1939	Otomatik salon:
+1940	Ev sahibi takımlar
+1941	Atamayı kaldır
+1942	takım yok – turnuvalar için salon
+1943	Takım ata…
+1944	Takım yeniden kendi salonunda oynuyor
+1945	iç saha maçlarını şurada oynuyor:
+1946	Takıma yerleşik salon
+1947	Ayrı bir salon yap
+1948	Tamam: salon artık ayrı ve
+1949	iç saha maçlarını orada oynuyor. Onu başka takımlara da atayabilirsin.
+1950	ev sahibi takım
+1951	Takımın kendi salonu
+1952	Spiker için bilgiler
+1953	Spiker için turnuva bilgileri – her satıra bir tane
+1954	Bilgileri kaydet
+1955	Bilgiler kaydedildi
+1956	Kayıtlı
+1957	Kayıtlı turnuvalar
+1958	Devam et
+1959	Kayıtlı turnuva yüklendi
+1960	Kayıtlı turnuvayı sil
+1961	Yeni bir turnuva başlatılsın mı? Mevcut olan kaydedilecek – “📂 Kayıtlı” bölümünden ona dönebilirsin.
+1962	Çok mu yavaş? Eğitim bilerek daha sakin oynanıyor. Sonunda oyun hızını seçeceksin ve istediğin zaman Ayarlar'dan değiştirebilirsin.
+1963	🏛 Takım profili ve bilgiler
+1964	AUT
+1965	GÜÇ
+1966	Oyunun yeni sürümü indirildi.
+1967	Yeniden başlat
+1968	Sonra
+1969	Türkiye Ligi
+1970	Türkiye’nin başkenti Ankara, en büyük şehri ise iki kıtaya yayılan İstanbul.
+1971	Türkiye Kadın Milli Takımı 2023’te hem Milletler Ligi’ni hem de Avrupa Şampiyonası’nı kazandı.
