@@ -4575,7 +4575,7 @@ function clubFacts(t, other, away) {
   if (c.nick) L.push(`${c.nick} – tak kibice mówią o drużynie ${nm}.`);
   if (c.cap) { const p = (t.players || []).find(p => p.no === c.cap); if (p) L.push(`Kapitanem drużyny ${nm} jest ${p.name}.`); }
   if (ci) {
-    if (ci.pop >= 1000) L.push(`${ci.n} liczy około ${String((ci.pop / 1000).toFixed(1)).replace('.', ',')} mln mieszkańców.`); else if (ci.pop >= 2) L.push(`${ci.n} liczy około ${ci.pop} tysięcy mieszkańców.`);
+    if (ci.pop >= 1000) L.push(`${ci.n} liczy około ${(ci.pop / 1000).toFixed(1).replace(/\.0$/, '').replace('.', LANG === 'en' ? '.' : ',')} mln mieszkańców.`); else if (ci.pop >= 2) L.push(`${ci.n} liczy około ${ci.pop} tysięcy mieszkańców.`);
     if (ci.rv) L.push(`Przez miasto ${ci.n} przepływa rzeka ${ci.rv}.`);
     if (ci.reg && ci.cc === 'PL') L.push(`${nm} reprezentuje województwo ${ci.reg}.`);
     if (ci.cap) L.push(`${ci.n} to stolica kraju.`);
@@ -9406,7 +9406,7 @@ function clRead() { const facts = $('clFacts').value.split('\n').map(x => x.trim
   return {y: +$('clYear').value || undefined, nick: $('clNick').value.trim() || undefined, desc: $('clDesc').value.trim() || undefined, facts: facts.length ? facts : undefined, rival: $('clRival').value || undefined, cap: +$('clCap').value || undefined}; }
 // podgląd: co komentator powie sam z siebie (z miasta i danych klubu)
 function clAuto() { const t = {...teamById(edId), name: $('edName').value || teamById(edId).name, city: clCityTmp, club: {...clRead(), facts: [], desc: undefined}};
-  const L = clubFacts(t); $('clAuto').innerHTML = L.length ? '🎙 ' + esc(TR('Komentator powie też:')) + ' ' + L.map(x => '„' + esc(TR(x)) + '”').join(' ') : ''; }
+  const L = clubFacts(t); $('clAuto').innerHTML = L.length ? '🎙 ' + esc(TR('Komentator powie też:')) + ' ' + L.map(x => ({en: '“', pt: '“', es: '«', it: '«'}[LANG] || '„') + esc(TR(x)) + ({en: '”', pt: '”', es: '»', it: '»'}[LANG] || '”')).join(' ') : ''; }
 function clubClose(ok) { if (ok) { edClub = JSON.parse(JSON.stringify(clRead())); edCity = clCityTmp; } $('clubDlg').hidden = true; if (ok && !teamById(edId).srv && edSave(true)) edMsg(TR('Zapisano kartę klubu.')); }
 // ---- mapa świata ----
 let MAPD = null;
