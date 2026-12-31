@@ -3342,7 +3342,10 @@ async function voiceList() {
   } catch (e) {}
   vs = vs.filter(v => v.lang.toLowerCase().replace('_', '-').startsWith(LANG));
   for (const v of vs) { const k = v.name + ' ' + v.uri; v.male = !V_FEM.test(k) && V_MALE.test(k); }
-  vs.sort((a, b) => b.male - a.male);
+  // v3.27: najpierw męskie, wśród nich lokalne (działają bez internetu)
+  vs.sort((a, b) => (b.male - a.male) || (/local/i.test(b.name) - /local/i.test(a.name)));
+  // v3.27: przy pierwszym uruchomieniu silnik mowy bywa jeszcze niegotowy i zwraca pustą listę – spróbuj ponownie
+  if (!vs.length && (VOICE.retry = (VOICE.retry || 0) + 1) <= 6) setTimeout(voiceList, 1500);
   VOICE.list = vs; const want = LS.get('siatk-vname-' + LANG, null);
   voiceUse(vs.find(v => v.name === want) || vs.find(v => v.male) || vs.find(v => v.v && v.v === VOICE.plv) || vs[0] || null);
 }
