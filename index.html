@@ -4002,6 +4002,7 @@ function planNext() {
   const tw = {x: cp.x, z: cp.z};
   if (type === 'attack' && safeO) { const back = team === 0 ? .15 : -.15; pl.gx = tw.x; pl.gz = tw.z + back; pl.spd = 6.4; pl.jumpPeak = -9; }
   else if (type === 'attack') {
+    if (pl.sk && ball.kind === 'set') { if (tC - now < SK_C - .05 && !(pl.sk.tA >= 0)) pl.sk = null; else if (!(pl.sk.tA >= 0)) pl.sk.t0 = tC - SK_C; } else pl.sk = null;
     const left = Math.max(.15, tC - now - .12);
     if (!isFront(pl) && ball.kind === 'set' && toL(team, tw).z > .9) pipeAppr(pl, team, tw, tC);
     else {
@@ -4140,7 +4141,7 @@ function doPass(P, q) {
   // piłka leci prosto w zawodnika, a przyjęcie się nie udało: nie przelatuje „przez” niego, tylko odbija się od rąk/ciała
   if (q < 0 && d <= .75 && ball.kind !== 'pass' && ball.kind !== 'set' && shank(P, q, d, true)) return;
   const reach = ball.kind === 'attack' || ball.kind === 'tip' ? 1.44 : 1.4;
-  if (q < 0 || (d > reach && !cln)) { pl.anim = 'dive'; pl.animT = now; sfx('squeak', pl.x); if (P.user || d > reach) floatTxt(pl, d > reach ? 'Nie sięgnął' : 'Pudło'); return; }
+  if (q < 0 || (d > reach && !cln)) { pl.anim = 'dive'; pl.animT = now; rzutStart(pl, b.x, b.z); sfx('squeak', pl.x); if (P.user || d > reach) floatTxt(pl, d > reach ? 'Nie sięgnął' : 'Pudło'); return; }
   pl.anim = d > .8 ? 'dive' : 'pass'; pl.animT = now;
   if (P.user) q = clamp(q + aD(pl, 'rec'), 0, 1);
   if (d > .8) q *= .65;
@@ -4251,9 +4252,12 @@ function doSet(P) {
   if (pl.role !== 'S') { sp = {...sp, h: sp.h + .45, T: sp.T * 1.22}; if (!demo || Math.random() < .4) floatTxt(pl, pl.lib ? 'Wystawia libero' : 'Wystawia ' + ROLE_PL[pl.role]); }
   const q = clamp(1 - err / 3.5, .25, 1);
   const w = toW(t, sp.x + rnd() * (1 - q) * 1.2, Math.max(.35, sp.z + rnd() * (1 - q) * .8));
-  const T = sp.T * (err > 2.2 ? 1.15 : 1);
-  ball.lastToucher = pl; ball.intended = att; ball.setH = sp.h;
-  launch(b, {x: w.x, y: sp.h, z: w.z}, T, t, 'set');
+  let T = sp.T * (err > 2.2 ? 1.15 : 1), sh = sp.h, tw = w;
+  if (att) att.sk = null;
+  const SK = ch === 'L' && err <= 1.6 ? skPlan(t, att, toL(t, w), T) : null; // wystawa dopasowana do nabiegu ze skrzydła
+  if (SK) { T = SK.T; sh = SK.h; tw = toW(t, SK.ball.x, SK.ball.z); att.sk = SK; }
+  ball.lastToucher = pl; ball.intended = att; ball.setH = sh;
+  launch(b, {x: tw.x, y: sh, z: tw.z}, T, t, 'set');
   sfx('set', b.x);
   if (ch === 'X') { // środkowy wyskakuje do krótkiej jako wabik
     const mb = o.M, mw = toW(t, .3, .55);
@@ -5993,7 +5997,41 @@ function setMuted(m) {
 
 // ================= symulacja =================
 let shake = 0, netShake = 0;
+// v3.27: rzut po piłkę (tylko z nowymi modelami): gra przesuwa zawodnika zgodnie z animacją „rzut” (2,12 m w 1,13 s)
+const RZ_D = [[0, 0], [.233, .28], [.367, .66], [.5, 1.08], [.6, 1.4], [.733, 1.74], [.933, 2.02], [1.133, 2.12]], RZ_T0 = .25;
+const rzDroga = t => window.ZawodnikWyglad && ZawodnikWyglad.droga ? ZawodnikWyglad.droga('rzut', t) : rzDroga0(t);
+const rzDroga0 = t => { for (let i = 1; i < RZ_D.length; i++) if (t <= RZ_D[i][0]) { const a = RZ_D[i - 1], b = RZ_D[i]; return a[1] + (b[1] - a[1]) * Math.max(0, t - a[0]) / (b[0] - a[0]); } return 2.12; };
+const rzT = u => { const t = RZ_T0 + u; return t < 1.133 ? t : 1.133 + (t - 1.133) * 1.6; }; // czas animacji; od 1,13 s szybsze wstawanie
+function rzutStart(p, bx, bz) {
+  if (!window.__glb || !__glb.ready || p.rz || state !== 'rally') return;
+  const dx = bx - p.x, dz = bz - p.z, d = Math.hypot(dx, dz); if (d < 1.2 || d > 3.4) return; // bliżej: zwykła obrona nisko
+  p.rz = {x0: p.x, z0: p.z, ux: dx / d, uz: dz / d, k: clamp((d - .4) / (2.12 - rzDroga(RZ_T0)), .5, 1), t0: now};
+}
+// v3.27: atak ze skrzydła z pełnym nabiegiem (tylko z nowymi modelami, animacja „atak_skrzydlo”): nabieg 1,53 s przed uderzeniem,
+// 3,06 m do kontaktu (razem 3,44 m), po skosie ok. 30° do środka; wystawa leci w punkt kontaktu z animacji
+const SK_C = 1.533, SK_L = 1.867, SK_D = 3.06, SK_F = .45;
+function skPlan(t, att, wl, setT) {
+  if (!window.__glb || !__glb.ready || !window.__glbHitH || NET.live || TUT.on || demo && Math.random() < .5) return null;
+  const hh = __glbHitH(t, teams[t].indexOf(att)); if (!hh) return null;
+  const sg = wl.x < 0 ? 1 : -1, s30 = .5, c30 = .866, s8 = .139, c8 = .99;
+  const body = {x: wl.x - sg * s8 * SK_F, z: Math.max(.45, wl.z + c8 * SK_F)}, st = {x: body.x - sg * s30 * SK_D, z: body.z + c30 * SK_D};
+  const W0 = toW(t, st.x, st.z), W1 = toW(t, st.x + sg * s30, st.z - c30), F0 = toW(t, body.x, body.z), F1 = toW(t, body.x + sg * s8, body.z - c8);
+  const walk = Math.hypot(W0.x - att.x, W0.z - att.z) / 6 + .12;
+  const T = Math.max(setT, SK_C + walk, 1.6); if (T > 2.15) return null; // za mało czasu na dojście do startu nabiegu: zwykły atak
+  return {T, h: hh, ball: {x: wl.x, z: body.z - c8 * SK_F}, x0: W0.x, z0: W0.z, ux: W1.x - W0.x, uz: W1.z - W0.z, fx: F1.x - F0.x, fz: F1.z - F0.z, t0: now + T - SK_C};
+}
+const skDroga = t => window.ZawodnikWyglad && ZawodnikWyglad.droga ? ZawodnikWyglad.droga('atak_skrzydlo', t) : t / 1.867 * 3.44;
 function movePl(p, dt) {
+  if (p.sk) { const S = p.sk, t = now - S.t0;
+    if (t >= SK_L || state !== 'rally' && state !== 'over') { p.sk = null; p.gx = p.x; p.gz = p.z; }
+    else if (t < 0) { S.tA = null; p.gx = S.x0; p.gz = S.z0; p.spd = Math.max(p.spd, 6); } // dojście na start nabiegu
+    else { S.tA = t; const dd = skDroga(t), nx = S.x0 + S.ux * dd, nz = S.z0 + S.uz * dd;
+      p.vx = (nx - p.x) / dt; p.vz = (nz - p.z) / dt; p.vel = Math.hypot(p.vx, p.vz); p.x = nx; p.z = p.t === 0 ? Math.max(.25, nz) : Math.min(-.25, nz); p.gx = p.x; p.gz = p.z;
+      const k = (now - p.jumpPeak) / .42; p.y = Math.abs(k) < 1 ? p.jumpH * (1 - k * k) : 0; return; } }
+  if (p.rz) { const R = p.rz, u = now - R.t0, t = R.tA = rzT(u); // tA: czas animacji dla modelu
+    if (t >= 2.6 || state === 'serve' || state === 'toss') p.rz = null;
+    else { const dd = (rzDroga(t) - rzDroga(RZ_T0)) * R.k; let nx = R.x0 + R.ux * dd, nz = R.z0 + R.uz * dd; nz = p.t === 0 ? Math.max(.25, nz) : Math.min(-.25, nz);
+      p.vx = p.vz = 0; p.vel = 0; p.x = nx; p.z = nz; p.y = 0; return; } }
   const A = p.appr;
   if (A && now > A.tL + .05) { p.appr = null; if (A.after) [p.gx, p.gz, p.spd] = A.after; else { p.gx = A.bx; p.gz = A.bz; } }
   else if (A && now >= A.tJ) { // lot do przodu w wyskoku
