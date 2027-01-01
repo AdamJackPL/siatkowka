@@ -8828,6 +8828,16 @@ function save() {
   window.claude?.hot?.snapshot?.(() => ({opts, score, sets, setNo, serveTeam, zones: teams.map(t => t.map(p => p.zone))}));
 }
 let overDone = false, inComp = false;
+// v3.27: po 5 rozegranych meczach, zaraz po wygranej, gra prosi o opinię w Google Play (okno Google; samo pilnuje limitu).
+// Potem najwcześniej po kolejnych 10 meczach i 30 dniach. Tylko w aplikacji na Androida.
+function reviewAsk(win) {
+  const R = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Review; if (!R) return;
+  const n = (+LS.get('siatk-rvN', 0) || 0) + 1; LS.set('siatk-rvN', n);
+  const last = +LS.get('siatk-rvT', 0) || 0, nx = +LS.get('siatk-rvAt', 5) || 5;
+  if (!win || n < nx || Date.now() - last < 30 * 864e5) return;
+  LS.set('siatk-rvT', Date.now()); LS.set('siatk-rvAt', n + 10);
+  setTimeout(() => { try { R.ask(); } catch (e) {} }, 2500);
+}
 function showOver() {
   if (overDone) return; overDone = true; document.getElementById('again').classList.remove('pulse');
   if (!demo) clearResume();
@@ -8851,6 +8861,7 @@ function showOver() {
   if (TUT.on && TUT.drill) { document.getElementById('overT').innerHTML = '<b>' + esc(TR('Trening ukończony')) + '</b>'; document.getElementById('overS').textContent = TUT.drill.msg || '';
     document.getElementById('overM').textContent = TR(TUT.drill.id === 'tgt' ? 'Gwiazdki: 100, 200 i 300 pkt.' : TUT.drill.id === 'ser' ? 'Gwiazdki: seria 3, 6 i 10.' : 'Gwiazdki: 4, 6 i 8 udanych prób na 10.'); document.getElementById('again').textContent = TRx('Jeszcze raz'); }
   else if (TUT.on) { try { const G = cabGet(); achCheck(G, {tut: 1}); LS.set(CAB_KEY, G); } catch (e) {} document.getElementById('overM').textContent = '🎓 Samouczek ukończony! Teraz zagraj szybki mecz, ligę albo karierę.'; document.getElementById('again').textContent = 'Jeszcze raz'; }
+  if (!demo && !TUT.on && !NET.live) reviewAsk(win); // v3.27: prośba o opinię w Google Play po kilku meczach
   document.getElementById('over').hidden = false;
   document.body.classList.remove('playing');
 }

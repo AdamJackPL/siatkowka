@@ -19,6 +19,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(IncomingPlugin.class);
         registerPlugin(UpdatePlugin.class);
         registerPlugin(KomentatorPlugin.class);
+        registerPlugin(ReviewPlugin.class);
         super.onCreate(savedInstanceState);
         // ekran nie gaśnie w trakcie meczu
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);

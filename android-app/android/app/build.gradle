@@ -60,6 +60,7 @@ dependencies {
     implementation "com.google.android.gms:play-services-ads:24.4.0"
     implementation "com.google.android.ump:user-messaging-platform:3.2.0"
     implementation "com.google.android.play:app-update:2.1.0"
+    implementation "com.google.android.play:review:2.0.2"
     testImplementation "junit:junit:$junitVersion"
     androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
     androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
