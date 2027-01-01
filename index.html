@@ -405,7 +405,7 @@ body.photo #wrap > *:not(#gl):not(#photoBar):not(#photoPad) { visibility: hidden
       <div id="fmtFx" class="panel" hidden style="margin:6px 0;padding:8px"><label class="clTa"><span id="fmtFxT"></span><textarea id="fmtFxA" maxlength="3500" rows="4" placeholder="Turniej rozgrywamy od 2019 roku.&#10;Ostatni finał wygrali Sokoły po tie-breaku."></textarea></label>
         <div class="row small"><button class="go" id="fmtFxS">Zapisz ciekawostki</button><button id="fmtFxX">Anuluj</button></div></div>
       <div class="fgrid"><div class="fopts" id="fmtOpts"></div>
-        <div><label class="myT">Grasz jako <select id="fmtMy"></select></label><span class="cap" id="fmtTc"></span><div class="tlist" id="fmtList"></div><div class="row small" style="margin-top:6px"><button id="fmtAuto">🎲 Losuj drużyny</button><button id="fmtClear">Wyczyść</button><button id="fmtSave">💾 Zapisz jako ligę</button><button id="fmtShare">📤 Przekaż znajomemu</button></div></div></div>
+        <div><label class="myT">Grasz jako <select id="fmtMy"></select></label><span class="cap" id="fmtTc"></span><div class="tlist" id="fmtList"></div><div class="row small" style="margin-top:6px"><button id="fmtAuto">🎲 Losuj drużyny</button><button id="fmtClear">Wyczyść</button><button id="fmtSave">💾 Zapisz jako ligę</button><button id="fmtShare">📤 Przekaż znajomemu</button><button id="fmtIO">⇄ Import / eksport</button></div><div id="fmtIOBox" class="panel" hidden style="margin:6px 0;padding:8px"><div class="lbl" style="margin:0 0 4px">Liga / turniej razem z drużynami i halami – skopiuj albo wklej</div><textarea id="fmtIOTa" rows="6" style="width:100%;font:12px/1.35 monospace" spellcheck="false"></textarea><div class="row small"><button id="fmtIOExp">Eksportuj</button><button id="fmtIOCopy">Kopiuj</button><button id="fmtIOImp">Importuj</button><label class="btn">Z pliku<input type="file" id="fmtIOFile" accept=".json,.txt,application/json,text/plain" hidden></label></div></div></div></div>
     </div>
   </div>
   <div id="settings" class="ov" hidden>
@@ -6285,8 +6285,8 @@ function logoConvert(file, MW = 480, MH = 180, LIM = 150000) {
   const tex = FLOOR.tex = canvasTex(W * PPM, L * PPM, (g, w, h) => FLOOR.cur ? FLOOR.draw(g, w, h, FLOOR.cur.w, FLOOR.cur.H) : FLOOR.draw(g, w, h, 'POLSKA')); // v2.78: każde przerysowanie (np. po wyczyszczeniu płótna przez Androida) używa bieżącej hali, nie „POLSKA”
   const floor = new T3.Mesh(new T3.PlaneGeometry(W, L), std('#ffffff', {map: tex, roughness: .28, envMapIntensity: .65}));
   floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
-  const outer = new T3.Mesh(new T3.PlaneGeometry(140, 140), std('#141f36', {roughness: .9}));
-  outer.rotation.x = -Math.PI / 2; outer.position.y = -.01; outer.receiveShadow = true; scene.add(outer);
+  const outer = new T3.Mesh(new T3.PlaneGeometry(140, 140), std('#141f36', {roughness: .9, polygonOffset: true, polygonOffsetFactor: 4, polygonOffsetUnits: 8}));
+  outer.rotation.x = -Math.PI / 2; outer.position.y = -.04; outer.receiveShadow = true; scene.add(outer);
 }
 
 // siatka, słupki, antenki, stanowisko sędziego
@@ -6763,8 +6763,8 @@ function floor2(G, H, L) {
   const tex = canvasTex(Math.round(Wm * PPM), Math.round(Dm * PPM), (g, w, h) => { g.fillStyle = out; g.fillRect(0, 0, w, h);
     if (H.fl2 === 'pole') { g.fillStyle = 'rgba(0,0,0,.12)'; for (let x = 0; x < w; x += .14 * PPM * 6) g.fillRect(x, 0, 1, h); }
     sportLines(g, x => (x + x0) * PPM, z => (z - z0) * PPM, PPM, H); });
-  tex.arenaTex = true; const m = new T3.Mesh(new T3.PlaneGeometry(Wm, Dm), new T3.MeshStandardMaterial({map: tex, roughness: .5}));
-  m.rotation.x = -Math.PI / 2; m.position.set(0, -.004, (z0 + z1) / 2); m.receiveShadow = true; G.add(m);
+  tex.arenaTex = true; const m = new T3.Mesh(new T3.PlaneGeometry(Wm, Dm), new T3.MeshStandardMaterial({map: tex, roughness: .5, polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 4})); /* v3.27: bez migotania z parkietem daleko od kamery */
+  m.rotation.x = -Math.PI / 2; m.position.set(0, -.02, (z0 + z1) / 2); m.receiveShadow = true; G.add(m);
 }
 // linie piłki ręcznej (40 × 20 m) i koszykówki (28 × 15 m) – wspólne dla parkietu i podłogi hali
 function sportLines(g, X, Z, PPM, H) {
@@ -9924,14 +9924,15 @@ function shareLiga(L) {
   return shareOut(L.name, (P => { const w = sayFor(JSON.stringify(P)); if (w) P.wymowa = w; return JSON.stringify(P, null, 1); })(ligaPack(L)), hint, m => renderFmt(m));
 }
 // przycisk w ustawieniach rozgrywek: zapisana liga albo bieżący wybór drużyn
-function shareFmt() {
+function shareFmt(ask = true) {
   if (!premGate('fmt', TRx('Wysyłanie własnych lig i turniejów jest w Premium.'))) return;
   const size = cfSize(opts.cf, opts.mode), teams = [opts.my, ...opts.cf.pick.filter(x => x !== opts.my)].slice(0, size), c = opts.cf;
   if (teams.length < 3) return renderFmt('Wybierz najpierw co najmniej 3 drużyny.');
   const sel = c.liga && allLigi().find(l => l.id === c.liga);
   let name = sel && sel.teams.length === teams.length && teams.every(x => sel.teams.includes(x)) ? sel.name : '';
-  if (!name) { name = (prompt(TRx('Nazwa ligi / turnieju:'), TRx(opts.mode === 'league' ? 'Moja liga' : 'Mój turniej')) || '').trim(); if (!name) return; }
-  shareLiga({id: sel && sel.name === name ? sel.id : 'u_' + Date.now().toString(36), def: sel && sel.name === name && sel.def, name, type: opts.mode === 'league' ? 'league' : 'cup', teams,
+  if (!name) { const d = TRx(opts.mode === 'league' ? 'Moja liga' : 'Mój turniej'); name = ask ? (prompt(TRx('Nazwa ligi / turnieju:'), d) || '').trim() : d; if (!name) return; }
+  // v3.27: eksport do pola tekstowego (ten sam pakiet co „Przekaż znajomemu”: liga + drużyny + hale + wymowa)
+  return (ask ? shareLiga : L => { const P = ligaPack(L), w = sayFor(JSON.stringify(P)); if (w) P.wymowa = w; return JSON.stringify(P, null, 1); })({id: sel && sel.name === name ? sel.id : 'u_' + Date.now().toString(36), def: sel && sel.name === name && sel.def, name, type: opts.mode === 'league' ? 'league' : 'cup', teams,
     cf: opts.mode === 'league' ? {legs: c.legs} : {g: c.g, gs: c.gs, Q: c.Q, glegs: c.glegs, ...(c.ven && Object.keys(c.ven).length ? {ven: {...c.ven}} : {})}});
 }
 // --------- wygląd zawodnika: okno z podglądem 3D ---------
@@ -10404,7 +10405,15 @@ $('helpBtn').onclick = () => { showOnly('help'); drillFill(); $('help').querySel
     if (d) { const L = LIGI.find(l => l.id === d.dataset.del); if (L && confirm('Usunąć „' + L.name + '”?')) { LIGI = LIGI.filter(l => l !== L); saveLigi(); if (opts.cf.liga === L.id) delete opts.cf.liga; saveOpts(); renderFmt(); } return; }
     const b = e.target.closest('[data-l]'); if (b) applyLiga(b.dataset.l); };
   $('fmtMy').onchange = e => { const old = opts.my; opts.my = e.target.value; if (opts.opp === opts.my) opts.opp = TEAMS.find(t => t.id !== opts.my).id; opts.cf.pick = [old, ...opts.cf.pick].filter(x => x !== opts.my).slice(0, cfSize(opts.cf, opts.mode) - 1); saveOpts(); renderFmt(); };
-  $('fmtShare').onclick = shareFmt;
+  $('fmtShare').onclick = () => shareFmt();
+  $('fmtIO').onclick = () => { const b = $('fmtIOBox'); b.hidden = !b.hidden; if (!b.hidden) requestAnimationFrame(() => b.scrollIntoView({behavior: 'smooth', block: 'nearest'})); };
+  $('fmtIOExp').onclick = () => { const j = shareFmt(false); if (j) { $('fmtIOTa').value = j; renderFmt(TR('Liga jest w polu – skopiuj i wyślij albo zachowaj.')); } };
+  $('fmtIOCopy').onclick = async () => { const v = $('fmtIOTa').value; if (!v) return; try { await navigator.clipboard.writeText(v); renderFmt(TR('Skopiowano.')); } catch (e) { $('fmtIOTa').select(); document.execCommand('copy'); renderFmt(TR('Skopiowano.')); } };
+  const fmtImp = txt => { let nm = ''; try { const s = String(txt), o = JSON.parse(s.slice(s.indexOf('{'), s.lastIndexOf('}') + 1)); nm = ((o.ligi || [])[0] || {}).nazwa || ''; } catch (e) {}
+    importText(txt); const m = $('edMsg').textContent; renderFmt(m);
+    const L = nm && [...LIGI].reverse().find(l => l.name === nm), b = L && document.querySelector('#fmtLigi [data-l="' + CSS.escape(L.id) + '"]'); if (b) { b.click(); renderFmt(m); } };
+  $('fmtIOImp').onclick = () => fmtImp($('fmtIOTa').value);
+  $('fmtIOFile').onchange = e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { $('fmtIOTa').value = r.result; fmtImp(r.result); }; r.readAsText(f); e.target.value = ''; };
   $('fmtSave').onclick = () => {
     if (!premGate('fmt', TRx('Własne ligi i turnieje są w Premium. Gotowe ligi i pobrane pakiety są za darmo.'))) return;
     const size = cfSize(opts.cf, opts.mode), teams = [opts.my, ...opts.cf.pick.filter(x => x !== opts.my)].slice(0, size);
