@@ -3438,7 +3438,8 @@ function speak(text, pri = 1) {
   if (pri >= 2) {
     // v3.27: akcja przerywa dłuższą wypowiedź (ciekawostka hali, klubu): krótkie przejście zamiast urwania w pół zdania,
     // a przerwana ciekawostka wraca w następnej przerwie
-    if (VOICE.busy && VOICE.curLong && VOICE.cur0) { if (!VOICE.later.includes(VOICE.cur0)) VOICE.later.unshift(VOICE.cur0); VOICE.curLong = false; text = spk(TR(pick(VOICE_BR))) + ' ' + text; }
+    // v3.27: dłuższej wypowiedzi (ciekawostki) nie przerywamy – komentarz akcji czeka, a jeśli ciekawostka nie skończy się w ciągu 2 s, przepada
+    if (VOICE.busy && VOICE.curLong) { VOICE.q = [text]; VOICE.urg = text; VOICE.urgT = performance.now() + 2000; return; }
     voiceStop(); VOICE.q = [text]; voiceNext(); return; }
   if (pri === 0 && (VOICE.busy || VOICE.q.length)) return;
   if (VOICE.q.length < 2) VOICE.q.push(text);
@@ -3450,7 +3451,8 @@ function voiceStop() {
   try { if (VOICE.tts) VOICE.tts.stop().catch(() => {}); else if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {}
 }
 function voiceNext() {
-  const text = VOICE.q.shift();
+  let text = VOICE.q.shift();
+  if (text && text === VOICE.urg) { VOICE.urg = null; if (performance.now() > VOICE.urgT) text = VOICE.q.shift(); } // spóźniony komentarz akcji – pomijamy
   if (!text) { VOICE.busy = false; return; }
   if (VOICE.lang !== LANG) voiceList();
   VOICE.busy = true; const g = ++VOICE.gen; VOICE.cur0 = text; VOICE.curLong = text.length > 70; VOICE.curT = now; // długa wypowiedź (ciekawostka)
