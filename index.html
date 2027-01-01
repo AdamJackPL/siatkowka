@@ -6365,6 +6365,7 @@ function arenaLayout(H) { const L0 = ARENA_LAYOUT[H.typ] || ARENA_LAYOUT.hala, b
   const Lb = arenaLayout0(H), L = big ? {...arenaLayout0({...H, rows: Math.max(+H.rows || 1, 16 / L0.tiers[L0.tiers.length - 1].n)})} : {...Lb};
   L.base = Lb.tiers.map(t => ({n: t.n, nb: t.nb}));
   // v3.27: bez trybuny za boiskiem ściana stoi blisko linii końcowej (telebim i reklamy na ścianie)
+  if (L.oval && !standOn(H, 'stB')) return {...L, oWall: -(L.oval.b + .9)}; // v3.27: misa bez trybuny za boiskiem – płaska ściana tuż za linią
   if (!L.oval && !standOn(H, 'stB')) { const T0 = L.tiers[0], wz = -Math.max(T0.zb + 3.2, /reczna|oba/.test(H.lin || '') ? 21 : 0); /* z liniami ręcznej – miejsce na pole bramkowe */ return {...L, wallZ: wz, jumbo: L.jumbo[4] ? [...L.jumbo] : [L.jumbo[0], Math.min(L.jumbo[1], 6.2), wz + .6, Math.min(L.jumbo[3], .8)]}; }
   return L;
 }
@@ -6401,7 +6402,7 @@ function buildArena(H) {
       for (let i = 0; i < M; i++) { const [x0, z0] = pts[i], [x1, z1] = pts[i + 1], mx = (x0 + x1) / 2, mz = (z0 + z1) / 2, len = Math.hypot(x1 - x0, z1 - z0) + .06, ry = Math.atan2(x1 - x0, z1 - z0);
         box(O.dx, top, len, mx, top / 2, mz, ry);
         const nx = -(z1 - z0) / len, nz = (x1 - x0) / len, out = (mx * nx + mz * nz) > 0 ? 1 : -1; // normalna na zewnątrz misy
-        const sd = Math.abs(mz) / b > Math.abs(mx) / a ? (mz < 0 ? 'stB' : 'stF') : (mx < 0 ? 'stL' : 'stR'); if (!standOn(H, sd) || (H[sd] === 'mala' && r >= 5)) { boxes.pop(); continue; }
+        const sd = Math.abs(mz) / b > Math.abs(mx) / a ? (mz < 0 ? 'stB' : 'stF') : (mx < 0 ? 'stL' : 'stR'); if (!standOn(H, sd) || (H[sd] === 'mala' && r >= 5) || L.oWall && mz < L.oWall + .4) { boxes.pop(); continue; }
         const aisle = i % O.aisle === 0;
         if (!aisle) seatBoxes.push([O.dx * .5, .14, len - .12, mx + nx * out * O.dx * .12, top + .07, mz + nz * out * O.dx * .12, r, ry]);
         if (aisle) continue;
@@ -6630,8 +6631,8 @@ function buildArena(H) {
   // w misie pod kopułą ekran wisi nad ostatnimi rzędami (wyżej zasłoniłaby go kopuła)
   const standTop = L.oval ? L.oval.n * L.oval.dy : Math.max(...L.tiers.map(T => T.y0 + T.dy * T.nb)), wallY = L.oval ? standTop + 2.2 : Math.min(L.roof - 2.4, Math.max(standTop + 3, L.roof * .55));
   // v3.27: ściana bez trybuny za boiskiem – duży ekran LED na ścianie (dół nad pasem reklam), w każdym typie hali
-  const jsW = clamp((L.roof - 3.6) / 4.4, .85, 1.45), wallJB = !L.oval && !standOn(H, 'stB') && H.jb !== 'kostka' && H.jb !== 'brak';
-  const JB = wallJB ? [0, 2.9 + 2.12 * jsW, backZ - .2, jsW, 0, 0] : H.jb === 'kostka' ? [0, Math.min(L.roof - 4.5, 14), -5, 1.05, 1, 1] : H.jb === 'sciana' || H.jb === 'dwa' ? [0, wallY, backZ, 1.15, 0, 0] : L.jumbo;
+  const jsW = clamp(((L.oval ? L.dome.rim + 1 : L.roof) - 3.6) / 4.4, .85, 1.45), wallJB = (!L.oval || L.oWall) && !standOn(H, 'stB') && H.jb !== 'kostka' && H.jb !== 'brak';
+  const JB = wallJB ? [0, 2.9 + 2.12 * jsW, L.oWall ? L.oWall + .3 : backZ - .2, jsW, 0, 0] : H.jb === 'kostka' ? [0, Math.min(L.roof - 4.5, 14), -5, 1.05, 1, 1] : H.jb === 'sciana' || H.jb === 'dwa' ? [0, wallY, backZ, 1.15, 0, 0] : L.jumbo;
   const [jx, jy, jz, js, hung, cube] = JB;
   if (H.jb === 'dwa') { const scr = new T3.Mesh(new T3.PlaneGeometry(8 * js, 3 * js), new T3.MeshBasicMaterial({map: JUMBO.tex, toneMapped: false})); scr.position.set(0, wallY, frontZ); scr.rotation.y = Math.PI; G.add(scr);
     jumboFrame(G, 0, wallY, frontZ, js, -1); }
@@ -6645,6 +6646,8 @@ function buildArena(H) {
   const scr = new T3.Mesh(new T3.PlaneGeometry(8 * js, 3 * js), new T3.MeshBasicMaterial({map: JUMBO.tex, toneMapped: false})); scr.position.set(jx, jy, jz); G.add(scr);
   jumboFrame(G, jx, jy, jz, js, 1); }
   if (hung && H.jb !== 'brak') for (const s of [-1, 1]) { const c = new T3.Mesh(new T3.CylinderGeometry(.03, .03, L.roof - jy), truss); c.position.set(s * 3.5 * js, (L.roof + jy) / 2 + 1.6 * js / 2, jz - .2); G.add(c); }
+  if (L.oWall) { const O = L.oval, ao = O.a + O.n * O.dx + 1.2, wh = L.dome.rim + .6;
+    const w = new T3.Mesh(new T3.PlaneGeometry(ao * 2, wh), wood ? new T3.MeshStandardMaterial({map: wallTex, roughness: .95}) : std(H.wallC || L.dome.wall, {roughness: .95})); w.position.set(0, wh / 2, L.oWall); G.add(w); }
   wallDeco(G, H, L, standTop, JB);
   floor2(G, H, L);
   scene.fog.near = L.fog[0]; scene.fog.far = L.fog[1];
@@ -6664,7 +6667,8 @@ function wallDeco(G, H, L, standTop, JB) {
     if (L.oval) return (H[k] === 'mala' ? 5 : L.oval.n) * L.oval.dy;
     let t = 0; (L.tiers || []).forEach((T, ti) => { const n = side ? T.n : T.nb, r = stMax(H, k, ti, n, L.base ? (side ? L.base[ti].n : L.base[ti].nb) : n); if (r > 0) t = Math.max(t, T.y0 + T.dy * r); }); return t; };
   const walls = [], bTop = topOf('stB');
-  if (L.oval) { const O = L.oval, bo = O.b + O.n * O.dx + 1.05; if (!bTop || H.wl || H.wn) walls.push({x: 0, z: -(bTop ? bo + .1 : bo), ry: 0, w: Math.min(30, (O.a + O.n * O.dx) * 1.3), back: 1, base: bTop}); }
+  if (L.oWall) walls.push({x: 0, z: L.oWall + .06, ry: 0, w: L.oval.a * 2 - 1, back: 1, base: 0});
+  else if (L.oval) { const O = L.oval, bo = O.b + O.n * O.dx + 1.05; if (!bTop || H.wl || H.wn) walls.push({x: 0, z: -(bTop ? bo + .1 : bo), ry: 0, w: Math.min(30, (O.a + O.n * O.dx) * 1.3), back: 1, base: bTop}); }
   else { walls.push({x: 0, z: L.wallZ + .08, ry: 0, w: L.wallX * 2 - 2, back: 1, base: bTop});
     for (const s of [-1, 1]) { const k = s < 0 ? 'stL' : 'stR'; if (!standOn(H, k)) walls.push({x: s * (L.wallX - .08), z: (22 + L.wallZ) / 2, ry: -s * Math.PI / 2, w: 22 - L.wallZ - 4, base: 0}); } }
   const [jx, jy, jz, js, hung, cube] = JB, jbAt = W => W.back && H.jb !== 'brak' && !hung && !cube && Math.abs(jz - W.z) < 3, jh = 2.1 * js;
