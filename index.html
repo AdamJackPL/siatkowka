@@ -593,7 +593,11 @@ body.photo #wrap > *:not(#gl):not(#photoBar):not(#photoPad) { visibility: hidden
       <p class="hint">Dwa przy lewej linii bocznej i trzy na samym boisku. Loga na boisku są lekko przezroczyste, żeby linie były widoczne.</p></section>
   </div>
   <div class="lbl" id="hlMsg" style="margin:0;opacity:1"></div>
-  <div class="row"><button class="go" id="hlSave">Zapisz halę</button><button id="hlShare">📨 Przekaż znajomemu</button><button id="hlPrev">👁 Podgląd</button><button id="hlRand">🎲 Losuj</button><button id="hlAuto">Automatyczna</button><select id="hlCopy" class="small" title="Kopiuj z…"></select><button id="hlClose">Wróć</button></div>
+  <div class="row"><button class="go" id="hlSave">Zapisz halę</button><button id="hlShare">📨 Przekaż znajomemu</button><button id="hlPrev">👁 Podgląd</button><button id="hlRand">🎲 Losuj</button><button id="hlAuto">Automatyczna</button><button id="hlJsonB">🧾 JSON</button><select id="hlCopy" class="small" title="Kopiuj z…"></select><button id="hlClose">Wróć</button></div>
+  <section class="panel" id="hlJson" hidden style="max-width:760px;margin:6px auto;text-align:left"><h3>🧾 Hala jako JSON</h3>
+    <p class="hint">Skopiuj opis dla AI, wklej go do czatu z AI i opisz halę (np. prawdziwą z Twojego miasta). Odpowiedź AI wklej tutaj i stuknij „Wczytaj”. Zdjęcia logo zostają bez zmian.</p>
+    <textarea id="hlJsonTa" rows="9" style="width:100%;font:12px/1.35 monospace" spellcheck="false"></textarea>
+    <div class="row small"><button id="hlJsonLoad" class="go">📥 Wczytaj z pola</button><label class="btn">📁 Z pliku<input type="file" id="hlJsonF" accept=".json,application/json,text/plain" hidden></label><button id="hlJsonCopy">📋 Kopiuj JSON</button><button id="hlJsonAi">🤖 Kopiuj opis dla AI</button><button id="hlJsonX">Zamknij</button></div></section>
 </div>
 <button id="hlBack" hidden>‹ Wróć do edycji hali</button>
 <div id="rot">📱↻<div>Obróć telefon poziomo,<br>tak gra się najlepiej.</div></div>
@@ -3889,6 +3893,10 @@ function planNext() {
   else if (ball.kind === 'pass' && sideAt(2.4) === lt) { team = lt; type = tc >= 2 ? 'attack' : 'set'; }
   else { const sd = sideAt(1.0); if (sd == null) return; team = sd; type = 'pass'; }
   h = type === 'set' ? 2.4 : type === 'attack' ? (ball.kind === 'set' ? ball.setH : 2.6) : (ball.kind === 'attack' ? .75 : .9);
+  // v3.27: trzecie odbicie po słabym przyjęciu (bez wystawy) – bez rozbiegu i wyskoku: bezpieczne przebicie oburącz górą z miejsca,
+  // a gdy piłka nie dochodzi tak wysoko – oburącz dołem
+  let safeO = null;
+  if (type === 'attack' && ball.kind === 'pass' && !ball.over) { if (tauAt(2.2) != null) { h = 2.2; safeO = 'up'; } else { h = .95; safeO = 'down'; } }
   let tau = tauAt(h);
   if (tau == null) { tau = tauAt(.5); if (tau == null) return; }
   const cp = posAt(tau), tC = ball.t0 + tau;
@@ -3921,14 +3929,15 @@ function planNext() {
     if (!demo || Math.random() < .5) floatTxt(pl, 'Wolna!');
   }
   if (TUT.on) tutEv('touch', team, type);
-  const P = {team, type, pl, tC, cp, user: isUser(team) && !(team === 0 && tutAuto(type === 'pass' ? (ball.kind === 'serve' ? 'recv' : 'dig') : type)), remote: NET.live && team === 1, tap: null, tapPos: null, leave: false};
+  const P = {team, type, safeO, pl, tC, cp, user: !safeO && isUser(team) && !(team === 0 && tutAuto(type === 'pass' ? (ball.kind === 'serve' ? 'recv' : 'dig') : type)), remote: NET.live && team === 1, tap: null, tapPos: null, leave: false};
   if (!P.user && type === 'pass') {
     const tl = tauAt(BR), lp = tl != null ? posAt(tl) : cp;
     const out = Math.abs(lp.x) > HW + .15 || Math.abs(lp.z) > HL + .15;
     if (out && Math.random() < .55 + lvl(team).pass * .5) P.leave = true;
   }
   const tw = {x: cp.x, z: cp.z};
-  if (type === 'attack') {
+  if (type === 'attack' && safeO) { const back = team === 0 ? .15 : -.15; pl.gx = tw.x; pl.gz = tw.z + back; pl.spd = 6.4; pl.jumpPeak = -9; }
+  else if (type === 'attack') {
     const left = Math.max(.15, tC - now - .12);
     if (!isFront(pl) && ball.kind === 'set' && toL(team, tw).z > .9) pipeAppr(pl, team, tw, tC);
     else {
@@ -4228,11 +4237,11 @@ function autoTarget(opp, tries) {
 function doAttack(P, o) {
   const pl = P.pl, t = P.team, b = ballPos(), opp = 1 - t, ovp = ball.kind === 'pass' && ball.over;
   const d = hd(pl, b);
-  if (!o.dump) { pl.anim = 'spike'; pl.animT = now; }
+  if (!o.dump) { pl.anim = P.safeO === 'up' ? 'set' : P.safeO === 'down' ? 'pass' : 'spike'; pl.animT = now; } // v3.27: bezpieczne przebicie oburącz górą / dołem
   let q = o.q, type = o.tip ? 'T' : (o.type || 'S'), forced = false;
-  if (!o.dump && (d > 1.15 || b.y < 1.4)) { type = 'T'; q = .2; forced = true; }
+  if (!o.dump && !P.safeO && (d > 1.15 || b.y < 1.4)) { type = 'T'; q = .2; forced = true; }
   // nie ma z czego zaatakować (niska piłka podbita z głębi po złym przyjęciu, daleko od siatki): zamiast ścinać w siatkę – spokojne, wysokie przebicie w głąb boiska rywala
-  const safe = !o.dump && !forced && !ovp && ball.kind !== 'set' && (b.y < 2.9 || Math.abs(b.z) > 3.3);
+  const safe = !o.dump && !forced && !ovp && ball.kind !== 'set' && (!!P.safeO || b.y < 2.9 || Math.abs(b.z) > 3.3);
   if (safe) type = 'T';
   if (!o.dump && !forced) q = clamp(q + aD(pl, 'atk'), .05, 1);
   if (!o.dump) { q = Math.max(.1, q - (1 - (pl.st ?? 1)) * .25); pl.st = Math.max(0, (pl.st ?? 1) - .045 * konF(pl)); }
@@ -9944,6 +9953,46 @@ function hlShare() {
   const pack = {pakiet: {nazwa: H.name, gra: 'Siatkówka 6 na 6', wersja: 1, data: new Date().toISOString().slice(0, 10)}, hale: [{id, hall: H, ...(fl ? {floor: fl} : {})}]};
   shareOut(H.name || TR('Hala'), JSON.stringify(pack, null, 1), 'hala do gry Spike Six 🏐 Masz aplikację? Stuknij plik i wybierz Spike Six – hala doda się sama. W przeglądarce: Drużyny i składy → Import / eksport → „Z pliku” → Importuj.', m => { $('hlMsg').textContent = TR(m); $('hlMsg').style.color = '#9dffb5'; });
 }
+// v3.27: hala jako JSON – eksport do skopiowania, import z pola / pliku (np. plik przygotowany przez AI), opis formatu dla AI
+function hlJsonOut() { const t = hlT(hlId); if (!t) return ''; hlRead(); const H = {...autoHall(t), ...(edHall || {})}; delete H.logo; delete H.lg; delete H.fsa; delete H.icon;
+  const fl = $('hl_floor').value.trim(); return JSON.stringify({...H, ...(fl ? {napis: fl} : {})}, null, 1); }
+function hlJsonIn(txt) {
+  const msg = (m, ok) => { $('hlMsg').textContent = TR(m); $('hlMsg').style.color = ok ? '#9dffb5' : '#ff8a8a'; };
+  const t = hlT(hlId); if (!t || t.srv) return msg('Tej hali nie można zmieniać.');
+  let o; const s = String(txt || '').replace(/^\uFEFF/, '').replace(/```(?:json)?/gi, ''), a = s.indexOf('{'), b = s.lastIndexOf('}');
+  try { o = JSON.parse(s.slice(a, b + 1)); } catch (e) { return msg('To nie jest poprawny JSON – sprawdź, czy skopiowano całą odpowiedź (od { do }).'); }
+  let fl = null;
+  if (o && Array.isArray(o.hale) && o.hale[0]) { const x = o.hale[0]; if (typeof x.floor === 'string') fl = x.floor; o = x.hall || x; }
+  else if (o && o.hall && typeof o.hall === 'object') { if (typeof o.floor === 'string') fl = o.floor; o = o.hall; }
+  if (o && typeof (o.napis ?? o.floorText) === 'string') fl = o.napis ?? o.floorText;
+  if (o && typeof o.floor === 'string') { fl = o.floor; o = {...o}; delete o.floor; }
+  const H = normHall(o); if (!H) return msg('W pliku nie ma danych hali.');
+  delete H.id; if (edHall && edHall.logo && !H.logo) H.logo = edHall.logo; if (edHall && edHall.lg && !H.lg) H.lg = edHall.lg;
+  edHall = H; if (fl != null) $('hl_floor').value = String(fl).trim().slice(0, 18);
+  hlFill({...t, floor: $('hl_floor').value.trim()}); hlDraftSync(); $('hlJsonTa').value = hlJsonOut();
+  msg('Wczytano halę „' + (H.name || '') + '”. Obejrzyj ją w podglądzie i stuknij „Zapisz halę”.', true);
+}
+function hlJsonAi() {
+  const L = o => Object.entries(o).filter(([k]) => k).map(([k, v]) => `${k} (${TR(v)})`).join(' | ');
+  const X = Object.entries(HALL_X).map(([k, D]) => `- ${k}: ${TR(D.l)} – ` + (D.o ? L(D.o) + ' (pomiń = jak w typie hali)' : D.c ? 'kolor #rrggbb' : D.b ? '0 = brak tej trybuny (pomiń pole, gdy trybuna jest)' : `tekst do ${D.t} znaków`)).join('\n');
+  return `Przygotuj plik JSON z halą do gry siatkarskiej Spike Six. Odpowiedz tylko samym JSON-em (bez komentarzy). Używaj wyłącznie pól z listy; pola nieznane pomiń.
+Nie używaj prawdziwych nazw firm ani logo sponsorów – nazwy sponsorów mają być wymyślone.
+- name: nazwa hali (do 40 znaków)
+- city: miasto (do 30 znaków)
+- cap: pojemność (100–30000)
+- typ: ${L(HALL_TYPES)}
+- light: ${L(HALL_LIGHTS)}
+- seats: kolor krzesełek #rrggbb
+- court: kolor boiska #rrggbb; zone: kolor strefy ataku #rrggbb; out: kolor pola wokół boiska #rrggbb
+- wood: true = parkiet z desek, false = taraflex
+- wz: wzór pola wokół boiska – ${L(FLOOR_WZ)}
+- napis: napis na parkiecie (do 18 znaków)
+- fsp: do 4 wymyślonych sponsorów na parkiecie, po przecinku
+- facts: lista do 20 ciekawostek o hali dla komentatora (każda do 200 znaków)
+${X}
+Przykład: {"name":"Hala Nad Rzeką","city":"Nowe Miasto","cap":4200,"typ":"hala","light":"neutralne","seats":"#c8102e","court":"#e37b2e","zone":"#1e6fd9","out":"#1e6fd9","wood":false,"wz":"gl","napis":"NOWE MIASTO","facts":["Halę otwarto w 1998 roku."]}`;
+}
+async function hlCopy(txt, ok) { try { await navigator.clipboard.writeText(txt); } catch (e) { const ta = $('hlJsonTa'); ta.value = txt; ta.select(); try { document.execCommand('copy'); } catch (_) {} } $('hlMsg').textContent = TR(ok); $('hlMsg').style.color = '#9dffb5'; }
 function hlSaveNow() {
   const t = hlT(hlId); if (!t || t.srv) return;
   if (!premGate('halls', TRx('Własne hale są w Premium. Możesz je projektować i oglądać w podglądzie – zapis wymaga Premium.'))) return;
@@ -10118,6 +10167,10 @@ $('helpBtn').onclick = () => { showOnly('help'); drillFill(); $('help').querySel
   $('edHv').onchange = ev => { const v = ev.target.value; if (hallAssign(edId, v || null)) toast(v ? '🏟 ' + TR('gra u siebie w hali') + ' „' + (venueById(v).hall.name || '') + '”' : TR('Drużyna gra znów w swojej hali')); edHvFill(); };
   $('hallsBtn').onclick = () => openHalls(opts.my, 'menu');
   $('hlSel').onchange = () => hlLoad($('hlSel').value);
+  $('hlJsonB').onclick = () => { const P = $('hlJson'); P.hidden = !P.hidden; if (!P.hidden) { $('hlJsonTa').value = hlJsonOut(); P.scrollIntoView({block: 'nearest'}); } };
+  $('hlJsonX').onclick = () => { $('hlJson').hidden = true; }; $('hlJsonLoad').onclick = () => hlJsonIn($('hlJsonTa').value);
+  $('hlJsonCopy').onclick = () => hlCopy(hlJsonOut(), 'Skopiowano JSON hali.'); $('hlJsonAi').onclick = () => hlCopy(hlJsonAi(), 'Skopiowano opis dla AI – wklej go do czatu z AI i opisz swoją halę.');
+  $('hlJsonF').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) f.text().then(hlJsonIn); };
   $('hlSave').onclick = hlSaveNow; $('hlCopy').onchange = e => hlCopyGo(e.target.value); $('hlShare').onclick = hlShare; $('hlNew').onclick = hlNew; $('hlDel').onclick = hlDelNow;
   $('hl_logoF').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return;
     try { const u = await logoConvert(f); hlRead(); edHall = {...(edHall || {}), logo: u}; hlFill(hlT(hlId)); hlDraftSync(); $('hlMsg').textContent = TR('Logo dodane – zapisz halę.'); $('hlMsg').style.color = '#9dffb5'; }
