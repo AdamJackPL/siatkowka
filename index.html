@@ -551,7 +551,7 @@ body.photo #wrap > *:not(#gl):not(#photoBar):not(#photoPad) { visibility: hidden
     <div class="panel">
       <div class="pick"><label>Nazwa <input id="edName" maxlength="22" size="14"></label><label>Skrót <input id="edAb" maxlength="3" size="3"></label><button type="button" class="small sayOpen" title="Jak komentator ma czytać nazwy i słowa">🗣 Słownik wymowy</button><label>Rodzaj <select id="edKind"></select></label><label>Siła <input id="edOvr" type="range" min="50" max="99"><b id="edOvrV"></b></label></div>
       <div class="pick"><label><select id="edCoachF"><option value="0">Trener</option><option value="1">Trenerka</option></select> <input id="edCoach" maxlength="40" size="16" placeholder="imię i nazwisko"></label><label><select id="edAsstF"><option value="0">Asystent</option><option value="1">Asystentka</option></select> <input id="edAsst" maxlength="40" size="16" placeholder="imię i nazwisko"></label></div>
-      <div class="pick kitSum" style="margin:6px 0"><span id="edKitMini" class="kitMini" title="Strój domowy"></span><span id="edKitMiniA" class="kitMini" title="Strój wyjazdowy" hidden></span><button class="go small" id="ed_kitOpen">👕 Projektant stroju</button><button class="small" id="ed_clubOpen">🏛 Karta drużyny i ciekawostki</button><span id="edKitTxt" class="lbl" style="margin:0"></span></div>
+      <div class="pick kitSum" style="margin:6px 0"><span id="edKitMini" class="kitMini" title="Strój domowy"></span><span id="edKitMiniA" class="kitMini" title="Strój wyjazdowy" hidden></span><button class="go small" id="ed_kitOpen">👕 Projektant stroju</button><button class="small" id="ed_clubOpen">🏛 Karta drużyny i ciekawostki</button><img id="edHerbI" alt="" hidden style="width:34px;height:34px;object-fit:contain;vertical-align:middle"><button class="small" id="edHerbB">🛡 Herb z pliku</button><button class="small" id="edHerbX" hidden>Usuń herb</button><input type="file" id="edHerbF" accept="image/*" hidden><span id="edKitTxt" class="lbl" style="margin:0"></span></div>
       <div id="edLock" class="srvNote" hidden></div><div id="edSrv" class="srvNote" hidden>🌐 Klub z serwera – tylko do odczytu. Skład i sponsorów ustawia administrator gry.</div>
       <div class="edScr"><table class="st" id="edRoster"></table></div>
     </div>
@@ -1439,6 +1439,7 @@ function normTeam(o, fallbackId) {
   const sh = col(o.shoe || o.buty, ''); if (sh && sh !== '#f2f2f2') t.shoe = sh;
   const so = col(o.sole || o.podeszwa, ''); if (so) t.sole = so;
   const lg = String(o.logo || ''); if (/^data:image\/(png|jpeg|webp);base64,/.test(lg) && lg.length < 300000) t.logo = lg;
+  const hb = String(o.herb || ''); if (/^data:image\/(png|jpeg|webp);base64,/.test(hb) && hb.length < 200000) t.herb = hb; // v3.27: herb drużyny z pliku
   if (Array.isArray(o.lp) && o.lp.length === 3 && o.lp.every(v => isFinite(+v))) t.lp = [clamp(+o.lp[0], -14, 14), clamp(+o.lp[1], 128, 174), clamp(+o.lp[2], .5, 1.8)];
   if (o.lb) t.lb = 1;
   if (+o.nst === 1 || +o.nst === 2) t.nst = +o.nst; const no_ = col(o.nOut, ''); if (no_) t.nOut = no_; if (o.nNm === false || o.nNm === 1) t.nNm = false; /* styl numeru, obwódka, bez nazwiska */
@@ -2049,7 +2050,7 @@ function carRender() {
     const clubs = homeClubs().map(c => TEAMS.find(t => t.id === c.id) || c);
     h += `<p class="sub">Wybierz klub. Zarząd postawi cel na sezon, a Ty prowadzisz drużynę przez kolejne lata: mecze, rozwój zawodników, transfery i budżet.</p>
       <div class="frow"><span>Sezon</span><div class="seg" style="--n:2"><button data-legs="1" class="${carLegs === 1 ? 'on' : ''}">Krótki<small>jeden mecz z każdym</small></button><button data-legs="2" class="${carLegs === 2 ? 'on' : ''}">Pełny<small>mecz i rewanż</small></button></div></div>
-      <div class="tlist carClubs">${clubs.map(t => `<button data-club="${esc(t.id)}"><i class="crest" style="background:${esc(t.shirt)};color:${esc(t.num)};border-color:${esc(t.shorts)}">${esc(t.ab)}</i><span>${esc(t.name)} <small>${t.ovr}</small></span></button>`).join('')}</div>
+      <div class="tlist carClubs">${clubs.map(t => `<button data-club="${esc(t.id)}">${crestH(t)}<span>${esc(t.name)} <small>${t.ovr}</small></span></button>`).join('')}</div>
       <p class="sub" style="margin-top:6px">Długość meczu i poziom trudności bierzemy z ostatnich ustawień gry.</p>`;
   } else if (K.fired) {
     h += `<h3>Koniec pracy w klubie ${esc(teamById(K.club).name)}</h3><p>${msgHTML(K.msg)}</p><div class="row"><button class="go" data-act="newcar">Nowa kariera</button></div>` + carHistHTML();
@@ -2057,7 +2058,7 @@ function carRender() {
     const me = teamById(K.club), live = K.phase === 'season';
     h += tabs;
     if (carView === 'desk' || carView === 'sum') {
-      h += `<div class="carHead"><i class="crest" style="background:${esc(me.shirt)};color:${esc(me.num)};border-color:${esc(me.shorts)}">${esc(me.ab)}</i><div><b>${esc(me.name)}</b><small>${esc(carSeasonName())} · siła ${me.ovr} · ${esc(hallLine(hallOf(me)))}</small></div></div>
+      h += `<div class="carHead">${crestH(me)}<div><b>${esc(me.name)}</b><small>${esc(carSeasonName())} · siła ${me.ovr} · ${esc(hallLine(hallOf(me)))}</small></div></div>
         <div class="carStats"><span>🎯 Cel zarządu<b>${esc(K.goal.txt)}</b></span><span>💰 Budżet<b>${money(K.budget)}</b></span><span>⭐ Reputacja<b>${'★'.repeat(Math.round(K.rep / 2)) || '–'}</b></span><span>📅 Sezon<b>${K.season}</b></span></div>`;
       h += `<div class="row"><button class="go" data-act="play">${live ? '▶ Kontynuuj sezon' : `▶ Rozpocznij sezon ${carYear()}/${String(carYear() + 1).slice(2)}`}</button>${live ? '' : '<button data-cv="mkt">🔁 Okno transferowe</button>'}</div>
         ${live ? '' : '<p class="sub">Przed startem sezonu możesz kupować i sprzedawać zawodników.</p>'}`;
@@ -9271,7 +9272,7 @@ function renderFmt(msg) {
   const rank = t => { const i = pick.indexOf(t.id); return i < 0 ? 999 : i; };
   if (!fmtOrd || fmtOrd.length !== TEAMS.filter(vis).length) fmtOrd = TEAMS.filter(vis).sort((a, b) => rank(a) - rank(b)).map(t => t.id);
   $('fmtList').innerHTML = fmtOrd.map(teamById).map(t => { const on = pick.includes(t.id);
-    return `<button data-t="${esc(t.id)}" class="${on ? 'on' : ''}${t.id === opts.my ? ' lock' : ''}"><i class="crest" style="background:${esc(t.shirt)};color:${esc(t.num)};border-color:${esc(t.shorts)}">${esc(t.ab)}</i><span>${esc(t.name)} <small>${t.ovr}</small></span></button>`; }).join('');
+    return `<button data-t="${esc(t.id)}" class="${on ? 'on' : ''}${t.id === opts.my ? ' lock' : ''}">${crestH(t)}<span>${esc(t.name)} <small>${t.ovr}</small></span></button>`; }).join('');
 }
 function fmtClick(e) {
   const b = e.target.closest('button'); if (!b || b.disabled) return; const cf = opts.cf; if (b.dataset.t) delete cf.liga;
@@ -9304,7 +9305,7 @@ function refreshMenu() {
   if (!TEAMS.find(t => t.id === opts.opp) || opts.opp === opts.my) opts.opp = TEAMS.find(t => t.id !== opts.my).id;
   if (opts.mode === 'online') opts.mode = 'match';
   $('selMy').innerHTML = teamOptions(opts.my);
-  const tcH = t => `<i class="crest" style="background:${esc(t.shirt)};color:${esc(t.num)};border-color:${esc(t.shorts)}">${esc(t.ab)}</i><span class="tn"><b>${esc(t.name)}</b><small>Siła ${t.ovr}<em class="bar"><u style="width:${Math.round(clamp((t.ovr - 50) / 49, .05, 1) * 100)}%"></u></em></small></span><span class="chev">zmień ▾</span>`;
+  const tcH = t => `${crestH(t)}<span class="tn"><b>${esc(t.name)}</b><small>Siła ${t.ovr}<em class="bar"><u style="width:${Math.round(clamp((t.ovr - 50) / 49, .05, 1) * 100)}%"></u></em></small></span><span class="chev">zmień ▾</span>`;
   $('tcMy').innerHTML = tcH(teamById(opts.my)); $('tcOpp').innerHTML = tcH(teamById(opts.opp));
   $('selOpp').innerHTML = TEAMS.filter(t => t.id !== opts.my).map(t => `<option value="${esc(t.id)}"${t.id === opts.opp ? ' selected' : ''}>${t.srv ? '🌐 ' : ''}${esc(t.name)} (${t.ovr})</option>`).join('');
   const peek = t => { try { return migrateComp(LS.get('siatk-' + t + '-v1', null)); } catch (e) { return null; } };
@@ -9487,7 +9488,7 @@ function edKitFill(t) {
   KD.tab = 'home'; edKits = {home: null, away: t.away ? {pat: 'plain', ...t.away, shirt2: t.away.shirt2 || kitC2(t.away, false)} : null};
   $('ed_shirt2').value = t.shirt2 || kitC2(t, false); $('ed_shoe').value = t.shoe || '#f2f2f2';
   numKitPut(t); { const sc = C(t.shirt); $('ed_sole').value = t.sole || (sc.r * .3 + sc.g * .59 + sc.b * .11 > .78 ? '#2a2f3a' : t.shirt); }
-  edKits.home = kitRead(); edLogo = t.logo || null; edLogoB = t.logoB || null; edLBP = t.lbp ? [...t.lbp] : null; edLogoUI(); kitSum();
+  edKits.home = kitRead(); edHerb = t.herb || null; edHerbUI(); edLogo = t.logo || null; edLogoB = t.logoB || null; edLBP = t.lbp ? [...t.lbp] : null; edLogoUI(); kitSum();
 }
 // v3.27: strój jako JSON – eksport wszystkiego, co widać na stroju (z logo w base64), import 1:1 (pola pominięte = domyślne)
 const KIT_KEYS = ['shirt', 'shorts', 'num', 'sock', 'shirt2', 'pat', 'shoe', 'sole', 'lib', 'libNum', 'nst', 'nOut', 'nNm', 'logo', 'lp', 'lb', 'logoB', 'lbp', 'away'];
@@ -9526,7 +9527,14 @@ function edLoad(id, fresh) {
 function edHvFill() { const t = teamById(edId), e = $('edHv'); if (!e || !t) return;
   e.innerHTML = `<option value="">${esc(TR('Hala własna drużyny'))}</option>` + VENUES.map(v => `<option value="${esc(v.id)}">🏟 ${esc(v.hall.name || TR('Nowa hala'))}</option>`).join('');
   e.value = t.hv && venueById(t.hv) ? t.hv : ''; e.disabled = !!t.srv; }
-let edLogo = null, edLP = null, edLogoB = null, edLBP = null;
+let edLogo = null, edLP = null, edLogoB = null, edLBP = null, edHerb = null;
+function edHerbUI() { const im = $('edHerbI'); im.hidden = !edHerb; if (edHerb) im.src = edHerb; $('edHerbX').hidden = !edHerb; $('edHerbB').textContent = '🛡 ' + TR(edHerb ? 'Zmień herb' : 'Herb z pliku'); }
+function edHerbFile(f) { if (!f) return; const rd = new FileReader();
+  rd.onload = () => { const im = new Image(); im.onload = () => { const k = Math.min(1, 160 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(im.width * k)); c.height = Math.max(1, Math.round(im.height * k));
+    c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); let u = imgURL(c); if (u.length > 60000) u = c.toDataURL('image/jpeg', .85); edHerb = u; edHerbUI(); };
+    im.onerror = () => edMsg(TR('Nie mogę odczytać tego obrazka.'), true); im.src = rd.result; }; rd.readAsDataURL(f); }
+// herb: obrazek z pliku albo kółko w barwach ze skrótem
+function crestH(t) { return t.herb ? `<i class="crest" style="background:url(${t.herb}) center/contain no-repeat;border-color:transparent;box-shadow:none"></i>` : `<i class="crest" style="background:${esc(t.shirt)};color:${esc(t.num)};border-color:${esc(t.shorts)}">${esc(t.ab)}</i>`; }
 function edLogoBUI() { const im = $('ed_logoBI'), has = !!edLogoB; im.hidden = !has; if (has) im.src = edLogoB; $('ed_logoBX').hidden = $('ed_logoBBg').hidden = !has;
   $('ed_logoBB').textContent = '📁 ' + TR(has ? 'Zmień logo' : 'Logo na plecach'); $('kitLBw').hidden = has || !edLogo; $('kitBackPos').hidden = !(has || (edLogo && $('kitLB').checked));
   const b = edLBP || LOGOB_DEF(KD.fem); $('kitBY').value = b[0]; $('kitBS').value = Math.round(b[1] * 100); }
@@ -9807,7 +9815,7 @@ function edRates() {
 function edCollect() {
   const t = teamById(edId);
   const A = edAttrs(), players = [...document.querySelectorAll('#edRoster input.pn')].map((el, i) => ({no: +document.querySelectorAll('#edRoster input.no')[i].value, name: el.value, a: A[i], h: clamp(Math.round(+(document.querySelectorAll('#edRoster input.hg')[i] || {}).value) || 0, 0, 225), ...(edLooks[i] ? {look: edLooks[i]} : {})}));
-  const n = normTeam({id: t.id, hv: t.hv, name: $('edName').value, ab: $('edAb').value, say: t.say, coach: $('edCoach').value, asst: $('edAsst').value, coachF: $('edCoachF').value, asstF: $('edAsstF').value, ovr: $('edOvr').value,
+  const n = normTeam({id: t.id, hv: t.hv, name: $('edName').value, ab: $('edAb').value, say: t.say, herb: edHerb || undefined, coach: $('edCoach').value, asst: $('edAsst').value, coachF: $('edCoachF').value, asstF: $('edAsstF').value, ovr: $('edOvr').value,
     ...kitHome(), lib: $('ed_lib').value, libNum: $('ed_libNum').value, lp: edLP, lb: $('kitLB').checked, logoB: edLogoB || '', lbp: edLBP, away: kitAway(), city: edCity, club: edClub, shoe: $('ed_shoe').value, sole: $('ed_sole').value, logo: edLogo || '', ...numKitRead(), nNm: $('ed_nNm').checked ? 0 : 1, players, floor: t.floor, ads: t.ads, hall: t.hall, kind: $('edKind').value === 'club' ? 'club' : 'nat', cc: $('edKind').value === 'club' ? '' : $('edKind').value});
   if (t.hall0 && n.hv) n.hall0 = t.hall0; // v3.27: zapis w edytorze nie odpina hali u siebie
   return n;
@@ -9869,7 +9877,7 @@ function importText(txt, src) {
   edMsg(`Wczytano ${Math.min(7, rows.length)} zawodników do składu ${teamById(edId).name}. Sprawdź i kliknij „Zapisz”.`);
 }
 // drużyna do eksportu / przekazania: wszystko, co wczytuje normTeam (z trenerem, strojem, logo i kartą klubu)
-const TEAM_EXTRA = ['coach', 'coachF', 'asst', 'asstF', 'pat', 'shirt2', 'shoe', 'sole', 'sock', 'libNum', 'logo', 'logoB', 'lp', 'lb', 'lbp', 'away', 'club', 'nst', 'nOut', 'nNm', 'city', 'hv', 'hall0', 'say']; // v3.27: + styl numeru, miasto, hala u siebie
+const TEAM_EXTRA = ['coach', 'coachF', 'asst', 'asstF', 'pat', 'shirt2', 'shoe', 'sole', 'sock', 'libNum', 'logo', 'logoB', 'lp', 'lb', 'lbp', 'away', 'club', 'nst', 'nOut', 'nNm', 'city', 'hv', 'hall0', 'say', 'herb']; // v3.27: + styl numeru, miasto, hala u siebie
 const teamStrip = t => ({id: t.id, name: t.name, ab: t.ab, kind: isNat(t) ? 'nat' : 'club', ...(natCode(t) ? {cc: natCode(t)} : {}), ovr: t.ovr, shirt: t.shirt, shorts: t.shorts, num: t.num, lib: t.lib,
     ...(t.ads && t.ads.length ? {ads: t.ads} : {}), ...(t.floor ? {floor: t.floor} : {}), ...(t.hall ? {hall: t.hall} : {}),
     ...Object.fromEntries(TEAM_EXTRA.filter(k => t[k] != null && t[k] !== '').map(k => [k, t[k]])),
@@ -10472,6 +10480,7 @@ $('helpBtn').onclick = () => { showOnly('help'); drillFill(); $('help').querySel
   $('edSave').onclick = () => edSave();
   document.querySelectorAll('.sayOpen').forEach(b => b.onclick = sayOpen); sayBtns();
   for (const ev of ['input', 'change']) $('teams').addEventListener(ev, edDraftLater);
+  $('edHerbB').onclick = () => $('edHerbF').click(); $('edHerbF').onchange = e => { edHerbFile(e.target.files[0]); e.target.value = ''; }; $('edHerbX').onclick = () => { edHerb = null; edHerbUI(); };
   $('ed_logoB').onclick = () => $('ed_logoF').click(); $('ed_logoF').onchange = e => { edLogoFile(e.target.files[0]); e.target.value = ''; };
   $('ed_logoX').onclick = () => { edLogo = null; edLP = null; edLogoUI(); kitSync(); };
   $('premMenu').onclick = () => openPrem('menu');
