@@ -56,10 +56,15 @@ assert s.count('</body>') == 1
 GP = os.path.join(W, 'glb-proba')
 if os.environ.get('GLB') == '1':
     os.makedirs(GP, exist_ok=True)
-    for f in ['zawodnik-lekki.glb', 'zawodniczka-lekka.glb', 'zawodnik-edytor.glb', 'zawodniczka-edytor.glb', 'wyglad.js', 'glb-proba.js']: shutil.copy(os.path.join(H, 'glb-proba', f), os.path.join(GP, f))
+    for f in ['zawodnik-lekki.glb', 'zawodniczka-lekka.glb', 'zawodnik-edytor.glb', 'zawodniczka-edytor.glb', 'wyglad.js', 'glb-proba.js', 'obsluga-m.glb', 'obsluga-k.glb', 'obsluga.js', 'obsluga-gra.js', 'kibice.js']: shutil.copy(os.path.join(H, 'glb-proba', f), os.path.join(GP, f))
     shutil.copy(os.path.join(NM, 'three', 'examples', 'js', 'loaders', 'GLTFLoader.js'), os.path.join(W, 'lib', 'GLTFLoader.js'))
     shutil.copy(os.path.join(NM, 'three', 'examples', 'js', 'utils', 'SkeletonUtils.js'), os.path.join(W, 'lib', 'SkeletonUtils.js'))
-    ANDROID = '<script src="lib/GLTFLoader.js"></script><script src="lib/SkeletonUtils.js"></script><script src="glb-proba/wyglad.js"></script><script src="glb-proba/glb-proba.js"></script>\n' + ANDROID
+    ANDROID = '<script src="lib/GLTFLoader.js"></script><script src="lib/SkeletonUtils.js"></script><script src="glb-proba/wyglad.js"></script><script src="glb-proba/obsluga.js"></script><script src="glb-proba/glb-proba.js"></script>\n' + ANDROID
+    s = s.replace('<script src="lib/three.min.js"></script>', '<script src="lib/three.min.js"></script><script src="glb-proba/kibice.js"></script>', 1) # kibice przed kodem gry (trybuny budują się od razu)
+    # obsługa meczu: kod wklejony w kod gry przed benchTick (gra jest w bloku – jej zmienne nie są globalne)
+    og = open(os.path.join(H, 'glb-proba', 'obsluga-gra.js'), encoding='utf-8').read() + '\nwindow.__OBS = OBS; window.__MV = () => MV;\n'
+    assert s.count('function benchTick(dt) {') == 1
+    s = s.replace('function benchTick(dt) {', og + 'function benchTick(dt) {', 1)
     print('PRÓBA: nowy model zawodnika dołączony')
 else:
     shutil.rmtree(GP, ignore_errors=True)

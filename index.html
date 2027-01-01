@@ -1592,6 +1592,7 @@ function techFault(t, why, pl) {
 // v3.27: kto zdobył punkt (dla ciekawostek o zawodniku)
 let lastScorer = null;
 function plEntry(p) { const k = p && MT[p.t]; if (!k || !k.players) return null; return p.lib ? k.players[6] : k.players.find(x => x.no === p.num) || null; }
+function plHasFact(p, team) { const e = p && p.t === team && plEntry(p); return !!(e && e.facts && e.facts.some(f => !factUsed.has(f))); }
 function plFact(p) { const e = plEntry(p), L = ((e && e.facts) || []).filter(f => !factUsed.has(f)); if (!L.length) return null; const f = pick(L); factUsed.add(f); return f; }
 function statPoint(team, why) {
   lastScorer = why === 'As serwisowy!' ? ball.server : why === 'Blok punktowy!' ? ball.blk : ball.atk && ball.atk.t === team ? ball.atk : null;
@@ -3493,12 +3494,12 @@ function afterPointTalk(team) {
     const w = score[0] > score[1] ? 0 : 1;
     if (score[w] >= tgt - 1 && score[w] > score[1 - w] && LANG === 'pl' && Math.random() < .85) setTimeout(() => { if (state === 'point' || state === 'serve' || state === 'toss') lastChant(w); }, 1400);
     if (score[w] >= tgt - 1 && score[w] > score[1 - w]) say((sets[w] === need - 1 ? 'Piłka meczowa: ' : 'Piłka setowa: ') + kit(w).name, 3.5, 1, (sets[w] === need - 1 ? 'Piłka meczowa dla drużyny ' : 'Piłka setowa dla drużyny ') + kit(w).name + '!');
+    else if (plHasFact(lastScorer, team) && Math.random() < .7) { const f = plFact(lastScorer); if (f) speakSoon(sur(lastScorer) + '! ' + f); } // v3.27: ciekawostka o zdobywcy punktu (częściej – wcześniej rzadko dochodziła do głosu)
     else if (streak.n >= 3) say(`Seria ${streak.n} punktów: ${kit(team).name}`, 3, 1, `${kit(team).name} ma już ${streak.n} ${plN(streak.n, 'punkt', 'punkty', 'punktów')} z rzędu!`);
     else if (REC.atk >= 5) say(`Co za wymiana! ${REC.atk} ${plN(REC.atk, 'atak', 'ataki', 'ataków')} w akcji`, 3, 1, pick(['Co za wymiana!', 'Co za wymiana! Hala szaleje!', 'Niesamowita akcja, kibice aż wstali z miejsc!']));
     else if (score[0] === score[1] && score[0] >= 20) say(`Remis ${score[0]}:${score[1]}!`, 2.5, 1, pick([`Remis ${score[0]}:${score[1]}! Nerwy na hali!`, `${score[0]}:${score[1]}! Wielkie emocje w końcówce!`]));
     else if (streak.n === 1 && streak.team !== -1 && Math.abs(score[0] - score[1]) === 0 && score[0] >= 10 && Math.random() < .5) speak(pick(['Wyrównanie! Gra zaczyna się od nowa!', 'Mamy remis, kto pierwszy ucieknie?']), 1);
     else if (score[0] + score[1] === 8 || score[0] + score[1] === 17 || score[0] + score[1] === 29) { const f = teamFact((score[0] + score[1]) % 2); if (f) speak(f, 1); else if (Math.random() < .4) sideTalk(); }
-    else if (lastScorer && lastScorer.t === team && Math.random() < .55 && plEntry(lastScorer) && (plEntry(lastScorer).facts || []).some(f => !factUsed.has(f))) { const f = plFact(lastScorer); if (f) speakSoon(f); } // ciekawostka o zdobywcy punktu
     else if (Math.random() < .4) sideTalk();
   }
 }
@@ -4655,7 +4656,9 @@ function newRally(quiet = false) { // quiet: rozgrzewka/hymny zaraz przejmą sce
   document.getElementById('serveT').hidden = !(serveTeam === 0 && !demo && !tutAuto('serve'));
   // podpowiedź dla zagrywającego: kto u rywala przyjmuje najsłabiej
   if (serveTeam === 0 && !demo && !walkBack) { const wk = weakRec(1); if (wk) setTimeout(() => { if (state === 'serve' && serveTeam === 0) floatTxt(wk, 'Słabe przyjęcie'); }, 600); }
-  if (!demo && !quiet) say(`Zagrywka: ${srv.num} ${sur(srv)} (${kit(serveTeam).ab})`, 2.4, 0, Math.random() < .5 ? `Zagrywa ${sur(srv)}.` : pick([`${sur(srv)} w polu zagrywki.`, `Serwuje ${sur(srv)}.`, `Do zagrywki ${sur(srv)}.`]));
+  const sF = !demo && !quiet && !walkBack && score[0] + score[1] > 0 && plHasFact(srv, serveTeam) && Math.random() < .35 ? plFact(srv) : null; // v3.27: ciekawostka o zawodniku przy jego zagrywce
+  if (sF) say(`Zagrywka: ${srv.num} ${sur(srv)} (${kit(serveTeam).ab})`, 2.4, 1, `Zagrywa ${sur(srv)}. ${sF}`);
+  else if (!demo && !quiet) say(`Zagrywka: ${srv.num} ${sur(srv)} (${kit(serveTeam).ab})`, 2.4, 0, Math.random() < .5 ? `Zagrywa ${sur(srv)}.` : pick([`${sur(srv)} w polu zagrywki.`, `Serwuje ${sur(srv)}.`, `Do zagrywki ${sur(srv)}.`]));
 }
 
 
