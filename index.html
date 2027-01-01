@@ -5599,6 +5599,21 @@ addEventListener('focusin', e => { const el = e.target; if (!el || !/^(INPUT|TEX
   el.dataset.maxLen = el.getAttribute('maxlength'); el.removeAttribute('maxlength'); });
 const maxLenFix = e => { const el = e.target; if (!el || !el.dataset || !el.dataset.maxLen) return; const m = +el.dataset.maxLen; if (el.value.length > m) { el.value = el.value.slice(0, m); el.dispatchEvent(new Event('input', {bubbles: true})); } };
 addEventListener('change', maxLenFix, true); addEventListener('focusout', maxLenFix, true);
+// v3.27: klawiatura Samsunga przy znakach z przytrzymania (ł, ą, ę…) najpierw przestawia kursor na koniec pola, potem wstawia znak –
+// pamiętamy, gdzie stał kursor; jeśli skoczył na koniec tuż przed wstawieniem (bez dotknięcia), wstawiamy znak w to miejsce
+const CARET = {el: null, pos: -1, old: null};
+const caretTxt = el => el && (el.tagName === 'TEXTAREA' || el.tagName === 'INPUT' && /^(text|search|)$/.test(el.type));
+// pozycję kursora sprawdzamy co klatkę (zdarzenie selectionchange z pól tekstowych nie dociera do dokumentu w każdym WebView)
+addEventListener('focusin', e => { const el = e.target; if (!caretTxt(el)) return; CARET.el = el; CARET.pos = -1;
+  const tick = () => { if (document.activeElement !== el) { if (CARET.el === el) CARET.el = null; return; } if (el.selectionStart === el.selectionEnd) CARET.pos = el.selectionStart; requestAnimationFrame(tick); }; tick(); });
+document.addEventListener('beforeinput', e => { const el = e.target; CARET.old = null; if (!caretTxt(el) || el !== CARET.el || !e.data) return;
+  const n = el.value.length, p = CARET.pos; if (!/^insert(Text|ReplacementText)$/.test(e.inputType) || el.selectionStart !== n || el.selectionEnd !== n || p < 0 || p >= n) return;
+  if (e.cancelable) { e.preventDefault(); el.setRangeText(e.data, p, p, 'end'); CARET.pos = p + e.data.length; el.dispatchEvent(new Event('input', {bubbles: true})); }
+  else CARET.old = {v: el.value, p, d: e.data}; }, true);
+document.addEventListener('input', e => { const el = e.target, o = CARET.old; if (!o || !caretTxt(el)) return; CARET.old = null;
+  if (el.value === o.v + o.d) { el.value = o.v.slice(0, o.p) + o.d + o.v.slice(o.p); el.setSelectionRange(o.p + o.d.length, o.p + o.d.length); }
+  CARET.el = el; CARET.pos = el.selectionStart; }, true);
+document.addEventListener('input', e => { if (e.target === CARET.el && !CARET.old) CARET.pos = e.target.selectionStart; });
 
 // ================= UI =================
 const chEl = document.getElementById('choices');
