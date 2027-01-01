@@ -65,6 +65,7 @@ body.playing #sndBtn{display:block}
 #rot{display:none;position:fixed;inset:0;background:#070d18;z-index:9;align-items:center;justify-content:center;text-align:center;padding:30px;font-weight:800;font-size:20px;flex-direction:column;gap:14px}
 @media (orientation:portrait) and (pointer:coarse){body.playing:not(.rot) #rot{display:flex}}
 .ov{touch-action:pan-y}
+#txEd{position:fixed;left:0;right:0;top:0;z-index:9000;background:#0d1424;display:flex;flex-direction:column;padding:8px 14px;gap:6px;box-sizing:border-box}#txEd[hidden]{display:none}#txEd .txH{display:flex;align-items:center;gap:10px;font:700 15px Nunito,sans-serif;color:#cfe0ff}#txEd .txH span{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#txEd .txH button{min-height:36px;padding:4px 18px}#txEd textarea{flex:1;background:#1a2336;font:600 18px/1.45 Nunito,sans-serif;resize:none;width:100%;box-sizing:border-box}
 select,input,textarea{font:700 14px Nunito,sans-serif;background:#ffffff1a;color:#fff;border:1px solid #ffffff40;border-radius:8px;padding:5px 8px;min-height:36px;user-select:text;-webkit-user-select:text;touch-action:auto}
 select option{background:#0b1424;color:#fff}
 input[type=color]{padding:2px;width:44px;min-height:32px}
@@ -5599,6 +5600,23 @@ addEventListener('focusin', e => { const el = e.target; if (!el || !/^(INPUT|TEX
   el.dataset.maxLen = el.getAttribute('maxlength'); el.removeAttribute('maxlength'); });
 const maxLenFix = e => { const el = e.target; if (!el || !el.dataset || !el.dataset.maxLen) return; const m = +el.dataset.maxLen; if (el.value.length > m) { el.value = el.value.slice(0, m); el.dispatchEvent(new Event('input', {bubbles: true})); } };
 addEventListener('change', maxLenFix, true); addEventListener('focusout', maxLenFix, true);
+// v3.27: na telefonie dłuższe pola (ciekawostki, opisy) piszemy w dużym edytorze nad klawiaturą – w poziomie klawiatura zasłania prawie cały ekran
+const TXE = {el: null, box: null, ta: null};
+function txeFit() { if (!TXE.box || TXE.box.hidden) return; const vv = window.visualViewport; TXE.box.style.height = Math.round(vv ? vv.height : innerHeight) + 'px'; TXE.box.style.top = Math.round(vv ? vv.offsetTop : 0) + 'px'; }
+function txeClose() { const el = TXE.el; if (!el) return; TXE.el = null; TXE.box.hidden = true; el.dispatchEvent(new Event('change', {bubbles: true})); if (document.activeElement === TXE.ta) TXE.ta.blur(); }
+function txeOpen(el) {
+  if (!TXE.box) { const b = TXE.box = document.createElement('div'); b.id = 'txEd'; b.hidden = true;
+    b.innerHTML = '<div class="txH"><span></span><button type="button">' + TR('Gotowe') + '</button></div><textarea></textarea>'; document.body.append(b);
+    TXE.ta = b.querySelector('textarea'); b.querySelector('button').onclick = txeClose;
+    TXE.ta.addEventListener('input', () => { if (TXE.el) { TXE.el.value = TXE.ta.value; TXE.el.dispatchEvent(new Event('input', {bubbles: true})); } });
+    TXE.ta.addEventListener('blur', () => setTimeout(() => { if (TXE.el && document.activeElement !== TXE.ta) txeClose(); }, 250));
+    if (window.visualViewport) { visualViewport.addEventListener('resize', txeFit); visualViewport.addEventListener('scroll', txeFit); } }
+  const lb = el.closest('label'), t = lb ? [...lb.childNodes].filter(n => n.nodeType === 3 || n.tagName === 'SPAN').map(n => n.textContent).join(' ').trim() : '';
+  TXE.el = el; TXE.box.querySelector('.txH span').textContent = t; TXE.ta.placeholder = el.placeholder || '';
+  const ml = el.dataset.maxLen || el.getAttribute('maxlength'); if (ml) TXE.ta.dataset.maxLen = ml; else delete TXE.ta.dataset.maxLen;
+  TXE.ta.value = el.value; TXE.box.hidden = false; txeFit(); TXE.ta.focus(); const n = TXE.ta.value.length; TXE.ta.setSelectionRange(n, n); TXE.ta.scrollTop = TXE.ta.scrollHeight;
+}
+addEventListener('focusin', e => { const el = e.target; if (el.tagName !== 'TEXTAREA' || el === TXE.ta || /monospace/.test(el.style.font) || !matchMedia('(pointer:coarse)').matches) return; txeOpen(el); });
 // v3.27: klawiatura Samsunga przy znakach z przytrzymania (ł, ą, ę…) najpierw przestawia kursor na koniec pola, potem wstawia znak –
 // pamiętamy, gdzie stał kursor; jeśli skoczył na koniec tuż przed wstawieniem (bez dotknięcia), wstawiamy znak w to miejsce
 const CARET = {el: null, pos: -1, val: '', endT: 0};
