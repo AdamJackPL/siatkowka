@@ -1293,7 +1293,9 @@ function autoHall(team, seed) {
   const pal = [...FLOOR_PALS[R() * FLOOR_PALS.length | 0]];
   if (R() < .25 && team.shirt && colDist(team.shirt, '#ffffff') > 120 && colDist(team.shirt, pal[0]) > 90) pal[2] = team.shirt; // pole wokół w barwach klubu
   return {name: (typ === 'arena' || nat ? 'Arena ' : 'Hala ') + team.name, city: '', typ, cap, seats, court: pal[0], zone: pal[1], out: pal[2], wood: R() < .15, light: ['neutralne', 'zimne', 'cieple', 'zimne'][R() * 4 | 0],
-    wz: FLOOR_WZ_KEYS[R() * FLOOR_WZ_KEYS.length | 0], fsa: R() < .6};
+    wz: FLOOR_WZ_KEYS[R() * FLOOR_WZ_KEYS.length | 0], fsa: R() < .6,
+    // v3.27: część kameralnych sal – trybuny tylko po bokach, naprzeciw ściana z telebimem, reklamami i nazwą miasta / klubu
+    ...(typ === 'sala' && R() < .5 ? {stB: 0, fl2: 'pole', ...(R() < .5 ? {wallW: 'drewno'} : {}), wn: String((team.city && team.city.n) || team.name || '').toUpperCase().slice(0, 16)} : {})};
 }
 const ICON_HALL = {
   POL: {icon: 1, name: 'Latający Talerz', city: '', typ: 'talerz', cap: 11000, seats: '#c8102e', court: '#d9611c', zone: '#e06e28', out: '#1652a0', wood: false, light: 'zimne'},
@@ -1309,9 +1311,17 @@ const fspParse = v => Array.isArray(v) ? v.map(x => String(typeof x === 'object'
 // hala z importu / edytora: tylko poprawne pola (reszta z hali automatycznej); przyjmuje nazwy polskie i angielskie
 // v2.95: bryła hali – pola opcjonalne (puste = jak w wybranym typie trybun), żeby dało się odwzorować prawdziwą halę.
 // o: lista wyboru, c: kolor (d = domyślny dla układu), b: przełącznik (domyślnie włączony; zapisujemy 0 gdy wyłączony), t: tekst
+const ST_OPT = {'': 'Pełna', mala: 'Kilka rzędów', '0': 'Brak'};
 const HALL_X = {
   roof: {l: 'Dach', o: {'': 'Jak w typie hali', plaski: 'Płaski z kratownicą', kopula: 'Kopuła', luk: 'Łukowy'}},
-  stL: {l: 'Trybuna po lewej', b: 1}, stR: {l: 'Trybuna po prawej', b: 1}, stB: {l: 'Trybuna za boiskiem (naprzeciw)', b: 1}, stF: {l: 'Trybuna za kamerą', b: 1},
+  // v3.27: trybuna może być pełna, mała (kilka rzędów) albo jej brak – jak w halach miejskich z trybuną tylko z jednej strony
+  stL: {l: 'Trybuna po lewej', o: ST_OPT, st: 1}, stR: {l: 'Trybuna po prawej', o: ST_OPT, st: 1}, stB: {l: 'Trybuna za boiskiem (naprzeciw)', o: ST_OPT, st: 1}, stF: {l: 'Trybuna za kamerą', o: ST_OPT, st: 1},
+  // v3.27: ściana bez trybuny – bliżej boiska, z telebimem, reklamami i napisem; boazeria, podłoga do ścian, linie innych sportów
+  wn: {l: 'Napis na ścianie', t: 16, ph: 'np. NOWE MIASTO'},
+  wallW: {l: 'Dół ścian', o: {'': 'Jak ściana', drewno: 'Boazeria (drewno)'}},
+  fl2: {l: 'Podłoga poza boiskiem', o: {'': 'Ciemna', pole: 'W kolorze pola wokół boiska'}},
+  lin: {l: 'Linie innych sportów', o: {'': 'Brak', reczna: 'Piłka ręczna', kosz: 'Koszykówka', oba: 'Ręczna i koszykówka'}},
+  linC: {l: 'Kolor linii innych sportów', c: 1, d: () => '#f4f4f4'},
   rows: {l: 'Liczba rzędów', o: {'': 'Jak w typie hali', '0.6': 'Mało rzędów', '0.8': 'Mniej rzędów', '1.2': 'Więcej rzędów', '1.4': 'Bardzo dużo rzędów'}},
   steep: {l: 'Nachylenie trybun', o: {'': 'Jak w typie hali', '0.75': 'Łagodne', '1.25': 'Strome', '1.5': 'Bardzo strome'}},
   sp: {l: 'Krzesełka – wzór', o: {'': 'Jeden kolor', pasy: 'Pasy (co kilka rzędów)', sektory: 'Sektory', mozaika: 'Mozaika', napis: 'Napis z krzesełek'}},
@@ -1325,7 +1335,8 @@ const HALL_X = {
 };
 function normHallX(o) { const h = {};
   for (const [k, D] of Object.entries(HALL_X)) { const v = o[k]; if (v == null || v === '') continue;
-    if (D.o) { if (typeof v === 'string' && v in D.o) h[k] = v; }
+    if (D.st && (v === 0 || v === '0' || v === false)) h[k] = 0; // brak trybuny (zapis jak dotąd: 0)
+    else if (D.o) { if (typeof v === 'string' && v in D.o) h[k] = v; }
     else if (D.c) { if (/^#[0-9a-f]{6}$/i.test(v)) h[k] = v.toLowerCase(); }
     else if (D.b) { if (v === 0 || v === false || v === '0') h[k] = 0; }
     else if (D.t) { const t = String(v).trim().toUpperCase().slice(0, D.t); if (t) h[k] = t; } }
@@ -1341,7 +1352,7 @@ function normHall(o) {
     out: col(o.out || o.pole || pk.out || pk.pole), wood: wood == null ? undefined : !!wood && wood !== 'nie' && wood !== 'false', light,
     wz: FLOOR_WZ[o.wz || o.wzor || o['wzór'] || pk.wz || pk.wzor] ? (o.wz || o.wzor || o['wzór'] || pk.wz || pk.wzor) : undefined,
     fsp: fspParse(o.fsp ?? o.sponsorzy ?? o.floorAds ?? pk.sponsorzy ?? pk.reklamy), fsa: o.fsa == null ? undefined : !!o.fsa,
-    lg: lgParse(o.lg ?? o.loga ?? pk.lg ?? pk.loga),
+    lg: lgParse(o.lg ?? o.loga ?? pk.lg ?? pk.loga), wl: (a => a.length ? a : undefined)((Array.isArray(o.wl) ? o.wl : []).filter(lgOk).slice(0, 6)), // v3.27: loga na ścianie bez trybuny
     facts: (f => f.length ? f : undefined)((Array.isArray(o.facts || o.ciekawostki) ? (o.facts || o.ciekawostki) : typeof (o.facts || o.ciekawostki) === 'string' ? (o.facts || o.ciekawostki).split('\n') : []).map(x => String(x).trim().slice(0, 200)).filter(Boolean).slice(0, 20)),
     logo: typeof (o.logo ?? pk.logo) === 'string' && /^data:image\/(png|jpeg|webp);base64,/.test(o.logo ?? pk.logo) && (o.logo ?? pk.logo).length < 200000 ? (o.logo ?? pk.logo) : undefined, ...normHallX(o)};
   for (const k in h) if (h[k] === undefined) delete h[k];
@@ -6160,6 +6171,7 @@ function logoConvert(file, MW = 480, MH = 180, LIM = 150000) {
     if (wz === 'ramka') { g.fillStyle = H.zone; g.globalAlpha = .85; g.fillRect(X(-HW - 1.1), Z(-HL - 1.1), (9 + 2.2) * PPM, (18 + 2.2) * PPM); g.globalAlpha = 1; g.fillStyle = H.out; g.fillRect(X(-HW - .8), Z(-HL - .8), (9 + 1.6) * PPM, (18 + 1.6) * PPM); }
     g.fillStyle = H.court; g.fillRect(X(-HW), Z(-HL), 9 * PPM, 18 * PPM);
     g.fillStyle = H.zone; g.fillRect(X(-HW), Z(-3), 9 * PPM, 6 * PPM);
+    sportLines(g, X, Z, PPM, H); // v3.27: linie innych sportów pod liniami boiska do siatkówki
     // deski parkietu: pasy wzdłuż boiska o lekko różnym odcieniu i poprzeczne łączenia (wyraźniejsze, gdy hala ma drewniany parkiet)
     const pw = .14 * PPM, wk = H.wood ? 2.6 : 1;
     for (let x = 0, k = 0; x < w; x += pw, k++) {
@@ -6325,7 +6337,12 @@ fanMeshes[0].flags = host => {
 };
 JUMBO.tex = canvasTex(512, 192, (g, w, h) => { g.fillStyle = '#05080f'; g.fillRect(0, 0, w, h); });
 // układ hali z poprawkami z edytora: liczba rzędów (zewnętrzna kondygnacja), nachylenie; ściany i dach odsuwają się, gdy trybuny rosną
-function arenaLayout(H) {
+function arenaLayout(H) { const L = arenaLayout0(H);
+  // v3.27: bez trybuny za boiskiem ściana stoi blisko linii końcowej (telebim i reklamy na ścianie)
+  if (!L.oval && !standOn(H, 'stB')) { const T0 = L.tiers[0], wz = -Math.max(T0.zb + 3.2, /reczna|oba/.test(H.lin || '') ? 21 : 0); /* z liniami ręcznej – miejsce na pole bramkowe */ return {...L, wallZ: wz, jumbo: L.jumbo[4] ? [...L.jumbo] : [L.jumbo[0], Math.min(L.jumbo[1], 6.2), wz + .6, Math.min(L.jumbo[3], .8)]}; }
+  return L;
+}
+function arenaLayout0(H) {
   const L0 = ARENA_LAYOUT[H.typ] || ARENA_LAYOUT.hala, rk = +H.rows || 1, sk = +H.steep || 1;
   if (rk === 1 && sk === 1) return L0;
   const L = {...L0, jumbo: [...L0.jumbo]};
@@ -6339,7 +6356,9 @@ function arenaLayout(H) {
   if (L.jumbo[1] > L.roof - 2) L.jumbo[1] = L.roof - 2.5;
   return L;
 }
-const standOn = (H, k) => H[k] !== 0;
+const standOn = (H, k) => H[k] !== 0 && H[k] !== '0';
+const standBig = (H, k) => standOn(H, k) && H[k] !== 'mala';
+const stMax = (H, k, ti, n) => H[k] === 'mala' ? (ti ? 0 : Math.min(n, 4)) : n; // mała trybuna: kilka rzędów, bez górnej kondygnacji
 function buildArena(H) {
   const L = arenaLayout(H), sig = H.typ + '|' + H.seats + '|' + JSON.stringify(Object.keys(HALL_X).map(k => H[k] ?? ''));
   if (sig === ARENA.sig) return false; ARENA.sig = sig;
@@ -6356,7 +6375,7 @@ function buildArena(H) {
       for (let i = 0; i < M; i++) { const [x0, z0] = pts[i], [x1, z1] = pts[i + 1], mx = (x0 + x1) / 2, mz = (z0 + z1) / 2, len = Math.hypot(x1 - x0, z1 - z0) + .06, ry = Math.atan2(x1 - x0, z1 - z0);
         box(O.dx, top, len, mx, top / 2, mz, ry);
         const nx = -(z1 - z0) / len, nz = (x1 - x0) / len, out = (mx * nx + mz * nz) > 0 ? 1 : -1; // normalna na zewnątrz misy
-        const sd = Math.abs(mz) / b > Math.abs(mx) / a ? (mz < 0 ? 'stB' : 'stF') : (mx < 0 ? 'stL' : 'stR'); if (!standOn(H, sd)) { boxes.pop(); continue; }
+        const sd = Math.abs(mz) / b > Math.abs(mx) / a ? (mz < 0 ? 'stB' : 'stF') : (mx < 0 ? 'stL' : 'stR'); if (!standOn(H, sd) || (H[sd] === 'mala' && r >= 5)) { boxes.pop(); continue; }
         const aisle = i % O.aisle === 0;
         if (!aisle) seatBoxes.push([O.dx * .5, .14, len - .12, mx + nx * out * O.dx * .12, top + .07, mz + nz * out * O.dx * .12, r, ry]);
         if (aisle) continue;
@@ -6364,11 +6383,11 @@ function buildArena(H) {
           spots.push([x + rnd() * .08, top, z + rnd() * .08, Math.atan2(-x, -z) + rnd() * .35, r, z < -O.b + 1.5 ? 1 : z > O.b - 1.5 ? 2 : 0]); } }
     }
   }
-  for (const T0 of L.tiers || []) { const T = {...T0, zTo: Math.max(T0.zTo + STAND_EXT, T0.zb)}; // trybuny boczne sięgają do trybuny za linią gospodarzy
+  for (const [ti, T0] of (L.tiers || []).entries()) { const T = {...T0, zTo: Math.max(T0.zTo + STAND_EXT, T0.zb)}; // trybuny boczne sięgają do trybuny za linią gospodarzy
     const step = T.step || .62, hang = T.y0 > 0;
     for (let r = 0; r < T.n; r++) {
       const top = T.y0 + T.dy * (r + 1), x = T.xs + r * T.dx, zb = T.zb + Math.min(r, T.nb - 1) * T.dx, zEnd = T.zTo, len = zEnd + zb, hh = hang ? top - T.y0 + 1.2 : top;
-      for (const s of [-1, 1]) { if (!standOn(H, s < 0 ? 'stL' : 'stR')) continue;
+      for (const s of [-1, 1]) { const sk = s < 0 ? 'stL' : 'stR'; if (!standOn(H, sk) || r >= stMax(H, sk, ti, T.n)) continue;
         box(T.dx, hh, len, s * x, top - hh / 2, (zEnd - zb) / 2);
         seatBoxes.push([T.dx * .5, .14, len - .2, s * (x + T.dx * .12), top + .07, (zEnd - zb) / 2, r]);
         for (let z = -zb + .4; z < zEnd - .2; z += step) spots.push([s * x + rnd() * .1, top, z + rnd() * .1, -s * Math.PI / 2 + rnd() * .5, r + (hang ? 20 : 0), 0]);
@@ -6376,10 +6395,10 @@ function buildArena(H) {
     }
     for (let r = 0; r < T.nb; r++) {
       const top = T.y0 + T.dy * (r + 1), z = -(T.zb + r * T.dx), half = T.xs + Math.min(r, T.n - 1) * T.dx - T.dx / 2, hh = hang ? top - T.y0 + 1.2 : top;
-      if (standOn(H, 'stB')) { box(half * 2, hh, T.dx, 0, top - hh / 2, z);
+      if (standOn(H, 'stB') && r < stMax(H, 'stB', ti, T.nb)) { box(half * 2, hh, T.dx, 0, top - hh / 2, z);
       seatBoxes.push([half * 2 - .2, .14, T.dx * .5, 0, top + .07, z - T.dx * .12, r]);
       for (let x = -half + .4; x < half - .3; x += step) spots.push([x + rnd() * .1, top, z + rnd() * .1, rnd() * .5, r + (hang ? 20 : 0), 1]); }
-      if (!standOn(H, 'stF')) continue;
+      if (!standOn(H, 'stF') || r >= stMax(H, 'stF', ti, T.nb)) continue;
       // czwarta trybuna: lustrzana, za linią końcową gospodarzy (widać ją przy hymnach, prezentacji i powtórkach)
       box(half * 2, hh, T.dx, 0, top - hh / 2, -z);
       seatBoxes.push([half * 2 - .2, .14, T.dx * .5, 0, top + .07, -z + T.dx * .12, r]);
@@ -6388,16 +6407,16 @@ function buildArena(H) {
     if (T.ring && H.ring !== 'off') {
       // balustrada górnej kondygnacji z pasem LED dookoła (jak w halach dwupoziomowych)
       const y = T.y0 - .2, xr = T.xs - T.dx / 2 - .05, zr = T.zb - T.dx / 2 - .05;
-      for (const s of [-1, 1]) { if (!standOn(H, s < 0 ? 'stL' : 'stR')) continue; box(.3, 1.9, T.zTo + zr, s * (xr - .15), y - .45, (T.zTo - zr) / 2);
+      for (const s of [-1, 1]) { if (!standBig(H, s < 0 ? 'stL' : 'stR')) continue; box(.3, 1.9, T.zTo + zr, s * (xr - .15), y - .45, (T.zTo - zr) / 2);
         const led = new T3.Mesh(new T3.BoxGeometry(.06, .75, T.zTo + zr), ledMat); led.position.set(s * (xr - .32), y + .05, (T.zTo - zr) / 2); led.userData.sharedMat = 1; G.add(led); }
-      if (standOn(H, 'stB')) { box(xr * 2, 1.9, .3, 0, y - .45, -(zr - .15));
+      if (standBig(H, 'stB')) { box(xr * 2, 1.9, .3, 0, y - .45, -(zr - .15));
       const led = new T3.Mesh(new T3.BoxGeometry(xr * 2, .75, .06), ledMat); led.position.set(0, y + .05, -(zr - .32)); led.userData.sharedMat = 1; G.add(led); }
       if (T.boxes) {
         // loże między kondygnacjami: rząd przeszklonych boksów z ciepłym światłem
         const glass = new T3.MeshBasicMaterial({color: C('#ffcf8a'), toneMapped: false, transparent: true, opacity: .55});
         const zl = zr - 1.4, xl = xr - 1.4, gy = T.y0 - 2.1;
-        for (const s of [-1, 1]) { if (!standOn(H, s < 0 ? 'stL' : 'stR')) continue; const g = new T3.Mesh(new T3.BoxGeometry(.1, 1.3, T.zTo + zl), glass); g.position.set(s * xl, gy, (T.zTo - zl) / 2); G.add(g); box(1.4, 1.2, T.zTo + zl, s * (xl + .75), gy - 1.25, (T.zTo - zl) / 2); }
-        if (standOn(H, 'stB')) { const g = new T3.Mesh(new T3.BoxGeometry(xl * 2, 1.3, .1), glass); g.position.set(0, gy, -zl); G.add(g); box(xl * 2, 1.2, 1.4, 0, gy - 1.25, -(zl + .75)); }
+        for (const s of [-1, 1]) { if (!standBig(H, s < 0 ? 'stL' : 'stR')) continue; const g = new T3.Mesh(new T3.BoxGeometry(.1, 1.3, T.zTo + zl), glass); g.position.set(s * xl, gy, (T.zTo - zl) / 2); G.add(g); box(1.4, 1.2, T.zTo + zl, s * (xl + .75), gy - 1.25, (T.zTo - zl) / 2); }
+        if (standBig(H, 'stB')) { const g = new T3.Mesh(new T3.BoxGeometry(xl * 2, 1.3, .1), glass); g.position.set(0, gy, -zl); G.add(g); box(xl * 2, 1.2, 1.4, 0, gy - 1.25, -(zl + .75)); }
       }
     }
   }
@@ -6505,11 +6524,11 @@ function buildArena(H) {
   // flagi na dolnej trybunie
   const T0 = L.tiers[0] || {xs: 0, dx: 0, dy: 0, n: 0, nb: 0}, rx = r => T0.xs + r * T0.dx, ry = r => T0.dy * (r + 1);
   for (const [s, r, z, big] of [[-1, 1, -4, 1], [1, 1, 3, 1], [-1, 3, 8, 0], [1, 4, -9, 0]]) {
-    if (r >= T0.n || !standOn(H, s < 0 ? 'stL' : 'stR')) continue;
+    if (r >= stMax(H, s < 0 ? 'stL' : 'stR', 0, T0.n) || !standOn(H, s < 0 ? 'stL' : 'stR')) continue;
     const f = new T3.Mesh(new T3.PlaneGeometry(big ? 5 : 2.6, big ? 2.5 : 1.6), new T3.MeshStandardMaterial({map: big ? flagTex : flagTex2, roughness: .9, side: T3.DoubleSide}));
     f.position.set(s * (rx(r) + .2), ry(r) + (big ? 1.2 : .95), Math.min(z, T0.zTo - 3)); f.rotation.y = -s * Math.PI / 2; G.add(f);
   }
-  for (const [x, r] of [[-5, 1], [6, 3]]) { if (r >= T0.nb || !standOn(H, 'stB')) continue;
+  for (const [x, r] of [[-5, 1], [6, 3]]) { if (r >= stMax(H, 'stB', 0, T0.nb) || !standOn(H, 'stB')) continue;
     const f = new T3.Mesh(new T3.PlaneGeometry(2.6, 1.6), new T3.MeshStandardMaterial({map: flagTex2, roughness: .9, side: T3.DoubleSide})); f.position.set(x, ry(r) + .95, -(T0.zb + r * T0.dx) - .2); G.add(f); }
   // ściany, dach, kratownice z lampami
   const WC = H.wallC || L.walls;
@@ -6518,9 +6537,14 @@ function buildArena(H) {
     if (L.oval) { const O = L.oval, ra = O.a + O.n * O.dx + .1, k = (O.b + O.n * O.dx + .1) / ra, g = new T3.CylinderGeometry(ra, ra, .75, 72, 1, true); g.scale(1, 1, k);
       const m = new T3.Mesh(g, new T3.MeshBasicMaterial({map: ledTex, toneMapped: false, side: T3.DoubleSide})); m.position.y = O.n * O.dy + .55; G.add(m); }
     else { const T = L.tiers[L.tiers.length - 1], y = T.y0 + T.dy * T.n + .55, xr = T.xs + T.n * T.dx - T.dx / 2 + .05, zr = T.zb + T.nb * T.dx - T.dx / 2 + .05, zTo = Math.max(T.zTo + STAND_EXT, T.zb);
-      for (const s of [-1, 1]) if (standOn(H, s < 0 ? 'stL' : 'stR')) { const m = new T3.Mesh(new T3.BoxGeometry(.06, .75, zTo + zr), ledMat); m.position.set(s * xr, y, (zTo - zr) / 2); m.userData.sharedMat = 1; G.add(m); }
-      if (standOn(H, 'stB')) { const m = new T3.Mesh(new T3.BoxGeometry(xr * 2, .75, .06), ledMat); m.position.set(0, T.y0 + T.dy * T.nb + .55, -zr); m.userData.sharedMat = 1; G.add(m); } } }
-  const wallTex = canvasTex(64, 256, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#0a0f1c'); gr.addColorStop(.7, WC); gr.addColorStop(1, WC); g.fillStyle = gr; g.fillRect(0, 0, w, h); }); wallTex.arenaTex = true; /* zwalniana razem z halą */
+      for (const s of [-1, 1]) if (standBig(H, s < 0 ? 'stL' : 'stR')) { const m = new T3.Mesh(new T3.BoxGeometry(.06, .75, zTo + zr), ledMat); m.position.set(s * xr, y, (zTo - zr) / 2); m.userData.sharedMat = 1; G.add(m); }
+      if (standBig(H, 'stB')) { const m = new T3.Mesh(new T3.BoxGeometry(xr * 2, .75, .06), ledMat); m.position.set(0, T.y0 + T.dy * T.nb + .55, -zr); m.userData.sharedMat = 1; G.add(m); } } }
+  const WH0 = L.oval ? L.dome.rim + .6 : L.roof, wood = H.wallW === 'drewno';
+  const wallTex = canvasTex(wood ? 256 : 64, 256, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#0a0f1c'); gr.addColorStop(.7, WC); gr.addColorStop(1, WC); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    if (wood) { const y0 = h * (1 - Math.min(.45, 3.2 / WH0)); g.fillStyle = '#c99a62'; g.fillRect(0, y0, w, h - y0); // boazeria: jasne listwy pionowe do ok. 3 m
+      for (let x = 0, k = 0; x < w; x += 16, k++) { g.fillStyle = k % 2 ? 'rgba(90,50,20,.16)' : 'rgba(255,230,190,.1)'; g.fillRect(x, y0, 16, h - y0); g.fillStyle = 'rgba(60,30,10,.45)'; g.fillRect(x, y0, 1.5, h - y0); }
+      g.fillStyle = 'rgba(40,20,5,.6)'; g.fillRect(0, y0, w, 3); } });
+  if (wood) { wallTex.wrapS = T3.RepeatWrapping; wallTex.repeat.set(12, 1); } wallTex.arenaTex = true; /* zwalniana razem z halą */
   const wallM = new T3.MeshStandardMaterial({map: wallTex, roughness: .95}), depth = -L.wallZ + 22;
   const truss = std('#232c3d', {metalness: .5, roughness: .6});
   // dach (v2.95): płaski, kopuła albo łuk – niezależnie od typu trybun
@@ -6537,7 +6561,7 @@ function buildArena(H) {
   if (L.dome) { const D = L.dome, O = L.oval, ao = O.a + O.n * O.dx + 1.2, bo = O.b + O.n * O.dx + 1.2, zs = bo / ao;
     // ściana zewnętrzna misy (walec) i płaska kopuła; promieniste żebra zbiegają się w pierścieniu nad środkiem boiska
     const FT = D.top - 3, WH = RM === 'plaski' ? FT : D.rim + .6;
-    const wall = new T3.Mesh(new T3.CylinderGeometry(ao, ao, WH, 64, 1, true), std(H.wallC || D.wall, {roughness: .95, side: T3.BackSide})); wall.scale.z = zs; wall.position.y = WH / 2; G.add(wall);
+    const wall = new T3.Mesh(new T3.CylinderGeometry(ao, ao, WH, 64, 1, true), wood ? new T3.MeshStandardMaterial({map: wallTex, roughness: .95, side: T3.BackSide}) : std(H.wallC || D.wall, {roughness: .95, side: T3.BackSide})); wall.scale.z = zs; wall.position.y = WH / 2; G.add(wall);
     const h = D.top - D.rim, Rd = (ao * ao + h * h) / (2 * h), th = Math.asin(Math.min(1, ao / Rd));
     if (RM === 'kopula') { const dome = new T3.Mesh(new T3.SphereGeometry(Rd, 64, 14, 0, Math.PI * 2, 0, th), std(RC, {roughness: .9, side: T3.BackSide})); dome.scale.z = zs; dome.position.y = D.top - Rd; G.add(dome); }
     else if (RM === 'luk') archRoof(ao, -bo, bo, D.rim + .6, h + 3);
@@ -6592,8 +6616,68 @@ function buildArena(H) {
   const scr = new T3.Mesh(new T3.PlaneGeometry(8 * js, 3 * js), new T3.MeshBasicMaterial({map: JUMBO.tex, toneMapped: false})); scr.position.set(jx, jy, jz); G.add(scr);
   const fr = new T3.Mesh(new T3.BoxGeometry(8.5 * js, 3.5 * js, .3), std('#1b2333', {metalness: .4, roughness: .5})); fr.position.set(jx, jy, jz - .2); G.add(fr); }
   if (hung && H.jb !== 'brak') for (const s of [-1, 1]) { const c = new T3.Mesh(new T3.CylinderGeometry(.03, .03, L.roof - jy), truss); c.position.set(s * 3.5 * js, (L.roof + jy) / 2 + 1.6 * js / 2, jz - .2); G.add(c); }
+  wallDeco(G, H, L, standTop, JB);
+  floor2(G, H, L);
   scene.fog.near = L.fog[0]; scene.fog.far = L.fog[1];
   return true;
+}
+// v3.27: ściana bez trybuny: pas reklam LED (te same reklamy co na bandach) i duży napis (np. nazwa miasta); boczne – same reklamy
+function wallDeco(G, H, L, standTop, JB) {
+  const walls = [];
+  if (L.oval) { const O = L.oval, bo = O.b + O.n * O.dx + 1.05; if (!standOn(H, 'stB')) walls.push({x: 0, z: -bo, ry: 0, w: Math.min(30, (O.a + O.n * O.dx) * 1.3)}); }
+  else { if (!standOn(H, 'stB')) walls.push({x: 0, z: L.wallZ + .08, ry: 0, w: L.wallX * 2 - 2, back: 1});
+    for (const s of [-1, 1]) if (!standOn(H, s < 0 ? 'stL' : 'stR')) walls.push({x: s * (L.wallX - .08), z: (22 + L.wallZ) / 2, ry: -s * Math.PI / 2, w: 22 - L.wallZ - 4}); }
+  for (const W of walls) { const n = Math.max(1, Math.round(W.w / 9)), pw = W.w / n - .4, y = 1.9;
+    for (let i = 0; i < n; i++) { const o = -W.w / 2 + (i + .5) * W.w / n, m = new T3.Mesh(new T3.PlaneGeometry(pw, .9), ledMat); m.userData.sharedMat = 1;
+      m.position.set(W.x + Math.cos(W.ry) * o, y, W.z - Math.sin(W.ry) * o); m.rotation.y = W.ry; G.add(m); } }
+  if (H.wl && H.wl.length) { const TL = new T3.TextureLoader(), bg = std('#f4f4f4', {roughness: .8});
+    for (const W of walls) { const n = H.wl.length, gap = Math.min(4.6, (W.w - 2) / n), y = 3.55;
+      H.wl.forEach((src, i) => { const o = (i - (n - 1) / 2) * gap, x = W.x + Math.cos(W.ry) * o, z = W.z - Math.sin(W.ry) * o, nx = Math.sin(W.ry) * .04, nz = Math.cos(W.ry) * .04;
+        const b = new T3.Mesh(new T3.PlaneGeometry(gap - .5, 1.5), bg); b.position.set(x + nx, y, z + nz); b.rotation.y = W.ry; G.add(b);
+        const t = TL.load(src, tx => { const k = Math.min((gap - .8) / (tx.image.width / tx.image.height), 1.3); lm.scale.set(k * tx.image.width / tx.image.height, k, 1); }); t.encoding = T3.sRGBEncoding;
+        const lm = new T3.Mesh(new T3.PlaneGeometry(1, 1), new T3.MeshBasicMaterial({map: t, transparent: true, toneMapped: false})); lm.position.set(x + nx * 2, y, z + nz * 2); lm.rotation.y = W.ry; lm.scale.set(.01, .01, 1); G.add(lm); }); } }
+  const txt = String(H.wn || '').trim(); if (!txt) return;
+  const W = walls.find(w => w.back || w.z < 0 && !w.x) || null, bz = W ? W.z + .05 : (L.oval ? -(L.oval.b + L.oval.n * L.oval.dx - 2) : L.wallZ + .12);
+  const [jx, jy, jz, js, hung, cube] = JB, jbOnWall = H.jb !== 'brak' && !hung && !cube && Math.abs(jz - bz) < 3;
+  const hgt = 2.2, wid = Math.min(Math.max(8, txt.length * 1.45 + 2), (L.oval ? 26 : L.wallX * 2 - 6));
+  let y = W ? 5.6 : standTop + 2; if (jbOnWall && Math.abs(y - jy) < 1.5 * js + hgt / 2 + .4) y = jy + 1.5 * js + hgt / 2 + .6;
+  y = Math.min(y, (L.oval ? L.dome.rim : L.roof) - hgt / 2 - .4);
+  const cw = Math.min(2048, Math.round(wid / hgt * 128)), tex = canvasTex(cw, 128, (g, w, h) => { g.fillStyle = '#1c2230'; g.fillRect(0, 0, w, h); g.fillStyle = 'rgba(255,255,255,.08)'; g.fillRect(0, h - 10, w, 10);
+    g.fillStyle = '#f4f6fa'; g.font = `${h * .62}px "Disp", sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt.toUpperCase().split('').join('\u200A'), w / 2, h * .52, w * .92); });
+  tex.arenaTex = true; const m = new T3.Mesh(new T3.PlaneGeometry(wid, hgt), new T3.MeshBasicMaterial({map: tex, toneMapped: false})); m.position.set(0, y, bz); G.add(m);
+}
+// v3.27: podłoga do ścian w kolorze pola (i linie innych sportów poza parkietem 16 × 28 m)
+function floor2(G, H, L) {
+  if (H.fl2 !== 'pole' && !H.lin) return;
+  const x0 = L.oval ? L.oval.a + L.oval.n * L.oval.dx + 1.5 : L.wallX, z0 = L.oval ? -(L.oval.b + L.oval.n * L.oval.dx + 1.5) : L.wallZ, z1 = L.oval ? -z0 : 22;
+  const Wm = x0 * 2, Dm = z1 - z0, PPM = Math.min(16, 1400 / Math.max(Wm, Dm)), out = H.fl2 === 'pole' ? (H.out || '#1652a0') : '#141f36';
+  const tex = canvasTex(Math.round(Wm * PPM), Math.round(Dm * PPM), (g, w, h) => { g.fillStyle = out; g.fillRect(0, 0, w, h);
+    if (H.fl2 === 'pole') { g.fillStyle = 'rgba(0,0,0,.12)'; for (let x = 0; x < w; x += .14 * PPM * 6) g.fillRect(x, 0, 1, h); }
+    sportLines(g, x => (x + x0) * PPM, z => (z - z0) * PPM, PPM, H); });
+  tex.arenaTex = true; const m = new T3.Mesh(new T3.PlaneGeometry(Wm, Dm), new T3.MeshStandardMaterial({map: tex, roughness: .5}));
+  m.rotation.x = -Math.PI / 2; m.position.set(0, -.004, (z0 + z1) / 2); m.receiveShadow = true; G.add(m);
+}
+// linie piłki ręcznej (40 × 20 m) i koszykówki (28 × 15 m) – wspólne dla parkietu i podłogi hali
+function sportLines(g, X, Z, PPM, H) {
+  if (!H || !H.lin) return; g.save(); g.strokeStyle = H.linC || '#f4f4f4'; g.globalAlpha = .82; g.lineWidth = Math.max(1.4, .05 * PPM); g.setLineDash([]);
+  const line = (a, b, c, d) => { g.beginPath(); g.moveTo(X(a), Z(b)); g.lineTo(X(c), Z(d)); g.stroke(); };
+  const arc = (cx, cz, r, a0, a1) => { g.beginPath(); g.arc(X(cx), Z(cz), r * PPM, a0, a1); g.stroke(); };
+  if (H.lin === 'reczna' || H.lin === 'oba') {
+    g.strokeRect(X(-10), Z(-20), 20 * PPM, 40 * PPM); line(-10, 0, 10, 0);
+    for (const s of [-1, 1]) { const gz = s * 20, dir = -s; // pole bramkowe 6 m, linia rzutów wolnych 9 m (przerywana), linia 7 m
+      for (const [r, dash] of [[6, 0], [9, 1]]) { g.setLineDash(dash ? [.15 * PPM, .15 * PPM] : []);
+        line(-1.5, gz + dir * r, 1.5, gz + dir * r);
+        if (s > 0) { arc(-1.5, gz, r, Math.PI, Math.PI * 1.5); arc(1.5, gz, r, Math.PI * 1.5, Math.PI * 2); } else { arc(-1.5, gz, r, Math.PI / 2, Math.PI); arc(1.5, gz, r, 0, Math.PI / 2); } }
+      g.setLineDash([]); line(-.5, gz + dir * 7, .5, gz + dir * 7); line(-1.5, gz, 1.5, gz); }
+  }
+  if (H.lin === 'kosz' || H.lin === 'oba') { if (H.lin === 'oba') g.strokeStyle = '#f2c230';
+    g.strokeRect(X(-7.5), Z(-14), 15 * PPM, 28 * PPM); line(-7.5, 0, 7.5, 0); arc(0, 0, 1.8, 0, Math.PI * 2);
+    for (const s of [-1, 1]) { const bz = s * 14, dir = -s, hz = bz + dir * 1.575;
+      g.strokeRect(X(-2.45), Z(Math.min(bz, bz + dir * 5.8)), 4.9 * PPM, 5.8 * PPM); arc(0, bz + dir * 5.8, 1.8, 0, Math.PI * 2);
+      line(-6.6, bz, -6.6, hz + dir * 2.99); line(6.6, bz, 6.6, hz + dir * 2.99);
+      const a = Math.acos(6.6 / 6.75); if (s > 0) arc(0, hz, 6.75, Math.PI + a, Math.PI * 2 - a); else arc(0, hz, 6.75, a, Math.PI - a); }
+  }
+  g.restore();
 }
 // światło hali: barwa i siła świateł zależą od hali (zimne LED, ciepłe, neutralne) i jej wielkości
 const LIGHT_SET = {neutralne: {key: '#fff6e8', k: 1.05, hemi: '#cfe0ff', lamp: '#fff4dc', exp: .92}, zimne: {key: '#f1f5ff', k: 1.12, hemi: '#d6e4ff', lamp: '#eaf2ff', exp: .95}, cieple: {key: '#ffe6c2', k: 1.0, hemi: '#ffe0bd', lamp: '#ffd9a0', exp: .9}};
@@ -9880,16 +9964,16 @@ let edHall = null;
 const hlT = id => /^v_/.test(id || '') ? venueTeam(venueById(id)) : teamById(id);
 function hlXFill(H) { const F = $('hlXF');
   if (!F.dataset.ok) { F.dataset.ok = 1;
-    const ORD = ['roof', 'roofC', 'jb', 'win', 'wallC', 'ring', 'rows', 'steep', 'sp', 'seats2', 'sn', 'stL', 'stR', 'stB', 'stF'];
+    const ORD = ['roof', 'roofC', 'jb', 'win', 'wallC', 'wallW', 'wn', 'ring', 'rows', 'steep', 'sp', 'seats2', 'sn', 'stL', 'stR', 'stB', 'stF', 'fl2', 'lin', 'linC'];
     F.innerHTML = ORD.map(k => [k, HALL_X[k]]).map(([k, D]) => D.o ? `<label class="fld">${TR(D.l)}<select id="hx_${k}">${Object.entries(D.o).map(([v, t]) => `<option value="${v}">${TR(t)}</option>`).join('')}</select></label>`
       : D.c ? `<label class="fld c">${TR(D.l)}<input type="color" id="hx_${k}"></label>` : D.b ? `<label class="fld chk"><input type="checkbox" id="hx_${k}"> ${TR(D.l)}</label>`
       : `<label class="fld">${TR(D.l)}<input id="hx_${k}" maxlength="${D.t}"${D.ph ? ` placeholder="${esc(TR(D.ph))}"` : ''}></label>`).join('');
     F.addEventListener('change', hlRead); }
   for (const [k, D] of Object.entries(HALL_X)) { const el = $('hx_' + k);
-    if (D.o) el.value = H[k] || ''; else if (D.c) { el.value = H[k] || D.d(H); el.dataset.d = D.d(H); } else if (D.b) el.checked = H[k] !== 0; else el.value = H[k] || ''; } }
+    if (D.o) el.value = H[k] === 0 ? '0' : H[k] || ''; else if (D.c) { el.value = H[k] || D.d(H); el.dataset.d = D.d(H); } else if (D.b) el.checked = H[k] !== 0; else el.value = H[k] || ''; } }
 function hlXRead() { const o = {};
   for (const [k, D] of Object.entries(HALL_X)) { const el = $('hx_' + k); if (!el) continue;
-    o[k] = D.o || D.t ? el.value : D.c ? (el.value !== el.dataset.d ? el.value : '') : el.checked ? '' : 0; }
+    o[k] = D.st && el.value === '0' ? 0 : D.o || D.t ? el.value : D.c ? (el.value !== el.dataset.d ? el.value : '') : el.checked ? '' : 0; }
   return o; }
 function hlFill(t) {
   const H = {...autoHall(t), ...(edHall || {})}; hlXFill(H);
@@ -9899,6 +9983,7 @@ function hlFill(t) {
   for (const k of ['seats', 'court', 'zone', 'out']) $('hl_' + k).value = H[k];
   $('hl_logoP').hidden = $('hl_logoX').hidden = !H.logo; if (H.logo) $('hl_logoP').src = H.logo;
   const LG = H.lg || {}; $('hlLogos').innerHTML = LOGO_POS.map(([k, n]) => `<div class="lgSlot"><b>${TR(n)}</b>${LG[k] ? `<img src="${LG[k]}" alt="">` : ''}<label class="btn small">📁 ${TR(LG[k] ? 'Zmień' : 'Dodaj logo')}<input type="file" accept="image/*" data-lg="${k}" hidden></label>${LG[k] ? `<button class="small" data-lgx="${k}">${TR('Usuń')}</button>` : ''}</div>`).join('');
+  { const WL = H.wl || []; $('hlLogos').insertAdjacentHTML('beforeend', `<div class="lgSlot"><b>${TR('Ściana bez trybuny – loga (do 6)')}</b>${WL.map((u, i) => `<img src="${u}" alt=""><button class="small" data-wlx="${i}">✕</button>`).join('')}${WL.length < 6 ? `<label class="btn small">📁 ${TR('Dodaj logo')}<input type="file" accept="image/*" data-wl="1" hidden></label>` : ''}</div>`); }
   $('hl_wz').value = H.wz || 'gl'; $('hl_fsp').value = H.fsp ? (H.fsp.length ? H.fsp.join(', ') : '-') : '';
   const V = t.venue ? venueById(t.id) : null;
   $('hl_wood').checked = !!H.wood; $('hl_floor').value = t.floor != null ? t.floor : V ? V.floor || '' : ''; // v3.27: niezapisany napis nie cofa się przy zmianie innego pola $('hl_floor').placeholder = V ? (HALL_WORD[clubsCC()] || HALL_WORD.POL)[0] : t.id === 'pol' ? 'POLSKA' : String(t.name || '').toUpperCase();
@@ -9996,7 +10081,7 @@ function hlJsonOut() { const t = hlT(hlId); if (!t) return ''; const H = {...aut
   const o = {name: H.name || '', city: H.city || '', cap: H.cap, typ: H.typ, light: H.light, seats: H.seats, court: H.court, zone: H.zone, out: H.out, wood: !!H.wood, wz: H.wz || 'gl',
     napis: $('hl_floor').value.trim() || $('hl_floor').placeholder || '', fsp: H.fsp ? (H.fsp.length ? H.fsp.join(', ') : '-') : '', facts: H.facts || []};
   for (const [k, D] of Object.entries(HALL_X)) o[k] = H[k] != null ? H[k] : D.c ? D.d(H) : D.b ? 1 : '';
-  if (H.logo) o.logo = H.logo; if (H.lg) o.lg = H.lg;
+  if (H.logo) o.logo = H.logo; if (H.lg) o.lg = H.lg; if (H.wl) o.wl = H.wl;
   return JSON.stringify(o, null, 1); }
 function hlJsonIn(txt) {
   const msg = (m, ok) => { $('hlMsg').textContent = TR(m); $('hlMsg').style.color = ok ? '#9dffb5' : '#ff8a8a'; };
@@ -10009,7 +10094,7 @@ function hlJsonIn(txt) {
   if (o && typeof (o.napis ?? o.floorText) === 'string') fl = o.napis ?? o.floorText;
   if (o && typeof o.floor === 'string') { fl = o.floor; o = {...o}; delete o.floor; }
   const H = normHall(o); if (!H) return msg('W pliku nie ma danych hali.');
-  delete H.id; if (edHall && edHall.logo && !H.logo) H.logo = edHall.logo; if (edHall && edHall.lg && !H.lg) H.lg = edHall.lg;
+  delete H.id; if (edHall && edHall.logo && !H.logo) H.logo = edHall.logo; if (edHall && edHall.lg && !H.lg) H.lg = edHall.lg; if (edHall && edHall.wl && !H.wl) H.wl = edHall.wl;
   edHall = H; if (fl != null) $('hl_floor').value = String(fl).trim().slice(0, 18);
   hlFill({...t, floor: $('hl_floor').value.trim()}); hlDraftSync(); $('hlJsonTa').value = hlJsonOut();
   msg('Wczytano halę „' + (H.name || '') + '”. Obejrzyj ją w podglądzie i stuknij „Zapisz halę”.', true); return true;
@@ -10027,12 +10112,13 @@ function hlSaveNow() {
   $('hlMsg').textContent = TR('Zapisano halę') + ': ' + t.name + ' — ' + TR('widać ją, gdy ta drużyna gra u siebie (gospodarz)'); $('hlMsg').style.color = '#9dffb5';
 }
 function hlRead() {
-  const lg = edHall && edHall.logo, lgs = edHall && edHall.lg;
+  const lg = edHall && edHall.logo, lgs = edHall && edHall.lg, wls = edHall && edHall.wl;
   edHall = normHall({name: $('hl_name').value, city: $('hl_city').value, cap: $('hl_cap').value, typ: $('hl_typ').value, light: $('hl_light').value,
     ...hlXRead(), seats: $('hl_seats').value, court: $('hl_court').value, zone: $('hl_zone').value, out: $('hl_out').value, wood: $('hl_wood').checked, wz: $('hl_wz').value, fsp: $('hl_fsp').value.trim() ? $('hl_fsp').value : undefined, facts: $('hl_facts').value});
   if (edHall && !$('hl_fsp').value.trim()) edHall.fsa = true;
   if (edHall && lg) edHall.logo = lg;
   if (edHall && lgs) edHall.lg = lgs;
+  if (edHall && wls) edHall.wl = wls;
   hlFill({...hlT(hlId), floor: $('hl_floor').value.trim()}); $('hlMsg').textContent = ''; hlDraftSync();
 }
 // v3.27: w podglądzie hali komentator czyta powitanie i ciekawostki o hali – kolejne przyciskiem
@@ -10212,6 +10298,10 @@ $('helpBtn').onclick = () => { showOnly('help'); drillFill(); $('help').querySel
   $('hl_logoF').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return;
     try { const u = await logoConvert(f); hlRead(); edHall = {...(edHall || {}), logo: u}; hlFill(hlT(hlId)); hlDraftSync(); $('hlMsg').textContent = TR('Logo dodane – zapisz halę.'); $('hlMsg').style.color = '#9dffb5'; }
     catch (_) { $('hlMsg').textContent = TR('Nie mogę odczytać tego pliku – wybierz obraz PNG, JPG albo SVG.'); $('hlMsg').style.color = '#ff8a8a'; } };
+  $('hlLogos').addEventListener('change', async e => { if (!e.target.dataset.wl) return; const f = e.target.files && e.target.files[0]; e.stopPropagation(); if (!f) return; e.target.value = '';
+    try { const u = await logoConvert(f, 480, 240, 120000); hlRead(); edHall = {...(edHall || {}), wl: [...((edHall && edHall.wl) || []), u].slice(0, 6)}; hlFill(hlT(hlId)); hlDraftSync(); $('hlMsg').textContent = TR('Logo dodane – widać je na ścianie bez trybuny. Zapisz halę.'); $('hlMsg').style.color = '#9dffb5'; }
+    catch (_) { $('hlMsg').textContent = TR('Nie mogę odczytać tego pliku – wybierz obraz PNG, JPG albo SVG.'); $('hlMsg').style.color = '#ff8a8a'; } });
+  $('hlLogos').addEventListener('click', e => { const i = e.target.dataset && e.target.dataset.wlx; if (i == null || !edHall || !edHall.wl) return; const a = edHall.wl.filter((_, j) => j !== +i); if (a.length) edHall.wl = a; else delete edHall.wl; hlFill(hlT(hlId)); hlDraftSync(); });
   $('hlLogos').addEventListener('change', async e => { const k = e.target.dataset.lg, f = e.target.files && e.target.files[0]; e.stopPropagation(); if (!k || !f) return; e.target.value = '';
     try { const big = k[0] === 'c', u = await logoConvert(f, big ? 720 : 560, big ? 420 : 300, 240000); hlRead(); edHall = {...(edHall || {}), lg: {...((edHall && edHall.lg) || {}), [k]: u}}; hlFill(hlT(hlId)); hlDraftSync(); $('hlMsg').textContent = TR('Logo dodane – zapisz halę.'); $('hlMsg').style.color = '#9dffb5'; }
     catch (_) { $('hlMsg').textContent = TR('Nie mogę odczytać tego pliku – wybierz obraz PNG, JPG albo SVG.'); $('hlMsg').style.color = '#ff8a8a'; } });
