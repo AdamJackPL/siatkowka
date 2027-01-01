@@ -196,6 +196,7 @@ body.rot .ov{gap:5px}body.rot #setup .lbl:not(#modeInfo){display:none}body.rot #
 @media (min-width:600px) and (orientation:landscape){#settings .toggles{grid-template-columns:1fr 1fr;width:min(900px,96%);gap:6px 10px}#settings .langRow,#settings .adInfo{grid-column:1/-1}#settings .toggles button{padding:7px 14px;min-height:40px}#settings .toggles b{font-size:14px}}
 @media (max-height:420px) and (orientation:landscape){#settings.ov{padding:6px;gap:5px}#settings h1{font-size:24px;margin:0}#settings .langRow{padding:3px 14px}#settings .langRow select{min-height:30px;padding:2px 8px}#settings .toggles button{min-height:34px;padding:4px 12px;line-height:1.15}#settings .toggles b{font-size:13px}#settings .toggles span{font-size:12px;padding:2px 8px}#settings .adInfo{margin-top:2px;font-size:11.5px}#setBack{min-height:36px}}
 .pick.hl{margin:4px 0;flex-wrap:wrap}.pick.hl label{gap:4px}
+#hlFx{position:fixed;left:50%;transform:translateX(-50%);bottom:74px;z-index:60;max-width:min(92vw,760px);background:#0b1020e6;border-radius:12px;padding:10px 14px;text-align:center;box-shadow:0 4px 16px #0008}#hlFx #hlFxT{font-size:15px;line-height:1.35;margin-bottom:6px}
 #hlBack{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:60;background:#dc143c;font-weight:800;box-shadow:0 4px 16px #0008}
 body.hallPrev #teams{display:none!important}
 #halls .hlGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px;width:min(980px,100%)}
@@ -524,7 +525,10 @@ body.photo #wrap > *:not(#gl):not(#photoBar):not(#photoPad) { visibility: hidden
         <div class="lbl">Numer i nazwisko</div>
         <div class="kitCols"><label>Styl numeru <select id="ed_nst"><option value="0">Z obwódką</option><option value="1">Z cieniem 3D</option><option value="2">Prosty</option></select></label><label>Obwódka <input type="color" id="ed_nOut"></label><label class="kitChk"><input type="checkbox" id="ed_nNm" checked> Nazwisko na plecach</label></div>
       </div></div>
-    <div class="row"><button class="go" id="kitOk">Gotowe</button><button class="go" id="kitOkP" hidden>⭐ Zapisz w Premium</button><button id="kitCancel">Anuluj</button></div>
+    <div class="row"><button class="go" id="kitOk">Gotowe</button><button class="go" id="kitOkP" hidden>⭐ Zapisz w Premium</button><button id="kitJsonB">⇅ Eksport / import</button><button id="kitCancel">Anuluj</button></div>
+    <section class="panel" id="kitJson" hidden style="max-width:760px;margin:6px auto;text-align:left"><h3>⇅ Eksport / import stroju</h3><div class="lbl" id="kitJsonMsg" style="margin:0;opacity:1"></div>
+      <textarea id="kitJsonTa" rows="7" style="width:100%;font:12px/1.35 monospace" spellcheck="false"></textarea>
+      <div class="row small"><button id="kitJsonLoad" class="go">📥 Wczytaj z pola</button><label class="btn">📁 Z pliku<input type="file" id="kitJsonF" accept=".json,application/json,text/plain" hidden></label><button id="kitJsonCopy">📋 Kopiuj JSON</button></div></section>
   </div>
   <div id="subs" class="ov" hidden><h1 style="font-size:clamp(22px,3.5vw,32px)">Zmiany</h1><div class="lbl" id="subsInfo" style="opacity:.85"></div><div class="panel"><table class="st" id="subsT"></table></div><div class="row"><button class="go" id="subsOk">Graj dalej</button></div></div>
   <div id="stats" class="ov" hidden><h1 style="font-size:clamp(22px,3.5vw,32px)">Statystyki meczu</h1><div class="panel" id="statsP"></div><div class="row"><button class="go" id="statsBack">Wróć</button></div></div>
@@ -569,7 +573,7 @@ body.photo #wrap > *:not(#gl):not(#photoBar):not(#photoPad) { visibility: hidden
   <p class="lbl" style="margin:0">Fikcyjne kluby z ligą i pucharem do pobrania. Co jakiś czas pojawiają się nowe.</p>
   <div class="panel" id="pkP"></div><div class="row"><button class="go" id="pkBack">Wróć</button></div></div>
 <div id="halls" class="ov" hidden><h1 style="font-size:clamp(22px,3.5vw,32px)">Hale</h1>
-  <div class="pick"><label>Hala <select id="hlSel"></select></label><button id="hlNew" class="small">+ Nowa hala</button><button id="hlDel" class="small" hidden>Usuń halę</button></div>
+  <div class="pick"><label>Hala <select id="hlSel"></select></label><button id="hlNew" class="small">+ Nowa hala</button><label class="btn small">📥 Nowa hala z pliku<input type="file" id="hlNewF" accept=".json,application/json,text/plain" hidden></label><button id="hlDel" class="small" hidden>Usuń halę</button></div>
   <div class="lbl" id="hlInfo" style="margin:0;opacity:.9"></div>
   <div id="hlHosts" style="margin:4px 0;font-size:14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center"></div>
   <div id="hlSrv" class="srvNote" hidden>🌐 Klub z serwera – halę można tylko obejrzeć.</div>
@@ -593,13 +597,14 @@ body.photo #wrap > *:not(#gl):not(#photoBar):not(#photoPad) { visibility: hidden
       <p class="hint">Dwa przy lewej linii bocznej i trzy na samym boisku. Loga na boisku są lekko przezroczyste, żeby linie były widoczne.</p></section>
   </div>
   <div class="lbl" id="hlMsg" style="margin:0;opacity:1"></div>
-  <div class="row"><button class="go" id="hlSave">Zapisz halę</button><button id="hlShare">📨 Przekaż znajomemu</button><button id="hlPrev">👁 Podgląd</button><button id="hlRand">🎲 Losuj</button><button id="hlAuto">Automatyczna</button><button id="hlJsonB">🧾 JSON</button><select id="hlCopy" class="small" title="Kopiuj z…"></select><button id="hlClose">Wróć</button></div>
-  <section class="panel" id="hlJson" hidden style="max-width:760px;margin:6px auto;text-align:left"><h3>🧾 Hala jako JSON</h3>
+  <div class="row"><button class="go" id="hlSave">Zapisz halę</button><button id="hlShare">📨 Przekaż znajomemu</button><button id="hlPrev">👁 Podgląd</button><button id="hlRand">🎲 Losuj</button><button id="hlAuto">Automatyczna</button><button id="hlJsonB">⇅ Eksport / import</button><select id="hlCopy" class="small" title="Kopiuj z…"></select><button id="hlClose">Wróć</button></div>
+  <section class="panel" id="hlJson" hidden style="max-width:760px;margin:6px auto;text-align:left"><h3>⇅ Eksport / import hali</h3>
     <p class="hint">Wklej JSON hali i stuknij „Wczytaj”. Zdjęcia logo zostają bez zmian.</p>
     <textarea id="hlJsonTa" rows="9" style="width:100%;font:12px/1.35 monospace" spellcheck="false"></textarea>
     <div class="row small"><button id="hlJsonLoad" class="go">📥 Wczytaj z pola</button><label class="btn">📁 Z pliku<input type="file" id="hlJsonF" accept=".json,application/json,text/plain" hidden></label><button id="hlJsonCopy">📋 Kopiuj JSON</button><button id="hlJsonX">Zamknij</button></div></section>
 </div>
 <button id="hlBack" hidden>‹ Wróć do edycji hali</button>
+<div id="hlFx" hidden><div id="hlFxT"></div><button class="small" id="hlFxN">🎙 Następna ciekawostka</button></div>
 <div id="rot">📱↻<div>Obróć telefon poziomo,<br>tak gra się najlepiej.</div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -1440,6 +1445,7 @@ function normTeam(o, fallbackId) {
   const ads = parseAds(o.ads || o.reklamy), fl = String(o.floor || o.parkiet || '').trim().slice(0, 18);
   if (ads.length) t.ads = ads; if (fl) t.floor = fl;
   const hl = normHall(o.hall || o.hala); if (hl) t.hall = hl;
+  if (typeof o.hv === 'string' && /^[\w-]{1,40}$/.test(o.hv)) t.hv = o.hv; if (t.hv && o.hall0 && typeof o.hall0 === 'object') { const h0 = normHall(o.hall0.hall); t.hall0 = {hall: h0 || undefined, floor: o.hall0.floor ? String(o.hall0.floor).slice(0, 18) : undefined}; } // własna hala sprzed przypisania (wraca po odpięciu) // hala u siebie z listy hal (łączy się, gdy taka hala jest)
   return withAttrs(t, t.players.some(p => p.a));
 }
 const POS_MAP = {s: 'S', r: 'S', setter: 'S', rozgrywający: 'S', rozgrywajacy: 'S', oh: 'OH', p: 'OH', przyjmujący: 'OH', przyjmujacy: 'OH', outside: 'OH',
@@ -9277,6 +9283,34 @@ function edDraftSync() { if (!edId || edLoading || !$('teams') || $('teams').hid
   const o = [...$('edSel').options].find(x => x.value === edId); if (o) o.textContent = (D[edId] ? '📝 ' : '') + o.textContent.replace(/^📝 /, ''); }
 const edDraftLater = () => { clearTimeout(edDraftT); edDraftT = setTimeout(edDraftSync, 500); };
 function edDraftDrop(id) { const D = LS.get(ED_DRAFT, {}) || {}; if (D[id]) { delete D[id]; draftPut(ED_DRAFT, D); } }
+// strój drużyny (dom + wyjazd, loga, numer) do pól edytora – przy wczytaniu drużyny i przy imporcie samego stroju
+function edKitFill(t) {
+  for (const k of ['shirt', 'shorts', 'num', 'lib', 'sock', 'libNum']) $('ed_' + k).value = t[k];
+  $('ed_pat').value = t.pat || 'plain'; edLP = t.lp ? [...t.lp] : null; $('kitLB').checked = !!t.lb;
+  KD.tab = 'home'; edKits = {home: null, away: t.away ? {pat: 'plain', ...t.away, shirt2: t.away.shirt2 || kitC2(t.away, false)} : null};
+  $('ed_shirt2').value = t.shirt2 || kitC2(t, false); $('ed_shoe').value = t.shoe || '#f2f2f2';
+  numKitPut(t); { const sc = C(t.shirt); $('ed_sole').value = t.sole || (sc.r * .3 + sc.g * .59 + sc.b * .11 > .78 ? '#2a2f3a' : t.shirt); }
+  edKits.home = kitRead(); edLogo = t.logo || null; edLogoB = t.logoB || null; edLBP = t.lbp ? [...t.lbp] : null; edLogoUI(); kitSum();
+}
+// v3.27: strój jako JSON – eksport wszystkiego, co widać na stroju (z logo w base64), import 1:1 (pola pominięte = domyślne)
+const KIT_KEYS = ['shirt', 'shorts', 'num', 'sock', 'shirt2', 'pat', 'shoe', 'sole', 'lib', 'libNum', 'nst', 'nOut', 'nNm', 'logo', 'lp', 'lb', 'logoB', 'lbp', 'away'];
+function kitJsonOut() { const n = edCollect(), o = {};
+  for (const k of KIT_KEYS) if (n[k] != null) o[k] = n[k];
+  o.pat = o.pat || 'plain'; o.shirt2 = o.shirt2 || $('ed_shirt2').value; o.shoe = o.shoe || '#f2f2f2'; o.sole = o.sole || $('ed_sole').value; o.nst = o.nst || 0; o.nOut = o.nOut || $('ed_nOut').value; o.nNm = o.nNm !== false;
+  return JSON.stringify(o, null, 1); }
+function kitJsonIn(txt) {
+  const msg = (m, ok) => { const e = $('kitJsonMsg'); e.textContent = TR(m); e.style.color = ok ? '#9dffb5' : '#ff8a8a'; };
+  let o; const s = String(txt || '').replace(/^\uFEFF/, ''), a = s.indexOf('{'), b = s.lastIndexOf('}');
+  try { o = JSON.parse(s.slice(a, b + 1)); } catch (e) { return msg('To nie jest poprawny JSON – sprawdź, czy skopiowano całość (od { do }).'); }
+  if (o && Array.isArray(o.teams) && o.teams[0]) o = o.teams[0]; // plik całej drużyny – bierzemy z niego strój
+  if (!o || typeof o !== 'object' || !KIT_KEYS.some(k => k in o)) return msg('W pliku nie ma danych stroju.');
+  if (o.nNm === true) delete o.nNm; else if (o.nNm === false) o.nNm = false;
+  const base = edCollect(); for (const k of KIT_KEYS) delete base[k];
+  const k0 = {}; for (const k of KIT_KEYS) if (o[k] != null) k0[k] = o[k];
+  const n = normTeam({...base, ...k0, nNm: k0.nNm === false ? false : undefined}, base.id);
+  edKitFill(n); if (!$('kitDlg').hidden) { document.querySelectorAll('.kitTabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === 'home')); $('kitAwayInfo').hidden = true; LP.r.kitKey = ''; kitSync(); kitBtns(); }
+  $('kitJsonTa').value = kitJsonOut(); msg('Wczytano strój. Stuknij „Gotowe”, żeby go zapisać.', true);
+}
 function edLoad(id, fresh) {
   const Dr = !fresh && (LS.get(ED_DRAFT, {}) || {})[id], t0 = teamById(id);
   edId = id; const t = Dr && t0 && !t0.srv ? {...Dr.t, id} : t0; setTimeout(edLockUI, 0); edLoading = true; edBase = '';
@@ -9286,13 +9320,8 @@ function edLoad(id, fresh) {
     $('edDraftX').onclick = () => { edDraftDrop(id); edLoad(id, true); edMsg('Przywrócono zapisaną wersję drużyny.'); }; }, 0);
   { const DD = LS.get(ED_DRAFT, {}) || {}; $('edSel').innerHTML = TEAMS.filter(vis).map(x => `<option value="${esc(x.id)}"${x.id === id ? ' selected' : ''}>${DD[x.id] && x.id !== id || DD[x.id] && Dr ? '📝 ' : ''}${x.srv ? '🌐 ' : ''}${esc(x.name)}</option>`).join(''); }
   $('edName').value = t.name; $('edAb').value = t.ab; $('edCoach').value = t.coach || ''; $('edAsst').value = t.asst || ''; $('edCoachF').value = t.coachF ? '1' : '0'; $('edAsstF').value = t.asstF ? '1' : '0'; edKindFill(natCode(t) || 'club'); $('edOvr').value = t.ovr; $('edOvrV').textContent = t.ovr;
-  for (const k of ['shirt', 'shorts', 'num', 'lib', 'sock', 'libNum']) $('ed_' + k).value = t[k];
-  $('ed_pat').value = t.pat || 'plain'; edLP = t.lp ? [...t.lp] : null; $('kitLB').checked = !!t.lb;
-  KD.tab = 'home'; edKits = {home: null, away: t.away ? {pat: 'plain', ...t.away, shirt2: t.away.shirt2 || kitC2(t.away, false)} : null};
-  $('ed_shirt2').value = t.shirt2 || kitC2(t, false); $('ed_shoe').value = t.shoe || '#f2f2f2';
-  numKitPut(t); { const sc = C(t.shirt); $('ed_sole').value = t.sole || (sc.r * .3 + sc.g * .59 + sc.b * .11 > .78 ? '#2a2f3a' : t.shirt); }
+  edKitFill(t);
   edClub = t.club ? JSON.parse(JSON.stringify(t.club)) : {}; edCity = t.city ? {...t.city} : null;
-  edKits.home = kitRead(); edLogo = t.logo || null; edLogoB = t.logoB || null; edLBP = t.lbp ? [...t.lbp] : null; edLogoUI(); kitSum();
   $('edSrv').hidden = !t.srv; $('edSave').disabled = $('edDel').disabled = !!t.srv;
   edRoster(t.players); edHvFill();
 }
@@ -9371,7 +9400,7 @@ function kitOpen() {
   $('kitCvBox').appendChild($('lkCv')); $('kitName').textContent = $('edName').value || t.name;
   KD.back = false; KD.lib = false; LP.full = 'kit'; LP.yaw = .3;
   kitModel(KD.fem == null ? FEM : KD.fem);
-  $('kitDlg').hidden = false; kitSync(); kitBtns();
+  $('kitDlg').hidden = false; $('kitJson').hidden = true; kitSync(); kitBtns();
   const D = $('kitDlg'), ch = clamp(D.clientHeight - 150, 120, 340), cw = Math.round(Math.min(ch * .82, D.clientWidth * .36)); $('lkCv').style.width = cw + 'px'; $('lkCv').style.height = Math.round(ch) + 'px';
   if (!LP.raf) LP.raf = requestAnimationFrame(lpFrame);
 }
@@ -9426,6 +9455,9 @@ function kitWire() {
   $('kitZoom').onclick = () => { LP.full = LP.full === 'kit' ? 'kitfull' : 'kit'; kitBtns(); };
   $('kitLib').onclick = () => { KD.lib = !KD.lib; kitBtns(); kitSync(); };
   $('kitSex').onclick = () => { kitModel(!KD.fem); kitBtns(); kitSync(); };
+  $('kitJsonB').onclick = () => { const P = $('kitJson'); P.hidden = !P.hidden; $('kitJsonMsg').textContent = ''; if (!P.hidden) { $('kitJsonTa').value = kitJsonOut(); P.scrollIntoView({block: 'nearest'}); } };
+  $('kitJsonLoad').onclick = () => kitJsonIn($('kitJsonTa').value); $('kitJsonF').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) f.text().then(kitJsonIn); };
+  $('kitJsonCopy').onclick = async () => { const t = kitJsonOut(); try { await navigator.clipboard.writeText(t); } catch (e) { const ta = $('kitJsonTa'); ta.value = t; ta.select(); try { document.execCommand('copy'); } catch (_) {} } $('kitJsonMsg').textContent = TR('Skopiowano JSON stroju.'); $('kitJsonMsg').style.color = '#9dffb5'; };
   $('kitOk').onclick = () => kitClose(true); $('kitOkP').onclick = () => kitClose(true); $('kitCancel').onclick = () => kitClose(false);
   $('ed_logoBg').onclick = () => logoCutBg(false); $('ed_logoBBg').onclick = () => logoCutBg(true);
   $('ed_logoBB').onclick = () => $('ed_logoBF').click(); $('ed_logoBF').onchange = e => { edLogoFile(e.target.files[0], true); e.target.value = ''; };
@@ -9578,8 +9610,10 @@ function edRates() {
 function edCollect() {
   const t = teamById(edId);
   const A = edAttrs(), players = [...document.querySelectorAll('#edRoster input.pn')].map((el, i) => ({no: +document.querySelectorAll('#edRoster input.no')[i].value, name: el.value, a: A[i], h: clamp(Math.round(+(document.querySelectorAll('#edRoster input.hg')[i] || {}).value) || 0, 0, 225), ...(edLooks[i] ? {look: edLooks[i]} : {})}));
-  return normTeam({id: t.id, name: $('edName').value, ab: $('edAb').value, coach: $('edCoach').value, asst: $('edAsst').value, coachF: $('edCoachF').value, asstF: $('edAsstF').value, ovr: $('edOvr').value,
+  const n = normTeam({id: t.id, hv: t.hv, name: $('edName').value, ab: $('edAb').value, coach: $('edCoach').value, asst: $('edAsst').value, coachF: $('edCoachF').value, asstF: $('edAsstF').value, ovr: $('edOvr').value,
     ...kitHome(), lib: $('ed_lib').value, libNum: $('ed_libNum').value, lp: edLP, lb: $('kitLB').checked, logoB: edLogoB || '', lbp: edLBP, away: kitAway(), city: edCity, club: edClub, shoe: $('ed_shoe').value, sole: $('ed_sole').value, logo: edLogo || '', ...numKitRead(), nNm: $('ed_nNm').checked ? 0 : 1, players, floor: t.floor, ads: t.ads, hall: t.hall, kind: $('edKind').value === 'club' ? 'club' : 'nat', cc: $('edKind').value === 'club' ? '' : $('edKind').value});
+  if (t.hall0 && n.hv) n.hall0 = t.hall0; // v3.27: zapis w edytorze nie odpina hali u siebie
+  return n;
 }
 function edMsg(t, bad) { $('edMsg').textContent = TR(t); $('edMsg').style.color = bad ? '#ff8a8a' : '#9dffb5'; }
 function edSave(quiet) {
@@ -9609,13 +9643,14 @@ function importText(txt, src) {
       for (const o of list) {
         const ex = TEAMS.findIndex(t => t.id === String(o.id || '').toLowerCase() || (!o.id && t.name.toLowerCase() === String(o.name || o.nazwa || '').toLowerCase()));
         const n = normTeam(o, ex >= 0 ? TEAMS[ex].id : null);
+        if (+o.ovr) n.ovr = clamp(Math.round(+o.ovr), 50, 99); // v3.27: siła drużyny 1:1 z pliku (bez przeliczania z atrybutów)
         if (ex >= 0) { TEAMS[ex] = n; upd++; newIds.upd = (newIds.upd || []).concat(n.id); } else { while (TEAMS.some(t => t.id === n.id)) n.id += '_'; TEAMS.push(n); added++; newIds.push(n.id); }
         last = n.id; if (o.id) map[String(o.id).toLowerCase()] = n.id;
       }
     } catch (e) { return edMsg('Błąd w danych drużyny: ' + e.message, true); }
     saveTeams();
     let nl = 0; const pkName = pk && String(pk.nazwa || pk.name || '').slice(0, 40);
-    for (const o of Array.isArray(lg) ? lg : []) { const L = normLiga({...o, pk: pkName || o.pk}, map); if (!L) continue;
+    for (const o of Array.isArray(lg) ? lg : []) { const L = normLiga({...o, pk: 'pk' in o ? o.pk : pkName}, map); if (!L) continue;
       const i = LIGI.findIndex(l => l.id === L.id); if (i >= 0) LIGI[i] = L; else LIGI.push(L); nl++; }
     if (nl) saveLigi();
     // hale bez drużyny wysłane razem z turniejem (v3.00) – od znajomego bez Premium liczą się do puli meczów w halach od znajomych
@@ -9623,6 +9658,7 @@ function importText(txt, src) {
       const v = {id: String(o.id), hall: H, ...(o.floor ? {floor: String(o.floor).slice(0, 14)} : {}), ...(src !== 'pk' && !premHas() ? {guest: 1} : {})};
       const i = VENUES.findIndex(x => x.id === v.id); if (i >= 0) VENUES[i] = v; else VENUES.push(v); nh++; }
     if (nh) saveVenues();
+    { let ch = 0; for (const id of newIds.concat(newIds.upd || [])) { const t = teamById(id); if (t && t.hv && !venueById(t.hv)) { delete t.hv; ch = 1; } } hallLinks(); if (ch || nh) saveTeams(); } // v3.27: hala u siebie tylko, gdy przyszła w pliku
     newIds.concat(Object.values(map)).forEach(edDraftDrop); if (last) { edDraftDrop(last); edLoad(last, true); } refreshMenu();
     // drużyny od znajomego (plik / wklejony tekst) bez Premium: kilka meczów gościnnych; pakiety z katalogu gry są za darmo
     const gs = src !== 'pk' && !premHas() ? guestMark(newIds) + (guestMark(newIds.upd || []) && 0) : 0; // podmiana istniejącej drużyny plikiem od znajomego też jest gościnna
@@ -9635,7 +9671,7 @@ function importText(txt, src) {
   edMsg(`Wczytano ${Math.min(7, rows.length)} zawodników do składu ${teamById(edId).name}. Sprawdź i kliknij „Zapisz”.`);
 }
 // drużyna do eksportu / przekazania: wszystko, co wczytuje normTeam (z trenerem, strojem, logo i kartą klubu)
-const TEAM_EXTRA = ['coach', 'coachF', 'asst', 'asstF', 'pat', 'shirt2', 'shoe', 'sole', 'sock', 'libNum', 'logo', 'logoB', 'lp', 'lb', 'lbp', 'away', 'club'];
+const TEAM_EXTRA = ['coach', 'coachF', 'asst', 'asstF', 'pat', 'shirt2', 'shoe', 'sole', 'sock', 'libNum', 'logo', 'logoB', 'lp', 'lb', 'lbp', 'away', 'club', 'nst', 'nOut', 'nNm', 'city', 'hv', 'hall0']; // v3.27: + styl numeru, miasto, hala u siebie
 const teamStrip = t => ({id: t.id, name: t.name, ab: t.ab, kind: isNat(t) ? 'nat' : 'club', ...(natCode(t) ? {cc: natCode(t)} : {}), ovr: t.ovr, shirt: t.shirt, shorts: t.shorts, num: t.num, lib: t.lib,
     ...(t.ads && t.ads.length ? {ads: t.ads} : {}), ...(t.floor ? {floor: t.floor} : {}), ...(t.hall ? {hall: t.hall} : {}),
     ...Object.fromEntries(TEAM_EXTRA.filter(k => t[k] != null && t[k] !== '').map(k => [k, t[k]])),
@@ -9644,7 +9680,8 @@ function exportTxt(all) {
   const strip = teamStrip;
   const own = TEAMS.filter(t => !t.srv && vis(t));
   $('edTxt').value = JSON.stringify(all ? {pakiet: {nazwa: 'Mój pakiet', gra: 'Siatkówka 6 na 6', wersja: 1, data: new Date().toISOString().slice(0, 10)}, teams: own.map(strip),
-    ligi: LIGI.map(L => ({id: L.id, nazwa: L.name, typ: L.type === 'cup' ? 'turniej' : 'liga', druzyny: L.teams.filter(id => own.some(t => t.id === id)), format: L.cf, ...(L.facts ? {ciekawostki: L.facts} : {})}))} : strip(edCollect()), null, 1);
+    ligi: LIGI.map(L => ({id: L.id, nazwa: L.name, typ: L.type === 'cup' ? 'turniej' : 'liga', druzyny: L.teams.filter(id => own.some(t => t.id === id)), format: L.cf, pk: L.pk || null, ...(L.facts ? {ciekawostki: L.facts} : {})})),
+    ...(VENUES.length ? {hale: VENUES.map(v => ({id: v.id, hall: v.hall, ...(v.floor ? {floor: v.floor} : {})}))} : {})} : strip(edCollect()), null, 1);
   edMsg(all ? 'Wszystkie drużyny są w polu powyżej. Skopiuj i wyślij znajomym.' : 'Drużyna jest w polu powyżej. Skopiuj i wyślij znajomym.');
 }
 // przekazanie znajomemu: systemowe „Udostępnij” (komunikator, mail…). Na telefonie jako plik .json (duże pakiety nie mieszczą się
@@ -9678,8 +9715,8 @@ async function shareAllTeams() {
 function ligaPack(L) {
   const ts = L.teams.map(teamById).filter(t => t && !t.srv);
   return {pakiet: {nazwa: L.name, gra: 'Siatkówka 6 na 6', wersja: 1, data: new Date().toISOString().slice(0, 10)}, teams: ts.map(teamStrip),
-    ligi: [{id: (L.def ? 'p_' : '') + L.id, nazwa: L.name, typ: L.type === 'cup' ? 'turniej' : 'liga', druzyny: ts.map(t => t.id), format: L.cf, ...(L.facts ? {ciekawostki: L.facts} : {})}],
-    ...(hs => hs.length ? {hale: hs} : {})([...new Set(Object.values((L.cf && L.cf.ven) || {}).filter(v => /^v:/.test(v)).map(v => v.slice(2)))].map(venueById).filter(Boolean).map(v => ({id: v.id, hall: v.hall, ...(v.floor ? {floor: v.floor} : {})})))};
+    ligi: [{id: (L.def ? 'p_' : '') + L.id, nazwa: L.name, typ: L.type === 'cup' ? 'turniej' : 'liga', druzyny: ts.map(t => t.id), format: L.cf, pk: L.pk || null, ...(L.facts ? {ciekawostki: L.facts} : {})}],
+    ...(hs => hs.length ? {hale: hs} : {})([...new Set(Object.values((L.cf && L.cf.ven) || {}).filter(v => /^v:/.test(v)).map(v => v.slice(2)).concat(ts.map(t => t.hv).filter(Boolean)))].map(venueById).filter(Boolean).map(v => ({id: v.id, hall: v.hall, ...(v.floor ? {floor: v.floor} : {})})))};
 }
 function shareLiga(L) {
   if (/^u_/.test(L.id) && !premGate('fmt', TRx('Wysyłanie własnych lig i turniejów jest w Premium.'))) return;
@@ -9864,7 +9901,7 @@ function hlFill(t) {
   const LG = H.lg || {}; $('hlLogos').innerHTML = LOGO_POS.map(([k, n]) => `<div class="lgSlot"><b>${TR(n)}</b>${LG[k] ? `<img src="${LG[k]}" alt="">` : ''}<label class="btn small">📁 ${TR(LG[k] ? 'Zmień' : 'Dodaj logo')}<input type="file" accept="image/*" data-lg="${k}" hidden></label>${LG[k] ? `<button class="small" data-lgx="${k}">${TR('Usuń')}</button>` : ''}</div>`).join('');
   $('hl_wz').value = H.wz || 'gl'; $('hl_fsp').value = H.fsp ? (H.fsp.length ? H.fsp.join(', ') : '-') : '';
   const V = t.venue ? venueById(t.id) : null;
-  $('hl_wood').checked = !!H.wood; $('hl_floor').value = V ? V.floor || '' : t.floor || ''; $('hl_floor').placeholder = V ? (HALL_WORD[clubsCC()] || HALL_WORD.POL)[0] : t.id === 'pol' ? 'POLSKA' : String(t.name || '').toUpperCase();
+  $('hl_wood').checked = !!H.wood; $('hl_floor').value = t.floor != null ? t.floor : V ? V.floor || '' : ''; // v3.27: niezapisany napis nie cofa się przy zmianie innego pola $('hl_floor').placeholder = V ? (HALL_WORD[clubsCC()] || HALL_WORD.POL)[0] : t.id === 'pol' ? 'POLSKA' : String(t.name || '').toUpperCase();
   $('hlInfo').textContent = (V ? TR('Twoja hala') : edHall ? TR('Wbudowana hala drużyny') + ' ' + t.name : TR('Hala automatyczna drużyny') + ' ' + t.name) + ' · ' + hallLine(H);
 }
 let hlId = null, hlFrom = 'menu';
@@ -9954,7 +9991,7 @@ function hlShare() {
   shareOut(H.name || TR('Hala'), JSON.stringify(pack, null, 1), 'hala do gry Spike Six 🏐 Masz aplikację? Stuknij plik i wybierz Spike Six – hala doda się sama. W przeglądarce: Drużyny i składy → Import / eksport → „Z pliku” → Importuj.', m => { $('hlMsg').textContent = TR(m); $('hlMsg').style.color = '#9dffb5'; });
 }
 // v3.27: hala jako JSON – eksport do skopiowania, import z pola / pliku
-function hlJsonOut() { const t = hlT(hlId); if (!t) return ''; hlRead(); const H = {...autoHall(t), ...(edHall || {})};
+function hlJsonOut() { const t = hlT(hlId); if (!t) return ''; const H = {...autoHall(t), ...(edHall || {})};
   // pełny wygląd hali: wszystkie pola (także domyślne z typu hali), napis na parkiecie, sponsorzy, ciekawostki i obrazki logo (base64)
   const o = {name: H.name || '', city: H.city || '', cap: H.cap, typ: H.typ, light: H.light, seats: H.seats, court: H.court, zone: H.zone, out: H.out, wood: !!H.wood, wz: H.wz || 'gl',
     napis: $('hl_floor').value.trim() || $('hl_floor').placeholder || '', fsp: H.fsp ? (H.fsp.length ? H.fsp.join(', ') : '-') : '', facts: H.facts || []};
@@ -9965,7 +10002,7 @@ function hlJsonIn(txt) {
   const msg = (m, ok) => { $('hlMsg').textContent = TR(m); $('hlMsg').style.color = ok ? '#9dffb5' : '#ff8a8a'; };
   const t = hlT(hlId); if (!t || t.srv) return msg('Tej hali nie można zmieniać.');
   let o; const s = String(txt || '').replace(/^\uFEFF/, '').replace(/```(?:json)?/gi, ''), a = s.indexOf('{'), b = s.lastIndexOf('}');
-  try { o = JSON.parse(s.slice(a, b + 1)); } catch (e) { return msg('To nie jest poprawny JSON – sprawdź, czy skopiowano całą odpowiedź (od { do }).'); }
+  try { o = JSON.parse(s.slice(a, b + 1)); } catch (e) { return msg('To nie jest poprawny JSON – sprawdź, czy skopiowano cały tekst (od { do }).'); }
   let fl = null;
   if (o && Array.isArray(o.hale) && o.hale[0]) { const x = o.hale[0]; if (typeof x.floor === 'string') fl = x.floor; o = x.hall || x; }
   else if (o && o.hall && typeof o.hall === 'object') { if (typeof o.floor === 'string') fl = o.floor; o = o.hall; }
@@ -9975,7 +10012,7 @@ function hlJsonIn(txt) {
   delete H.id; if (edHall && edHall.logo && !H.logo) H.logo = edHall.logo; if (edHall && edHall.lg && !H.lg) H.lg = edHall.lg;
   edHall = H; if (fl != null) $('hl_floor').value = String(fl).trim().slice(0, 18);
   hlFill({...t, floor: $('hl_floor').value.trim()}); hlDraftSync(); $('hlJsonTa').value = hlJsonOut();
-  msg('Wczytano halę „' + (H.name || '') + '”. Obejrzyj ją w podglądzie i stuknij „Zapisz halę”.', true);
+  msg('Wczytano halę „' + (H.name || '') + '”. Obejrzyj ją w podglądzie i stuknij „Zapisz halę”.', true); return true;
 }
 async function hlCopy(txt, ok) { try { await navigator.clipboard.writeText(txt); } catch (e) { const ta = $('hlJsonTa'); ta.value = txt; ta.select(); try { document.execCommand('copy'); } catch (_) {} } $('hlMsg').textContent = TR(ok); $('hlMsg').style.color = '#9dffb5'; }
 function hlSaveNow() {
@@ -9998,11 +10035,21 @@ function hlRead() {
   if (edHall && lgs) edHall.lg = lgs;
   hlFill({...hlT(hlId), floor: $('hl_floor').value.trim()}); $('hlMsg').textContent = ''; hlDraftSync();
 }
+// v3.27: w podglądzie hali komentator czyta powitanie i ciekawostki o hali – kolejne przyciskiem
+const HLFX = {L: [], i: 0};
+function hlFxSay() { const L = HLFX.L; if (!L.length) return; const t = L[HLFX.i % L.length]; HLFX.i++; $('hlFxT').textContent = '🎙 ' + t;
+  $('hlFxN').textContent = '🎙 ' + TR(HLFX.i < L.length ? 'Następna ciekawostka' : 'Od początku'); if (HLFX.i >= L.length) HLFX.i = 0;
+  const d = demo; demo = false; try { initAudio(); speak(t, 2); } catch (e) {} demo = d; }
+function hlFxStart(H, fl) { const L = [];
+  if (H.name) L.push(hallWord(TRx(H.name)) ? `${H.name} wita kibiców!` : `Pozdrawiamy wszystkich kibiców w hali ${H.name}!`);
+  if (H.city) L.push(`Jesteśmy w mieście ${H.city}.`); if (H.cap) L.push(`Na trybunach blisko ${H.cap} kibiców!`);
+  L.push(...(($('hl_facts').value || '').split('\n').map(x => x.trim()).filter(Boolean)));
+  HLFX.L = L; HLFX.i = 0; $('hlFx').hidden = !L.length; if (L.length) hlFxSay(); }
 function hlPreview(on) {
-  document.body.classList.toggle('hallPrev', on); $('hlBack').hidden = !on;
+  document.body.classList.toggle('hallPrev', on); $('hlBack').hidden = !on; if (!on) { $('hlFx').hidden = true; try { voiceStop(); } catch (e) {} }
   const t = {...hlT(hlId), floor: $('hl_floor').value.trim() || undefined, hall: edHall || undefined}; if (t.venue && !t.floor) t.floor = venueTeam(venueById(hlId)).floor;
   window.__hlPrevT = on ? t : null;
-  if (on) { window.__camOvSave = window.__camOv; window.__camOv = {p: [0, 8.5, 15.5], l: [0, .3, -3.5], f: 58}; setHall(t); }
+  if (on) { window.__camOvSave = window.__camOv; window.__camOv = {p: [0, 8.5, 15.5], l: [0, .3, -3.5], f: 58}; setHall(t); hlFxStart({...autoHall(t), ...(edHall || {})}); }
   else { window.__camOv = window.__camOvSave; setHall(MT[0] && MT[0].id ? MT[0] : teamById(opts.my)); }
 }
 function edIOShow() { const bx = $('edIOBox'); bx.hidden = false; $('edIO').textContent = 'Zamknij import'; requestAnimationFrame(() => bx.scrollIntoView({behavior: 'smooth', block: 'start'})); }
@@ -10155,6 +10202,11 @@ $('helpBtn').onclick = () => { showOnly('help'); drillFill(); $('help').querySel
   $('hlJsonB').onclick = () => { const P = $('hlJson'); P.hidden = !P.hidden; if (!P.hidden) { $('hlJsonTa').value = hlJsonOut(); P.scrollIntoView({block: 'nearest'}); } };
   $('hlJsonX').onclick = () => { $('hlJson').hidden = true; }; $('hlJsonLoad').onclick = () => hlJsonIn($('hlJsonTa').value);
   $('hlJsonCopy').onclick = () => hlCopy(hlJsonOut(), 'Skopiowano JSON hali.');
+  // v3.27: nowa hala od razu z pliku (eksport od znajomego / przygotowany samodzielnie) – tworzy halę, wczytuje i zapisuje
+  $('hlFxN').onclick = hlFxSay;
+  $('hlNewF').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; f.text().then(tx => { const n0 = VENUES.length; hlNew(); if (VENUES.length === n0) return;
+    const V = venueById(hlId); if (hlJsonIn(tx)) { hlSaveNow(); $('hlMsg').textContent = TR('Dodano halę z pliku') + ': ' + ((edHall && edHall.name) || ''); $('hlMsg').style.color = '#9dffb5'; }
+    else if (V) { const m = $('hlMsg').textContent; VENUES = VENUES.filter(x => x !== V); saveVenues(); hlSelFill(); hlLoad(opts.my); $('hlMsg').textContent = m; $('hlMsg').style.color = '#ff8a8a'; } }); };
   $('hlJsonF').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) f.text().then(hlJsonIn); };
   $('hlSave').onclick = hlSaveNow; $('hlCopy').onchange = e => hlCopyGo(e.target.value); $('hlShare').onclick = hlShare; $('hlNew').onclick = hlNew; $('hlDel').onclick = hlDelNow;
   $('hl_logoF').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return;
