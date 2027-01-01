@@ -5601,19 +5601,23 @@ const maxLenFix = e => { const el = e.target; if (!el || !el.dataset || !el.data
 addEventListener('change', maxLenFix, true); addEventListener('focusout', maxLenFix, true);
 // v3.27: klawiatura Samsunga przy znakach z przytrzymania (ł, ą, ę…) najpierw przestawia kursor na koniec pola, potem wstawia znak –
 // pamiętamy, gdzie stał kursor; jeśli skoczył na koniec tuż przed wstawieniem (bez dotknięcia), wstawiamy znak w to miejsce
-const CARET = {el: null, pos: -1, old: null};
+const CARET = {el: null, pos: -1, val: '', endT: 0};
 const caretTxt = el => el && (el.tagName === 'TEXTAREA' || el.tagName === 'INPUT' && /^(text|search|)$/.test(el.type));
-// pozycję kursora sprawdzamy co klatkę (zdarzenie selectionchange z pól tekstowych nie dociera do dokumentu w każdym WebView)
-addEventListener('focusin', e => { const el = e.target; if (!caretTxt(el)) return; CARET.el = el; CARET.pos = -1;
-  const tick = () => { if (document.activeElement !== el) { if (CARET.el === el) CARET.el = null; return; } if (el.selectionStart === el.selectionEnd) CARET.pos = el.selectionStart; requestAnimationFrame(tick); }; tick(); });
-document.addEventListener('beforeinput', e => { const el = e.target; CARET.old = null; if (!caretTxt(el) || el !== CARET.el || !e.data) return;
-  const n = el.value.length, p = CARET.pos; if (!/^insert(Text|ReplacementText)$/.test(e.inputType) || el.selectionStart !== n || el.selectionEnd !== n || p < 0 || p >= n) return;
-  if (e.cancelable) { e.preventDefault(); el.setRangeText(e.data, p, p, 'end'); CARET.pos = p + e.data.length; el.dispatchEvent(new Event('input', {bubbles: true})); }
-  else CARET.old = {v: el.value, p, d: e.data}; }, true);
-document.addEventListener('input', e => { const el = e.target, o = CARET.old; if (!o || !caretTxt(el)) return; CARET.old = null;
-  if (el.value === o.v + o.d) { el.value = o.v.slice(0, o.p) + o.d + o.v.slice(o.p); el.setSelectionRange(o.p + o.d.length, o.p + o.d.length); }
-  CARET.el = el; CARET.pos = el.selectionStart; }, true);
-document.addEventListener('input', e => { if (e.target === CARET.el && !CARET.old) CARET.pos = e.target.selectionStart; });
+const caretSet = el => { if (!caretTxt(el) || document.activeElement !== el) return; CARET.el = el; CARET.val = el.value; CARET.pos = el.selectionStart === el.selectionEnd ? el.selectionStart : -1; CARET.endT = 0; };
+// zapamiętane miejsce kursora: po dotknięciu pola, po każdym wpisaniu, po klawiszach strzałek; przesunięcie kursora w środek (np. uchwytem) też,
+// a skok na sam koniec dopiero gdy trwa dłużej niż 2 s (przytrzymanie klawisza na Samsungu przestawia kursor na koniec od razu)
+addEventListener('focusin', e => { const el = e.target; if (!caretTxt(el)) return; setTimeout(() => caretSet(el), 0);
+  const tick = () => { if (document.activeElement !== el) return; if (CARET.el === el && el.value === CARET.val && el.selectionStart === el.selectionEnd && el.selectionStart !== CARET.pos) {
+      const n = el.value.length; if (el.selectionStart !== n) { CARET.pos = el.selectionStart; CARET.endT = 0; } else if (!CARET.endT) CARET.endT = performance.now(); else if (performance.now() - CARET.endT > 2000) { CARET.pos = n; CARET.endT = 0; } }
+    requestAnimationFrame(tick); }; tick(); });
+addEventListener('touchend', e => { const el = document.activeElement; if (caretTxt(el) && (e.target === el || el.contains(e.target))) { setTimeout(() => caretSet(el), 80); setTimeout(() => caretSet(el), 350); } }, {capture: true, passive: true});
+addEventListener('keyup', e => { if (/^(Arrow|Home|End)/.test(e.key)) caretSet(e.target); }, true);
+// po wpisaniu: jeśli znak spoza ASCII (ł, ą, ę, ó…) doszedł na końcu, a kursor stał w środku – przenosimy go na miejsce kursora
+document.addEventListener('input', e => { const el = e.target; if (!caretTxt(el)) return;
+  if (el === CARET.el) { const o = CARET.val, p = CARET.pos, v = el.value;
+    if (p >= 0 && p < o.length && v.length > o.length && v.startsWith(o)) { const d = v.slice(o.length);
+      if (d.length <= 2 && /[^\x00-\x7f]/.test(d) && !/\s/.test(d)) { el.value = o.slice(0, p) + d + o.slice(p); el.setSelectionRange(p + d.length, p + d.length); } } }
+  caretSet(el); }, true);
 
 // ================= UI =================
 const chEl = document.getElementById('choices');
