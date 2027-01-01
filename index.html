@@ -5567,6 +5567,10 @@ addEventListener('keydown', e => {
   if (a) pickAtk(a);
 });
 addEventListener('keyup', e => { if (e.key === ' ' && !(e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))) release(); });
+// v3.27: pola tekstowe bez podpowiadania słów i autokorekty klawiatury – na części telefonów (np. klawiatura Samsunga)
+// litera dopisana w środku nazwiska (np. „Ł”) lądowała na końcu, bo klawiatura przepisywała całe słowo
+addEventListener('focusin', e => { const el = e.target; if (!el || !/^(INPUT|TEXTAREA)$/.test(el.tagName) || (el.tagName === 'INPUT' && !/^(text|search|)$/.test(el.getAttribute('type') || ''))) return;
+  if (el.dataset.noIme) return; el.dataset.noIme = 1; el.setAttribute('autocomplete', 'off'); el.setAttribute('autocorrect', 'off'); el.setAttribute('spellcheck', 'false'); });
 
 // ================= UI =================
 const chEl = document.getElementById('choices');
