@@ -6174,7 +6174,7 @@ function step(dt) {
 // tempo gry: bazowe przyspieszone o ok. 6% (v1.12) + wybór w Ustawieniach (spokojne / normalne / szybkie)
 // „Normalne” jest o 10% szybsze niż dawne tempo (dawne normalne to teraz „Spokojne”)
 const PACES = [[1, 'Spokojne'], [1.1, 'Normalne'], [1.21, 'Szybkie +10%'], [1.32, 'Bardzo szybkie +20%']];
-let PACE = LS.get('siatk-pace', 1); if (!PACES[PACE]) PACE = 1;
+let PACE = LS.get('siatk-pace', 2); if (!PACES[PACE]) PACE = 2; // v3.27: domyślnie „Szybkie +10%” (poziom trudności bez zmian)
 // samouczek (v1.47): krótki set z łatwym rywalem; gra zatrzymuje się przy pierwszym wystąpieniu każdego elementu
 // v3.21: samouczek (lekcje, nie treningi) gra „czysto” – komputer nie psuje przyjęcia, rozegrania ani ataku; w lekcji bloku rywal atakuje prosto w blok
 const tutClean = () => TUT.on && !TUT.drill && !demo;
