@@ -5047,20 +5047,22 @@ function drawMvp() {
 }
 // ręka po stronie kolegi (0 = prawa, 1 = lewa), względem kierunku, w którym patrzy zawodnik
 const sideArm = (r, p, q) => ((q.x - p.x) * Math.cos(r.yaw) - (q.z - p.z) * Math.sin(r.yaw)) > 0 ? 1 : 0;
+// v3.27: każdy zawodnik podnosi rękę trochę inaczej (wyżej / niżej, łokieć mniej / bardziej ugięty) – stałe dla zawodnika
+function hfV(p, i) { const h = Math.sin((p.num || 1) * (i ? 91.7 : 37.3) + (i ? 2.1 : .7)) * 43758.5453; return ((h - Math.floor(h)) - .5) * (i ? .6 : .5); }
 function introPose(p, t, r) {
   const I = INTRO, cur = I && I.k >= 0 && !I.end ? I.list[I.k][1] : null;
   const hf = I.hf.filter(h => (h.a === p || h.b === p) && now - h.t < .5).pop();
   if (p.vel > .7) {
     const P = runPose(r, r.phase, p.vel, p.vel < 3 ? 'walk' : 'run');
-    if (hf) { const k = sideArm(r, p, hf.a === p ? hf.b : hf.a); P.sx = [...P.sx]; P.ex = [...P.ex]; P.sz = [...P.sz]; P.sx[k] = -1.9; P.ex[k] = -1.0; /* v3.27: łokieć ugięty */ P.sz[k] = k ? .15 : -.15; }
+    if (hf) { const k = sideArm(r, p, hf.a === p ? hf.b : hf.a); P.sx = [...P.sx]; P.ex = [...P.ex]; P.sz = [...P.sz]; P.sx[k] = -1.9 + hfV(p, 0); P.ex[k] = -1.0 + hfV(p, 1); /* v3.27: łokieć ugięty, każdy trochę inaczej */ P.sz[k] = k ? .15 : -.15; }
     return {pose: P, free: true};
   }
   if (p.iph === 9) return {pose: POSE.huddle, face: I.cen[t], y: Math.max(0, Math.sin(now * 7.5 + t)) * .16};
   const fc = toW(t, 2, introZ(p.ik)); // szpaler: twarzą do przejścia
-  if (hf) { const q = hf.a === p ? hf.b : hf.a, k = sideArm(r, p, q), P = clone(POSE.stand); P.sx[k] = -2.0; P.ex[k] = -.85; P.sz[k] = k ? .15 : -.15; return {pose: P, face: {x: q.x, z: q.z}}; }
+  if (hf) { const q = hf.a === p ? hf.b : hf.a, k = sideArm(r, p, q), P = clone(POSE.stand); P.sx[k] = -2.0 + hfV(p, 0); P.ex[k] = -.85 + hfV(p, 1); P.sz[k] = k ? .15 : -.15; return {pose: P, face: {x: q.x, z: q.z}}; }
   // ręka wyciągnięta tylko wtedy, gdy podbiega kolega (jeszcze bez piątki z tym zawodnikiem)
   if (p.iph >= 3 && cur && cur !== p && cur.t === t && cur.iph === 2 && !(cur.ihf && cur.ihf.has(p)) && Math.hypot(cur.x - p.x, cur.z - p.z) < 2.6) {
-    const k = sideArm(r, p, cur), P = clone(POSE.stand); P.sx[k] = -1.45; P.ex[k] = -1.25; P.sz[k] = k ? .15 : -.15; return {pose: P, face: {x: cur.x, z: cur.z}}; }
+    const k = sideArm(r, p, cur), P = clone(POSE.stand); P.sx[k] = -1.45 + hfV(p, 0); P.ex[k] = -1.25 + hfV(p, 1) * .8; P.sz[k] = k ? .15 : -.15; return {pose: P, face: {x: cur.x, z: cur.z}}; }
   if (p.iph >= 3) return {pose: POSE.stand, face: fc};
   return {pose: POSE.stand, face: {x: p.x, z: 0}};
 }
@@ -8537,22 +8539,26 @@ function drawFloats() {
   }
   ctx.globalAlpha = 1;
 }
+// v3.27: herb drużyny na tablicy wyników (obrazek z pliku, wczytany raz)
+const HERB_IMG = new Map();
+function herbImg(u) { if (!u) return null; let im = HERB_IMG.get(u); if (!im) { im = new Image(); im.src = u; HERB_IMG.set(u, im); } return im.complete && im.naturalWidth ? im : null; }
 function drawHud() {
-  const x = 14, y = 12;
+  const x = 14, y = 12, o = kit(0).herb || kit(1).herb ? 26 : 0;
   ctx.textBaseline = 'middle';
   [[kit(0), 0], [kit(1), 1]].forEach(([k, t], i) => {
     const yy = y + i * 30;
-    ctx.fillStyle = '#0b1424e6'; ctx.fillRect(x, yy, 196, 28);
+    ctx.fillStyle = '#0b1424e6'; ctx.fillRect(x, yy, 196 + o, 28);
     ctx.fillStyle = k.shirt; ctx.fillRect(x, yy, 6, 28); ctx.fillStyle = k.shorts; ctx.fillRect(x + 6, yy, 4, 28);
     ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.font = '800 16px Nunito, sans-serif';
-    ctx.fillText(k.ab, x + 18, yy + 15);
+    { const hi = herbImg(k.herb); if (hi) { const sc = Math.min(22 / hi.naturalWidth, 22 / hi.naturalHeight), w = hi.naturalWidth * sc, h = hi.naturalHeight * sc; ctx.drawImage(hi, x + 15 + (22 - w) / 2, yy + 3 + (22 - h) / 2, w, h); } }
+    ctx.fillText(k.ab, x + 18 + o, yy + 15);
     if (!demo && CH.on && !NET.live) { // pozostałe challenge w secie (2 nietrafione = koniec)
-      for (let j = 0; j < 2; j++) { const on = j < CH.left[t]; ctx.fillStyle = on ? '#ffd84d' : '#ffffff30'; ctx.fillRect(x + 84 + j * 11, yy + 8, 8, 12); ctx.fillStyle = on ? '#0b1424' : '#ffffff20'; ctx.fillRect(x + 86 + j * 11, yy + 10, 4, 3); }
+      for (let j = 0; j < 2; j++) { const on = j < CH.left[t]; ctx.fillStyle = on ? '#ffd84d' : '#ffffff30'; ctx.fillRect(x + o + 84 + j * 11, yy + 8, 8, 12); ctx.fillStyle = on ? '#0b1424' : '#ffffff20'; ctx.fillRect(x + o + 86 + j * 11, yy + 10, 4, 3); }
     }
-    if (serveTeam === t && (state === 'serve' || state === 'toss' || state === 'rally')) { ctx.fillStyle = '#ffd84d'; ctx.beginPath(); ctx.arc(x + 70, yy + 14, 5, 0, 7); ctx.fill(); }
-    ctx.fillStyle = '#ffffff99'; ctx.textAlign = 'center'; ctx.fillText(sets[t], x + 128, yy + 15);
-    ctx.fillStyle = '#ffd84d'; ctx.fillRect(x + 148, yy, 48, 28);
-    ctx.fillStyle = '#0b1424'; ctx.font = '20px "Disp", sans-serif'; ctx.fillText(score[t], x + 172, yy + 15);
+    if (serveTeam === t && (state === 'serve' || state === 'toss' || state === 'rally')) { ctx.fillStyle = '#ffd84d'; ctx.beginPath(); ctx.arc(x + o + 70, yy + 14, 5, 0, 7); ctx.fill(); }
+    ctx.fillStyle = '#ffffff99'; ctx.textAlign = 'center'; ctx.fillText(sets[t], x + o + 128, yy + 15);
+    ctx.fillStyle = '#ffd84d'; ctx.fillRect(x + o + 148, yy, 48, 28);
+    ctx.fillStyle = '#0b1424'; ctx.font = '20px "Disp", sans-serif'; ctx.fillText(score[t], x + o + 172, yy + 15);
   });
   ctx.font = '800 12px Nunito, sans-serif'; ctx.textAlign = 'left';
   { const st = TR(demo ? 'POKAZ' : `SET ${setNo}`); ctx.fillStyle = '#0b1424b0'; ctx.fillRect(x, y + 63, ctx.measureText(st).width + 12, 18); // tło: napis czytelny na tle kibiców
