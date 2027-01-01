@@ -72,7 +72,7 @@ input[type=color]{padding:2px;width:44px;min-height:32px}
 .kitLogo{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .kitPv{display:flex;flex-direction:column;align-items:center;gap:6px;flex:none}.kitView{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;max-width:260px}.kitView button.on{background:var(--gold);color:#111}
 .kitTabs{display:flex;gap:4px;margin-bottom:4px}.kitTabs button.on{background:var(--gold);color:#111}#kitAwayInfo{font-size:12px;opacity:.8}
-.kitCols{display:flex;flex-wrap:wrap;gap:4px 12px}.kitCols label{display:flex;align-items:center;gap:5px;font-size:13px}
+.kitCols{display:flex;flex-wrap:wrap;gap:4px 12px}.kitCols label{display:flex;align-items:center;gap:5px;font-size:13px}.kitCols label[hidden]{display:none}
 #kitPats{display:flex;flex-wrap:wrap;gap:4px}.patT{width:48px;height:44px;min-height:0;min-width:0;padding:0;border-radius:8px;border:2px solid #ffffff2a;background:#0d1626;display:inline-flex;align-items:center;justify-content:center}
 .patT.on{border-color:var(--gold);box-shadow:0 0 0 2px #ffd84d55}.patT i,.kitMini{display:block;width:32px;height:30px;clip-path:polygon(30% 0,42% 6%,58% 6%,70% 0,100% 16%,90% 40%,78% 34%,78% 100%,22% 100%,22% 34%,10% 40%,0 16%)}
 .kitMini{width:40px;height:38px;flex:none}.kitMini[hidden]{display:none}
@@ -508,9 +508,8 @@ body.photo #wrap > *:not(#gl):not(#photoBar):not(#photoPad) { visibility: hidden
         <div class="kitTabs"><button class="small on" data-tab="home">🏠 Strój domowy</button><button class="small" data-tab="away">✈ Strój wyjazdowy</button></div>
         <div class="lbl" id="kitAwayInfo" hidden>Strój wyjazdowy drużyna zakłada sama, gdy jej koszulki są podobne do koszulek rywala. Libero, buty i logo są wspólne. <button class="small" id="kitAwayDel">Usuń strój wyjazdowy</button></div>
         <div class="lbl">Kolory</div>
-        <div class="kitCols"><label>Koszulka <input type="color" id="ed_shirt"></label><label>Spodenki <input type="color" id="ed_shorts"></label><label>Numery <input type="color" id="ed_num"></label><label>Skarpety <input type="color" id="ed_sock"></label><label>Libero <input type="color" id="ed_lib"></label><label>Numery libero <input type="color" id="ed_libNum"></label></div>
+        <div class="kitCols"><label>Koszulka <input type="color" id="ed_shirt"></label><label id="kitS2L" title="Kolor rękawów, pasów i innych wzorów">Wzór (rękawy, pasy) <input type="color" id="ed_shirt2"></label><label>Spodenki <input type="color" id="ed_shorts"></label><label>Numery <input type="color" id="ed_num"></label><label>Skarpety <input type="color" id="ed_sock"></label><label>Libero <input type="color" id="ed_lib"></label><label>Numery libero <input type="color" id="ed_libNum"></label></div>
         <div class="lbl">Wzór: <b id="kitPatN"></b></div><div id="kitPats"></div><input type="hidden" id="ed_pat">
-        <div class="kitCols"><label>Kolor wzoru <input type="color" id="ed_shirt2"></label></div>
         <div class="lbl">Logo sponsora na piersi</div>
         <div class="kitLogo"><img id="ed_logoI" alt="" hidden><button class="small" id="ed_logoB">📁 Logo na piersi</button><button class="small" id="ed_logoBg" hidden>✂ Usuń tło</button><button class="small" id="ed_logoX" hidden>Usuń logo</button><input type="file" id="ed_logoF" accept="image/*" hidden></div>
         <div id="kitLogoPos" hidden>
@@ -9588,6 +9587,8 @@ function kitPats() {
   const a = $('ed_shirt').value, b = $('ed_shirt2').value, cur = $('ed_pat').value || 'plain';
   $('kitPats').innerHTML = Object.entries(KIT_PATS).map(([k, v]) => `<button class="patT${k === cur ? ' on' : ''}" data-pat="${k}" title="${esc(TR(v[0]))}"><i style="background:${patCss(k, a, b)}"></i></button>`).join('');
   $('kitPatN').textContent = TR((KIT_PATS[cur] || KIT_PATS.plain)[0]);
+  { const L2 = $('kitS2L'), nm = {sleeves: 'Rękawy', yoke: 'Barki i rękawy', trim: 'Lamówki', sides: 'Boczne panele', band: 'Pas', sash: 'Szarfa', half: 'Druga połowa'}[cur] || 'Kolor wzoru';
+    L2.hidden = cur === 'plain'; L2.firstChild.textContent = TR(nm) + ' '; } // v3.27: drugi kolor obok koloru koszulki – wcześniej był pod listą wzorów i nikt go nie widział
 }
 function kitLogoUI() { const lp = edLP || LOGO_DEF(KD.fem); $('kitLX').value = lp[0]; $('kitLY').value = lp[1]; $('kitLS').value = Math.round(lp[2] * 100); }
 function kitSync() {
