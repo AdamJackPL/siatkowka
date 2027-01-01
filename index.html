@@ -6134,7 +6134,7 @@ function sepPl() {
 }
 function step(dt) {
   now += dt;
-  for (const t of teams) for (const p of t) movePl(p, dt);
+  for (const t of teams) for (const p of t) { const air = p.y > .05; movePl(p, dt); if (air && p.y <= .05 && Math.abs(p.z) < .6 && Math.abs(p.x) < HW + .3) netHit(p.x, NET_H - .3, -Math.sign(p.z) || 1, .05); } // v3.27: lądowanie tuż przy siatce lekko ją porusza
   mopSim();
   if ((state === 'serve' || state === 'toss' || state === 'rally') && !(NET.live && NET.role === 'guest')) sepPl();
   if (state === 'tour') { if (TOUR) tourTick(dt); return; }
@@ -6407,10 +6407,14 @@ function logoConvert(file, MW = 480, MH = 180, LIM = 150000) {
 // NETW: siatka faluje lekko i ugina się po uderzeniu piłki (fala rozchodzi się i wygasa)
 const NETW = {mesh: null, base: null, imp: [], t: 0, pz: 0, nrm: 0, idle: 0};
 function netHit(x, y, dir, amp) {
+  if (NETW.s) { NETW.s.uderz(x, y, dir || 1, amp); return; } // v3.27 (TEST): nowa siatka z siatka.js
   NETW.imp.push({x: clamp(x, -4.8, 4.8), y: clamp(y - 1.93, -.5, .5), d: dir || 1, a: amp, t0: NETW.t});
   if (NETW.imp.length > 6) NETW.imp.shift();
 }
 function netWave(dt) {
+  if (NETW.s) { // v3.27 (TEST): nowa siatka (symulacja tkaniny); bez siatka.js – dawna poniżej
+    if (ball && !REPLAY) { const z = ball.z; if (NETW.pz && Math.sign(z) !== Math.sign(NETW.pz) && Math.abs(ball.x) < HW + .3 && ball.y < NET_H + .35 && ball.y > NET_H - .2 && !ball.held) netHit(ball.x, NET_H - .02, Math.sign(z), .045); NETW.pz = z; }
+    NETW.s.krok(dt); return; }
   const M = NETW.mesh; if (!M) return;
   NETW.t += dt; const t = NETW.t;
   // piłka przelatująca tuż nad taśmą lekko ją porusza
@@ -6434,6 +6438,7 @@ function netWave(dt) {
 }
 const netGroup = new T3.Group(); scene.add(netGroup);
 {
+  if (window.Siatka) { NETW.s = Siatka.utworz(T3, {kolor: '#d4143a', napis: 'SPIKE SIX', jakosc: gq()}); netGroup.add(NETW.s.grupa); } else {
   const meshTex = canvasTex(512, 64, (g, w, h) => {
     g.clearRect(0, 0, w, h); g.strokeStyle = '#111'; g.lineWidth = 2;
     for (let x = 0; x <= w; x += 6.4) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); }
@@ -6454,6 +6459,7 @@ const netGroup = new T3.Group(); scene.add(netGroup);
     const pad = new T3.Mesh(new T3.CylinderGeometry(.16, .16, 1.9, 16), std('#d4143a'));
     pad.position.set(s * 5.4, .95, 0); pad.castShadow = true; scene.add(pad);
     const cable = new T3.Mesh(new T3.BoxGeometry(.5, .02, .02), tapeM); cable.position.set(s * 5.15, NET_H - .03, 0); scene.add(cable);
+  }
   }
   // stanowisko sędziego: stelaż, podest na 1,45 m, obity „koszyk” z trzech stron i drabinka z tyłu
   const RS = new T3.Group(); RS.position.set(-6.2, 0, 0); scene.add(RS);
@@ -8227,7 +8233,7 @@ function unproj(sx, sy) {
 function render3D(dt) {
   updateCamera(dt);
   shake = Math.max(0, shake - dt); netShake = Math.max(0, netShake - dt * 2);
-  netGroup.position.z = netShake * Math.sin(now * 40) * .025;
+  if (!NETW.s) netGroup.position.z = netShake * Math.sin(now * 40) * .025;
   netWave(dt);
   ledTex.offset.x = (ledTex.offset.x + dt * .05) % 1;
   if (LED_ANIM && (ledAcc += dt) > [.066, .2, .1, .066][gq()]) { /* bandy LED: rzadziej na słabszej grafice (każde odświeżenie to wysłanie tekstury do GPU) */ ledAcc = 0; const c = ledTex.image; drawLed(c.getContext('2d'), c.width, c.height, LED_ITEMS); ledTex.needsUpdate = true; }
@@ -8341,7 +8347,7 @@ function render3D(dt) {
   // piłka
   let bx = ball.x;
   if (ball.float && ball.kind === 'serve' && !ball.free) bx += Math.sin(now * 11) * .09;
-  ballMesh.position.set(bx, ball.y, ball.z);
+  ballMesh.position.set(bx, ball.y, NETW.s && ball.kind === 'netfall' ? NETW.s.zPilki(bx, ball.y, ball.z) : ball.z);
   if (chLineView()) { // piłka nadlatuje po prawdziwym torze z akcji, w zwolnionym tempie (ostatnie ~0,5 s lotu w ~0,8 s)
     const L = CH.last, tt = now - CH.rev.t0, f = clamp((tt - .55) / .8, 0, 1), T = L.tr;
     if (T && T.tl > .05) { const D = Math.min(.5, T.tl), tau = T.tl - D * (1 - f), P = (u) => ({x: T.p0.x + T.v0.x * u, y: T.p0.y + T.v0.y * u - .5 * T.g * u * u, z: T.p0.z + T.v0.z * u});
