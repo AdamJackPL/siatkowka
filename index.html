@@ -199,6 +199,7 @@ body.rot .ov{gap:5px}body.rot #setup .lbl:not(#modeInfo){display:none}body.rot #
 .pick.hl{margin:4px 0;flex-wrap:wrap}.pick.hl label{gap:4px}
 #hlFx{position:fixed;left:50%;transform:translateX(-50%);bottom:74px;z-index:60;max-width:min(92vw,760px);background:#0b1020e6;border-radius:12px;padding:10px 14px;text-align:center;box-shadow:0 4px 16px #0008}#hlFx #hlFxT{font-size:15px;line-height:1.35;margin-bottom:6px}
 #hlBack{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:60;background:#dc143c;font-weight:800;box-shadow:0 4px 16px #0008}
+#hlCam{position:fixed;right:14px;top:10px;z-index:60;background:#0d1424cc;font-weight:800}#hlCam[hidden]{display:none}
 body.hallPrev #teams{display:none!important}
 #halls .hlGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px;width:min(980px,100%)}
 #halls .hlCard{margin:0;padding:10px 12px}#halls .hlX{grid-column:1/-1}#halls .hlX .flds{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}#halls .hlCard h3{margin:0 0 8px;font-size:16px}
@@ -548,7 +549,7 @@ body.photo #wrap > *:not(#gl):not(#photoBar):not(#photoPad) { visibility: hidden
   <div id="teams" class="ov" hidden><h1 style="font-size:clamp(22px,3.5vw,32px)">Drużyny i składy</h1>
     <div class="pick"><label>Drużyna <select id="edSel"></select></label><button class="small" id="edNew">+ Nowa</button><button class="small" id="edDel">Usuń</button></div>
     <div class="panel">
-      <div class="pick"><label>Nazwa <input id="edName" maxlength="22" size="14"></label><label>Skrót <input id="edAb" maxlength="3" size="3"></label><label>Rodzaj <select id="edKind"></select></label><label>Siła <input id="edOvr" type="range" min="50" max="99"><b id="edOvrV"></b></label></div>
+      <div class="pick"><label>Nazwa <input id="edName" maxlength="22" size="14"></label><label>Skrót <input id="edAb" maxlength="3" size="3"></label><label title="Jak komentator ma wymawiać nazwę – napisz tak, jak się czyta">Wymowa <input id="edSay" maxlength="40" size="12" placeholder="jak się czyta"><button type="button" class="small" id="edSayT" title="Posłuchaj">🔊</button></label><label>Rodzaj <select id="edKind"></select></label><label>Siła <input id="edOvr" type="range" min="50" max="99"><b id="edOvrV"></b></label></div>
       <div class="pick"><label><select id="edCoachF"><option value="0">Trener</option><option value="1">Trenerka</option></select> <input id="edCoach" maxlength="40" size="16" placeholder="imię i nazwisko"></label><label><select id="edAsstF"><option value="0">Asystent</option><option value="1">Asystentka</option></select> <input id="edAsst" maxlength="40" size="16" placeholder="imię i nazwisko"></label></div>
       <div class="pick kitSum" style="margin:6px 0"><span id="edKitMini" class="kitMini" title="Strój domowy"></span><span id="edKitMiniA" class="kitMini" title="Strój wyjazdowy" hidden></span><button class="go small" id="ed_kitOpen">👕 Projektant stroju</button><button class="small" id="ed_clubOpen">🏛 Karta drużyny i ciekawostki</button><span id="edKitTxt" class="lbl" style="margin:0"></span></div>
       <div id="edLock" class="srvNote" hidden></div><div id="edSrv" class="srvNote" hidden>🌐 Klub z serwera – tylko do odczytu. Skład i sponsorów ustawia administrator gry.</div>
@@ -604,7 +605,7 @@ body.photo #wrap > *:not(#gl):not(#photoBar):not(#photoPad) { visibility: hidden
     <textarea id="hlJsonTa" rows="9" style="width:100%;font:12px/1.35 monospace" spellcheck="false"></textarea>
     <div class="row small"><button id="hlJsonLoad" class="go">📥 Wczytaj z pola</button><label class="btn">📁 Z pliku<input type="file" id="hlJsonF" accept=".json,application/json,text/plain" hidden></label><button id="hlJsonCopy">📋 Kopiuj JSON</button><button id="hlJsonX">Zamknij</button></div></section>
 </div>
-<button id="hlBack" hidden>‹ Wróć do edycji hali</button>
+<button id="hlBack" hidden>‹ Wróć do edycji hali</button><button id="hlCam" class="small" hidden>🎥 Przelot: włączony</button>
 <div id="hlFx" hidden><div id="hlFxT"></div><button class="small" id="hlFxN">🎙 Następna ciekawostka</button></div>
 <div id="rot">📱↻<div>Obróć telefon poziomo,<br>tak gra się najlepiej.</div></div>
 
@@ -1442,6 +1443,7 @@ function normTeam(o, fallbackId) {
   if (o.lb) t.lb = 1;
   if (+o.nst === 1 || +o.nst === 2) t.nst = +o.nst; const no_ = col(o.nOut, ''); if (no_) t.nOut = no_; if (o.nNm === false || o.nNm === 1) t.nNm = false; /* styl numeru, obwódka, bez nazwiska */
   const co = String(o.coach || o.trener || '').trim().slice(0, 40), as = String(o.asst || o.asystent || '').trim().slice(0, 40);
+  if (typeof o.say === 'string' && o.say.trim()) t.say = o.say.trim().slice(0, 40); // v3.27: wymowa nazwy dla komentatora
   if (co) t.coach = co; if (as) t.asst = as; if (co && +o.coachF) t.coachF = 1; if (as && +o.asstF) t.asstF = 1;
   // miasto klubu (z mapy) i karta klubu dla komentatora
   const ci = o.city || o.miasto; if (ci && typeof ci === 'object' && isFinite(+ci.la) && isFinite(+ci.lo) && ci.n) t.city = {n: String(ci.n).slice(0, 40), la: +(+ci.la).toFixed(3), lo: +(+ci.lo).toFixed(3), cc: /^[A-Z]{2}$/.test(ci.cc || '') ? ci.cc : '', reg: String(ci.reg || '').slice(0, 40), pop: Math.max(0, Math.round(+ci.pop || 0)), rv: String(ci.rv || '').slice(0, 30), ...(ci.cap ? {cap: 1} : {})};
@@ -3375,7 +3377,12 @@ function voiceUse(v) { VOICE.cur = v; if (v && v.v) VOICE.plv = v.v; if (typeof 
 // głos męski: zwykły ton; gdy w telefonie nie ma męskiego głosu – obniżamy ton, żeby brzmiał niżej
 const vPitch = ex => (VOICE.cur && VOICE.cur.male ? .95 : .78) + (ex ? .12 : 0);
 function voiceOK() { return VOICE.on && !muted && !demo && !!(VOICE.tts || (window.speechSynthesis && VOICE.plv)); }
-const spk = t => String(t).replace(/\([^)]*\)/g, '').replace(/(\d+):(\d+)/g, '$1 ' + (LD ? LD.to : 'do') + ' $2').replace(/\s*[–—·]\s*/g, ', ').replace(/\s+/g, ' ').trim();
+// v3.27: wymowa nazw drużyn wpisana przez gracza (np. „Legionovia” → „Legionowia”)
+function sayFix(t) { let s = String(t); try { for (const x of TEAMS) { if (!x.say || !x.name || x.say === x.name) continue;
+    // ta sama ostatnia litera: podmieniamy rdzeń, więc działa też odmiana (Legionovii → Legionowii); jedno przejście wyrażenia, bez podwójnej podmiany
+    let a = x.name, b = x.say; if (a.length > 3 && a.slice(-1).toLowerCase() === b.slice(-1).toLowerCase()) { a = a.slice(0, -1); b = b.slice(0, -1); }
+    s = s.replace(new RegExp(a.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'), b); } } catch (e) {} return s; }
+const spk = t => sayFix(t).replace(/\([^)]*\)/g, '').replace(/(\d+):(\d+)/g, '$1 ' + (LD ? LD.to : 'do') + ' $2').replace(/\s*[–—·]\s*/g, ', ').replace(/\s+/g, ' ').trim();
 // pri 2: przerwij i mów od razu · 1: do kolejki · 0: tylko gdy cisza
 function speak(text, pri = 1) {
   if (!text || !voiceOK()) return;
@@ -5606,7 +5613,7 @@ function txeFit() { if (!TXE.box || TXE.box.hidden) return; const vv = window.vi
 function txeClose() { const el = TXE.el; if (!el) return; TXE.el = null; TXE.box.hidden = true; el.dispatchEvent(new Event('change', {bubbles: true})); if (document.activeElement === TXE.ta) TXE.ta.blur(); }
 function txeOpen(el) {
   if (!TXE.box) { const b = TXE.box = document.createElement('div'); b.id = 'txEd'; b.hidden = true;
-    b.innerHTML = '<div class="txH"><span></span><button type="button">' + TR('Gotowe') + '</button></div><textarea></textarea>'; document.body.append(b);
+    b.innerHTML = '<div class="txH"><span></span><button type="button">' + TR('Gotowe') + '</button></div><textarea autocapitalize="sentences" autocorrect="on" spellcheck="true" autocomplete="on"></textarea>'; document.body.append(b);
     TXE.ta = b.querySelector('textarea'); b.querySelector('button').onclick = txeClose;
     TXE.ta.addEventListener('input', () => { if (TXE.el) { TXE.el.value = TXE.ta.value; TXE.el.dispatchEvent(new Event('input', {bubbles: true})); } });
     TXE.ta.addEventListener('blur', () => setTimeout(() => { if (TXE.el && document.activeElement !== TXE.ta) txeClose(); }, 250));
@@ -9482,7 +9489,7 @@ function edLoad(id, fresh) {
   if (Dr && t0 && !t0.srv) setTimeout(() => { $('edMsg').innerHTML = '📝 ' + esc(TR('Wersja robocza – przywrócono niezapisane zmiany.')) + ` <button class="small" id="edDraftX">${esc(TR('Odrzuć'))}</button>`; $('edMsg').style.color = '#ffd84d';
     $('edDraftX').onclick = () => { edDraftDrop(id); edLoad(id, true); edMsg('Przywrócono zapisaną wersję drużyny.'); }; }, 0);
   { const DD = LS.get(ED_DRAFT, {}) || {}; $('edSel').innerHTML = TEAMS.filter(vis).map(x => `<option value="${esc(x.id)}"${x.id === id ? ' selected' : ''}>${DD[x.id] && x.id !== id || DD[x.id] && Dr ? '📝 ' : ''}${x.srv ? '🌐 ' : ''}${esc(x.name)}</option>`).join(''); }
-  $('edName').value = t.name; $('edAb').value = t.ab; $('edCoach').value = t.coach || ''; $('edAsst').value = t.asst || ''; $('edCoachF').value = t.coachF ? '1' : '0'; $('edAsstF').value = t.asstF ? '1' : '0'; edKindFill(natCode(t) || 'club'); $('edOvr').value = t.ovr; $('edOvrV').textContent = t.ovr;
+  $('edName').value = t.name; $('edAb').value = t.ab; $('edSay').value = t.say || ''; $('edCoach').value = t.coach || ''; $('edAsst').value = t.asst || ''; $('edCoachF').value = t.coachF ? '1' : '0'; $('edAsstF').value = t.asstF ? '1' : '0'; edKindFill(natCode(t) || 'club'); $('edOvr').value = t.ovr; $('edOvrV').textContent = t.ovr;
   edKitFill(t);
   edClub = t.club ? JSON.parse(JSON.stringify(t.club)) : {}; edCity = t.city ? {...t.city} : null;
   $('edSrv').hidden = !t.srv; $('edSave').disabled = $('edDel').disabled = !!t.srv;
@@ -9773,7 +9780,7 @@ function edRates() {
 function edCollect() {
   const t = teamById(edId);
   const A = edAttrs(), players = [...document.querySelectorAll('#edRoster input.pn')].map((el, i) => ({no: +document.querySelectorAll('#edRoster input.no')[i].value, name: el.value, a: A[i], h: clamp(Math.round(+(document.querySelectorAll('#edRoster input.hg')[i] || {}).value) || 0, 0, 225), ...(edLooks[i] ? {look: edLooks[i]} : {})}));
-  const n = normTeam({id: t.id, hv: t.hv, name: $('edName').value, ab: $('edAb').value, coach: $('edCoach').value, asst: $('edAsst').value, coachF: $('edCoachF').value, asstF: $('edAsstF').value, ovr: $('edOvr').value,
+  const n = normTeam({id: t.id, hv: t.hv, name: $('edName').value, ab: $('edAb').value, say: $('edSay').value, coach: $('edCoach').value, asst: $('edAsst').value, coachF: $('edCoachF').value, asstF: $('edAsstF').value, ovr: $('edOvr').value,
     ...kitHome(), lib: $('ed_lib').value, libNum: $('ed_libNum').value, lp: edLP, lb: $('kitLB').checked, logoB: edLogoB || '', lbp: edLBP, away: kitAway(), city: edCity, club: edClub, shoe: $('ed_shoe').value, sole: $('ed_sole').value, logo: edLogo || '', ...numKitRead(), nNm: $('ed_nNm').checked ? 0 : 1, players, floor: t.floor, ads: t.ads, hall: t.hall, kind: $('edKind').value === 'club' ? 'club' : 'nat', cc: $('edKind').value === 'club' ? '' : $('edKind').value});
   if (t.hall0 && n.hv) n.hall0 = t.hall0; // v3.27: zapis w edytorze nie odpina hali u siebie
   return n;
@@ -9834,7 +9841,7 @@ function importText(txt, src) {
   edMsg(`Wczytano ${Math.min(7, rows.length)} zawodników do składu ${teamById(edId).name}. Sprawdź i kliknij „Zapisz”.`);
 }
 // drużyna do eksportu / przekazania: wszystko, co wczytuje normTeam (z trenerem, strojem, logo i kartą klubu)
-const TEAM_EXTRA = ['coach', 'coachF', 'asst', 'asstF', 'pat', 'shirt2', 'shoe', 'sole', 'sock', 'libNum', 'logo', 'logoB', 'lp', 'lb', 'lbp', 'away', 'club', 'nst', 'nOut', 'nNm', 'city', 'hv', 'hall0']; // v3.27: + styl numeru, miasto, hala u siebie
+const TEAM_EXTRA = ['coach', 'coachF', 'asst', 'asstF', 'pat', 'shirt2', 'shoe', 'sole', 'sock', 'libNum', 'logo', 'logoB', 'lp', 'lb', 'lbp', 'away', 'club', 'nst', 'nOut', 'nNm', 'city', 'hv', 'hall0', 'say']; // v3.27: + styl numeru, miasto, hala u siebie
 const teamStrip = t => ({id: t.id, name: t.name, ab: t.ab, kind: isNat(t) ? 'nat' : 'club', ...(natCode(t) ? {cc: natCode(t)} : {}), ovr: t.ovr, shirt: t.shirt, shorts: t.shorts, num: t.num, lib: t.lib,
     ...(t.ads && t.ads.length ? {ads: t.ads} : {}), ...(t.floor ? {floor: t.floor} : {}), ...(t.hall ? {hall: t.hall} : {}),
     ...Object.fromEntries(TEAM_EXTRA.filter(k => t[k] != null && t[k] !== '').map(k => [k, t[k]])),
@@ -10214,8 +10221,32 @@ function hlPreview(on) {
   document.body.classList.toggle('hallPrev', on); $('hlBack').hidden = !on; if (!on) { $('hlFx').hidden = true; try { voiceStop(); } catch (e) {} }
   const t = {...hlT(hlId), floor: $('hl_floor').value.trim() || undefined, hall: edHall || undefined}; if (t.venue && !t.floor) t.floor = venueTeam(venueById(hlId)).floor;
   window.__hlPrevT = on ? t : null;
-  if (on) { window.__camOvSave = window.__camOv; window.__camOv = {p: [0, 8.5, 15.5], l: [0, .3, -3.5], f: 58}; setHall(t); hlFxStart({...autoHall(t), ...(edHall || {})}); }
-  else { window.__camOv = window.__camOvSave; setHall(MT[0] && MT[0].id ? MT[0] : teamById(opts.my)); }
+  if (on) { window.__camOvSave = window.__camOv; window.__camOv = {p: [0, 8.5, 15.5], l: [0, .3, -3.5], f: 58}; setHall(t); hlFxStart({...autoHall(t), ...(edHall || {})}); hlCamStart({...autoHall(t), ...(edHall || {})}); }
+  else { HLC.on = false; $('hlCam').hidden = true; window.__camOv = window.__camOvSave; setHall(MT[0] && MT[0].id ? MT[0] : teamById(opts.my)); }
+}
+// v3.27: w podglądzie hali kamera sama przelatuje po hali (po elipsie wewnątrz ścian, raz nisko, raz wysoko);
+// przeciągnięcie palcem obraca ją ręcznie, dwa palce / kółko przybliżają; po chwili bez dotyku przelot rusza dalej
+const HLC = {on: false, auto: true, yaw: 0, k: .7, h: .4, t: 0, idle: 0, pts: new Map(), last: 0};
+function hlCamStart(H) { let ax, az, top;
+  try { const L = arenaLayout(H); if (L.oval) { const O = L.oval; ax = O.a + O.n * O.dx * .8; az = L.oWall ? -L.oWall - 1.5 : O.b + O.n * O.dx * .8; top = L.dome.rim - 1; }
+    else { ax = L.wallX - 1.5; az = Math.min(-L.wallZ, 21) - 1.5; top = (L.roof || 14) - 2; } } catch (e) { ax = 14; az = 18; top = 10; }
+  Object.assign(HLC, {on: true, auto: true, yaw: 0, k: .75, h: .45, ax, az, top: Math.max(5, top), idle: 0, last: performance.now()}); HLC.pts.clear();
+  $('hlCam').hidden = false; $('hlCam').textContent = TR('🎥 Przelot: włączony'); requestAnimationFrame(hlCamTick); }
+function hlCamTick(now) { if (!HLC.on) return; const dt = Math.min(.05, (now - HLC.last) / 1000); HLC.last = now;
+  if (HLC.auto && !HLC.pts.size && (HLC.idle -= dt) <= 0) { HLC.t += dt; HLC.yaw += dt * .16; HLC.k = .62 + .3 * Math.sin(HLC.t * .21); HLC.h = .42 + .32 * Math.sin(HLC.t * .13 + 1); }
+  const x = Math.sin(HLC.yaw) * HLC.ax * HLC.k, z = Math.cos(HLC.yaw) * HLC.az * HLC.k, y = 1.6 + (HLC.top - 1.6) * clamp(HLC.h, 0, 1);
+  window.__camOv = {p: [x, y, z], l: [x * .25, 1.2, z * .25 - (z > 0 ? 1.5 : -1.5)], f: 62};
+  requestAnimationFrame(hlCamTick); }
+function hlCamWire() {
+  const skip = e => e.target.closest && e.target.closest('button,#hlFx,#hlCam');
+  addEventListener('pointerdown', e => { if (!HLC.on || skip(e)) return; HLC.pts.set(e.pointerId, {x: e.clientX, y: e.clientY}); }, true);
+  addEventListener('pointermove', e => { if (!HLC.on || !HLC.pts.has(e.pointerId)) return; const P = HLC.pts.get(e.pointerId), dx = e.clientX - P.x, dy = e.clientY - P.y;
+    if (HLC.pts.size >= 2) { const [a, b] = [...HLC.pts.values()], d0 = Math.hypot(a.x - b.x, a.y - b.y); P.x = e.clientX; P.y = e.clientY; const d1 = Math.hypot(a.x - b.x, a.y - b.y); HLC.k = clamp(HLC.k * (d0 / Math.max(1, d1)), .15, .97); }
+    else { HLC.yaw -= dx * .006; HLC.h = clamp(HLC.h + dy * .004, 0, 1); P.x = e.clientX; P.y = e.clientY; }
+    HLC.idle = 5; }, true);
+  const up = e => { HLC.pts.delete(e.pointerId); }; addEventListener('pointerup', up, true); addEventListener('pointercancel', up, true);
+  addEventListener('wheel', e => { if (!HLC.on) return; HLC.k = clamp(HLC.k * (e.deltaY > 0 ? 1.08 : .92), .15, .97); HLC.idle = 5; }, {passive: true});
+  $('hlCam').onclick = () => { HLC.auto = !HLC.auto; HLC.idle = 0; $('hlCam').textContent = TR(HLC.auto ? '🎥 Przelot: włączony' : '🎥 Przelot: wyłączony'); };
 }
 function edIOShow() { const bx = $('edIOBox'); bx.hidden = false; $('edIO').textContent = 'Zamknij import'; requestAnimationFrame(() => bx.scrollIntoView({behavior: 'smooth', block: 'start'})); }
 function wireUI() {
@@ -10392,13 +10423,14 @@ $('helpBtn').onclick = () => { showOnly('help'); drillFill(); $('help').querySel
   document.querySelectorAll('#halls .hlGrid input, #halls .hlGrid select, #halls .hlGrid textarea').forEach(el => el.addEventListener('change', hlRead));
   $('hlRand').onclick = () => { const t = hlT(hlId); edHall = {...autoHall(t, t.id + Math.random()), name: $('hl_name').value || undefined, city: $('hl_city').value || undefined, logo: edHall && edHall.logo || undefined, lg: edHall && edHall.lg || undefined}; for (const k in edHall) if (edHall[k] === undefined) delete edHall[k]; hlFill(t); hlDraftSync(); };
   $('hlAuto').onclick = () => { edHall = null; hlFill(hlT(hlId)); hlDraftSync(); };
-  $('hlPrev').onclick = () => hlPreview(true); $('hlBack').onclick = () => hlPreview(false);
+  hlCamWire(); $('hlPrev').onclick = () => hlPreview(true); $('hlBack').onclick = () => hlPreview(false);
   // suwak „Siła” przesuwa wszystkie cechy o tyle samo; ręczna zmiana cechy przelicza siłę drużyny
   $('edOvr').oninput = e => { const v = +e.target.value, d = v - edOvrPrev; edOvrPrev = v; $('edOvrV').textContent = v;
     document.querySelectorAll('#edRoster input.at').forEach(el => el.value = clamp((+el.value || 30) + d, 30, 99));
     document.querySelectorAll('#edRoster td.ocn').forEach(td => { const i = +td.dataset.i; td.textContent = plRating(edAttrs()[i], ROSTER_ALL[i]); }); };
   $('edRoster').addEventListener('change', e => { if (e.target.classList.contains('at')) edRates(); });
   $('edSave').onclick = () => edSave();
+  $('edSayT').onclick = () => { const v = $('edSay').value.trim() || $('edName').value, d = demo; demo = false; try { speak(v, 2); } finally { demo = d; } };
   for (const ev of ['input', 'change']) $('teams').addEventListener(ev, edDraftLater);
   $('ed_logoB').onclick = () => $('ed_logoF').click(); $('ed_logoF').onchange = e => { edLogoFile(e.target.files[0]); e.target.value = ''; };
   $('ed_logoX').onclick = () => { edLogo = null; edLP = null; edLogoUI(); kitSync(); };
