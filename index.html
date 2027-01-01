@@ -1311,7 +1311,7 @@ const fspParse = v => Array.isArray(v) ? v.map(x => String(typeof x === 'object'
 // hala z importu / edytora: tylko poprawne pola (reszta z hali automatycznej); przyjmuje nazwy polskie i angielskie
 // v2.95: bryła hali – pola opcjonalne (puste = jak w wybranym typie trybun), żeby dało się odwzorować prawdziwą halę.
 // o: lista wyboru, c: kolor (d = domyślny dla układu), b: przełącznik (domyślnie włączony; zapisujemy 0 gdy wyłączony), t: tekst
-const ST_OPT = {'': 'Pełna', mala: 'Kilka rzędów', '0': 'Brak'};
+const ST_OPT = {'': 'Normalna', duza: 'Wysoka (dużo rzędów)', mala: 'Kilka rzędów', '0': 'Brak'};
 const HALL_X = {
   roof: {l: 'Dach', o: {'': 'Jak w typie hali', plaski: 'Płaski z kratownicą', kopula: 'Kopuła', luk: 'Łukowy'}},
   // v3.27: trybuna może być pełna, mała (kilka rzędów) albo jej brak – jak w halach miejskich z trybuną tylko z jednej strony
@@ -6337,7 +6337,10 @@ fanMeshes[0].flags = host => {
 };
 JUMBO.tex = canvasTex(512, 192, (g, w, h) => { g.fillStyle = '#05080f'; g.fillRect(0, 0, w, h); });
 // układ hali z poprawkami z edytora: liczba rzędów (zewnętrzna kondygnacja), nachylenie; ściany i dach odsuwają się, gdy trybuny rosną
-function arenaLayout(H) { const L = arenaLayout0(H);
+function arenaLayout(H) { const L0 = ARENA_LAYOUT[H.typ] || ARENA_LAYOUT.hala, big = !L0.oval && ['stL', 'stR', 'stB', 'stF'].some(k => H[k] === 'duza');
+  // v3.27: wysoka trybuna – ostatnia kondygnacja ma co najmniej 16 rzędów (jak w dużej hali); pozostałe trybuny zostają w swojej liczbie rzędów
+  const Lb = arenaLayout0(H), L = big ? {...arenaLayout0({...H, rows: Math.max(+H.rows || 1, 16 / L0.tiers[L0.tiers.length - 1].n)})} : {...Lb};
+  L.base = Lb.tiers.map(t => ({n: t.n, nb: t.nb}));
   // v3.27: bez trybuny za boiskiem ściana stoi blisko linii końcowej (telebim i reklamy na ścianie)
   if (!L.oval && !standOn(H, 'stB')) { const T0 = L.tiers[0], wz = -Math.max(T0.zb + 3.2, /reczna|oba/.test(H.lin || '') ? 21 : 0); /* z liniami ręcznej – miejsce na pole bramkowe */ return {...L, wallZ: wz, jumbo: L.jumbo[4] ? [...L.jumbo] : [L.jumbo[0], Math.min(L.jumbo[1], 6.2), wz + .6, Math.min(L.jumbo[3], .8)]}; }
   return L;
@@ -6358,7 +6361,7 @@ function arenaLayout0(H) {
 }
 const standOn = (H, k) => H[k] !== 0 && H[k] !== '0';
 const standBig = (H, k) => standOn(H, k) && H[k] !== 'mala';
-const stMax = (H, k, ti, n) => H[k] === 'mala' ? (ti ? 0 : Math.min(n, 4)) : n; // mała trybuna: kilka rzędów, bez górnej kondygnacji
+const stMax = (H, k, ti, n, n0 = n) => H[k] === 'mala' ? (ti ? 0 : Math.min(n, 4)) : H[k] === 'duza' ? n : Math.min(n, n0); // mała trybuna: kilka rzędów, bez górnej kondygnacji
 function buildArena(H) {
   const L = arenaLayout(H), sig = H.typ + '|' + H.seats + '|' + JSON.stringify(Object.keys(HALL_X).map(k => H[k] ?? ''));
   if (sig === ARENA.sig) return false; ARENA.sig = sig;
@@ -6387,7 +6390,7 @@ function buildArena(H) {
     const step = T.step || .62, hang = T.y0 > 0;
     for (let r = 0; r < T.n; r++) {
       const top = T.y0 + T.dy * (r + 1), x = T.xs + r * T.dx, zb = T.zb + Math.min(r, T.nb - 1) * T.dx, zEnd = T.zTo, len = zEnd + zb, hh = hang ? top - T.y0 + 1.2 : top;
-      for (const s of [-1, 1]) { const sk = s < 0 ? 'stL' : 'stR'; if (!standOn(H, sk) || r >= stMax(H, sk, ti, T.n)) continue;
+      for (const s of [-1, 1]) { const sk = s < 0 ? 'stL' : 'stR'; if (!standOn(H, sk) || r >= stMax(H, sk, ti, T.n, L.base ? L.base[ti].n : T.n)) continue;
         box(T.dx, hh, len, s * x, top - hh / 2, (zEnd - zb) / 2);
         seatBoxes.push([T.dx * .5, .14, len - .2, s * (x + T.dx * .12), top + .07, (zEnd - zb) / 2, r]);
         for (let z = -zb + .4; z < zEnd - .2; z += step) spots.push([s * x + rnd() * .1, top, z + rnd() * .1, -s * Math.PI / 2 + rnd() * .5, r + (hang ? 20 : 0), 0]);
@@ -6395,10 +6398,10 @@ function buildArena(H) {
     }
     for (let r = 0; r < T.nb; r++) {
       const top = T.y0 + T.dy * (r + 1), z = -(T.zb + r * T.dx), half = T.xs + Math.min(r, T.n - 1) * T.dx - T.dx / 2, hh = hang ? top - T.y0 + 1.2 : top;
-      if (standOn(H, 'stB') && r < stMax(H, 'stB', ti, T.nb)) { box(half * 2, hh, T.dx, 0, top - hh / 2, z);
+      if (standOn(H, 'stB') && r < stMax(H, 'stB', ti, T.nb, L.base ? L.base[ti].nb : T.nb)) { box(half * 2, hh, T.dx, 0, top - hh / 2, z);
       seatBoxes.push([half * 2 - .2, .14, T.dx * .5, 0, top + .07, z - T.dx * .12, r]);
       for (let x = -half + .4; x < half - .3; x += step) spots.push([x + rnd() * .1, top, z + rnd() * .1, rnd() * .5, r + (hang ? 20 : 0), 1]); }
-      if (!standOn(H, 'stF') || r >= stMax(H, 'stF', ti, T.nb)) continue;
+      if (!standOn(H, 'stF') || r >= stMax(H, 'stF', ti, T.nb, L.base ? L.base[ti].nb : T.nb)) continue;
       // czwarta trybuna: lustrzana, za linią końcową gospodarzy (widać ją przy hymnach, prezentacji i powtórkach)
       box(half * 2, hh, T.dx, 0, top - hh / 2, -z);
       seatBoxes.push([half * 2 - .2, .14, T.dx * .5, 0, top + .07, -z + T.dx * .12, r]);
