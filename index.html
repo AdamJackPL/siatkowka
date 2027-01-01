@@ -1317,7 +1317,7 @@ const ST_OPT = {'': 'Normalna', duza: 'Wysoka (dużo rzędów)', mala: 'Kilka rz
 const HALL_X = {
   roof: {l: 'Dach', o: {'': 'Jak w typie hali', plaski: 'Płaski z kratownicą', kopula: 'Kopuła', luk: 'Łukowy'}},
   // v3.27: trybuna może być pełna, mała (kilka rzędów) albo jej brak – jak w halach miejskich z trybuną tylko z jednej strony
-  stL: {l: 'Trybuna po lewej', o: ST_OPT, st: 1}, stR: {l: 'Trybuna po prawej', o: ST_OPT, st: 1}, stB: {l: 'Trybuna za boiskiem (naprzeciw)', o: {...ST_OPT, '0': 'Brak – ściana z telebimem i logami'}, st: 1}, stF: {l: 'Trybuna za kamerą', o: ST_OPT, st: 1},
+  stL: {l: 'Trybuna po lewej', o: ST_OPT, st: 1}, stR: {l: 'Trybuna po prawej', o: ST_OPT, st: 1}, stB: {l: 'Trybuna za boiskiem (naprzeciw)', o: {...ST_OPT, '0': 'Brak – ściana z telebimem i logami'}, st: 1}, stF: {l: 'Trybuna za kamerą', o: {...ST_OPT, sciana: 'Brak – gładka ściana'}, st: 1},
   // v3.27: ściana bez trybuny – bliżej boiska, z telebimem, reklamami i napisem; boazeria, podłoga do ścian, linie innych sportów
   wn: {l: 'Napis na ścianie', t: 16, ph: 'np. NOWE MIASTO'},
   wallW: {l: 'Dół ścian', o: {'': 'Jak ściana', drewno: 'Boazeria (drewno)'}},
@@ -6414,6 +6414,7 @@ function arenaLayout(H) { const L0 = ARENA_LAYOUT[H.typ] || ARENA_LAYOUT.hala, b
   const Lb = arenaLayout0(H), L = big ? {...arenaLayout0({...H, rows: Math.max(+H.rows || 1, 16 / L0.tiers[L0.tiers.length - 1].n)})} : {...Lb};
   L.base = Lb.tiers.map(t => ({n: t.n, nb: t.nb}));
   // v3.27: bez trybuny za boiskiem ściana stoi blisko linii końcowej (telebim i reklamy na ścianie)
+  if (H.stF === 'sciana') L.fWall = L.oval ? L.oval.b + .9 : L.tiers[0].zb + 3.2; // v3.27: za kamerą gładka ściana bez dodatków
   if (L.oval && !standOn(H, 'stB')) return {...L, oWall: -(L.oval.b + .9)}; // v3.27: misa bez trybuny za boiskiem – płaska ściana tuż za linią
   if (!L.oval && !standOn(H, 'stB')) { const T0 = L.tiers[0], wz = -Math.max(T0.zb + 3.2, /reczna|oba/.test(H.lin || '') ? 21 : 0); /* z liniami ręcznej – miejsce na pole bramkowe */ return {...L, wallZ: wz, jumbo: L.jumbo[4] ? [...L.jumbo] : [L.jumbo[0], Math.min(L.jumbo[1], 6.2), wz + .6, Math.min(L.jumbo[3], .8)]}; }
   return L;
@@ -6432,7 +6433,7 @@ function arenaLayout0(H) {
   if (L.jumbo[1] > L.roof - 2) L.jumbo[1] = L.roof - 2.5;
   return L;
 }
-const standOn = (H, k) => H[k] !== 0 && H[k] !== '0';
+const standOn = (H, k) => H[k] !== 0 && H[k] !== '0' && H[k] !== 'sciana';
 const standBig = (H, k) => standOn(H, k) && H[k] !== 'mala';
 const stMax = (H, k, ti, n, n0 = n) => H[k] === 'mala' ? (ti ? 0 : Math.min(n, 4)) : H[k] === 'duza' ? n : Math.min(n, n0); // mała trybuna: kilka rzędów, bez górnej kondygnacji
 function buildArena(H) {
@@ -6451,7 +6452,7 @@ function buildArena(H) {
       for (let i = 0; i < M; i++) { const [x0, z0] = pts[i], [x1, z1] = pts[i + 1], mx = (x0 + x1) / 2, mz = (z0 + z1) / 2, len = Math.hypot(x1 - x0, z1 - z0) + .06, ry = Math.atan2(x1 - x0, z1 - z0);
         box(O.dx, top, len, mx, top / 2, mz, ry);
         const nx = -(z1 - z0) / len, nz = (x1 - x0) / len, out = (mx * nx + mz * nz) > 0 ? 1 : -1; // normalna na zewnątrz misy
-        const sd = Math.abs(mz) / b > Math.abs(mx) / a ? (mz < 0 ? 'stB' : 'stF') : (mx < 0 ? 'stL' : 'stR'); if (!standOn(H, sd) || (H[sd] === 'mala' && r >= 5) || L.oWall && mz < L.oWall + .4) { boxes.pop(); continue; }
+        const sd = Math.abs(mz) / b > Math.abs(mx) / a ? (mz < 0 ? 'stB' : 'stF') : (mx < 0 ? 'stL' : 'stR'); if (!standOn(H, sd) || (H[sd] === 'mala' && r >= 5) || L.oWall && mz < L.oWall + .4 || L.fWall && mz > L.fWall - .4) { boxes.pop(); continue; }
         const aisle = i % O.aisle === 0;
         if (!aisle) seatBoxes.push([O.dx * .5, .14, len - .12, mx + nx * out * O.dx * .12, top + .07, mz + nz * out * O.dx * .12, r, ry]);
         if (aisle) continue;
@@ -6697,6 +6698,8 @@ function buildArena(H) {
   if (hung && H.jb !== 'brak') for (const s of [-1, 1]) { const c = new T3.Mesh(new T3.CylinderGeometry(.03, .03, L.roof - jy), truss); c.position.set(s * 3.5 * js, (L.roof + jy) / 2 + 1.6 * js / 2, jz - .2); G.add(c); }
   if (L.oWall) { const O = L.oval, ao = O.a + O.n * O.dx + 1.2, wh = L.dome.rim + .6;
     const w = new T3.Mesh(new T3.PlaneGeometry(ao * 2, wh), wood ? new T3.MeshStandardMaterial({map: wallTex, roughness: .95}) : std(H.wallC || L.dome.wall, {roughness: .95})); w.position.set(0, wh / 2, L.oWall); G.add(w); }
+  if (L.fWall) { const ao = L.oval ? L.oval.a + L.oval.n * L.oval.dx + 1.2 : L.wallX + 1, wh = L.oval ? L.dome.rim + .6 : L.roof + .5; /* jednostronna – od strony boiska; kamera za nią jej nie widzi */
+    const w = new T3.Mesh(new T3.PlaneGeometry(ao * 2, wh), wood ? new T3.MeshStandardMaterial({map: wallTex, roughness: .95}) : std(H.wallC || (L.dome && L.dome.wall) || '#8b98a3', {roughness: .95})); w.rotation.y = Math.PI; w.position.set(0, wh / 2, L.fWall); G.add(w); }
   wallDeco(G, H, L, standTop, JB);
   floor2(G, H, L);
   scene.fog.near = L.fog[0]; scene.fog.far = L.fog[1];
@@ -10261,6 +10264,7 @@ function hlCamStart(H) { let ax, az, top;
   $('hlCam').hidden = false; $('hlCam').textContent = TR('🎥 Przelot: włączony'); requestAnimationFrame(hlCamTick); }
 function hlCamTick(now) { if (!HLC.on) return; const dt = Math.min(.05, (now - HLC.last) / 1000); HLC.last = now;
   if (HLC.auto && !HLC.pts.size && (HLC.idle -= dt) <= 0) { HLC.t += dt; HLC.yaw += dt * .16; HLC.k = .62 + .3 * Math.sin(HLC.t * .21); HLC.h = .42 + .32 * Math.sin(HLC.t * .13 + 1); }
+  if (window.__camFix) return requestAnimationFrame(hlCamTick);
   const x = Math.sin(HLC.yaw) * HLC.ax * HLC.k, z = Math.cos(HLC.yaw) * HLC.az * HLC.k, y = 1.6 + (HLC.top - 1.6) * clamp(HLC.h, 0, 1);
   window.__camOv = {p: [x, y, z], l: [x * .25, 1.2, z * .25 - (z > 0 ? 1.5 : -1.5)], f: 62};
   requestAnimationFrame(hlCamTick); }
