@@ -56,7 +56,7 @@ assert s.count('</body>') == 1
 GP = os.path.join(W, 'glb-proba')
 if os.environ.get('GLB') == '1':
     os.makedirs(GP, exist_ok=True)
-    for f in ['zawodnik-edytor.glb', 'wyglad.js', 'glb-proba.js']: shutil.copy(os.path.join(H, 'glb-proba', f), os.path.join(GP, f))
+    for f in ['zawodnik-lekki.glb', 'zawodniczka-lekka.glb', 'zawodnik-edytor.glb', 'zawodniczka-edytor.glb', 'wyglad.js', 'glb-proba.js']: shutil.copy(os.path.join(H, 'glb-proba', f), os.path.join(GP, f))
     shutil.copy(os.path.join(NM, 'three', 'examples', 'js', 'loaders', 'GLTFLoader.js'), os.path.join(W, 'lib', 'GLTFLoader.js'))
     shutil.copy(os.path.join(NM, 'three', 'examples', 'js', 'utils', 'SkeletonUtils.js'), os.path.join(W, 'lib', 'SkeletonUtils.js'))
     ANDROID = '<script src="lib/GLTFLoader.js"></script><script src="lib/SkeletonUtils.js"></script><script src="glb-proba/wyglad.js"></script><script src="glb-proba/glb-proba.js"></script>\n' + ANDROID
