@@ -1527,7 +1527,7 @@ const plH = (T, i) => { const e = T && T.players[i]; return e ? (e.h || defH(T.i
 const hByNo = (t, num) => { const T = MT[t]; if (!T) return 190; const i = T.players.findIndex(x => x.no === num); return i >= 0 ? plH(T, i) : 190; };
 const pH = p => p && MT[p.t] ? (p.lib ? plH(MT[p.t], 6) : hByNo(p.t, p.num)) : 190;
 // wysokość postaci 3D według wzrostu (bazowy model: ok. 196 cm, kobiecy 183 cm)
-function rigH(r, h) { const k = clamp(h / (r.fem ? 183 : 196), .91, 1.07); if (Math.abs(k - (r.hS || 1)) < .002) return; r.g.scale.multiplyScalar(k / (r.hS || 1)); r.hS = k; }
+function rigH(r, h) { const k = clamp(h / (r.fem ? 183 : 196), .91, 1.15); /* v3.27: do 225 cm (wcześniej postać rosła najwyżej do ok. 210 cm) */ if (Math.abs(k - (r.hS || 1)) < .002) return; r.g.scale.multiplyScalar(k / (r.hS || 1)); r.hS = k; }
 function aD(p, k) {
   const a = pA(p); if (!a || a[k] == null) return 0;
   const hb = k === 'blk' || k === 'atk' ? (pH(p) - (FEMR ? 182 : 195)) * .0025 : 0; // wyższy lepiej blokuje i atakuje (±2–3%)
@@ -6477,7 +6477,7 @@ function buildArena(H) {
     shown = Math.max(1, a.length + b.length); for (const m of [body, head, hair, armL, armR]) m.count = shown;
     if (lastPaint) paint(...lastPaint); pose(0, 0); };
   // v3.19: także w powtórce, challenge'u, przelocie kamery i ceremoniach – wtedy kamera patrzy na tę trybunę
-  const want4 = () => gq() > 1 || (typeof REPLAY !== 'undefined' && !!REPLAY) || ['anthem', 'intro', 'over', 'menu', 'tour', 'mvp', 'challenge', 'warm', 'setover', 'timeout'].includes(state);
+  const want4 = () => gq() > 1 || (typeof REPLAY !== 'undefined' && !!REPLAY) || PH.on /* v3.27: tryb zdjęcia – kamera obraca się na wszystkie trybuny */ || ['anthem', 'intro', 'over', 'menu', 'tour', 'mvp', 'challenge', 'warm', 'setover', 'timeout'].includes(state);
   const tick4 = () => { const w = want4(); if (w !== fill4) setFill(fillF, w); };
   pose(0, 0);
   Object.assign(fanMeshes[0], {pose, spots, paint, setFill, tick4, shownN: () => shown, sig: '', was: false});
