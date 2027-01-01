@@ -2937,12 +2937,22 @@ const r3 = v => Math.round(v * 1000) / 1000;
 const pIdx = p => p ? [p.t, teams[p.t].indexOf(p)] : null;
 const ANIMS = ['ready', 'pass', 'set', 'spike', 'dive', 'swing', 'toss'];
 // stan potrzebny do narysowania sceny: wysyłany gościowi online i zapisywany do powtórek
+// v3.27: stan ruchów nowych modeli (zagrywka z wyskoku, nabieg ze skrzydła, rzut) – żeby powtórka pokazywała je tak jak na żywo
+function rpOf(p, P) {
+  if (!p.zw && !p.sk && !p.rz && !p.zwWait) return undefined;
+  const o = {};
+  if (p.zw && p.zw.tA != null) o.zw = r3(p.zw.tA);
+  if (p.zwWait) o.zwW = 1;
+  if (p.sk && p.sk.tA != null) { const S = p.sk; o.sk = [r3(S.tA), r3(S.ux), r3(S.uz), r3(S.fx), r3(S.fz), P && P.pl === p && window.__atkTip && __atkTip(P) ? 1 : 0]; }
+  if (p.rz && p.rz.tA != null) o.rz = [r3(p.rz.tA), r3(p.rz.ux), r3(p.rz.uz)];
+  return o;
+}
 function makeSnap() {
   const B = ball, P = pending, BP = blockPlan, S = serveInfo, c = celeb;
   return {n: r3(now), st: state, sT: r3(stateT), sv: serveTeam, sc: [...score], se: [...sets], sn: setNo, lw: lastWinner, sh: r3(shake), sr: srvReady() ? 1 : 0,
-    pl: teams.map(T => T.map(p => [r3(p.x), r3(p.z), r3(p.y), r3(p.vel || 0), r3(p.vx || 0), r3(p.vz || 0), ANIMS.indexOf(p.anim), r3(p.animT), r3(p.jumpPeak), r3(p.jumpH), p.lib ? 1 : 0, p.zone, p.num])),
+    pl: teams.map(T => T.map(p => [r3(p.x), r3(p.z), r3(p.y), r3(p.vel || 0), r3(p.vx || 0), r3(p.vz || 0), ANIMS.indexOf(p.anim), r3(p.animT), r3(p.jumpPeak), r3(p.jumpH), p.lib ? 1 : 0, p.zone, p.num, rpOf(p, P)])),
     b: {x: r3(B.x), y: r3(B.y), z: r3(B.z), p0: B.p0 && [r3(B.p0.x), r3(B.p0.y), r3(B.p0.z)], v0: B.v0 && [r3(B.v0.x), r3(B.v0.y), r3(B.v0.z)], t0: r3(B.t0), g: B.g && B.g !== G ? r3(B.g) : undefined, h: pIdx(B.held), f: B.free ? 1 : 0, k: B.kind, fl: B.float ? 1 : 0, lt: B.lastTeam, tc: B.touches},
-    pe: P ? {tm: P.team, ty: P.type, i: teams[P.team].indexOf(P.pl), tC: P.tC, u: P.user ? 1 : 0, r: P.remote ? 1 : 0, tp: P.tap != null ? 1 : 0, cp: P.cp ? [r3(P.cp.x), r3(P.cp.y || 0), r3(P.cp.z)] : null} : null,
+    pe: P ? {sj: P.sj || undefined, dp: window.__setDump && __setDump(P) ? 1 : undefined, tC: P.tC, tm: P.team, ty: P.type, i: teams[P.team].indexOf(P.pl), u: P.user ? 1 : 0, r: P.remote ? 1 : 0, tp: P.tap != null ? 1 : 0, cp: P.cp ? [r3(P.cp.x), r3(P.cp.y || 0), r3(P.cp.z)] : null} : null,
     bp: BP ? {tm: BP.team, bl: BP.blockers.map(p => teams[BP.team].indexOf(p)), tA: BP.tA, u: BP.user ? 1 : 0, r: BP.remote ? 1 : 0, tp: BP.tap != null ? 1 : 0} : null,
     si: S ? {s: pIdx(S.srv), te: S.tossEnd, u: S.user ? 1 : 0, r: S.remote ? 1 : 0, tp: S.tapT != null ? 1 : 0, tg: [r3(S.target.x), r3(S.target.z)], pw: r3(S.power), j: S.jump ? 1 : 0, jf: S.jf ? 1 : 0, sh: S.short ? 1 : 0} : null,
     ce: c ? {tm: c.team, sy: c.style, t0: c.t0, sc: pIdx(c.scorer), cen: [r3(c.cen.x), r3(c.cen.z)], mo: c.mood, pa: [...c.partner].map(([a, b]) => [...pIdx(a), ...pIdx(b)]), sd: c.side} : null,
@@ -2974,6 +2984,7 @@ function applySnap(s0, s1, f, mir) {
     p.x = M(L(a[0], b[0])); p.z = M(L(a[1], b[1])); p.y = L(a[2], b[2]); p.vel = a[3]; p.vx = M(a[4]); p.vz = M(a[5]);
     if (!s1 && mir) { const ex = clamp(now - s0.n, 0, .1); p.x += p.vx * ex; p.z += p.vz * ex; } // chwilowy brak danych: krótka ekstrapolacja zamiast stopklatki
     p.anim = ANIMS[a[6]] || 'ready'; p.animT = a[7]; p.jumpPeak = a[8]; p.jumpH = a[9]; p.lib = !!a[10]; p.zone = a[11]; if (a[12]) p.num = a[12];
+    { const o = a[13], M2 = mir ? -1 : 1; p.rp = o ? {zw: o.zw != null ? {tA: o.zw} : null, zwWait: !!o.zwW, sk: o.sk ? {tA: o.sk[0], ux: o.sk[1] * M2, uz: o.sk[2] * M2, fx: o.sk[3] * M2, fz: o.sk[4] * M2, kw: o.sk[5]} : null, rz: o.rz ? {tA: o.rz[0], ux: o.rz[1] * M2, uz: o.rz[2] * M2} : null} : {zw: null, zwWait: false, sk: null, rz: null}; } // dla modeli w powtórce
   }
   const pl = ix => ix ? teams[T(ix[0])][ix[1]] : null;
   const b = s0.b, b1 = s1 ? s1.b : b;
@@ -2988,7 +2999,7 @@ function applySnap(s0, s1, f, mir) {
   if (pe) {
     const id = evId(pe.tC);
     if (!pending || pending._id !== id) pending = {_id: id};
-    Object.assign(pending, {team: T(pe.tm), type: pe.ty, pl: teams[T(pe.tm)][pe.i], tC: pe.tC, user: own(pe), remote: false, cp: pe.cp && {x: M(pe.cp[0]), y: pe.cp[1], z: M(pe.cp[2])}});
+    Object.assign(pending, {sj: pe.sj, forceD: !!pe.dp, team: T(pe.tm), type: pe.ty, pl: teams[T(pe.tm)][pe.i], tC: pe.tC, user: own(pe), remote: false, cp: pe.cp && {x: M(pe.cp[0]), y: pe.cp[1], z: M(pe.cp[2])}});
     pending.tap = mir ? (NET.sent[pe.ty + id] != null ? NET.sent[pe.ty + id] : null) : (pe.tp ? 1 : null);
   } else pending = null;
   const bp = s0.bp;
@@ -3959,6 +3970,7 @@ function updatePhases() {
 function rotate(t) { for (const p of teams[t]) p.zone = p.zone === 1 ? 6 : p.zone - 1; }
 
 // ================= planowanie =================
+const SJ_M = {t0: -1, ok: false};
 function planNext() {
   pending = null; hideChoices();
   if (ball.dead || ball.free || state !== 'rally') return;
@@ -3979,7 +3991,7 @@ function planNext() {
   if (type === 'attack' && ball.kind === 'pass' && !ball.over) { if (tauAt(2.2) != null) { h = 2.2; safeO = 'up'; } else { h = .95; safeO = 'down'; } }
   let tau = tauAt(h);
   if (tau == null) { tau = tauAt(.5); if (tau == null) return; }
-  const cp = posAt(tau), tC = ball.t0 + tau;
+  let cp = posAt(tau), tC = ball.t0 + tau, sj = null;
   if (type === 'pass' && (cp.z > 0 ? 0 : 1) !== team) team = 1 - team;
   let pl;
   const ps = teams[team];
@@ -3990,6 +4002,14 @@ function planNext() {
     pl = ps.find(p => p.role === 'S');
     // rozgrywający odbierał pierwszą piłkę – wystawia libero (albo atakujący / najbliższy), zwykle wysoko na skrzydło
     if (pl === ball.lastToucher) pl = ps.find(p => p.lib && p !== ball.lastToucher) || ps.find(p => p.role === 'OP' && p !== ball.lastToucher) || nearest(ps, cp, ball.lastToucher);
+    // v3.27 (nowe modele): dokładne i wysokie dogranie – wystawa z wyskoku (kontakt 2,65 m, kobiety 2,54 m); niska lub niedokładna – z ziemi (2,04 / 1,93 m)
+    if (window.__glb && __glb.ready && pl && pl.role === 'S' && !tutClean()) {
+      const hJ = FEMR ? 2.54 : 2.65, hG = FEMR ? 1.93 : 2.04, tJ = tauAt(hJ), id = toW(team, 1.2, 1.0);
+      const cJ = tJ != null ? posAt(tJ) : null, ok = SJ_M.t0 === ball.t0 ? SJ_M.ok && !!cJ : cJ && Math.hypot(cJ.x - id.x, cJ.z - id.z) < 1.3 && hd(pl, cJ) < Math.max(0, ball.t0 + tJ - now - .6) * 7.5; // zdąży stanąć przed wyskokiem
+      const tt = ok ? tJ : tauAt(hG);
+      SJ_M.t0 = ball.t0; SJ_M.ok = !!ok; // ponowny plan tej samej piłki nie zmienia decyzji
+      if (tt != null) { tau = tt; cp = posAt(tau); tC = ball.t0 + tau; sj = ok ? 'j' : 'g'; }
+    }
   } else {
     const blk = ball.kind === 'tip' && ball.lastTeam !== team && ball.tipBlk && ball.tipBlk.length ? ball.tipBlk : null;
     pl = nearest(blk ? ps.filter(p => !blk.includes(p)) : ps, cp, ball.lastTeam === team ? ball.lastToucher : null, true);
@@ -4009,7 +4029,7 @@ function planNext() {
     if (!demo || Math.random() < .5) floatTxt(pl, 'Wolna!');
   }
   if (TUT.on) tutEv('touch', team, type);
-  const P = {team, type, safeO, pl, tC, cp, user: !safeO && isUser(team) && !(team === 0 && tutAuto(type === 'pass' ? (ball.kind === 'serve' ? 'recv' : 'dig') : type)), remote: NET.live && team === 1, tap: null, tapPos: null, leave: false, aiR: type === 'attack' ? Math.random() : null}; // aiR: wybór zagrania komputera znany od początku (animacja kiwki wybierana raz, przed wyskokiem)
+  const P = {team, type, safeO, pl, tC, cp, user: !safeO && isUser(team) && !(team === 0 && tutAuto(type === 'pass' ? (ball.kind === 'serve' ? 'recv' : 'dig') : type)), remote: NET.live && team === 1, tap: null, tapPos: null, leave: false, aiR: type === 'attack' ? Math.random() : null, sj}; // aiR: wybór zagrania komputera znany od początku (animacja kiwki wybierana raz, przed wyskokiem)
   if (!P.user && type === 'pass') {
     const tl = tauAt(BR), lp = tl != null ? posAt(tl) : cp;
     const out = Math.abs(lp.x) > HW + .15 || Math.abs(lp.z) > HL + .15;
@@ -4250,6 +4270,8 @@ function doSet(P) {
   const o = attackOptions(t, pl);
   if (!Object.keys(o).length) { doAttack({pl, team: t}, {q: .3, tip: true}); return; }
   let ch = isUser(t) && !(t === 0 && tutAuto('set')) ? (t === 0 ? userChoice : NET.rChoice) : null;
+  if (P.dL != null) ch = P.dL ? 'D' : ch === 'D' ? null : ch; // v3.27: kiwkę z drugiej wybraną po 0,70 s ruchu już nie zdąży
+  if (P.sj === 'g' && ch === 'D') ch = null; // kiwka z drugiej tylko z wyskoku
   if (!ch || !o[ch]) ch = aiChoose(o, err);
   if (!isUser(t)) { if (P.forceD && o.D && err < 1.6) ch = 'D'; else if (ch === 'D') ch = o.L ? 'L' : o.R ? 'R' : ch; } // kiwka komputera tylko z wyskoku
   const fb = o.L ? 'L' : o.R ? 'R' : ch;
@@ -4258,7 +4280,7 @@ function doSet(P) {
   if (ch === 'D' && err > 1.6) ch = fb;
   if (!o[ch]) ch = Object.keys(o).find(k => k !== 'D') || 'D';
   if (ch === 'D') {
-    doAttack({pl, team: t, user: false}, {q: clamp(1.05 - err / 2.2, .3, 1), tip: true, dump: true});
+    doAttack({pl, team: t, user: false, sj: P.sj}, {q: clamp(1.05 - err / 2.2, .3, 1), tip: true, dump: true});
     return;
   }
   // po trudnej piłce rozgrywający czasem „klei” piłkę – sędzia gwiżdże podwójne odbicie
@@ -4341,6 +4363,7 @@ function doAttack(P, o) {
     if (o.target && !forced) {
       const lt = toW(opp, o.target.x, o.target.z);
       lx = clamp(lt.x, -4, 4) + rnd() * (1 - q) * 1.6; lz = clamp(lt.z, .9, 3.6) + rnd() * (1 - q) * 1.2;
+    } else if (o.dump && P.sj === 'j') { lx = toL(opp, b).x + rnd() * .8; lz = 2 + Math.random(); // v3.27: kiwka z drugiej (nowe modele): wolno, tuż nad taśmą, 2–3 m za siatką
     } else if (o.dump) { // kiwka rozgrywającego: szybko tuż za blok albo zaskakujące przerzucenie w głęboki róg
       if (Math.random() < .3) { lx = (Math.random() < .5 ? -1 : 1) * (3 + Math.random() * .9); lz = 6.8 + Math.random() * 1.5; }
       else { lx = toW(opp, b.x, b.z).x + rnd() * 1.4; lz = .7 + Math.random() * 1.3; }
@@ -4349,7 +4372,7 @@ function doAttack(P, o) {
     else { lx = rnd() * 3.6; lz = 1.2 + Math.random() * (forced ? 4 : 2.4); }
     const w = toW(opp, clamp(lx, -4.4, 4.4), Math.max(.6, lz));
     // dobrze trafiona kiwka mija blok szybko i krótko (płaski lot tuż nad rękami)
-    let Tt = safe ? 1.5 + Math.random() * .2 : pl.sk && !forced && !o.target ? 1.0 + Math.random() * .1 : o.dump ? (lz > 5 ? .95 : .55) : forced ? 1.0 : 1.0 - .25 * q;
+    let Tt = safe ? 1.5 + Math.random() * .2 : pl.sk && !forced && !o.target ? 1.0 + Math.random() * .1 : o.dump ? (P.sj === 'j' ? .85 : lz > 5 ? .95 : .55) : forced ? 1.0 : 1.0 - .25 * q;
     if (!forced) for (let i = 0; i < 12; i++) { const c = crossFor(b, {x: w.x, y: BR, z: w.z}, Tt); if (!c || c.y > NET_H + (safe ? .6 : .22)) break; Tt *= 1.08; }
     launch(b, {x: w.x, y: BR, z: w.z}, Tt, t, 'tip'); sfx('tip', b.x); ball.freeB = forced || safe;
     // blokujący są w powietrzu / lądują tyłem do kiwki – nie zdążą się odwrócić; piłkę może podjąć tylko asekuracja
@@ -4471,13 +4494,18 @@ function setterJump(P) {
   if (pl.role !== 'S' || pl.y > .05) return;
   const o = isFront(pl) ? attackOptions(P.team, pl) : {}; // z drugiej linii też wystawia z wyskoku, ale bez kiwki
   let dump = false;
+  if (P.sj) { // v3.27 (nowe modele): wyskok tylko po dokładnym dograniu; komputer kiwa w ok. 5–10% takich piłek
+    if (P.sj !== 'j') return;
+    if (P.user) dump = (P.team === 0 ? userChoice : NET.rChoice) === 'D' && !!o.D;
+    else { dump = !!o.D && !tutClean() && Math.random() < .05 + lvl(P.team).att * .05; P.forceD = dump; }
+    pl.jumpPeak = P.tC + .03; pl.jumpH = dump ? .62 : .48; return; }
   if (P.user) dump = (P.team === 0 ? userChoice : NET.rChoice) === 'D' && !!o.D;
   else { dump = !!o.D && !tutClean() && Math.random() < .08 + lvl(P.team).att * .06; P.forceD = dump; }
   if (dump || Math.random() < .5) { pl.jumpPeak = P.tC + .03; pl.jumpH = dump ? .62 : .48; }
 }
 function processPending() {
   const P = pending;
-  if (P.type === 'set') { if (!P.jd && now > P.tC - .5) setterJump(P); if (now >= P.tC) { pending = null; doSet(P); } return; }
+  if (P.type === 'set') { if (!P.jd && now > P.tC - .5) setterJump(P); if (P.sj === 'j' && P.user && P.dL == null && now >= P.tC - .17) P.dL = (P.team === 0 ? userChoice : NET.rChoice) === 'D'; if (now >= P.tC) { pending = null; doSet(P); } return; } // dL: wystawa/kiwka z wyskoku – wybór najpóźniej 0,70 s od startu ruchu
   if (!P.user) {
     if (now >= P.tC) {
       pending = null;
@@ -5077,6 +5105,9 @@ const sideArm = (r, p, q) => ((q.x - p.x) * Math.cos(r.yaw) - (q.z - p.z) * Math
 // v3.27: każdy zawodnik podnosi rękę trochę inaczej (wyżej / niżej, łokieć mniej / bardziej ugięty) – stałe dla zawodnika
 function hfV(p, i) { const h = Math.sin((p.num || 1) * (i ? 91.7 : 37.3) + (i ? 2.1 : .7)) * 43758.5453; return ((h - Math.floor(h)) - .5) * (i ? .6 : .5); }
 // v3.27: czy planowany atak to kiwka (dla animacji modeli GLB: kiwka zamiast mocnego zamachu)
+window.__inReplay = () => !!REPLAY;
+window.__setYaw = t => { const a = toW(t, 0, 0), b = toW(t, -1, 0); return Math.atan2(b.x - a.x, b.z - a.z); }; // rozgrywający prawym bokiem do siatki, twarzą do lewego skrzydła
+window.__setDump = P => !!P && P.sj === 'j' && (P.user ? (P.dL != null ? P.dL : (P.team === 0 ? userChoice : NET.rChoice) === 'D') : P.remote ? NET.rChoice === 'D' : !!P.forceD); // v3.27: wystawa z wyskoku czy kiwka z drugiej (dla modelu)
 window.__atkTip = P => !!P && (P.user ? atkType === 'T' : P.remote ? NET.rAtk === 'T' : P.aiR != null && P.aiR < .1);
 function introPose(p, t, r) {
   const I = INTRO, cur = I && I.k >= 0 && !I.end ? I.list[I.k][1] : null;
