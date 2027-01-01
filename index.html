@@ -5607,17 +5607,21 @@ const caretSet = el => { if (!caretTxt(el) || document.activeElement !== el) ret
 // zapamiętane miejsce kursora: po dotknięciu pola, po każdym wpisaniu, po klawiszach strzałek; przesunięcie kursora w środek (np. uchwytem) też,
 // a skok na sam koniec dopiero gdy trwa dłużej niż 2 s (przytrzymanie klawisza na Samsungu przestawia kursor na koniec od razu)
 addEventListener('focusin', e => { const el = e.target; if (!caretTxt(el)) return; setTimeout(() => caretSet(el), 0);
-  const tick = () => { if (document.activeElement !== el) return; if (CARET.el === el && el.value === CARET.val && el.selectionStart === el.selectionEnd && el.selectionStart !== CARET.pos) {
+  const tick = () => { if (document.activeElement !== el) return;
+    // klawiatura Samsunga wstawia znak z przytrzymania podmieniając cały tekst (bez zdarzenia input) i stawia kursor na końcu
+    if (CARET.el === el && el.value !== CARET.val) { caretFix(el); caretSet(el); el.dispatchEvent(new Event('input', {bubbles: true})); }
+    else if (CARET.el === el && el.value === CARET.val && el.selectionStart === el.selectionEnd && el.selectionStart !== CARET.pos) {
       const n = el.value.length; if (el.selectionStart !== n) { CARET.pos = el.selectionStart; CARET.endT = 0; } else if (!CARET.endT) CARET.endT = performance.now(); else if (performance.now() - CARET.endT > 2000) { CARET.pos = n; CARET.endT = 0; } }
     requestAnimationFrame(tick); }; tick(); });
 addEventListener('touchend', e => { const el = document.activeElement; if (caretTxt(el) && (e.target === el || el.contains(e.target))) { setTimeout(() => caretSet(el), 80); setTimeout(() => caretSet(el), 350); } }, {capture: true, passive: true});
 addEventListener('keyup', e => { if (/^(Arrow|Home|End)/.test(e.key)) caretSet(e.target); }, true);
 // po wpisaniu: jeśli znak spoza ASCII (ł, ą, ę, ó…) doszedł na końcu, a kursor stał w środku – przenosimy go na miejsce kursora
 document.addEventListener('input', e => { const el = e.target; if (!caretTxt(el)) return;
-  if (el === CARET.el) { const o = CARET.val, p = CARET.pos, v = el.value;
-    if (p >= 0 && p < o.length && v.length > o.length && v.startsWith(o)) { const d = v.slice(o.length);
-      if (d.length <= 2 && /[^\x00-\x7f]/.test(d) && !/\s/.test(d)) { el.value = o.slice(0, p) + d + o.slice(p); el.setSelectionRange(p + d.length, p + d.length); } } }
+  if (el === CARET.el) caretFix(el);
   caretSet(el); }, true);
+function caretFix(el) { const o = CARET.val, p = CARET.pos, v = el.value;
+  if (p >= 0 && p < o.length && v.length > o.length && v.startsWith(o)) { const d = v.slice(o.length);
+    if (d.length <= 2 && /[^\x00-\x7f]/.test(d) && !/\s/.test(d)) { el.value = o.slice(0, p) + d + o.slice(p); el.setSelectionRange(p + d.length, p + d.length); } } }
 
 // ================= UI =================
 const chEl = document.getElementById('choices');
