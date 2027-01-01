@@ -3993,7 +3993,7 @@ function planNext() {
     if (!demo || Math.random() < .5) floatTxt(pl, 'Wolna!');
   }
   if (TUT.on) tutEv('touch', team, type);
-  const P = {team, type, safeO, pl, tC, cp, user: !safeO && isUser(team) && !(team === 0 && tutAuto(type === 'pass' ? (ball.kind === 'serve' ? 'recv' : 'dig') : type)), remote: NET.live && team === 1, tap: null, tapPos: null, leave: false};
+  const P = {team, type, safeO, pl, tC, cp, user: !safeO && isUser(team) && !(team === 0 && tutAuto(type === 'pass' ? (ball.kind === 'serve' ? 'recv' : 'dig') : type)), remote: NET.live && team === 1, tap: null, tapPos: null, leave: false, aiR: type === 'attack' ? Math.random() : null}; // aiR: wybór zagrania komputera znany od początku (animacja kiwki wybierana raz, przed wyskokiem)
   if (!P.user && type === 'pass') {
     const tl = tauAt(BR), lp = tl != null ? posAt(tl) : cp;
     const out = Math.abs(lp.x) > HW + .15 || Math.abs(lp.z) > HL + .15;
@@ -4470,7 +4470,7 @@ function processPending() {
         if (tutClean() && ball.kind === 'serve') q = Math.max(q, .78);
         doPass(P, q);
       } else {
-        const r = Math.random(), ub = blockPlan && blockPlan.team === 0;
+        const r = P.aiR != null ? P.aiR : Math.random(), ub = blockPlan && blockPlan.team === 0;
         const tb = tutClean() && TUT_L[TUT.step] && TUT_L[TUT.step].id === 'block' && P.team === 1;
         const ty = tb ? 'S' : r < .1 ? 'T' : r < .24 ? 'P' : r < .29 && ub ? 'O' : 'S';
         // błąd w ataku komputera (aut albo siatka) – w siatkówce ok. 8–10% ataków; częściej w końcówce seta
@@ -5049,6 +5049,8 @@ function drawMvp() {
 const sideArm = (r, p, q) => ((q.x - p.x) * Math.cos(r.yaw) - (q.z - p.z) * Math.sin(r.yaw)) > 0 ? 1 : 0;
 // v3.27: każdy zawodnik podnosi rękę trochę inaczej (wyżej / niżej, łokieć mniej / bardziej ugięty) – stałe dla zawodnika
 function hfV(p, i) { const h = Math.sin((p.num || 1) * (i ? 91.7 : 37.3) + (i ? 2.1 : .7)) * 43758.5453; return ((h - Math.floor(h)) - .5) * (i ? .6 : .5); }
+// v3.27: czy planowany atak to kiwka (dla animacji modeli GLB: kiwka zamiast mocnego zamachu)
+window.__atkTip = P => !!P && (P.user ? atkType === 'T' : P.remote ? NET.rAtk === 'T' : P.aiR != null && P.aiR < .1);
 function introPose(p, t, r) {
   const I = INTRO, cur = I && I.k >= 0 && !I.end ? I.list[I.k][1] : null;
   const hf = I.hf.filter(h => (h.a === p || h.b === p) && now - h.t < .5).pop();
