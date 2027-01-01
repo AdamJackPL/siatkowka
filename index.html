@@ -6335,7 +6335,7 @@ fanMeshes[0].flags = host => {
   if (FL.a === a && FL.b === b && FL.name === name && FL.lang === LANG && FL.cheer === cheer) return; Object.assign(FL, {a, b, name, lang: LANG, cheer});
   for (const [t, d] of [[flagTex, drawFlagBig], [flagTex2, drawFlagSmall]]) { const c = t.image, g = c.getContext('2d'); g.clearRect(0, 0, c.width, c.height); d(g, c.width, c.height); t.needsUpdate = true; }
 };
-JUMBO.tex = canvasTex(512, 192, (g, w, h) => { g.fillStyle = '#05080f'; g.fillRect(0, 0, w, h); });
+JUMBO.tex = canvasTex(1024, 384, (g, w, h) => { g.fillStyle = '#0b1220'; g.fillRect(0, 0, w, h); }); // v3.27: ekran LED w wyższej rozdzielczości
 // układ hali z poprawkami z edytora: liczba rzędów (zewnętrzna kondygnacja), nachylenie; ściany i dach odsuwają się, gdy trybuny rosną
 function arenaLayout(H) { const L0 = ARENA_LAYOUT[H.typ] || ARENA_LAYOUT.hala, big = !L0.oval && ['stL', 'stR', 'stB', 'stF'].some(k => H[k] === 'duza');
   // v3.27: wysoka trybuna – ostatnia kondygnacja ma co najmniej 16 rzędów (jak w dużej hali); pozostałe trybuny zostają w swojej liczbie rzędów
@@ -6609,41 +6609,60 @@ function buildArena(H) {
   const JB = H.jb === 'kostka' ? [0, Math.min(L.roof - 4.5, 14), -5, 1.05, 1, 1] : H.jb === 'sciana' || H.jb === 'dwa' ? [0, wallY, backZ, 1.15, 0, 0] : L.jumbo;
   const [jx, jy, jz, js, hung, cube] = JB;
   if (H.jb === 'dwa') { const scr = new T3.Mesh(new T3.PlaneGeometry(8 * js, 3 * js), new T3.MeshBasicMaterial({map: JUMBO.tex, toneMapped: false})); scr.position.set(0, wallY, frontZ); scr.rotation.y = Math.PI; G.add(scr);
-    const fr = new T3.Mesh(new T3.BoxGeometry(8.5 * js, 3.5 * js, .3), std('#1b2333', {metalness: .4, roughness: .5})); fr.position.set(0, wallY, frontZ + .2); G.add(fr); }
+    jumboFrame(G, 0, wallY, frontZ, js, -1); }
   if (H.jb === 'brak') {}
   else if (cube) { // kostka nad boiskiem: cztery ekrany dookoła
     const sm = new T3.MeshBasicMaterial({map: JUMBO.tex, toneMapped: false}), w = 6 * js, hh = 2.6 * js;
-    const fr = new T3.Mesh(new T3.BoxGeometry(w + .3, hh + .3, w + .3), std('#1b2333', {metalness: .4, roughness: .5})); fr.position.set(jx, jy, jz); G.add(fr);
+    const fr = new T3.Mesh(new T3.BoxGeometry(w + .12, hh + .12, w + .12), std('#0a0c11', {metalness: .6, roughness: .35})); fr.position.set(jx, jy, jz); G.add(fr);
+    for (const dy of [-1, 1]) { const a = new T3.Mesh(new T3.BoxGeometry(w + .16, .05, w + .16), new T3.MeshBasicMaterial({color: C('#5ad1ff'), toneMapped: false})); a.position.set(jx, jy + dy * (hh / 2 + .07), jz); G.add(a); }
     for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2, sc = new T3.Mesh(new T3.PlaneGeometry(w, hh), sm); sc.position.set(jx + Math.sin(a) * (w / 2 + .17), jy, jz + Math.cos(a) * (w / 2 + .17)); sc.rotation.y = a; G.add(sc); }
   } else {
   const scr = new T3.Mesh(new T3.PlaneGeometry(8 * js, 3 * js), new T3.MeshBasicMaterial({map: JUMBO.tex, toneMapped: false})); scr.position.set(jx, jy, jz); G.add(scr);
-  const fr = new T3.Mesh(new T3.BoxGeometry(8.5 * js, 3.5 * js, .3), std('#1b2333', {metalness: .4, roughness: .5})); fr.position.set(jx, jy, jz - .2); G.add(fr); }
+  jumboFrame(G, jx, jy, jz, js, 1); }
   if (hung && H.jb !== 'brak') for (const s of [-1, 1]) { const c = new T3.Mesh(new T3.CylinderGeometry(.03, .03, L.roof - jy), truss); c.position.set(s * 3.5 * js, (L.roof + jy) / 2 + 1.6 * js / 2, jz - .2); G.add(c); }
   wallDeco(G, H, L, standTop, JB);
   floor2(G, H, L);
   scene.fog.near = L.fog[0]; scene.fog.far = L.fog[1];
   return true;
 }
+// v3.27: nowoczesny telebim: cienka ramka, świecące krawędzie i pasek LED z reklamami pod ekranem (d: 1 – ekran patrzy na boisko od tyłu hali, -1 – od przodu)
+function jumboFrame(G, x, y, z, js, d) {
+  const w = 8 * js, h = 3 * js, fr = new T3.Mesh(new T3.BoxGeometry(w + .14, h + .14 + .62 * js, .18), std('#0a0c11', {metalness: .6, roughness: .35})); fr.position.set(x, y - .31 * js, z - d * .1); G.add(fr);
+  const acc = new T3.MeshBasicMaterial({color: C('#5ad1ff'), toneMapped: false});
+  for (const dy of [h / 2 + .09, -h / 2 - .62 * js - .09]) { const a = new T3.Mesh(new T3.PlaneGeometry(w + .14, .05), acc); a.position.set(x, y + dy, z + d * .005); if (d < 0) a.rotation.y = Math.PI; G.add(a); }
+  const rib = new T3.Mesh(new T3.PlaneGeometry(w, .5 * js), ledMat); rib.userData.sharedMat = 1; rib.position.set(x, y - h / 2 - .33 * js, z + d * .005); if (d < 0) rib.rotation.y = Math.PI; G.add(rib);
+}
 // v3.27: ściana bez trybuny: pas reklam LED (te same reklamy co na bandach) i duży napis (np. nazwa miasta); boczne – same reklamy
 function wallDeco(G, H, L, standTop, JB) {
-  const walls = [];
-  if (L.oval) { const O = L.oval, bo = O.b + O.n * O.dx + 1.05; if (!standOn(H, 'stB')) walls.push({x: 0, z: -bo, ry: 0, w: Math.min(30, (O.a + O.n * O.dx) * 1.3)}); }
-  else { if (!standOn(H, 'stB')) walls.push({x: 0, z: L.wallZ + .08, ry: 0, w: L.wallX * 2 - 2, back: 1});
-    for (const s of [-1, 1]) if (!standOn(H, s < 0 ? 'stL' : 'stR')) walls.push({x: s * (L.wallX - .08), z: (22 + L.wallZ) / 2, ry: -s * Math.PI / 2, w: 22 - L.wallZ - 4}); }
-  for (const W of walls) { const n = Math.max(1, Math.round(W.w / 9)), pw = W.w / n - .4, y = 1.9;
-    for (let i = 0; i < n; i++) { const o = -W.w / 2 + (i + .5) * W.w / n, m = new T3.Mesh(new T3.PlaneGeometry(pw, .9), ledMat); m.userData.sharedMat = 1;
-      m.position.set(W.x + Math.cos(W.ry) * o, y, W.z - Math.sin(W.ry) * o); m.rotation.y = W.ry; G.add(m); } }
-  if (H.wl && H.wl.length) { const TL = new T3.TextureLoader(), bg = std('#f4f4f4', {roughness: .8});
-    for (const W of walls) { const n = H.wl.length, gap = Math.min(4.6, (W.w - 2) / n), y = 3.55;
-      H.wl.forEach((src, i) => { const o = (i - (n - 1) / 2) * gap, x = W.x + Math.cos(W.ry) * o, z = W.z - Math.sin(W.ry) * o, nx = Math.sin(W.ry) * .04, nz = Math.cos(W.ry) * .04;
-        const b = new T3.Mesh(new T3.PlaneGeometry(gap - .5, 1.5), bg); b.position.set(x + nx, y, z + nz); b.rotation.y = W.ry; G.add(b);
-        const t = TL.load(src, tx => { const k = Math.min((gap - .8) / (tx.image.width / tx.image.height), 1.3); lm.scale.set(k * tx.image.width / tx.image.height, k, 1); }); t.encoding = T3.sRGBEncoding;
-        const lm = new T3.Mesh(new T3.PlaneGeometry(1, 1), new T3.MeshBasicMaterial({map: t, transparent: true, toneMapped: false})); lm.position.set(x + nx * 2, y, z + nz * 2); lm.rotation.y = W.ry; lm.scale.set(.01, .01, 1); G.add(lm); }); } }
+  // wysokość trybuny przy danej ścianie (0 = brak trybuny)
+  const topOf = k => { if (!standOn(H, k)) return 0; const side = k === 'stL' || k === 'stR';
+    if (L.oval) return (H[k] === 'mala' ? 5 : L.oval.n) * L.oval.dy;
+    let t = 0; (L.tiers || []).forEach((T, ti) => { const n = side ? T.n : T.nb, r = stMax(H, k, ti, n, L.base ? (side ? L.base[ti].n : L.base[ti].nb) : n); if (r > 0) t = Math.max(t, T.y0 + T.dy * r); }); return t; };
+  const walls = [], bTop = topOf('stB');
+  if (L.oval) { const O = L.oval, bo = O.b + O.n * O.dx + 1.05; if (!bTop || H.wl || H.wn) walls.push({x: 0, z: -(bTop ? bo + .1 : bo), ry: 0, w: Math.min(30, (O.a + O.n * O.dx) * 1.3), back: 1, base: bTop}); }
+  else { walls.push({x: 0, z: L.wallZ + .08, ry: 0, w: L.wallX * 2 - 2, back: 1, base: bTop});
+    for (const s of [-1, 1]) { const k = s < 0 ? 'stL' : 'stR'; if (!standOn(H, k)) walls.push({x: s * (L.wallX - .08), z: (22 + L.wallZ) / 2, ry: -s * Math.PI / 2, w: 22 - L.wallZ - 4, base: 0}); } }
+  const [jx, jy, jz, js, hung, cube] = JB, jbAt = W => W.back && H.jb !== 'brak' && !hung && !cube && Math.abs(jz - W.z) < 3, jh = 2.1 * js;
+  let bannerMin = 0;
+  for (const W of walls) { const led = !W.base;
+    if (led) { const n = Math.max(1, Math.round(W.w / 9)), pw = W.w / n - .4;
+      for (let i = 0; i < n; i++) { const o = -W.w / 2 + (i + .5) * W.w / n, m = new T3.Mesh(new T3.PlaneGeometry(pw, .9), ledMat); m.userData.sharedMat = 1;
+        m.position.set(W.x + Math.cos(W.ry) * o, 1.9, W.z - Math.sin(W.ry) * o); m.rotation.y = W.ry; G.add(m); } }
+    if (!(H.wl && H.wl.length)) continue;
+    // loga: nad trybuną (albo nad pasem LED), zawsze obok telebimu, nie na nim
+    let y = W.base ? W.base + 1.6 : 3.55;
+    if (jbAt(W) && Math.abs(y - jy) < jh + 1.05) { y = jy - jh - 1.05; if (y < (W.base || 2.4) + 1) y = jy + jh + 1.05; }
+    if (W.back) bannerMin = y + 1.95;
+    const TL = new T3.TextureLoader(), bg = std('#f4f4f4', {roughness: .8}), n = H.wl.length, gap = Math.min(4.6, (W.w - 2) / n);
+    H.wl.forEach((src, i) => { const o = (i - (n - 1) / 2) * gap, x = W.x + Math.cos(W.ry) * o, z = W.z - Math.sin(W.ry) * o, nx = Math.sin(W.ry) * .04, nz = Math.cos(W.ry) * .04;
+      const b = new T3.Mesh(new T3.PlaneGeometry(gap - .5, 1.5), bg); b.position.set(x + nx, y, z + nz); b.rotation.y = W.ry; G.add(b);
+      const lm = new T3.Mesh(new T3.PlaneGeometry(1, 1), new T3.MeshBasicMaterial({transparent: true, toneMapped: false})); lm.position.set(x + nx * 2, y, z + nz * 2); lm.rotation.y = W.ry; lm.visible = false; G.add(lm);
+      TL.load(src, tx => { tx.encoding = T3.sRGBEncoding; const a = tx.image.width / tx.image.height, k = Math.min(1.3, (gap - .8) / a); lm.material.map = tx; lm.material.needsUpdate = true; lm.scale.set(k * a, k, 1); lm.visible = true; }); }); }
   const txt = String(H.wn || '').trim(); if (!txt) return;
-  const W = walls.find(w => w.back || w.z < 0 && !w.x) || null, bz = W ? W.z + .05 : (L.oval ? -(L.oval.b + L.oval.n * L.oval.dx - 2) : L.wallZ + .12);
-  const [jx, jy, jz, js, hung, cube] = JB, jbOnWall = H.jb !== 'brak' && !hung && !cube && Math.abs(jz - bz) < 3;
+  const W = walls.find(w => w.back), bz = W ? W.z + .05 : (L.oval ? -(L.oval.b + L.oval.n * L.oval.dx - 2) : L.wallZ + .12);
   const hgt = 2.2, wid = Math.min(Math.max(8, txt.length * 1.45 + 2), (L.oval ? 26 : L.wallX * 2 - 6));
-  let y = W ? 5.6 : standTop + 2; if (jbOnWall && Math.abs(y - jy) < 1.5 * js + hgt / 2 + .4) y = jy + 1.5 * js + hgt / 2 + .6;
+  let y = Math.max(bannerMin + hgt / 2 - 1.1, W && !W.base ? 5.6 : bTop + 2.2);
+  if (W && jbAt(W) && Math.abs(y - jy) < jh + hgt / 2 + .4) y = jy + jh + hgt / 2 + .6;
   y = Math.min(y, (L.oval ? L.dome.rim : L.roof) - hgt / 2 - .4);
   const cw = Math.min(2048, Math.round(wid / hgt * 128)), tex = canvasTex(cw, 128, (g, w, h) => { g.fillStyle = '#1c2230'; g.fillRect(0, 0, w, h); g.fillStyle = 'rgba(255,255,255,.08)'; g.fillRect(0, h - 10, w, 10);
     g.fillStyle = '#f4f6fa'; g.font = `${h * .62}px "Disp", sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt.toUpperCase().split('').join('\u200A'), w / 2, h * .52, w * .92); });
@@ -6696,20 +6715,24 @@ function hallTick() {
   const k0 = kit(0), k1 = kit(1), sig = [k0.ab, k1.ab, score, sets, setNo, LANG, mb].join('|');
   if (sig === JUMBO.sig) return; JUMBO.sig = sig;
   const c = JUMBO.tex.image, g = c.getContext('2d'), w = c.width, h = c.height;
-  g.fillStyle = '#05080f'; g.fillRect(0, 0, w, h);
-  if (mb) { const kk = kit(lastWinner >= 0 ? lastWinner : 0); g.fillStyle = mb === 1 ? kk.shirt : '#05080f'; g.fillRect(0, 0, w, h);
+  // v3.27: nowoczesny ekran – gradient, pasy w barwach drużyn, wynik w jasnych polach, bez „kineskopowych” linii
+  const rr = (x, y, ww, hh, r) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + ww, y, x + ww, y + hh, r); g.arcTo(x + ww, y + hh, x, y + hh, r); g.arcTo(x, y + hh, x, y, r); g.arcTo(x, y, x + ww, y, r); g.closePath(); };
+  { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#101a30'); gr.addColorStop(1, '#070b16'); g.fillStyle = gr; g.fillRect(0, 0, w, h); }
+  if (mb) { const kk = kit(lastWinner >= 0 ? lastWinner : 0), c1 = mb === 1 ? kk.shirt : '#070b16';
+    const gr = g.createLinearGradient(0, 0, w, h); gr.addColorStop(0, c1); gr.addColorStop(1, mb === 1 ? kk.shorts || '#070b16' : '#1a2440'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
     g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = mb === 1 ? (flLum(kk.shirt) > .55 ? '#111' : '#fff') : '#ffd84d';
-    g.font = '58px "Disp", sans-serif'; g.fillText('MONSTER', w / 2, h * .32); g.font = '76px "Disp", sans-serif'; g.fillText('BLOCK!', w / 2, h * .7); // tak wołają kibice, także w Polsce
-    g.fillStyle = 'rgba(0,0,0,.25)'; for (let y = 0; y < h; y += 3) g.fillRect(0, y, w, 1); JUMBO.tex.needsUpdate = true; return; }
-  const bar = (y, k, sc, st) => {
-    g.fillStyle = k.shirt; g.fillRect(16, y, 22, 64);
-    g.fillStyle = '#fff'; g.font = '52px "Disp", sans-serif'; g.textBaseline = 'middle'; g.textAlign = 'left'; g.fillText(k.ab, 52, y + 34);
-    g.fillStyle = '#ffd84d'; g.textAlign = 'right'; g.fillText(String(sc), w - 24, y + 34);
-    g.fillStyle = '#9fb3d9'; g.font = '40px "Disp", sans-serif'; g.fillText(String(st), w - 120, y + 34);
+    g.font = 'italic 116px "Disp", sans-serif'; g.fillText('MONSTER', w / 2, h * .33); g.font = 'italic 152px "Disp", sans-serif'; g.fillText('BLOCK!', w / 2, h * .72); // tak wołają kibice, także w Polsce
+    JUMBO.tex.needsUpdate = true; return; }
+  g.fillStyle = 'rgba(255,255,255,.06)'; g.fillRect(0, 0, w, 58); g.fillStyle = '#ffd84d'; g.fillRect(w / 2 - 60, 54, 120, 4);
+  g.fillStyle = '#cfe0ff'; g.font = '40px "Disp", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('SET ' + setNo, w / 2, 30);
+  const bar = (y, k, sc, st) => { const hh = 138;
+    const gr = g.createLinearGradient(0, 0, w * .62, 0); gr.addColorStop(0, k.shirt); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.globalAlpha = .55; g.fillStyle = gr; g.fillRect(0, y, w * .62, hh); g.globalAlpha = 1;
+    g.fillStyle = k.shirt; g.fillRect(0, y, 14, hh);
+    g.fillStyle = '#fff'; g.font = '104px "Disp", sans-serif'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(k.ab, 44, y + hh / 2 + 4);
+    rr(w - 330, y + 24, 96, hh - 48, 14); g.fillStyle = 'rgba(255,255,255,.14)'; g.fill(); g.fillStyle = '#cfe0ff'; g.font = '72px "Disp", sans-serif'; g.textAlign = 'center'; g.fillText(String(st), w - 282, y + hh / 2 + 3);
+    rr(w - 214, y + 10, 196, hh - 20, 16); g.fillStyle = '#f4f6fa'; g.fill(); g.fillStyle = '#0b1220'; g.font = '112px "Disp", sans-serif'; g.fillText(String(sc), w - 116, y + hh / 2 + 5);
   };
-  bar(18, k0, score[0], sets[0]); bar(96, k1, score[1], sets[1]);
-  g.fillStyle = '#9fb3d9'; g.font = '24px "Disp", sans-serif'; g.textAlign = 'center'; g.fillText('SET ' + setNo, w / 2, h - 14);
-  g.fillStyle = 'rgba(0,0,0,.25)'; for (let y = 0; y < h; y += 3) g.fillRect(0, y, w, 1);
+  bar(76, k0, score[0], sets[0]); bar(232, k1, score[1], sets[1]);
   JUMBO.tex.needsUpdate = true;
 }
 // bandy LED
