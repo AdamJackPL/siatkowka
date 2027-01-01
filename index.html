@@ -4632,8 +4632,11 @@ function newRally(quiet = false) { // quiet: rozgrzewka/hymny zaraz przejmą sce
   walkIn = false;
   const srv = teams[serveTeam].find(p => p.zone === 1);
   ball.held = srv; ball.lastTeam = serveTeam; ball.touches = 0; ball.kind = 'none';
+  srv.srvHome = [srv.gx, srv.gz]; srv.srvR = Math.random(); srv.zwWait = false; // v3.27: wybór zagrywki komputera znany od razu (cofnięcie na nabieg)
   state = 'serve'; stateT = now; charging = false; chargeP = 0;
   aim = toW(1 - serveTeam, 0, serveShort && serveTeam === 0 ? 2.2 : 6.5);
+  { const aiS = (serveTeam === 1 && !NET.live) || demo || ((SIM || window.__autoUser || tutAuto('serve')) && serveTeam === 0), r = srv.srvR, ce = clutchErr(srv.t);
+    zwBack(srv, aiS ? r >= .08 && r < (ce ? .2 : .32) : serveJump && !serveShort && !serveJF); }
   document.getElementById('serveT').hidden = !(serveTeam === 0 && !demo && !tutAuto('serve'));
   // podpowiedź dla zagrywającego: kto u rywala przyjmuje najsłabiej
   if (serveTeam === 0 && !demo && !walkBack) { const wk = weakRec(1); if (wk) setTimeout(() => { if (state === 'serve' && serveTeam === 0) floatTxt(wk, 'Słabe przyjęcie'); }, 600); }
@@ -5455,10 +5458,15 @@ const tossDur = j => j ? 1.0 : .85; // flot z wyskoku: rozbieg jak przy zagrywce
 function doServe(target, jump, power, user, short = false, jf = false) {
   const srv = ball.held; if (!srv) return;
   document.getElementById('serveT').hidden = true;
-  const t = srv.t, dir = t === 0 ? -1 : 1, D = tossDur(jump);
+  const t = srv.t, dir = t === 0 ? -1 : 1, ZW = jump && !jf && !short && srv.zwWait && zwOn(srv), D = ZW ? ZW_HIT : tossDur(jump);
   state = 'toss'; stateT = now;
   serveInfo = {srv, target, jump, jf, power, user, short, tapT: null, tossEnd: now + D}; REC.rallyT0 = now;
   srv.anim = 'toss'; srv.animT = now;
+  if (ZW) { // nabieg z animacji: prosto na boisko; piłka w dłoni do wyrzutu
+    srv.zwWait = false; const hh = __glbHitH(t, teams[t].indexOf(srv)), rx = -dir, d4 = 3.95;
+    srv.zw = {t0: now, x0: srv.x, z0: srv.z, ux: 0, uz: dir, B: {x: srv.x + rx * .2, y: hh, z: srv.z + dir * d4}};
+    srv.jumpPeak = now + 2.2; srv.jumpH = .78; srv.runAt = 0; ball.held = null; ball.zw = srv; ball.p0 = null; ball.free = false;
+    sfx('toss', srv.x); return; }
   const from = {x: srv.x + .2 * (t === 0 ? 1 : -1), y: 1.9, z: srv.z};
   launch(from, {x: from.x, y: jf ? 2.95 : jump ? 3.15 : 2.75, z: srv.z + dir * (jf ? 1.15 : jump ? 1.6 : .15)}, D, null, 'toss');
   // z wyskoku: chwila w miejscu po wyrzucie, potem żwawy rozbieg (ok. 1,6 m) i wyskok pod piłkę
@@ -5513,7 +5521,7 @@ function weakRec(t) { const rs = receivers(t); if (rs.length < 2) return null; c
 function aiServe() {
   if (TUT.on && TUT.step < 4 && !TUT.drill) { const s0 = ball.held, o = 1 - s0.t, rs = receivers(o), r0 = rs.find(p => p.lib) || rs[0];
     const w0 = r0 ? {x: r0.x + rnd() * .4, z: r0.z + rnd() * .4} : toW(o, rnd() * 2, 6); return doServe(w0, false, .55, false, false, false); } // samouczek: łatwa zagrywka prosto w przyjmującego
-  const srv = ball.held, opp = 1 - srv.t, r = TUT.on && TUT.drill && TUT.drill.id === 'ser' ? .08 + Math.random() * Math.max(.22, .92 - TUT.ok * .07) : Math.random(), // v3.09: Seria – z każdą piłką więcej zagrywek z wyskoku
+  const srv = ball.held, opp = 1 - srv.t, r = TUT.on && TUT.drill && TUT.drill.id === 'ser' ? .08 + Math.random() * Math.max(.22, .92 - TUT.ok * .07) : (srv.srvR != null ? srv.srvR : Math.random()), // v3.09: Seria – z każdą piłką więcej zagrywek z wyskoku
     short = r < .08, ce = clutchErr(srv.t), jump = !short && r < (ce ? .2 : .32), jf = !short && !jump && r < (ce ? .72 : .78); // flot z wyskoku najczęściej; w końcówce mniej ryzyka
   let w = short ? toW(opp, rnd() * 3.3, 1.2 + Math.random() * 1.8) : toW(opp, rnd() * 3.6, 2 + Math.random() * 6.3);
   // zagrywka taktyczna: w najsłabszego przyjmującego albo w „szew” między dwóch zawodników
@@ -5722,6 +5730,7 @@ for (const b of blkEl.querySelectorAll('button')) b.onpointerdown = ev => { ev.s
 pickBlk(BLK_DIR);
 for (const b of document.querySelectorAll('#serveT button')) b.onpointerdown = ev => {
   ev.stopPropagation(); serveJump = b.dataset.j === '1'; serveShort = b.dataset.j === '2'; serveJF = b.dataset.j === '3';
+  if (state === 'serve' && serveTeam === 0 && !charging) zwBack(ball.held, serveJump);
   if (userServing() && !charging) aim = toW(1, 0, serveShort ? 2.2 : 6.5);
   document.querySelectorAll('#serveT button').forEach(x => x.classList.toggle('on', x === b));
 };
@@ -6020,8 +6029,24 @@ function skPlan(t, att, wl, setT) {
   const T = Math.max(setT, SK_C + walk, 1.6); if (T > 2.15) return null; // za mało czasu na dojście do startu nabiegu: zwykły atak
   return {T, h: hh, ball: {x: wl.x, z: body.z - c8 * SK_F}, x0: W0.x, z0: W0.z, ux: W1.x - W0.x, uz: W1.z - W0.z, fx: F1.x - F0.x, fz: F1.z - F0.z, t0: now + T - SK_C};
 }
+// v3.27: zagrywka z wyskoku z nabiegiem (tylko z nowymi modelami, animacja „zagrywka_wyskok”): start 3,1 m za linią końcową,
+// wyrzut 0,93 s, uderzenie 2,27 s, lądowanie 2,60 s; piłka do wyrzutu w dłoni, potem lot z g = 9,8 do punktu uderzenia (1,333 s)
+const ZW_TOSS = .933, ZW_HIT = 2.267, ZW_LAND = 2.6;
+const zwOn = p => !!(window.__glb && __glb.ready && window.__glbHitH && !NET.live && !TUT.on && p && __glbHitH(p.t, teams[p.t].indexOf(p)));
+const zwDroga = t => window.ZawodnikWyglad && ZawodnikWyglad.droga ? ZawodnikWyglad.droga('zagrywka_wyskok', t) : 0;
+function zwBack(p, on) { // zawodnik cofa się na start nabiegu (3,1 m za linią) albo wraca na zwykłe miejsce
+  if (!p || state !== 'serve' || ball.held !== p) return;
+  if (!p.srvHome) p.srvHome = [p.gx, p.gz];
+  const l = toL(p.t, {x: p.srvHome[0], z: p.srvHome[1]}), w = on && zwOn(p) ? toW(p.t, l.x, HL + 3.1) : {x: p.srvHome[0], z: p.srvHome[1]};
+  p.gx = w.x; p.gz = w.z; p.spd = 3.2; p.zwWait = !!(on && zwOn(p));
+}
 const skDroga = t => window.ZawodnikWyglad && ZawodnikWyglad.droga ? ZawodnikWyglad.droga('atak_skrzydlo', t) : t / 1.867 * 3.44;
 function movePl(p, dt) {
+  if (p.zw) { const Z = p.zw, t = now - Z.t0;
+    if (t >= ZW_LAND || (state !== 'toss' && state !== 'rally')) { p.zw = null; p.gx = p.x; p.gz = p.z; }
+    else { Z.tA = t; const dd = zwDroga(t), nx = Z.x0 + Z.ux * dd, nz = Z.z0 + Z.uz * dd;
+      p.vx = (nx - p.x) / dt; p.vz = (nz - p.z) / dt; p.vel = Math.hypot(p.vx, p.vz); p.x = nx; p.z = nz; p.gx = nx; p.gz = nz;
+      const k = (now - p.jumpPeak) / .42; p.y = Math.abs(k) < 1 ? p.jumpH * (1 - k * k) : 0; return; } }
   if (p.sk) { const S = p.sk, t = now - S.t0;
     if (t >= SK_L || state !== 'rally' && state !== 'over') { p.sk = null; p.gx = p.x; p.gz = p.z; }
     else if (t < 0) { S.tA = null; p.gx = S.x0; p.gz = S.z0; p.spd = Math.max(p.spd, 6); } // dojście na start nabiegu
@@ -6089,7 +6114,11 @@ function step(dt) {
   if (state === 'warm') { warmTick(dt); return; }
   if (state === 'intro') { introTick(dt); return; }
   if (state === 'mvp') { mvpTick(dt); return; }
-  if (ball.held) {
+  if (ball.zw) { const p = ball.zw, Z = p.zw, t = Z ? now - Z.t0 : 9;
+    if (t < ZW_TOSS) { const h = window.__glbBone && __glbBone(p.t, teams[p.t].indexOf(p), 'middle_01_r');
+      if (h) { ball.x = h.x + Z.ux * .02; ball.y = h.y + .13; ball.z = h.z + Z.uz * .02; } else { ball.x = p.x; ball.y = 1.3; ball.z = p.z; } }
+    else { ball.zw = null; const A = ballPos(); launch(A, Z ? Z.B : {x: p.x, y: 3, z: p.z}, ZW_HIT - ZW_TOSS, null, 'toss', 9.8); } }
+  else if (ball.held) {
     const p = ball.held, sd = p.t === 0 ? 1 : -1;
     ball.x = p.x - .25 * sd; ball.y = 1.12 + p.y; ball.z = p.z - .3 * sd;
   } else if (ball.free) {
