@@ -5567,10 +5567,12 @@ addEventListener('keydown', e => {
   if (a) pickAtk(a);
 });
 addEventListener('keyup', e => { if (e.key === ' ' && !(e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))) release(); });
-// v3.27: pola tekstowe bez podpowiadania słów i autokorekty klawiatury – na części telefonów (np. klawiatura Samsunga)
-// litera dopisana w środku nazwiska (np. „Ł”) lądowała na końcu, bo klawiatura przepisywała całe słowo
-addEventListener('focusin', e => { const el = e.target; if (!el || !/^(INPUT|TEXTAREA)$/.test(el.tagName) || (el.tagName === 'INPUT' && !/^(text|search|)$/.test(el.getAttribute('type') || ''))) return;
-  if (el.dataset.noIme) return; el.dataset.noIme = 1; el.setAttribute('autocomplete', 'off'); el.setAttribute('autocorrect', 'off'); el.setAttribute('spellcheck', 'false'); });
+// v3.27: Chrome na Androidzie z atrybutem maxlength przy podpowiadaniu słów klawiatury przerzuca wpisaną literę (np. „Ł” w środku nazwiska)
+// na koniec pola – limit długości pilnujemy sami, dopiero po skończeniu wpisywania (podpowiedzi i autokorekta zostają)
+addEventListener('focusin', e => { const el = e.target; if (!el || !/^(INPUT|TEXTAREA)$/.test(el.tagName) || !el.hasAttribute('maxlength')) return;
+  el.dataset.maxLen = el.getAttribute('maxlength'); el.removeAttribute('maxlength'); });
+const maxLenFix = e => { const el = e.target; if (!el || !el.dataset || !el.dataset.maxLen) return; const m = +el.dataset.maxLen; if (el.value.length > m) { el.value = el.value.slice(0, m); el.dispatchEvent(new Event('input', {bubbles: true})); } };
+addEventListener('change', maxLenFix, true); addEventListener('focusout', maxLenFix, true);
 
 // ================= UI =================
 const chEl = document.getElementById('choices');
