@@ -595,9 +595,9 @@ body.photo #wrap > *:not(#gl):not(#photoBar):not(#photoPad) { visibility: hidden
   <div class="lbl" id="hlMsg" style="margin:0;opacity:1"></div>
   <div class="row"><button class="go" id="hlSave">Zapisz halę</button><button id="hlShare">📨 Przekaż znajomemu</button><button id="hlPrev">👁 Podgląd</button><button id="hlRand">🎲 Losuj</button><button id="hlAuto">Automatyczna</button><button id="hlJsonB">🧾 JSON</button><select id="hlCopy" class="small" title="Kopiuj z…"></select><button id="hlClose">Wróć</button></div>
   <section class="panel" id="hlJson" hidden style="max-width:760px;margin:6px auto;text-align:left"><h3>🧾 Hala jako JSON</h3>
-    <p class="hint">Skopiuj opis dla AI, wklej go do czatu z AI i opisz halę (np. prawdziwą z Twojego miasta). Odpowiedź AI wklej tutaj i stuknij „Wczytaj”. Zdjęcia logo zostają bez zmian.</p>
+    <p class="hint">Wklej JSON hali i stuknij „Wczytaj”. Zdjęcia logo zostają bez zmian.</p>
     <textarea id="hlJsonTa" rows="9" style="width:100%;font:12px/1.35 monospace" spellcheck="false"></textarea>
-    <div class="row small"><button id="hlJsonLoad" class="go">📥 Wczytaj z pola</button><label class="btn">📁 Z pliku<input type="file" id="hlJsonF" accept=".json,application/json,text/plain" hidden></label><button id="hlJsonCopy">📋 Kopiuj JSON</button><button id="hlJsonAi">🤖 Kopiuj opis dla AI</button><button id="hlJsonX">Zamknij</button></div></section>
+    <div class="row small"><button id="hlJsonLoad" class="go">📥 Wczytaj z pola</button><label class="btn">📁 Z pliku<input type="file" id="hlJsonF" accept=".json,application/json,text/plain" hidden></label><button id="hlJsonCopy">📋 Kopiuj JSON</button><button id="hlJsonX">Zamknij</button></div></section>
 </div>
 <button id="hlBack" hidden>‹ Wróć do edycji hali</button>
 <div id="rot">📱↻<div>Obróć telefon poziomo,<br>tak gra się najlepiej.</div></div>
@@ -9953,7 +9953,7 @@ function hlShare() {
   const pack = {pakiet: {nazwa: H.name, gra: 'Siatkówka 6 na 6', wersja: 1, data: new Date().toISOString().slice(0, 10)}, hale: [{id, hall: H, ...(fl ? {floor: fl} : {})}]};
   shareOut(H.name || TR('Hala'), JSON.stringify(pack, null, 1), 'hala do gry Spike Six 🏐 Masz aplikację? Stuknij plik i wybierz Spike Six – hala doda się sama. W przeglądarce: Drużyny i składy → Import / eksport → „Z pliku” → Importuj.', m => { $('hlMsg').textContent = TR(m); $('hlMsg').style.color = '#9dffb5'; });
 }
-// v3.27: hala jako JSON – eksport do skopiowania, import z pola / pliku (np. plik przygotowany przez AI), opis formatu dla AI
+// v3.27: hala jako JSON – eksport do skopiowania, import z pola / pliku
 function hlJsonOut() { const t = hlT(hlId); if (!t) return ''; hlRead(); const H = {...autoHall(t), ...(edHall || {})}; delete H.logo; delete H.lg; delete H.fsa; delete H.icon;
   const fl = $('hl_floor').value.trim(); return JSON.stringify({...H, ...(fl ? {napis: fl} : {})}, null, 1); }
 function hlJsonIn(txt) {
@@ -9971,26 +9971,6 @@ function hlJsonIn(txt) {
   edHall = H; if (fl != null) $('hl_floor').value = String(fl).trim().slice(0, 18);
   hlFill({...t, floor: $('hl_floor').value.trim()}); hlDraftSync(); $('hlJsonTa').value = hlJsonOut();
   msg('Wczytano halę „' + (H.name || '') + '”. Obejrzyj ją w podglądzie i stuknij „Zapisz halę”.', true);
-}
-function hlJsonAi() {
-  const L = o => Object.entries(o).filter(([k]) => k).map(([k, v]) => `${k} (${TR(v)})`).join(' | ');
-  const X = Object.entries(HALL_X).map(([k, D]) => `- ${k}: ${TR(D.l)} – ` + (D.o ? L(D.o) + ' (pomiń = jak w typie hali)' : D.c ? 'kolor #rrggbb' : D.b ? '0 = brak tej trybuny (pomiń pole, gdy trybuna jest)' : `tekst do ${D.t} znaków`)).join('\n');
-  return `Przygotuj plik JSON z halą do gry siatkarskiej Spike Six. Odpowiedz tylko samym JSON-em (bez komentarzy). Używaj wyłącznie pól z listy; pola nieznane pomiń.
-Nie używaj prawdziwych nazw firm ani logo sponsorów – nazwy sponsorów mają być wymyślone.
-- name: nazwa hali (do 40 znaków)
-- city: miasto (do 30 znaków)
-- cap: pojemność (100–30000)
-- typ: ${L(HALL_TYPES)}
-- light: ${L(HALL_LIGHTS)}
-- seats: kolor krzesełek #rrggbb
-- court: kolor boiska #rrggbb; zone: kolor strefy ataku #rrggbb; out: kolor pola wokół boiska #rrggbb
-- wood: true = parkiet z desek, false = taraflex
-- wz: wzór pola wokół boiska – ${L(FLOOR_WZ)}
-- napis: napis na parkiecie (do 18 znaków)
-- fsp: do 4 wymyślonych sponsorów na parkiecie, po przecinku
-- facts: lista do 20 ciekawostek o hali dla komentatora (każda do 200 znaków)
-${X}
-Przykład: {"name":"Hala Nad Rzeką","city":"Nowe Miasto","cap":4200,"typ":"hala","light":"neutralne","seats":"#c8102e","court":"#e37b2e","zone":"#1e6fd9","out":"#1e6fd9","wood":false,"wz":"gl","napis":"NOWE MIASTO","facts":["Halę otwarto w 1998 roku."]}`;
 }
 async function hlCopy(txt, ok) { try { await navigator.clipboard.writeText(txt); } catch (e) { const ta = $('hlJsonTa'); ta.value = txt; ta.select(); try { document.execCommand('copy'); } catch (_) {} } $('hlMsg').textContent = TR(ok); $('hlMsg').style.color = '#9dffb5'; }
 function hlSaveNow() {
@@ -10169,7 +10149,7 @@ $('helpBtn').onclick = () => { showOnly('help'); drillFill(); $('help').querySel
   $('hlSel').onchange = () => hlLoad($('hlSel').value);
   $('hlJsonB').onclick = () => { const P = $('hlJson'); P.hidden = !P.hidden; if (!P.hidden) { $('hlJsonTa').value = hlJsonOut(); P.scrollIntoView({block: 'nearest'}); } };
   $('hlJsonX').onclick = () => { $('hlJson').hidden = true; }; $('hlJsonLoad').onclick = () => hlJsonIn($('hlJsonTa').value);
-  $('hlJsonCopy').onclick = () => hlCopy(hlJsonOut(), 'Skopiowano JSON hali.'); $('hlJsonAi').onclick = () => hlCopy(hlJsonAi(), 'Skopiowano opis dla AI – wklej go do czatu z AI i opisz swoją halę.');
+  $('hlJsonCopy').onclick = () => hlCopy(hlJsonOut(), 'Skopiowano JSON hali.');
   $('hlJsonF').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) f.text().then(hlJsonIn); };
   $('hlSave').onclick = hlSaveNow; $('hlCopy').onchange = e => hlCopyGo(e.target.value); $('hlShare').onclick = hlShare; $('hlNew').onclick = hlNew; $('hlDel').onclick = hlDelNow;
   $('hl_logoF').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return;
