@@ -4254,7 +4254,7 @@ function doSet(P) {
   const w = toW(t, sp.x + rnd() * (1 - q) * 1.2, Math.max(.35, sp.z + rnd() * (1 - q) * .8));
   let T = sp.T * (err > 2.2 ? 1.15 : 1), sh = sp.h, tw = w;
   if (att) att.sk = null;
-  const SK = ch === 'L' && err <= 1.6 ? skPlan(t, att, toL(t, w), T) : null; // wystawa dopasowana do nabiegu ze skrzydła
+  const SK = (ch === 'L' || ch === 'R') && err <= 1.6 ? skPlan(t, att, toL(t, w), T) : null; // wystawa dopasowana do nabiegu ze skrzydła
   if (SK) { T = SK.T; sh = SK.h; tw = toW(t, SK.ball.x, SK.ball.z); att.sk = SK; }
   ball.lastToucher = pl; ball.intended = att; ball.setH = sh;
   launch(b, {x: tw.x, y: sh, z: tw.z}, T, t, 'set');
@@ -6022,7 +6022,8 @@ const SK_C = 1.533, SK_L = 1.867, SK_D = 3.06, SK_F = .45;
 function skPlan(t, att, wl, setT) {
   if (!window.__glb || !__glb.ready || !window.__glbHitH || NET.live || TUT.on || demo && Math.random() < .5) return null;
   const hh = __glbHitH(t, teams[t].indexOf(att)); if (!hh) return null;
-  const sg = wl.x < 0 ? 1 : -1, s30 = .5, c30 = .866, s8 = .139, c8 = .99;
+  // lewe: nabieg po skosie ok. 30° do środka; prawe (ta sama animacja): prawie prosto, ok. 12°, koniec tylko 3° od prostej
+  const sg = wl.x < 0 ? 1 : -1, R = wl.x > 0, s30 = R ? .208 : .5, c30 = R ? .978 : .866, s8 = R ? .052 : .139, c8 = R ? .999 : .99;
   const body = {x: wl.x - sg * s8 * SK_F, z: Math.max(.45, wl.z + c8 * SK_F)}, st = {x: body.x - sg * s30 * SK_D, z: body.z + c30 * SK_D};
   const W0 = toW(t, st.x, st.z), W1 = toW(t, st.x + sg * s30, st.z - c30), F0 = toW(t, body.x, body.z), F1 = toW(t, body.x + sg * s8, body.z - c8);
   const walk = Math.hypot(W0.x - att.x, W0.z - att.z) / 6 + .12;
@@ -8277,7 +8278,9 @@ function render3D(dt) {
       // piłka tuż nad głową (np. wyrzut przy zagrywce): kierunek byłby przypadkowy, więc patrzymy na siatkę
       const near = Math.hypot(ball.x - p.x, ball.z - p.z) < .35 || (serveInfo && serveInfo.srv === p && (state === 'toss' || p.anim === 'swing' && sinceA < 1));
       const want = Math.atan2(ball.x - p.x, ball.z - p.z);
-      tgtYaw = near ? base : base + clamp(Math.atan2(Math.sin(want - base), Math.cos(want - base)), -1.3, 1.3);
+      // v3.27: przy siatce (blok, czekanie na atak rywala) przodem do siatki – tylko lekko za piłką, nie bokiem
+      const atNet = isBlocker || (isFront(p) && Math.abs(p.z) < 1.8 && (ball.z > 0 ? 0 : 1) !== p.t), lim = atNet ? .28 : 1.3;
+      tgtYaw = near ? base : base + clamp(Math.atan2(Math.sin(want - base), Math.cos(want - base)), -lim, lim);
     }
     // najkrótszy obrót; kąt trzymany w zakresie −π…π (po bieganiu w kółko na rozgrzewce nie narasta i postać nie wiruje)
     const d0 = tgtYaw - r.yaw, dy = Math.atan2(Math.sin(d0), Math.cos(d0));
