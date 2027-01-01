@@ -1300,7 +1300,7 @@ const ICON_HALL = {
 const FLOOR_WZ = {gl: 'Gładkie', pasy: 'Pasy', cien: 'Cieniowane', ramka: 'Ramka wokół boiska', szachy: 'Szachownica', luki: 'Łuki'};
 const FLOOR_WZ_KEYS = Object.keys(FLOOR_WZ);
 const fspParse = v => Array.isArray(v) ? v.map(x => String(typeof x === 'object' && x ? x.t || x.text || '' : x).trim().slice(0, 24)).filter(Boolean).slice(0, 4)
-  : typeof v === 'string' ? (v.trim() === '-' ? [] : v.split(/[,;]/).map(x => x.trim().slice(0, 24)).filter(Boolean).slice(0, 4)) : undefined;
+  : typeof v === 'string' ? (!v.trim() ? undefined : v.trim() === '-' ? [] : v.split(/[,;]/).map(x => x.trim().slice(0, 24)).filter(Boolean).slice(0, 4)) : undefined;
 // hala z importu / edytora: tylko poprawne pola (reszta z hali automatycznej); przyjmuje nazwy polskie i angielskie
 // v2.95: bryła hali – pola opcjonalne (puste = jak w wybranym typie trybun), żeby dało się odwzorować prawdziwą halę.
 // o: lista wyboru, c: kolor (d = domyślny dla układu), b: przełącznik (domyślnie włączony; zapisujemy 0 gdy wyłączony), t: tekst
@@ -9954,8 +9954,13 @@ function hlShare() {
   shareOut(H.name || TR('Hala'), JSON.stringify(pack, null, 1), 'hala do gry Spike Six 🏐 Masz aplikację? Stuknij plik i wybierz Spike Six – hala doda się sama. W przeglądarce: Drużyny i składy → Import / eksport → „Z pliku” → Importuj.', m => { $('hlMsg').textContent = TR(m); $('hlMsg').style.color = '#9dffb5'; });
 }
 // v3.27: hala jako JSON – eksport do skopiowania, import z pola / pliku
-function hlJsonOut() { const t = hlT(hlId); if (!t) return ''; hlRead(); const H = {...autoHall(t), ...(edHall || {})}; delete H.logo; delete H.lg; delete H.fsa; delete H.icon;
-  const fl = $('hl_floor').value.trim(); return JSON.stringify({...H, ...(fl ? {napis: fl} : {})}, null, 1); }
+function hlJsonOut() { const t = hlT(hlId); if (!t) return ''; hlRead(); const H = {...autoHall(t), ...(edHall || {})};
+  // pełny wygląd hali: wszystkie pola (także domyślne z typu hali), napis na parkiecie, sponsorzy, ciekawostki i obrazki logo (base64)
+  const o = {name: H.name || '', city: H.city || '', cap: H.cap, typ: H.typ, light: H.light, seats: H.seats, court: H.court, zone: H.zone, out: H.out, wood: !!H.wood, wz: H.wz || 'gl',
+    napis: $('hl_floor').value.trim() || $('hl_floor').placeholder || '', fsp: H.fsp ? (H.fsp.length ? H.fsp.join(', ') : '-') : '', facts: H.facts || []};
+  for (const [k, D] of Object.entries(HALL_X)) o[k] = H[k] != null ? H[k] : D.c ? D.d(H) : D.b ? 1 : '';
+  if (H.logo) o.logo = H.logo; if (H.lg) o.lg = H.lg;
+  return JSON.stringify(o, null, 1); }
 function hlJsonIn(txt) {
   const msg = (m, ok) => { $('hlMsg').textContent = TR(m); $('hlMsg').style.color = ok ? '#9dffb5' : '#ff8a8a'; };
   const t = hlT(hlId); if (!t || t.srv) return msg('Tej hali nie można zmieniać.');
