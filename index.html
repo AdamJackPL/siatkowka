@@ -65,7 +65,7 @@ body.playing #sndBtn{display:block}
 #rot{display:none;position:fixed;inset:0;background:#070d18;z-index:9;align-items:center;justify-content:center;text-align:center;padding:30px;font-weight:800;font-size:20px;flex-direction:column;gap:14px}
 @media (orientation:portrait) and (pointer:coarse){body.playing:not(.rot) #rot{display:flex}}
 .ov{touch-action:pan-y}
-#txEd{position:fixed;left:0;right:0;top:0;z-index:9000;background:#0d1424;display:flex;flex-direction:column;padding:8px 14px;gap:6px;box-sizing:border-box}#txEd[hidden]{display:none}#txEd .txH{display:flex;align-items:center;gap:10px;font:700 15px Nunito,sans-serif;color:#cfe0ff}#txEd .txH span{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#txEd .txH button{min-height:36px;padding:4px 18px}#txEd textarea{flex:1;background:#1a2336;font:600 18px/1.45 Nunito,sans-serif;resize:none;width:100%;box-sizing:border-box}
+#txEd{position:fixed;left:0;right:0;top:0;z-index:9000;background:#0d1424;display:flex;flex-direction:column;padding:8px 14px;gap:6px;box-sizing:border-box}#txEd[hidden]{display:none}#txEd .txH{display:flex;align-items:center;gap:10px;font:700 15px Nunito,sans-serif;color:#cfe0ff}#txEd .txH span{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#txEd .txH button{min-height:36px;padding:4px 18px}#txEd .txH button[hidden]{display:none}#txEd textarea{flex:1;background:#1a2336;font:600 18px/1.45 Nunito,sans-serif;resize:none;width:100%;box-sizing:border-box}
 select,input,textarea{font:700 14px Nunito,sans-serif;background:#ffffff1a;color:#fff;border:1px solid #ffffff40;border-radius:8px;padding:5px 8px;min-height:36px;user-select:text;-webkit-user-select:text;touch-action:auto}
 select option{background:#0b1424;color:#fff}
 input[type=color]{padding:2px;width:44px;min-height:32px}
@@ -476,7 +476,7 @@ body.photo #wrap > *:not(#gl):not(#photoBar):not(#photoPad) { visibility: hidden
       <div class="pick"><label>Rok założenia <input id="clYear" type="number" min="1850" max="2100" inputmode="numeric" style="width:84px"></label><label>Przydomek <input id="clNick" maxlength="30" size="16" placeholder="np. Jurajscy Rycerze"></label></div>
       <div class="pick"><label>Rywal derbowy <select id="clRival"></select></label><label>Kapitan <select id="clCap"></select></label></div>
       <label class="clTa">O klubie i mieście <textarea id="clDesc" maxlength="400" rows="2" placeholder="Kilka zdań – komentator przeczyta je w trakcie meczu"></textarea></label>
-      <label class="clTa">Ciekawostki dla komentatora – każda w osobnej linii <textarea id="clFacts" maxlength="3500" rows="4" placeholder="Hala mieści 3 tysiące kibiców.&#10;Klub wychował dwóch reprezentantów kraju."></textarea></label>
+      <label class="clTa">Ciekawostki dla komentatora – każda w osobnej linii <textarea id="clFacts" maxlength="3500" rows="4" placeholder="Hala mieści 3 tysiące kibiców.&#10;Klub wychował dwóch reprezentantów kraju."></textarea></label><button type="button" class="small sayOpen" style="margin:4px 0">🗣 Słownik wymowy</button>
       <div class="lbl clAuto" id="clAuto"></div>
     </div>
     <div class="row"><button class="go" id="clOk">Gotowe</button><button id="clCancel">Anuluj</button></div>
@@ -549,7 +549,7 @@ body.photo #wrap > *:not(#gl):not(#photoBar):not(#photoPad) { visibility: hidden
   <div id="teams" class="ov" hidden><h1 style="font-size:clamp(22px,3.5vw,32px)">Drużyny i składy</h1>
     <div class="pick"><label>Drużyna <select id="edSel"></select></label><button class="small" id="edNew">+ Nowa</button><button class="small" id="edDel">Usuń</button></div>
     <div class="panel">
-      <div class="pick"><label>Nazwa <input id="edName" maxlength="22" size="14"></label><label>Skrót <input id="edAb" maxlength="3" size="3"></label><label title="Jak komentator ma wymawiać nazwę – napisz tak, jak się czyta">Wymowa <input id="edSay" maxlength="40" size="12" placeholder="jak się czyta"><button type="button" class="small" id="edSayT" title="Posłuchaj">🔊</button></label><label>Rodzaj <select id="edKind"></select></label><label>Siła <input id="edOvr" type="range" min="50" max="99"><b id="edOvrV"></b></label></div>
+      <div class="pick"><label>Nazwa <input id="edName" maxlength="22" size="14"></label><label>Skrót <input id="edAb" maxlength="3" size="3"></label><button type="button" class="small sayOpen" title="Jak komentator ma czytać nazwy i słowa">🗣 Słownik wymowy</button><label>Rodzaj <select id="edKind"></select></label><label>Siła <input id="edOvr" type="range" min="50" max="99"><b id="edOvrV"></b></label></div>
       <div class="pick"><label><select id="edCoachF"><option value="0">Trener</option><option value="1">Trenerka</option></select> <input id="edCoach" maxlength="40" size="16" placeholder="imię i nazwisko"></label><label><select id="edAsstF"><option value="0">Asystent</option><option value="1">Asystentka</option></select> <input id="edAsst" maxlength="40" size="16" placeholder="imię i nazwisko"></label></div>
       <div class="pick kitSum" style="margin:6px 0"><span id="edKitMini" class="kitMini" title="Strój domowy"></span><span id="edKitMiniA" class="kitMini" title="Strój wyjazdowy" hidden></span><button class="go small" id="ed_kitOpen">👕 Projektant stroju</button><button class="small" id="ed_clubOpen">🏛 Karta drużyny i ciekawostki</button><span id="edKitTxt" class="lbl" style="margin:0"></span></div>
       <div id="edLock" class="srvNote" hidden></div><div id="edSrv" class="srvNote" hidden>🌐 Klub z serwera – tylko do odczytu. Skład i sponsorów ustawia administrator gry.</div>
@@ -583,7 +583,7 @@ body.photo #wrap > *:not(#gl):not(#photoBar):not(#photoPad) { visibility: hidden
     <section class="panel hlCard"><h3>🏟 Hala</h3><div class="flds">
       <label class="fld">Nazwa hali<input id="hl_name" maxlength="40"></label><label class="fld">Miasto<input id="hl_city" maxlength="30"></label>
       <label class="fld">Pojemność<input id="hl_cap" type="number" min="100" max="30000" step="50"></label><label class="fld">Trybuny<select id="hl_typ"></select></label></div>
-      <label class="clTa">Ciekawostki o hali dla komentatora – każda w osobnej linii <textarea id="hl_facts" maxlength="3500" rows="3" placeholder="Halę otwarto w 1971 roku.&#10;Tu rozegrano finał mistrzostw kraju."></textarea></label></section>
+      <label class="clTa">Ciekawostki o hali dla komentatora – każda w osobnej linii <textarea id="hl_facts" maxlength="3500" rows="3" placeholder="Halę otwarto w 1971 roku.&#10;Tu rozegrano finał mistrzostw kraju."></textarea></label><button type="button" class="small sayOpen" style="margin:4px 0">🗣 Słownik wymowy</button></section>
     <section class="panel hlCard hlX"><h3>🏗 Bryła hali</h3><div class="flds" id="hlXF"></div><p class="hint">Puste pola = jak w wybranym typie trybun. Tak odwzorujesz prawdziwą halę.</p></section>
     <section class="panel hlCard"><h3>💡 Widownia i światło</h3><div class="flds">
       <label class="fld c">Krzesełka<input type="color" id="hl_seats"></label><label class="fld">Światło<select id="hl_light"></select></label></div></section>
@@ -3378,10 +3378,25 @@ function voiceUse(v) { VOICE.cur = v; if (v && v.v) VOICE.plv = v.v; if (typeof 
 const vPitch = ex => (VOICE.cur && VOICE.cur.male ? .95 : .78) + (ex ? .12 : 0);
 function voiceOK() { return VOICE.on && !muted && !demo && !!(VOICE.tts || (window.speechSynthesis && VOICE.plv)); }
 // v3.27: wymowa nazw drużyn wpisana przez gracza (np. „Legionovia” → „Legionowia”)
-function sayFix(t) { let s = String(t); try { for (const x of TEAMS) { if (!x.say || !x.name || x.say === x.name) continue;
-    // ta sama ostatnia litera: podmieniamy rdzeń, więc działa też odmiana (Legionovii → Legionowii); jedno przejście wyrażenia, bez podwójnej podmiany
-    let a = x.name, b = x.say; if (a.length > 3 && a.slice(-1).toLowerCase() === b.slice(-1).toLowerCase()) { a = a.slice(0, -1); b = b.slice(0, -1); }
-    s = s.replace(new RegExp(a.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'), b); } } catch (e) {} return s; }
+// v3.27: globalny słownik wymowy (słowo = jak czytać), np. „Legionovia = Legionowia”; działa w każdym tekście komentatora
+// (ciekawostki hali, klubu, nazwy drużyn). Wpisy jadą razem z eksportem drużyn, lig i hal, a import dopisuje brakujące.
+let SAYD = (() => { try { const o = JSON.parse(localStorage.getItem('siatk-say') || '{}'); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } })();
+function sayAll() { const m = {...SAYD}; try { for (const x of TEAMS) if (x.say && x.name && !m[x.name]) m[x.name] = x.say; } catch (e) {} return m; }
+function sayFix(t) { let s = String(t); const esc = a => a.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  for (const [w, v] of Object.entries(sayAll()).sort((a, b) => b[0].length - a[0].length)) { if (!w || !v || w === v) continue;
+    // ta sama ostatnia litera: podmieniamy rdzeń, więc działa też odmiana (Legionovii → Legionowii)
+    let a = w, b = v; if (a.length > 3 && a.slice(-1).toLowerCase() === b.slice(-1).toLowerCase()) { a = a.slice(0, -1); b = b.slice(0, -1); }
+    try { s = s.replace(new RegExp('(^|[^\\p{L}])' + esc(a), 'giu'), (m, p) => p + b); } catch (e) {} }
+  return s; }
+function saySave() { try { localStorage.setItem('siatk-say', JSON.stringify(SAYD)); } catch (e) {} }
+function sayTxt() { return Object.entries(SAYD).map(([w, v]) => w + ' = ' + v).join('\n'); }
+function sayParse(txt) { const o = {}; for (const l of String(txt).split('\n')) { const m = l.split(/\s*(?:=|→|->)\s*/); if (m.length >= 2 && m[0].trim() && m[1].trim()) o[m[0].trim().slice(0, 40)] = m[1].trim().slice(0, 60); } return o; }
+// do eksportu: tylko wpisy, których słowa występują w wysyłanym tekście
+function sayFor(json) { const o = {}, s = String(json).toLowerCase(); for (const [w, v] of Object.entries(sayAll())) if (w && s.includes(w.toLowerCase())) o[w] = v; return Object.keys(o).length ? o : null; }
+function sayMerge(o) { if (!o || typeof o !== 'object') return 0; let n = 0; for (const [w, v] of Object.entries(o)) { if (typeof w !== 'string' || typeof v !== 'string' || !w.trim() || !v.trim() || SAYD[w.trim()]) continue; SAYD[w.trim().slice(0, 40)] = v.trim().slice(0, 60); n++; } if (n) saySave(); return n; }
+function sayOpen() { let ta = $('sayTa'); if (!ta) { const l = document.createElement('label'); l.hidden = true; l.innerHTML = '<span>' + TR('Słownik wymowy – w każdej linii: słowo = jak czytać (np. Legionovia = Legionowia)') + '</span><textarea id="sayTa" maxlength="4000"></textarea>'; document.body.append(l); ta = $('sayTa');
+    ta.addEventListener('change', () => { SAYD = sayParse(ta.value); saySave(); }); }
+  ta.value = sayTxt(); if (!ta.value) ta.value = ''; ta.placeholder = 'Legionovia = Legionowia\nVolley = Wolej'; txeOpen(ta); }
 const spk = t => sayFix(t).replace(/\([^)]*\)/g, '').replace(/(\d+):(\d+)/g, '$1 ' + (LD ? LD.to : 'do') + ' $2').replace(/\s*[–—·]\s*/g, ', ').replace(/\s+/g, ' ').trim();
 // pri 2: przerwij i mów od razu · 1: do kolejki · 0: tylko gdy cisza
 function speak(text, pri = 1) {
@@ -5609,17 +5624,18 @@ const maxLenFix = e => { const el = e.target; if (!el || !el.dataset || !el.data
 addEventListener('change', maxLenFix, true); addEventListener('focusout', maxLenFix, true);
 // v3.27: na telefonie dłuższe pola (ciekawostki, opisy) piszemy w dużym edytorze nad klawiaturą – w poziomie klawiatura zasłania prawie cały ekran
 const TXE = {el: null, box: null, ta: null};
-function txeFit() { if (!TXE.box || TXE.box.hidden) return; const vv = window.visualViewport; TXE.box.style.height = Math.round(vv ? vv.height : innerHeight) + 'px'; TXE.box.style.top = Math.round(vv ? vv.offsetTop : 0) + 'px'; }
+function txeFit() { if (!TXE.box || TXE.box.hidden) return; const vv = window.visualViewport, B = TXE.box.style; B.height = Math.round(vv ? vv.height : innerHeight) + 'px'; B.top = Math.round(vv ? vv.offsetTop : 0) + 'px'; B.left = Math.round(vv ? vv.offsetLeft : 0) + 'px'; B.width = Math.round(vv ? vv.width : innerWidth) + 'px'; B.right = 'auto'; }
 function txeClose() { const el = TXE.el; if (!el) return; TXE.el = null; TXE.box.hidden = true; el.dispatchEvent(new Event('change', {bubbles: true})); if (document.activeElement === TXE.ta) TXE.ta.blur(); }
 function txeOpen(el) {
   if (!TXE.box) { const b = TXE.box = document.createElement('div'); b.id = 'txEd'; b.hidden = true;
-    b.innerHTML = '<div class="txH"><span></span><button type="button">' + TR('Gotowe') + '</button></div><textarea autocapitalize="sentences" autocorrect="on" spellcheck="true" autocomplete="on"></textarea>'; document.body.append(b);
-    TXE.ta = b.querySelector('textarea'); b.querySelector('button').onclick = txeClose;
+    b.innerHTML = '<div class="txH"><span></span><button type="button" class="txSay" hidden>🔊 ' + TR('Posłuchaj') + '</button><button type="button" class="txOk">' + TR('Gotowe') + '</button></div><textarea autocapitalize="sentences" autocorrect="on" spellcheck="true" autocomplete="on"></textarea>'; document.body.append(b);
+    TXE.ta = b.querySelector('textarea'); b.querySelector('.txOk').onclick = txeClose;
+    b.querySelector('.txSay').onpointerdown = e => { e.preventDefault(); const v = TXE.ta.value, i = TXE.ta.selectionStart, l = v.slice(v.lastIndexOf('\n', i - 1) + 1).split('\n')[0], m = l.split(/\s*(?:=|→|->)\s*/); SAYD = sayParse(v); const d = demo; demo = false; try { speak(m[1] ? 'Grają tu siatkarki ' + m[0] + '. ' + m[0] + '!' : l, 2); } finally { demo = d; } };
     TXE.ta.addEventListener('input', () => { if (TXE.el) { TXE.el.value = TXE.ta.value; TXE.el.dispatchEvent(new Event('input', {bubbles: true})); } });
     TXE.ta.addEventListener('blur', () => setTimeout(() => { if (TXE.el && document.activeElement !== TXE.ta) txeClose(); }, 250));
     if (window.visualViewport) { visualViewport.addEventListener('resize', txeFit); visualViewport.addEventListener('scroll', txeFit); } }
   const lb = el.closest('label'), t = lb ? [...lb.childNodes].filter(n => n.nodeType === 3 || n.tagName === 'SPAN').map(n => n.textContent).join(' ').trim() : '';
-  TXE.el = el; TXE.box.querySelector('.txH span').textContent = t; TXE.ta.placeholder = el.placeholder || '';
+  TXE.el = el; TXE.box.querySelector('.txH span').textContent = t; TXE.box.querySelector('.txSay').hidden = el.id !== 'sayTa'; TXE.ta.placeholder = el.placeholder || '';
   const ml = el.dataset.maxLen || el.getAttribute('maxlength'); if (ml) TXE.ta.dataset.maxLen = ml; else delete TXE.ta.dataset.maxLen;
   TXE.ta.value = el.value; TXE.box.hidden = false; txeFit(); TXE.ta.focus(); const n = TXE.ta.value.length; TXE.ta.setSelectionRange(n, n); TXE.ta.scrollTop = TXE.ta.scrollHeight;
 }
@@ -9489,7 +9505,7 @@ function edLoad(id, fresh) {
   if (Dr && t0 && !t0.srv) setTimeout(() => { $('edMsg').innerHTML = '📝 ' + esc(TR('Wersja robocza – przywrócono niezapisane zmiany.')) + ` <button class="small" id="edDraftX">${esc(TR('Odrzuć'))}</button>`; $('edMsg').style.color = '#ffd84d';
     $('edDraftX').onclick = () => { edDraftDrop(id); edLoad(id, true); edMsg('Przywrócono zapisaną wersję drużyny.'); }; }, 0);
   { const DD = LS.get(ED_DRAFT, {}) || {}; $('edSel').innerHTML = TEAMS.filter(vis).map(x => `<option value="${esc(x.id)}"${x.id === id ? ' selected' : ''}>${DD[x.id] && x.id !== id || DD[x.id] && Dr ? '📝 ' : ''}${x.srv ? '🌐 ' : ''}${esc(x.name)}</option>`).join(''); }
-  $('edName').value = t.name; $('edAb').value = t.ab; $('edSay').value = t.say || ''; $('edCoach').value = t.coach || ''; $('edAsst').value = t.asst || ''; $('edCoachF').value = t.coachF ? '1' : '0'; $('edAsstF').value = t.asstF ? '1' : '0'; edKindFill(natCode(t) || 'club'); $('edOvr').value = t.ovr; $('edOvrV').textContent = t.ovr;
+  $('edName').value = t.name; $('edAb').value = t.ab; $('edCoach').value = t.coach || ''; $('edAsst').value = t.asst || ''; $('edCoachF').value = t.coachF ? '1' : '0'; $('edAsstF').value = t.asstF ? '1' : '0'; edKindFill(natCode(t) || 'club'); $('edOvr').value = t.ovr; $('edOvrV').textContent = t.ovr;
   edKitFill(t);
   edClub = t.club ? JSON.parse(JSON.stringify(t.club)) : {}; edCity = t.city ? {...t.city} : null;
   $('edSrv').hidden = !t.srv; $('edSave').disabled = $('edDel').disabled = !!t.srv;
@@ -9780,7 +9796,7 @@ function edRates() {
 function edCollect() {
   const t = teamById(edId);
   const A = edAttrs(), players = [...document.querySelectorAll('#edRoster input.pn')].map((el, i) => ({no: +document.querySelectorAll('#edRoster input.no')[i].value, name: el.value, a: A[i], h: clamp(Math.round(+(document.querySelectorAll('#edRoster input.hg')[i] || {}).value) || 0, 0, 225), ...(edLooks[i] ? {look: edLooks[i]} : {})}));
-  const n = normTeam({id: t.id, hv: t.hv, name: $('edName').value, ab: $('edAb').value, say: $('edSay').value, coach: $('edCoach').value, asst: $('edAsst').value, coachF: $('edCoachF').value, asstF: $('edAsstF').value, ovr: $('edOvr').value,
+  const n = normTeam({id: t.id, hv: t.hv, name: $('edName').value, ab: $('edAb').value, say: t.say, coach: $('edCoach').value, asst: $('edAsst').value, coachF: $('edCoachF').value, asstF: $('edAsstF').value, ovr: $('edOvr').value,
     ...kitHome(), lib: $('ed_lib').value, libNum: $('ed_libNum').value, lp: edLP, lb: $('kitLB').checked, logoB: edLogoB || '', lbp: edLBP, away: kitAway(), city: edCity, club: edClub, shoe: $('ed_shoe').value, sole: $('ed_sole').value, logo: edLogo || '', ...numKitRead(), nNm: $('ed_nNm').checked ? 0 : 1, players, floor: t.floor, ads: t.ads, hall: t.hall, kind: $('edKind').value === 'club' ? 'club' : 'nat', cc: $('edKind').value === 'club' ? '' : $('edKind').value});
   if (t.hall0 && n.hv) n.hall0 = t.hall0; // v3.27: zapis w edytorze nie odpina hali u siebie
   return n;
@@ -9805,6 +9821,7 @@ function importText(txt, src) {
   let data = null;
   if (/^[\[{]/.test(txt)) { try { data = JSON.parse(txt); } catch (e) { return edMsg('Nie mogę odczytać JSON: ' + e.message, true); } }
   if (data && data.rekordy) { const n = rivalAdd(data.rekordy); return edMsg(n ? 'Wczytano rekordy: ' + n + ' – zobacz je w Gablocie.' : 'Nie mogę odczytać rekordów.', !n); }
+  if (data && !Array.isArray(data)) sayMerge(data.wymowa);
   if (data) {
     const lg = data.ligi || data.leagues || data.rozgrywki, pk = data.pakiet || data.pack;
     const list = Array.isArray(data) ? data : Array.isArray(data.teams) ? data.teams : Array.isArray(data.druzyny) ? data.druzyny : lg || data.hale ? [] : [data];
@@ -9852,6 +9869,7 @@ function exportTxt(all) {
   $('edTxt').value = JSON.stringify(all ? {pakiet: {nazwa: 'Mój pakiet', gra: 'Siatkówka 6 na 6', wersja: 1, data: new Date().toISOString().slice(0, 10)}, teams: own.map(strip),
     ligi: LIGI.map(L => ({id: L.id, nazwa: L.name, typ: L.type === 'cup' ? 'turniej' : 'liga', druzyny: L.teams.filter(id => own.some(t => t.id === id)), format: L.cf, pk: L.pk || null, ...(L.facts ? {ciekawostki: L.facts} : {})})),
     ...(VENUES.length ? {hale: VENUES.map(v => ({id: v.id, hall: v.hall, ...(v.floor ? {floor: v.floor} : {})}))} : {})} : strip(edCollect()), null, 1);
+  { const w = sayFor($('edTxt').value); if (w) { const o = JSON.parse($('edTxt').value); o.wymowa = w; $('edTxt').value = JSON.stringify(o, null, 1); } }
   edMsg(all ? 'Wszystkie drużyny są w polu powyżej. Skopiuj i wyślij znajomym.' : 'Drużyna jest w polu powyżej. Skopiuj i wyślij znajomym.');
 }
 // przekazanie znajomemu: systemowe „Udostępnij” (komunikator, mail…). Na telefonie jako plik .json (duże pakiety nie mieszczą się
@@ -9892,7 +9910,7 @@ function shareLiga(L) {
   if (/^u_/.test(L.id) && !premGate('fmt', TRx('Wysyłanie własnych lig i turniejów jest w Premium.'))) return;
   const hint = L.type === 'cup' ? 'turniej do gry Spike Six 🏐 Masz aplikację? Stuknij plik i wybierz Spike Six – turniej doda się sam. W przeglądarce: Drużyny i składy → Import / eksport → „Z pliku” → Importuj. Potem w Turnieju wybierz go z listy gotowych.'
     : 'liga do gry Spike Six 🏐 Masz aplikację? Stuknij plik i wybierz Spike Six – liga doda się sama. W przeglądarce: Drużyny i składy → Import / eksport → „Z pliku” → Importuj. Potem w Lidze wybierz ją z listy gotowych.';
-  return shareOut(L.name, JSON.stringify(ligaPack(L), null, 1), hint, m => renderFmt(m));
+  return shareOut(L.name, (P => { const w = sayFor(JSON.stringify(P)); if (w) P.wymowa = w; return JSON.stringify(P, null, 1); })(ligaPack(L)), hint, m => renderFmt(m));
 }
 // przycisk w ustawieniach rozgrywek: zapisana liga albo bieżący wybór drużyn
 function shareFmt() {
@@ -10168,13 +10186,14 @@ function hlJsonOut() { const t = hlT(hlId); if (!t) return ''; const H = {...aut
     napis: $('hl_floor').value.trim() || $('hl_floor').placeholder || '', fsp: H.fsp ? (H.fsp.length ? H.fsp.join(', ') : '-') : '', facts: H.facts || []};
   for (const [k, D] of Object.entries(HALL_X)) o[k] = H[k] != null ? H[k] : D.c ? D.d(H) : D.b ? 1 : '';
   if (H.logo) o.logo = H.logo; if (H.lg) o.lg = H.lg; if (H.wl) o.wl = H.wl;
+  { const w = sayFor(JSON.stringify(o)); if (w) o.wymowa = w; }
   return JSON.stringify(o, null, 1); }
 function hlJsonIn(txt) {
   const msg = (m, ok) => { $('hlMsg').textContent = TR(m); $('hlMsg').style.color = ok ? '#9dffb5' : '#ff8a8a'; };
   const t = hlT(hlId); if (!t || t.srv) return msg('Tej hali nie można zmieniać.');
   let o; const s = String(txt || '').replace(/^\uFEFF/, '').replace(/```(?:json)?/gi, ''), a = s.indexOf('{'), b = s.lastIndexOf('}');
   try { o = JSON.parse(s.slice(a, b + 1)); } catch (e) { return msg('To nie jest poprawny JSON – sprawdź, czy skopiowano cały tekst (od { do }).'); }
-  let fl = null;
+  let fl = null; sayMerge(o && o.wymowa);
   if (o && Array.isArray(o.hale) && o.hale[0]) { const x = o.hale[0]; if (typeof x.floor === 'string') fl = x.floor; o = x.hall || x; }
   else if (o && o.hall && typeof o.hall === 'object') { if (typeof o.floor === 'string') fl = o.floor; o = o.hall; }
   if (o && typeof (o.napis ?? o.floorText) === 'string') fl = o.napis ?? o.floorText;
@@ -10430,7 +10449,7 @@ $('helpBtn').onclick = () => { showOnly('help'); drillFill(); $('help').querySel
     document.querySelectorAll('#edRoster td.ocn').forEach(td => { const i = +td.dataset.i; td.textContent = plRating(edAttrs()[i], ROSTER_ALL[i]); }); };
   $('edRoster').addEventListener('change', e => { if (e.target.classList.contains('at')) edRates(); });
   $('edSave').onclick = () => edSave();
-  $('edSayT').onclick = () => { const v = $('edSay').value.trim() || $('edName').value, d = demo; demo = false; try { speak(v, 2); } finally { demo = d; } };
+  document.querySelectorAll('.sayOpen').forEach(b => b.onclick = sayOpen);
   for (const ev of ['input', 'change']) $('teams').addEventListener(ev, edDraftLater);
   $('ed_logoB').onclick = () => $('ed_logoF').click(); $('ed_logoF').onchange = e => { edLogoFile(e.target.files[0]); e.target.value = ''; };
   $('ed_logoX').onclick = () => { edLogo = null; edLP = null; edLogoUI(); kitSync(); };
