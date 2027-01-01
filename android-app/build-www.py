@@ -52,6 +52,19 @@ ANDROID = """<script>
 </script>
 </body>"""
 assert s.count('</body>') == 1
+# PRÓBA nowego modelu zawodnika (tylko APK TEST, zmienna GLB=1): model .glb + wczytywanie i przeniesienie ruchu
+GP = os.path.join(W, 'glb-proba')
+if os.environ.get('GLB') == '1':
+    os.makedirs(GP, exist_ok=True)
+    for f in ['zawodnik-edytor.glb', 'wyglad.js', 'glb-proba.js']: shutil.copy(os.path.join(H, 'glb-proba', f), os.path.join(GP, f))
+    shutil.copy(os.path.join(NM, 'three', 'examples', 'js', 'loaders', 'GLTFLoader.js'), os.path.join(W, 'lib', 'GLTFLoader.js'))
+    shutil.copy(os.path.join(NM, 'three', 'examples', 'js', 'utils', 'SkeletonUtils.js'), os.path.join(W, 'lib', 'SkeletonUtils.js'))
+    ANDROID = '<script src="lib/GLTFLoader.js"></script><script src="lib/SkeletonUtils.js"></script><script src="glb-proba/wyglad.js"></script><script src="glb-proba/glb-proba.js"></script>\n' + ANDROID
+    print('PRÓBA: nowy model zawodnika dołączony')
+else:
+    shutil.rmtree(GP, ignore_errors=True)
+    for f in ['GLTFLoader.js', 'SkeletonUtils.js']:
+        if os.path.exists(os.path.join(W, 'lib', f)): os.remove(os.path.join(W, 'lib', f))
 s = s.replace('</body>', ANDROID)
 open(os.path.join(W, 'index.html'), 'w', encoding='utf-8').write(s)
 print('www/ gotowe:', os.path.getsize(os.path.join(W, 'index.html')) // 1024, 'KB')

@@ -7977,6 +7977,7 @@ function render3D(dt) {
     const d0 = tgtYaw - r.yaw, dy = Math.atan2(Math.sin(d0), Math.cos(d0));
     r.yaw += dy * (1 - Math.exp(-dt * 8)); r.yaw = Math.atan2(Math.sin(r.yaw), Math.cos(r.yaw));
     r.g.rotation.y = r.yaw;
+    if (window.__glbOv) window.__glbOv(p, t, i, r, {now, dt, P, sinceA, celebrating, state}); // próbny model .glb (tylko wersja TEST)
   });
   // strefa zmian: zmieniony środkowy albo libero
   for (const t of [0, 1]) {
