@@ -202,7 +202,7 @@ body.rot .ov{gap:5px}body.rot #setup .lbl:not(#modeInfo){display:none}body.rot #
 #hlCam{position:fixed;right:14px;top:10px;z-index:60;background:#0d1424cc;font-weight:800}#hlCam[hidden]{display:none}
 body.hallPrev #teams{display:none!important}
 #halls .hlGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px;width:min(980px,100%)}
-#halls .hlCard{margin:0;padding:10px 12px}#halls .hlX{grid-column:1/-1}#halls .hlX .flds{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}#halls .hlCard h3{margin:0 0 8px;font-size:16px}
+#halls .hlCard{margin:0;padding:10px 12px}#halls .hlX{grid-column:1/-1}#halls .hlMain .flds{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}#halls .hlMain textarea{min-height:5.5em}/* v3.27: karta „Hala” na całą szerokość – obok zawsze było puste miejsce */#halls .hlX .flds{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}#halls .hlCard h3{margin:0 0 8px;font-size:16px}
 #halls .flds{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px 12px}#halls .flds.one{grid-template-columns:1fr}
 #halls .fld{display:flex;flex-direction:column;gap:3px;font-size:13px;font-weight:700;opacity:.95}#halls .fld input:not([type=color]):not([type=checkbox]),#halls .fld select{width:100%;box-sizing:border-box}
 #halls .fld.c{flex-direction:row;align-items:center;justify-content:space-between}#halls .fld.chk{flex-direction:row;align-items:center;gap:8px}
@@ -579,7 +579,7 @@ body.photo #wrap > *:not(#gl):not(#photoBar):not(#photoPad) { visibility: hidden
   <div id="hlHosts" style="margin:4px 0;font-size:14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center"></div>
   <div id="hlSrv" class="srvNote" hidden>🌐 Klub z serwera – halę można tylko obejrzeć.</div>
   <div class="hlGrid">
-    <section class="panel hlCard"><h3>🏟 Hala</h3><div class="flds">
+    <section class="panel hlCard hlX hlMain"><h3>🏟 Hala</h3><div class="flds">
       <label class="fld">Nazwa hali<input id="hl_name" maxlength="40"></label><label class="fld">Miasto<input id="hl_city" maxlength="30"></label>
       <label class="fld">Pojemność<input id="hl_cap" type="number" min="100" max="30000" step="50"></label><label class="fld">Trybuny<select id="hl_typ"></select></label></div>
       <label class="clTa">Ciekawostki o hali dla komentatora – każda w osobnej linii <textarea id="hl_facts" maxlength="3500" rows="3" placeholder="Halę otwarto w 1971 roku.&#10;Tu rozegrano finał mistrzostw kraju."></textarea></label><button type="button" class="small sayOpen" style="margin:4px 0">🗣 Słownik wymowy</button></section>
