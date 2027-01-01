@@ -9343,6 +9343,8 @@ function kitPats() {
 function kitLogoUI() { const lp = edLP || LOGO_DEF(KD.fem); $('kitLX').value = lp[0]; $('kitLY').value = lp[1]; $('kitLS').value = Math.round(lp[2] * 100); }
 function kitSync() {
   if ($('kitDlg').hidden) { kitSum(); return; }
+  { const lp = edLP || LOGO_DEF(KD.fem), d = LOGO_DEF(KD.fem), x = {l: d[0], c: 0, r: -d[0]}; // v3.27: podświetlony tylko przycisk, który odpowiada położeniu logo
+    for (const b of document.querySelectorAll('[data-lq]')) b.classList.toggle('on', Math.abs(lp[0] - x[b.dataset.lq]) < .6); }
   const t = teamById(edId); if ($('ed_nOut').dataset.auto) $('ed_nOut').value = numOut({}, $(KD.lib ? 'ed_libNum' : 'ed_num').value, $(KD.lib ? 'ed_lib' : 'ed_shirt').value); LP.kit = edKitNow(t); LP.kitLib = KD.lib; kitPats(); kitSum(); kitLogoUI();
 }
 function kitOpen() {
@@ -9404,7 +9406,7 @@ function kitWire() {
   D.addEventListener('click', e => { const tb = e.target.closest('[data-tab]'); if (tb) { kitTab(tb.dataset.tab); return; }
     const b = e.target.closest('[data-pat]'); if (b) { $('ed_pat').value = b.dataset.pat; kitSync(); return; }
     const bq = e.target.closest('[data-lbq]'); if (bq) { const s0 = (edLBP || LOGOB_DEF(KD.fem))[1]; edLBP = [bq.dataset.lbq === 'up' ? LOGOB_DEF(KD.fem)[0] : 124, s0]; edLogoBUI(); kitView(true); kitSync(); return; }
-    const q = e.target.closest('[data-lq]'); if (q) { const lp = edLP || LOGO_DEF(KD.fem), d = LOGO_DEF(KD.fem); edLP = [q.dataset.lq === 'c' ? 0 : q.dataset.lq === 'l' ? d[0] : -d[0], q.dataset.lq === 'c' ? d[1] + 5 : lp[1], lp[2]]; kitSync(); } });
+    const q = e.target.closest('[data-lq]'); if (q) { const lp = edLP || LOGO_DEF(KD.fem), d = LOGO_DEF(KD.fem); edLP = [q.dataset.lq === 'c' ? 0 : q.dataset.lq === 'l' ? d[0] : -d[0], lp[1], lp[2]] /* v3.27: przyciski zmieniają tylko położenie w poziomie, wysokość zostaje */; kitSync(); } });
   $('kitTurn').onclick = () => kitView(!KD.back);
   $('kitZoom').onclick = () => { LP.full = LP.full === 'kit' ? 'kitfull' : 'kit'; kitBtns(); };
   $('kitLib').onclick = () => { KD.lib = !KD.lib; kitBtns(); kitSync(); };
