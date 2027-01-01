@@ -3394,6 +3394,14 @@ function sayParse(txt) { const o = {}; for (const l of String(txt).split('\n')) 
 // do eksportu: tylko wpisy, których słowa występują w wysyłanym tekście
 function sayFor(json) { const o = {}, s = String(json).toLowerCase(); for (const [w, v] of Object.entries(sayAll())) if (w && s.includes(w.toLowerCase())) o[w] = v; return Object.keys(o).length ? o : null; }
 function sayMerge(o) { if (!o || typeof o !== 'object') return 0; let n = 0; for (const [w, v] of Object.entries(o)) { if (typeof w !== 'string' || typeof v !== 'string' || !w.trim() || !v.trim() || SAYD[w.trim()]) continue; SAYD[w.trim().slice(0, 40)] = v.trim().slice(0, 60); n++; } if (n) saySave(); return n; }
+// odsłuch: zaznaczony fragment, a bez zaznaczenia – linia z kursorem (w słowniku: przykładowe zdanie z tym słowem)
+function sayTry(ta, dict) { const v = ta.value, a = ta.selectionStart, b = ta.selectionEnd;
+  let t = b > a ? v.slice(a, b) : v.slice(v.lastIndexOf('\n', a - 1) + 1).split('\n')[0];
+  if (!t.trim()) t = v.split('\n').find(l => l.trim()) || ''; if (dict) { const m = t.split(/\s*(?:=|→|->)\s*/); if (m[1]) t = 'Grają tu siatkarki ' + m[0] + '. ' + m[0] + '!'; }
+  if (!t.trim()) return; const d = demo; demo = false; try { initAudio(); if (!VOICE.on) { VOICE.on = true; speak(t, 2); VOICE.on = false; } else speak(t, 2); } catch (e) {} demo = d; return t; }
+function sayBtns() { document.querySelectorAll('label.clTa').forEach(l => { const ta = l.querySelector('textarea'); if (!ta || l.nextElementSibling && l.nextElementSibling.classList.contains('sayTry')) return;
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'small sayTry'; b.style.margin = '4px 6px 4px 0'; b.textContent = '🔊 ' + TR('Posłuchaj'); b.title = TR('Czyta zaznaczony fragment albo linię z kursorem');
+  b.onpointerdown = e => e.preventDefault(); b.onclick = () => sayTry(ta); l.after(b); }); }
 function sayOpen() { let ta = $('sayTa'); if (!ta) { const l = document.createElement('label'); l.hidden = true; l.innerHTML = '<span>' + TR('Słownik wymowy – w każdej linii: słowo = jak czytać (np. Legionovia = Legionowia)') + '</span><textarea id="sayTa" maxlength="4000"></textarea>'; document.body.append(l); ta = $('sayTa');
     ta.addEventListener('change', () => { SAYD = sayParse(ta.value); saySave(); }); }
   ta.value = sayTxt(); if (!ta.value) ta.value = ''; ta.placeholder = 'Legionovia = Legionowia\nVolley = Wolej'; txeOpen(ta); }
@@ -5630,12 +5638,12 @@ function txeOpen(el) {
   if (!TXE.box) { const b = TXE.box = document.createElement('div'); b.id = 'txEd'; b.hidden = true;
     b.innerHTML = '<div class="txH"><span></span><button type="button" class="txSay" hidden>🔊 ' + TR('Posłuchaj') + '</button><button type="button" class="txOk">' + TR('Gotowe') + '</button></div><textarea autocapitalize="sentences" autocorrect="on" spellcheck="true" autocomplete="on"></textarea>'; document.body.append(b);
     TXE.ta = b.querySelector('textarea'); b.querySelector('.txOk').onclick = txeClose;
-    b.querySelector('.txSay').onpointerdown = e => { e.preventDefault(); const v = TXE.ta.value, i = TXE.ta.selectionStart, l = v.slice(v.lastIndexOf('\n', i - 1) + 1).split('\n')[0], m = l.split(/\s*(?:=|→|->)\s*/); SAYD = sayParse(v); const d = demo; demo = false; try { speak(m[1] ? 'Grają tu siatkarki ' + m[0] + '. ' + m[0] + '!' : l, 2); } finally { demo = d; } };
+    b.querySelector('.txSay').onpointerdown = e => { e.preventDefault(); if (TXE.el && TXE.el.id === 'sayTa') SAYD = sayParse(TXE.ta.value); sayTry(TXE.ta, TXE.el && TXE.el.id === 'sayTa'); };
     TXE.ta.addEventListener('input', () => { if (TXE.el) { TXE.el.value = TXE.ta.value; TXE.el.dispatchEvent(new Event('input', {bubbles: true})); } });
     TXE.ta.addEventListener('blur', () => setTimeout(() => { if (TXE.el && document.activeElement !== TXE.ta) txeClose(); }, 250));
     if (window.visualViewport) { visualViewport.addEventListener('resize', txeFit); visualViewport.addEventListener('scroll', txeFit); } }
   const lb = el.closest('label'), t = lb ? [...lb.childNodes].filter(n => n.nodeType === 3 || n.tagName === 'SPAN').map(n => n.textContent).join(' ').trim() : '';
-  TXE.el = el; TXE.box.querySelector('.txH span').textContent = t; TXE.box.querySelector('.txSay').hidden = el.id !== 'sayTa'; TXE.ta.placeholder = el.placeholder || '';
+  TXE.el = el; TXE.box.querySelector('.txH span').textContent = t; TXE.box.querySelector('.txSay').hidden = !(el.id === 'sayTa' || el.closest('.clTa')); TXE.ta.placeholder = el.placeholder || '';
   const ml = el.dataset.maxLen || el.getAttribute('maxlength'); if (ml) TXE.ta.dataset.maxLen = ml; else delete TXE.ta.dataset.maxLen;
   TXE.ta.value = el.value; TXE.box.hidden = false; txeFit(); TXE.ta.focus(); const n = TXE.ta.value.length; TXE.ta.setSelectionRange(n, n); TXE.ta.scrollTop = TXE.ta.scrollHeight;
 }
@@ -10449,7 +10457,7 @@ $('helpBtn').onclick = () => { showOnly('help'); drillFill(); $('help').querySel
     document.querySelectorAll('#edRoster td.ocn').forEach(td => { const i = +td.dataset.i; td.textContent = plRating(edAttrs()[i], ROSTER_ALL[i]); }); };
   $('edRoster').addEventListener('change', e => { if (e.target.classList.contains('at')) edRates(); });
   $('edSave').onclick = () => edSave();
-  document.querySelectorAll('.sayOpen').forEach(b => b.onclick = sayOpen);
+  document.querySelectorAll('.sayOpen').forEach(b => b.onclick = sayOpen); sayBtns();
   for (const ev of ['input', 'change']) $('teams').addEventListener(ev, edDraftLater);
   $('ed_logoB').onclick = () => $('ed_logoF').click(); $('ed_logoF').onchange = e => { edLogoFile(e.target.files[0]); e.target.value = ''; };
   $('ed_logoX').onclick = () => { edLogo = null; edLP = null; edLogoUI(); kitSync(); };
