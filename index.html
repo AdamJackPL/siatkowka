@@ -426,7 +426,9 @@ body:has(.ov:not([hidden]):not(#pause):not(#over):not(#subs)) #c{visibility:hidd
 @media (max-height:520px){#levels small,#setsSeg small,#ptsSeg small{font-size:11.5px}}
 #edRoster button.lkB::after{content:'✎';color:#fff;font-size:17px;text-shadow:0 0 3px #000,0 1px 2px #000}
 /* 7. mały telefon: „?” nie zasłania tytułu */
-@media (max-width:760px) and (orientation:landscape){#menuCorner #helpBtn{position:fixed;left:max(10px,env(safe-area-inset-left));top:max(8px,env(safe-area-inset-top));min-width:42px;min-height:38px}}</style>
+@media (max-width:760px) and (orientation:landscape){#menuCorner #helpBtn{position:fixed;left:max(10px,env(safe-area-inset-left));top:max(8px,env(safe-area-inset-top));min-width:42px;min-height:38px}}/* v3.27 etap 6A: ekrany menu na całą szerokość telefonu (bez ciemnych pasów po bokach), z marginesem na wycięcie aparatu; mecz bez zmian */
+body .ov{position:fixed;padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+</style>
 </head>
 <body>
 <div id="rotMsg"><div class="rotIc">📱</div><b>Obróć telefon poziomo</b><span>Spike Six gra się w poziomie.</span><button class="go" id="rotFull">⛶ Pełny ekran w poziomie</button></div>
