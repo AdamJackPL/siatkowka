@@ -148,7 +148,7 @@ table.fx td{border:0;padding:1px 6px}
 .pLv{flex:none;width:54px;height:54px;border-radius:50%;background:linear-gradient(160deg,#ffd84d,#ff8a3d);color:#0b1424;display:grid;place-items:center;align-content:center;line-height:1}.pLv b{font:24px 'Disp',sans-serif}.pLv small{font-size:9px;font-weight:800;text-transform:uppercase}
 .pInf{flex:1;min-width:0}.pInf small{opacity:.75;font-size:12px}.pBar{height:8px;border-radius:4px;background:#ffffff20;overflow:hidden;margin:4px 0 2px}.pBar u{display:block;height:100%;background:linear-gradient(90deg,#ffd84d,#ff8a3d)}
 .styG{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px;margin-bottom:8px}.sty{display:flex;align-items:center;gap:6px;min-height:38px;padding:4px 8px;font-size:12.5px;text-align:left;flex-wrap:wrap}
-.sty.on{background:#fff;color:#0b1424}.sty.lk{opacity:.45}.sty small{width:100%;font-size:10.5px;opacity:.8}.swb{flex:none;width:18px;height:18px;border-radius:50%;border:2px solid #0006}#daily.ok{color:#5cff8a}
+.sty.on{background:#fff;color:#0b1424}.sty.lk{opacity:.45}.sty small{width:100%;font-size:10.5px;opacity:.8}.swb{flex:none;width:18px;height:18px;border-radius:50%;border:2px solid #0006}.swBall{flex:none;width:52px;height:52px;margin:-6px 0;filter:drop-shadow(0 3px 4px #0008)}.sty.lk .swBall{filter:grayscale(.55) brightness(.75)}#daily.ok{color:#5cff8a}
 #tutNew{background:#ffd84d;color:#0b1424;font-weight:800;border-radius:14px;padding:7px 16px}
 #toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,30px);background:#0b1424f2;color:#fff;padding:10px 18px;border-radius:14px;border:1px solid #ffffff33;font-size:14px;opacity:0;transition:.25s;z-index:99;pointer-events:none;max-width:90vw;text-align:center}
 #toast.on{opacity:1;transform:translate(-50%,0)}#toast.top{bottom:auto;top:max(10px,env(safe-area-inset-top));transform:translate(-50%,-30px)}#toast.top.on{transform:translate(-50%,0)}
@@ -2417,10 +2417,25 @@ function xpFlush(G, delay) { // pokazuje zebrane komunikaty XP jako dymki (po za
 }
 let LAST_MXP = 0;
 function matchXP(win, sw, level) { return (40 + (win ? 60 : 0) + 10 * (sw || 0)) * ([.8, 1, 1.25, 1.5][level] || 1); }
+// v3.27: miniatury prawdziwej piłki z gry (model z panelami i napisem, światło jak w hali) – renderowane raz, w pamięci
+const BALL_IMG = {};
+function ballThumb(b) {
+  if (BALL_IMG[b.id] !== undefined) return BALL_IMG[b.id];
+  if (!window.Pilka) return BALL_IMG[b.id] = null;
+  try {
+    let R = ballThumb.R;
+    if (!R) { const rd = new T3.WebGLRenderer({antialias: true, alpha: true, preserveDrawingBuffer: true}); rd.setSize(112, 112, false); rd.outputEncoding = T3.sRGBEncoding; rd.setClearColor(0, 0);
+      const sc = new T3.Scene(), cam = new T3.PerspectiveCamera(30, 1, .1, 10); cam.position.set(0, .12, .68); cam.lookAt(0, 0, 0);
+      sc.add(new T3.HemisphereLight('#ffffff', '#445066', 1.05)); const d = new T3.DirectionalLight('#ffffff', 1.25); d.position.set(-1.2, 1.6, 1.4); sc.add(d);
+      const P = Pilka.utworz(T3, {promien: .16, kolory: b.c, napis: 'SPIKE SIX'}); P.mesh.rotation.set(.35, -.55, .18); sc.add(P.mesh);
+      R = ballThumb.R = {rd, sc, cam, P}; setTimeout(() => { try { R.rd.dispose(); R.rd.forceContextLoss(); } catch (e) {} ballThumb.R = null; }, 4000); }
+    R.P.kolory(b.c); R.rd.render(R.sc, R.cam); return BALL_IMG[b.id] = R.rd.domElement.toDataURL('image/png');
+  } catch (e) { return BALL_IMG[b.id] = null; }
+}
 function profHTML(G) {
   const P = lvlOf(G.xp), sty = styGet(), pct = Math.round(P.cur / P.need * 100);
   const pick = (arr, k) => arr.map(x => { const ok = x.ref || x.prem || x.dn || x.wn || x.cup ? refOk(x) : P.L >= x.L, on = sty[k] === x.id;
-    const sw = k === 'ball' ? `<i class="swb" style="background:linear-gradient(90deg,${x.c[0]} 0 40%,${x.c.slice(1).join(',')})"></i>` : `<i class="swb" style="background:${x.c === 'rainbow' ? 'linear-gradient(90deg,#f44,#fd4,#4f8,#4af,#b6f)' : x.c}"></i>`;
+    const bi = k === 'ball' && ballThumb(x), sw = bi ? `<img class="swBall" src="${bi}" alt="">` : k === 'ball' ? `<i class="swb" style="background:linear-gradient(90deg,${x.c[0]} 0 40%,${x.c.slice(1).join(',')})"></i>` : `<i class="swb" style="background:${x.c === 'rainbow' ? 'linear-gradient(90deg,#f44,#fd4,#4f8,#4af,#b6f)' : x.c}"></i>`;
     return `<button class="sty${on ? ' on' : ''}${ok ? '' : ' lk'}" data-sty="${k}:${x.id}"${ok ? '' : ' disabled'}>${sw}<span>${esc(TRx(x.n))}</span>${ok ? '' : `<small>🔒 ${x.dn ? '📅 ' + x.dn + ' ' + TRx('wyzwań dnia') : x.wn ? '🗓 ' + TRx('wyzwanie tygodnia') : x.cup ? '🏆 ' + TRx('wygraj ligę lub turniej') : x.ref ? '🤝 ' + x.ref : x.prem ? '⭐ Premium' : TRx('poz.') + ' ' + x.L}</small>`}</button>`; }).join('');
   const nx = UNLOCKS().filter(u => u[0] > P.L).sort((a, b) => a[0] - b[0])[0];
   return `<div class="prof"><div class="pLv"><b>${P.L}</b><small>${TRx('poziom')}</small></div><div class="pInf"><div><b>${esc(TRx(titleOf(P.L)))}</b> · ${G.xp || 0} XP</div>
