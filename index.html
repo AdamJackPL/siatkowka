@@ -227,6 +227,7 @@ input,textarea,select{scroll-margin-top:56px}
 .srvNote{background:#1d4fa333;border:1px solid #4a7bd0;border-radius:10px;padding:6px 10px;margin:6px 0;font-size:13px;text-align:left}
 .panel.help{flex:0 1 auto;min-height:0;overflow:auto;max-width:760px}
 #help,#drillS{justify-content:flex-start}
+#qHallRow{min-width:0;max-width:100%}#qHallRow select{display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
 .hTiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;width:min(760px,100%)}.hTiles[hidden],.hTiles .hT[hidden],#tutHelp[hidden]{display:none}
 .hT{display:flex;align-items:center;gap:8px;min-height:48px;padding:6px 12px;text-align:left;border-radius:12px}.hT i{font-style:normal;font-size:22px}.hT b{font-size:14px;line-height:1.15}
 .hDet{width:min(760px,100%);text-align:left}.hDet #hAll{margin:0 0 6px}
@@ -339,7 +340,11 @@ input,textarea,select{scroll-margin-top:56px}
 #teams .edDanger{margin-top:14px;padding-top:10px;border-top:1px solid #ffffff22}
 #edRoster tr.pd{display:none}#edRoster tr.pd.open{display:table-row}
 #edRoster .swB{min-height:40px;min-width:52px;padding:2px 8px;display:inline-flex;gap:5px;align-items:center;justify-content:center;touch-action:none;font-weight:800}#edRoster .swB i{font-style:normal;opacity:.55;font-size:13px}
-#edRoster tr.pr.swSel td{background:#ffd84d2e}#edRoster tr.pr.swSel .swB{background:#ffd84d;color:#1a1200}#edRoster tr.pr.swOver td{background:#2fbf7133}
+#edRoster tr.pr.swSel td{background:#ffd84d2e}#edRoster tr.pr.swSel .swB{background:#ffd84d;color:#1a1200}#edRoster tr.pr.swOver td{background:#2fbf7140;box-shadow:inset 0 2px 0 #5cff8a,inset 0 -2px 0 #5cff8a}
+#edRoster tr.pr.swSrc{opacity:.3}
+.swGhost{position:fixed;z-index:9999;pointer-events:none;display:flex;align-items:center;gap:14px;padding:0 16px;border-radius:12px;background:#ffd84d;color:#1a1200;font-weight:800;box-shadow:0 10px 30px #000a;transform:scale(1.03) rotate(-1deg)}
+.swGhost b{min-width:28px}.swGhost em{flex:1;font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.swGhost i{font-style:normal}
+@keyframes swFl{0%{background:#ffd84d66}100%{background:transparent}}#edRoster tr.pr.swFlash td{animation:swFl 1s ease-out}
 #edRoster tr.pd td{padding:2px 4px 10px;border-top:0}
 #edRoster .pdIn{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:flex-end;justify-content:flex-start}
 #edRoster .atL{display:flex;flex-direction:column;align-items:center;font-size:12px;gap:2px;opacity:.95}
@@ -10211,13 +10216,13 @@ function edKindFill(v) {
 function edRoster(ps) {
   // v3.27 etap 2: jeden wiersz na zawodnika (poz. · wygląd · nr · nazwisko · OCN · ›), cechy, wzrost i ciekawostki w rozwijanym wierszu pod spodem.
   // Pola cech zostają w dokumencie także po zwinięciu (edAttrs/edRates/edCollect czytają je po kolejności) – chowamy je tylko stylem.
-  $('edRoster').innerHTML = '<tr><th>Poz.</th><th title="Wygląd">👤</th><th>Nr</th><th class="nm">Imię i nazwisko</th><th title="Ocena ogólna na tej pozycji">OCN</th><th><button type="button" class="small pdAll" title="' + TR('Pokaż cechy wszystkich') + '">▾</button></th></tr>' + (edLooks = ps.map(p => p.look || null), edFacts = ps.map(p => p.facts ? [...p.facts] : []), ps).map((p, i) => {
+  $('edRoster').innerHTML = '<tr><th>Poz.</th><th title="Wygląd">👤</th><th title="Ciekawostki">💬</th><th>Nr</th><th class="nm">Imię i nazwisko</th><th title="Ocena ogólna na tej pozycji">OCN</th><th><button type="button" class="small pdAll" title="' + TR('Pokaż cechy wszystkich') + '">▾</button></th></tr>' + (edLooks = ps.map(p => p.look || null), edFacts = ps.map(p => p.facts ? [...p.facts] : []), ps).map((p, i) => {
     const r = ROSTER_ALL[i], a = p.a || fixAttrs(null, r, +$('edOvr').value || 80, edId + ':' + p.no + ':' + p.name), w = ROLE_W[r];
-    return (i === 7 ? `<tr class="resHd"><td colspan="6">${TR('Rezerwa')}</td></tr>` : '') +
-      `<tr class="pr${i >= 7 ? ' rez' : ''}"><td class="nm" title="${i >= 7 ? 'rezerwa: ' : ''}${ROLE_PL[r]}"><button type="button" class="swB" data-i="${i}" title="${esc(TR('Przeciągnij albo dotknij i wybierz drugiego zawodnika, żeby zamienić miejscami'))}"><span translate="no">${roleSh(r)}</span><i>⇅</i></button></td><td>${lkBtn(i, p.name)}</td><td><input class="no" type="number" min="1" max="99" value="${p.no}" data-i="${i}"></td><td><input class="pn" maxlength="30" value="${esc(p.name)}" data-i="${i}"></td>` +
+    return (i === 7 ? `<tr class="resHd"><td colspan="7">${TR('Rezerwa')}</td></tr>` : '') +
+      `<tr class="pr${i >= 7 ? ' rez' : ''}"><td class="nm" title="${i >= 7 ? 'rezerwa: ' : ''}${ROLE_PL[r]}"><button type="button" class="swB" data-i="${i}" title="${esc(TR('Przeciągnij albo dotknij i wybierz drugiego zawodnika, żeby zamienić miejscami'))}"><span translate="no">${roleSh(r)}</span><i>⇅</i></button></td><td>${lkBtn(i, p.name)}</td><td>${pfBtn(i)}</td><td><input class="no" type="number" min="1" max="99" value="${p.no}" data-i="${i}"></td><td><input class="pn" maxlength="30" value="${esc(p.name)}" data-i="${i}"></td>` +
       `<td class="ocn" data-i="${i}">${plRating(a, r)}</td><td><button type="button" class="small pdT" data-i="${i}" aria-expanded="false" title="${TR('Cechy, wzrost i ciekawostki')}">›</button></td></tr>` +
-      `<tr class="pd" data-i="${i}"><td colspan="6"><div class="pdIn">` + ATTR_KEYS.map(k => `<label class="atL" title="${ATTR_PL[k]}"><span>${ATTR_AB[k]}</span><input class="at${w[k] ? ' key' : ''}" type="number" inputmode="numeric" min="30" max="99" value="${a[k]}" data-i="${i}" data-k="${k}"></label>`).join('') +
-      `<label class="atL" title="Wzrost w cm"><span>CM</span><input class="hg" type="number" inputmode="numeric" min="150" max="225" value="${p.h || defH(edId + ':' + p.name, r)}" data-i="${i}"></label>${pfBtn(i)}</div></td></tr>`;
+      `<tr class="pd" data-i="${i}"><td colspan="7"><div class="pdIn">` + ATTR_KEYS.map(k => `<label class="atL" title="${ATTR_PL[k]}"><span>${ATTR_AB[k]}</span><input class="at${w[k] ? ' key' : ''}" type="number" inputmode="numeric" min="30" max="99" value="${a[k]}" data-i="${i}" data-k="${k}"></label>`).join('') +
+      `<label class="atL" title="Wzrost w cm"><span>CM</span><input class="hg" type="number" inputmode="numeric" min="150" max="225" value="${p.h || defH(edId + ':' + p.name, r)}" data-i="${i}"></label></div></td></tr>`;
   }).join('');
   edOvrPrev = +$('edOvr').value; swSel = -1;
 }
@@ -10227,21 +10232,28 @@ let swSel = -1;
 function edSwap(a, b) { if (a === b || a < 0 || b < 0) return;
   const T = $('teams'), st = T ? T.scrollTop : 0, ps = edCollect().players, n1 = ps[a].name, n2 = ps[b].name;
   [ps[a], ps[b]] = [ps[b], ps[a]]; edRoster(ps); if (T) T.scrollTop = st; swSel = -1;
+  for (const k of [a, b]) { const t = $('edRoster').querySelector(`.swB[data-i="${k}"]`); if (t) t.closest('tr').classList.add('swFlash'); }
   toast('⇅ ' + n1 + ' ↔ ' + n2); }
 function edSwWire() { const R = $('edRoster'); let drag = null;
   const rowAt = (x, y) => { const el = document.elementFromPoint(x, y), tr = el && el.closest('#edRoster tr.pr'); return tr ? +tr.querySelector('.swB').dataset.i : -1; };
   const mark = () => R.querySelectorAll('tr.pr').forEach(tr => tr.classList.toggle('swSel', +tr.querySelector('.swB').dataset.i === swSel));
   R.addEventListener('pointerdown', e => { const b = e.target.closest('button.swB'); if (!b) return; drag = {i: +b.dataset.i, x: e.clientX, y: e.clientY, mv: false, ov: -1}; try { b.setPointerCapture(e.pointerId); } catch (_) {} });
-  R.addEventListener('pointermove', e => { if (!drag) return; if (Math.abs(e.clientY - drag.y) > 8) drag.mv = true; if (!drag.mv) return;
+  const ghostOff = () => { if (drag && drag.g) drag.g.remove(); R.querySelectorAll('tr.swSrc').forEach(t => t.classList.remove('swSrc')); };
+  R.addEventListener('pointermove', e => { if (!drag) return; if (!drag.mv && Math.abs(e.clientY - drag.y) > 8) { drag.mv = true;
+      // v3.27: „łapiesz” cały wiersz – pływająca kopia z nazwiskiem jedzie za palcem, a wiersz źródłowy blednie
+      const tr = R.querySelector(`.swB[data-i="${drag.i}"]`).closest('tr'), rc = tr.getBoundingClientRect(), g = document.createElement('div'); g.className = 'swGhost';
+      g.innerHTML = `<b>${esc(tr.querySelector('.swB span').textContent)}</b> <span>${esc(tr.querySelector('input.no').value)}</span> <em>${esc(tr.querySelector('input.pn').value)}</em> <i>${esc(tr.querySelector('td.ocn').textContent)}</i>`;
+      g.style.left = rc.left + 'px'; g.style.width = rc.width + 'px'; g.style.height = rc.height + 'px'; document.body.appendChild(g); drag.g = g; drag.dy = drag.y - rc.top; tr.classList.add('swSrc'); swSel = -1; mark(); }
+    if (!drag.mv) return; drag.g.style.top = (e.clientY - drag.dy) + 'px';
     const o = rowAt(e.clientX, e.clientY); if (o !== drag.ov) { R.querySelectorAll('tr.swOver').forEach(t => t.classList.remove('swOver')); drag.ov = o;
       const tr = o >= 0 && o !== drag.i && R.querySelector(`.swB[data-i="${o}"]`); if (tr) tr.closest('tr').classList.add('swOver'); }
     const T = $('teams'), h = innerHeight; if (T) { if (e.clientY < 70) T.scrollTop -= 12; else if (e.clientY > h - 50) T.scrollTop += 12; } });
-  const end = e => { if (!drag) return; const d = drag; drag = null; R.querySelectorAll('tr.swOver').forEach(t => t.classList.remove('swOver'));
+  const end = e => { if (!drag) return; ghostOff(); const d = drag; drag = null; R.querySelectorAll('tr.swOver').forEach(t => t.classList.remove('swOver'));
     if (d.mv) { const o = rowAt(e.clientX, e.clientY); if (o >= 0 && o !== d.i) edSwap(d.i, o); return; }
     if (swSel < 0) { swSel = d.i; mark(); toast(TRx('Wybierz zawodnika do zamiany')); }
     else if (swSel === d.i) { swSel = -1; mark(); }
     else edSwap(swSel, d.i); };
-  R.addEventListener('pointerup', end); R.addEventListener('pointercancel', () => { drag = null; R.querySelectorAll('tr.swOver').forEach(t => t.classList.remove('swOver')); });
+  R.addEventListener('pointerup', end); R.addEventListener('pointercancel', () => { ghostOff(); drag = null; R.querySelectorAll('tr.swOver').forEach(t => t.classList.remove('swOver')); });
 }
 function edH1() { const h = $('edH1'), t = teamById(edId); if (h && t) h.textContent = t.name; }
 function edTab(v) { edH1();
