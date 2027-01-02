@@ -12,7 +12,7 @@
 11	1 set
 12	1 set até 15
 13	1 set até 25
-14	1. ponha o dedo (ou o cursor) no ponto da quadra adversária que quer atingir e segure. 2. a barra de força sobe e desce: solte na zona verde (vermelho é forte demais, fácil errar para fora). 3. o jogador lança a bola: toque quando o anel em volta da bola se fechar. O saque flutuante é mais seguro e “dança”, o viagem é mais rápido mas arriscado. Sacar entre os passadores ou na linha dificulta a recepção.
+14	1. ponha o dedo (ou o cursor) no ponto da quadra adversária que quer atingir e segure. 2. a barra de força sobe e desce: solte na zona verde (vermelho é forte demais, fácil errar para fora). 3. o jogador lança a bola: toque quando o anel em volta da bola se fechar. O saque flutuante é mais seguro e “dança”, o saque viagem é mais rápido mas arriscado. Sacar entre os passadores ou na linha dificulta a recepção.
 15	6 contra 6
 16	8 times: dois grupos de 4, os dois melhores de cada grupo jogam as semifinais e depois a final.
 17	ATAQUE
@@ -286,7 +286,7 @@
 285	O jogador vai para o saque…
 286	Selecione o texto e copie manualmente.
 287	Criar partida
-288	Substituição no {0}. Entra {1}.
+288	Substituição: {0}. Entra {1}.
 289	Substituição: {0} – entra {1} {2}, sai {3}
 290	Substituições
 291	Substituições neste set: {0} de 6 · o reserva entra no lugar de um jogador da mesma posição
@@ -325,7 +325,7 @@
 324	levantador
 325	verificando o toque no bloqueio
 326	verificando se a bola foi dentro
-327	o árbitro às vezes erra em bolas perto da linha ou em toques no bloqueio. Quando aparecer o botão dourado “📹 Challenge”, você pode pedir a revisão. Você tem 2 desafios por set; um desafio certo não é perdido. O computador também pode pedir a revisão.
+327	o árbitro às vezes erra em bolas perto da linha ou em toques no bloqueio. Quando aparecer o botão dourado “📹 Desafio”, você pode pedir a revisão. Você tem 2 desafios por set; um desafio certo não é perdido. O computador também pode pedir a revisão.
 328	assim se joga melhor.
 329	texto; cor de fundo; cor do texto
 330	isto não é um time
@@ -346,7 +346,7 @@
 345	{0} times, todos contra todos. {1}
 346	{0} está cansado – faça uma substituição (⇄)
 347	{0} fecha o ataque!
-348	{0} já tem {1} {2} seguidos!
+348	{0} já tem {1} {2} em sequência!
 349	{0} é imparável!
 350	{0} explora o bloqueio!
 351	{0} está sem fôlego.
@@ -600,13 +600,13 @@
 599	Bigode e barba por fazer
 600	Barba sem bigode
 601	Chaveamento
-602	Formato e equipes
+602	Formato e times
 603	alterar ›
 604	Formato da liga
 605	Formato do torneio
-606	Número de equipes
+606	Número de times
 607	Número de grupos
-608	Equipes por grupo
+608	Times por grupo
 609	Jogos
 610	Jogos do grupo
 611	Um jogo
@@ -618,14 +618,14 @@
 617	o 1º lugar vence
 618	{0} por grupo
 619	os melhores dos grupos
-620	{0} equipes
-621	{0} equipes
+620	{0} times
+621	{0} times
 622	‹ Pronto
-623	🎲 Todas automáticas
+623	🎲 Todos automáticos
 624	Seu time sempre joga.
-625	Limite de {0} equipes: aumente o número de equipes ou desmarque alguma.
-626	Selecionadas:
-627	o computador escolhe as outras {0}
+625	Limite de {0} times: aumente o número de times ou desmarque algum.
+626	Selecionados:
+627	o computador escolhe os outros {0}
 628	um jogo
 629	ida e volta
 630	{0} rodada
@@ -633,7 +633,7 @@
 632	{0} rodadas
 633	{0} grupos de {1}
 634	{0} grupos de {1}
-635	{0} grupo ({1} equipes)
+635	{0} grupo ({1} times)
 636	sem chaveamento
 637	final
 638	chaveamento a partir das semifinais
@@ -644,14 +644,14 @@
 643	Dezesseis-avos de final
 644	Rodada eliminatória
 645	Grupo {0}
-646	{0} equipes avançam ao chaveamento ({1} de cada grupo).
-647	{0} equipes avançam ao chaveamento (primeiro os vencedores dos grupos, depois os melhores das colocações seguintes).
+646	{0} times avançam ao chaveamento ({1} de cada grupo).
+647	{0} times avançam ao chaveamento (primeiro os vencedores dos grupos, depois os melhores das colocações seguintes).
 648	Chaveamento: quem perde está fora, e há também a disputa do 3º lugar.
 649	Sem chaveamento: vence o primeiro do grupo.
-650	São necessárias pelo menos 3 equipes. Adicione-as em “Equipes e elencos”.
+650	São necessários pelo menos 3 times. Adicione-os em “Times e elencos”.
 651	grupos e chaveamento
 652	Sua posição: {0}
-653	🎲 Sortear equipes
+653	🎲 Sortear times
 654	Limpar
 655	Ginásio pequeno
 656	Uma arquibancada ao redor
@@ -661,10 +661,10 @@
 660	Fria (LED)
 661	Quente
 662	{0} lugares
-663	🏟 Hala {0}
+663	🏟 Ginásio {0}
 664	🏟 Arena {0}
 665	Ginásio próprio
-666	Ginásio automático (de acordo com a equipe)
+666	Ginásio automático (de acordo com o time)
 667	🏟 Ginásio
 668	🏟 Ginásio da casa: assim fica quando este time joga em casa
 669	Nome do ginásio
@@ -691,7 +691,7 @@
 690	Campeonato Europeu
 691	Liga dos melhores – TOP 6
 692	{0} não joga nesta liga – você joga com {1}. Altere em “Você joga com”.
-693	Escolha primeiro pelo menos 3 equipes.
+693	Escolha primeiro pelo menos 3 times.
 694	Salvo: {0}. Também entrará na exportação do pacote.
 695	Pronto: adicionadas {0}, atualizadas {1}, ligas e torneios: {2}.
 696	🏆 {0}
@@ -790,7 +790,7 @@
 789	Último aviso – outra temporada ruim significa demissão!
 790	A diretoria demite o técnico após três temporadas ruins seguidas.
 791	🏆 Campeões!
-792	{0} se aposenta – chega o jovem {1} ({2})
+792	{0} se aposenta – chega o jovem {1} ({2} anos)
 793	{0} contratado. {1} sai.
 794	Encerrar a carreira? O progresso será perdido (os troféus ficam na galeria).
 795	 · carreira
@@ -831,7 +831,7 @@
 830	Nova conquista
 831	Desafio do dia concluído!
 832	Aprendiz
-833	Conclui o tutorial
+833	Conclua o tutorial
 834	Primeira vitória
 835	Vença uma partida
 836	Habitual
@@ -843,7 +843,7 @@
 842	Sequência
 843	Vença 5 partidas seguidas
 844	Ás do saque
-845	Faça 3 ases em uma partida
+845	Faça 3 aces em uma partida
 846	A Muralha
 847	Faça 5 pontos de bloqueio em uma partida
 848	Estrela do jogo
@@ -860,23 +860,23 @@
 859	Vença uma partida no Difícil
 860	Campeão da liga
 861	Vença uma liga
-862	Vencedor da taça
+862	Vencedor da copa
 863	Vença um torneio
 864	Colecionador de medalhas
 865	Ganhe 5 medalhas em ligas e torneios
 866	Sociável
 867	Jogue uma partida online com um amigo
 868	Treino diário
-869	Conclui 7 desafios do dia
-870	Faça pelo menos 2 ases em uma partida
+869	Conclua 7 desafios do dia
+870	Faça pelo menos 2 aces em uma partida
 871	Faça pelo menos 3 pontos de bloqueio em uma partida
 872	Um jogador seu marca pelo menos 10 pontos em uma partida
 873	Vença um set por pelo menos 5 pontos
 874	Vença uma partida no Médio ou Difícil
 875	Vença uma partida sem perder nenhum set
 876	Política de privacidade
-877	Taça nacional ›
-878	Taça nacional #/#
+877	Copa Nacional ›
+878	Copa Nacional #/#
 879	🏆 {0} em andamento.
 880	Saem sem contrato
 881	Orçamento insuficiente
@@ -887,7 +887,7 @@
 886	🌱 Formação
 887	🏋 Treino nesta temporada
 888	A área escolhida melhora mais rápido no fim da temporada.
-889	Contratos a terminar: #.
+889	Contratos terminando: #.
 890	Decida na aba Elenco
 891	Contrato
 892	termina
@@ -898,10 +898,10 @@
 897	Dispensar {0}? Um jovem da formação ocupa o lugar.
 898	✍ {0}: contrato terminando – renove ou dispense na aba Elenco
 899	👋 {0} termina a carreira – da formação chega {1} (# anos)
-900	Taça nacional: {0}.
-901	🏆 Taça nacional!
+900	Copa Nacional: {0}.
+901	🏆 Copa Nacional!
 902	conquistada
-903	meia-final
+903	semifinal
 904	fase de grupos
 905	não jogaram
 906	Corrida e alongamentos
@@ -909,7 +909,7 @@
 908	Ataque em fila
 909	Fim do aquecimento
 910	AQUECIMENTO
-911	Saltar ›
+911	Pular ›
 912	Certeiros: #/#
 913	No alvo!
 914	Seus jogadores atacam em sequência: toque na quadra adversária quando o anel se fechar
@@ -931,8 +931,8 @@
 930	Para terminar, o saque. Toque quando o anel em volta da bola se fechar.
 931	Para fechar o aquecimento, o saque.
 932	Ótimo aquecimento! O time está pronto.
-933	Aquecimento terminado, começamos já.
-934	Mãos um pouco frias, mas o jogo ainda agora começou.
+933	Aquecimento encerrado, já vamos começar.
+934	Mãos um pouco frias, mas o jogo está só começando.
 935	ATAQUE! Toque em um ponto da quadra adversária
 936	♂ Homens
 937	♀ Mulheres
@@ -950,16 +950,16 @@
 949	📤 Enviar a um amigo
 950	Time enviado.
 951	Copiado – cole para o seu amigo em uma mensagem ou e-mail.
-952	Não foi possível compartilhar – use «Copiar».
-953	Padrão à volta
+952	Não foi possível compartilhar – use “Copiar”.
+953	Padrão ao redor
 954	Liso
-955	Riscas
+955	Listras
 956	Sombreado
-957	Moldura à volta do campo
+957	Moldura em volta da quadra
 958	Xadrez
 959	Arcos
 960	Patrocinadores no piso
-961	ex. EMPRESA, LOJA (vazio = como as placas, «-» = nenhum)
+961	ex. EMPRESA, LOJA (vazio = como as placas, “-” = nenhum)
 962	🏟 Ginásios
 963	Ginásios
 964	Anfitrião
@@ -969,7 +969,7 @@
 968	📣 Publicidade no piso
 969	Patrocinadores (até 4, separados por vírgulas)
 970	ex. EMPRESA, LOJA
-971	Vazio – a mesma publicidade das placas. Digite «-» para um piso sem publicidade.
+971	Vazio – a mesma publicidade das placas. Digite “-” para um piso sem publicidade.
 972	Salvar ginásio
 973	👁 Pré-visualizar
 974	🎲 Aleatório
@@ -982,27 +982,27 @@
 981	aparece quando este time joga em casa (mandante)
 982	🖼 Logos em locais fixos
 983	Dois junto à linha lateral esquerda e três na própria quadra. Os logos na quadra são levemente transparentes para as linhas aparecerem.
-984	Lateral – meia mais próxima
-985	Lateral – meia mais distante
-986	Campo – meia mais próxima
-987	Campo – centro (debaixo da rede)
-988	Campo – meia mais distante
+984	Lateral – metade mais próxima
+985	Lateral – metade mais distante
+986	Quadra – metade mais próxima
+987	Quadra – centro (embaixo da rede)
+988	Quadra – metade mais distante
 989	Alterar
 990	Adicionar logo
-991	🗣 Voz do comentador
-992	predefinida
+991	🗣 Voz do narrador
+992	padrão
 993	masculina
-994	Ataque poderoso! Ponto para a Polónia!
+994	Ataque poderoso! Ponto para a Polônia!
 995	{0} é hoje o maior pontuador, já soma # {1}.
 996	{0} é hoje uma muralha na rede – já # {1} de bloqueio!
-997	{0} serve com perigo, já soma # {1}!
+997	{0} saca com perigo, já soma # {1}!
 998	{0} defende hoje como em transe, já # {1}!
-999	{0} já lidera por #:#, o adversário tem de mudar algo.
+999	{0} já lidera por #:#, o adversário tem que mudar algo.
 1000	Saudações a todos os torcedores no ginásio {0}!
 1001	Perto de # torcedores nas arquibancadas!
-1002	ás
-1003	ases
-1004	ases
+1002	ace
+1003	aces
+1004	aces
 1005	defesa
 1006	defesas
 1007	defesas
@@ -1012,13 +1012,13 @@
 1011	O levantador tenta enganar o bloqueio adversário.
 1012	A recepção tem que ser precisa, senão o levantamento fica muito difícil.
 1013	O saque é hoje uma arma importante nesta partida.
-1014	Os suplentes estão de pé a aplaudir os colegas.
+1014	Os reservas estão de pé aplaudindo os colegas.
 1015	Os dois times defendem com muita garra.
 1016	A torcida faz a ola nas arquibancadas!
-1017	Os centrais têm de estar muito atentos na rede.
+1017	Os centrais têm que estar muito atentos na rede.
 1018	Curiosidade: o líbero não pode atacar a bola acima da rede.
 1019	Curiosidade: o vôlei não tem limite de tempo, se joga até o último set.
-1020	Curiosidade: depois de um ataque forte a bola ultrapassa os cem quilómetros por hora.
+1020	Curiosidade: depois de um ataque forte a bola ultrapassa os cem quilômetros por hora.
 1021	Curiosidade: no vôlei masculino a rede fica a dois metros e quarenta e três.
 1022	Curiosidade: a quadra de vôlei tem dezoito metros de comprimento e nove de largura.
 1023	Curiosidade: um time pode tocar na bola no máximo três vezes, sem contar o bloqueio.
@@ -1036,13 +1036,13 @@
 1035	Conexão média
 1036	Conexão fraca (cortes)
 1037	Jogar com o bot
-1038	A iniciar o bot…
+1038	Iniciando o bot…
 1039	O bot não iniciou. Tente de novo.
 1040	TREINO COM BOT
 1041	O outro jogador saiu do jogo
 1042	Sem conexão com o outro jogador
-1043	Jogo em pausa – à espera do regresso (# s)
-1044	Jogo em pausa – a ligar de novo (# s)
+1043	Jogo pausado – aguardando a volta (# s)
+1044	Jogo pausado – reconectando (# s)
 1045	O outro jogador não voltou ao jogo.
 1046	O outro jogador saiu do jogo ou perdeu a internet.
 1047	📢 Apresentação dos times
@@ -1059,16 +1059,16 @@
 1058	jogos
 1059	pts por jogo
 1060	eficácia no ataque
-1061	blocos por jogo
-1062	ases por jogo
+1061	bloqueios por jogo
+1062	aces por jogo
 1063	recepção perfeita
 1064	defesas por jogo
 1065	pontos fortes
 1066	Os times estão prontos!
 1067	Apresentação dos times
 1068	Toque – próximo jogador
-1069	Saltar
-1070	{0} está pronta! Vamos começar!
+1069	Pular
+1070	Tudo pronto para {0}! Vamos começar!
 1071	Todos em campo, a emoção aumenta!
 1072	Especialista
 1073	para experientes
@@ -1079,7 +1079,7 @@
 1078	Jogar você mesmo: {0} – {1}
 1079	JOGADOR DA PARTIDA
 1080	JOGADORA DA PARTIDA
-1081	Prémio entregue por um representante da organização
+1081	Prêmio entregue por um representante da organização
 1082	ataques
 1083	bloqueios
 1084	👕 Padrão
@@ -1094,9 +1094,9 @@
 1093	Logo adicionado – salve o time para mantê-lo.
 1094	Não consigo ler esta imagem.
 1095	Lisa
-1096	Lisa com debruns
-1097	Riscas verticais
-1098	Riscas horizontais
+1096	Lisa com frisos
+1097	Listras verticais
+1098	Listras horizontais
 1099	Faixa no peito
 1100	Faixa diagonal
 1101	Painéis laterais
@@ -1105,7 +1105,7 @@
 1104	Divisas
 1105	Meio a meio
 1106	Degradê
-1107	Riscas finas
+1107	Listras finas
 1108	Designer de uniforme:
 1109	👕 Designer de uniforme
 1110	Cores
@@ -1125,13 +1125,13 @@
 1124	Frente
 1125	Costas
 1126	↻ Costas
-1127	Grande plano
+1127	Close
 1128	Mulher
 1129	Homem
 1130	Uniforme salvo.
 1131	logo
 1132	Pontos (meio-tom)
-1133	Riscas diagonais
+1133	Listras diagonais
 1134	🏠 Uniforme principal
 1135	✈ Uniforme reserva
 1136	O time usa o uniforme reserva automaticamente quando as camisas se parecem com as do adversário. Líbero, tênis e logo são comuns.
@@ -1154,7 +1154,7 @@
 1153	{0} percorreu hoje cerca de {1} quilômetros para jogar aqui.
 1154	{0} dá as boas-vindas aos fãs de vôlei!
 1155	É um clássico! As arquibancadas estão fervendo.
-1156	Dérbi! Jogos marcados a vermelho no calendário.
+1156	Dérbi! Jogos marcados em vermelho no calendário.
 1157	Um dérbi – ninguém vai largar uma bola!
 1158	Ficha do clube:
 1159	🏛 Ficha do clube
@@ -1164,14 +1164,14 @@
 1163	Rival do dérbi
 1164	Capitão
 1165	Sobre o clube e a cidade
-1166	Curiosidades para o comentador – uma por linha
-1167	Algumas frases – o comentador lê-as durante o jogo
+1166	Curiosidades para o narrador – uma por linha
+1167	Algumas frases – o narrador vai ler durante o jogo
 1168	🔍 Procurar cidade…
 1169	Toque numa cidade no mapa ou procure-a. Também pode tocar em qualquer lugar e escrever um nome.
 1170	Nome da localidade
 1171	Escolher
 1172	Local próprio
-1173	O comentador também dirá:
+1173	O narrador também dirá:
 1174	Ficha do clube salva.
 1175	M
 1176	mil
@@ -1196,12 +1196,12 @@
 1195	Invasão no saque!
 1196	Dois toques
 1197	Dois toques!
-1198	O árbitro assinala toque na rede! Ponto para o adversário.
+1198	O árbitro marca toque na rede! Ponto para o adversário.
 1199	O bloqueador tocou na rede – falta!
 1200	Toque na rede no bloqueio, pena daquela jogada.
 1201	Invasão! O pé passou para o outro lado.
-1202	O bloqueador caiu para lá da linha central – falta.
-1203	Falta de pé! O servidor pisou a linha final.
+1202	O bloqueador caiu do outro lado da linha central – falta.
+1203	Invasão no saque! O sacador pisou na linha de fundo.
 1204	O juiz de linha levanta a bandeira – pisou na linha no saque.
 1205	Dois toques! O árbitro não deixou passar esse levantamento.
 1206	O levantador conduziu a bola – apito do árbitro.
@@ -1213,10 +1213,10 @@
 1212	Recepção positiva
 1213	Erros próprios
 1214	Melhor do set
-1215	recetor – ataca a seguir
+1215	passador – ataca em seguida
 1216	Flutuante em suspensão
 1217	Flutuante em suspensão:
-1218	corrida curta e batida sem rotação: a bola flutua como no saque flutuante, mas vai mais rápido. Mais seguro que o saque em suspensão, mais perigoso que o flutuante normal.
+1218	corrida curta e batida sem rotação: a bola flutua como no saque flutuante, mas vai mais rápido. Mais seguro que o saque viagem, mais perigoso que o flutuante normal.
 1219	Substituição para o saque: {0} – entra {1} {2}
 1220	Substituição para o saque. {0} entra só para sacar.
 1221	{0}: volta {1} {2}
@@ -1234,7 +1234,7 @@
 1233	Enganado!
 1234	O central caiu na rápida – {0} finaliza contra bloqueio simples!
 1235	Ótimo levantamento! O bloqueio seguiu o central e {0} teve a rede livre.
-1236	Chutada de costas (slide)
+1236	China
 1237	Levanta o líbero
 1238	Levanta o oposto
 1239	Levanta o ponteiro
@@ -1259,37 +1259,37 @@
 1258	Treinador
 1259	Adjunto
 1260	nome e sobrenome
-1261	{0} é treinado por {1}, com {2} como adjunto.
+1261	O técnico de {0} é {1}, e o adjunto é {2}.
 1262	No banco de {0}: o treinador {1} e o adjunto {2}.
-1263	{0} é treinado por {1}.
+1263	O técnico de {0} é {1}.
 1264	No banco de {0}, o treinador {1}.
 1265	O técnico {0} reúne o time.
 1266	O treinador {0} tem algo a dizer aos jogadores.
 1267	{0} desenha algo no quadro.
-1268	📹 Challenge · {0} · {1} s
+1268	📹 Desafio · {0} · {1} s
 1269	último do set
 1270	restam 2
-1271	Decisão mantida · {0}: resta 1 challenge neste set
-1272	Decisão mantida · {0}: sem challenges neste set
-1273	Decisão mantida. {0} já usou os dois challenges neste set.
-1274	Challenges restantes:
-1275	os quadradinhos amarelos 📹 ao lado da sigla do time no placar. Cada challenge errado gasta um; depois de dois errados não dá para pedir revisão até o fim do set. A cada novo set voltam a ser dois.
+1271	Decisão mantida · {0}: resta 1 desafio neste set
+1272	Decisão mantida · {0}: sem desafios neste set
+1273	Decisão mantida. {0} já usou os dois desafios neste set.
+1274	Desafios restantes:
+1275	os quadradinhos amarelos 📹 ao lado da sigla do time no placar. Cada desafio errado gasta um; depois de dois errados não dá para pedir revisão até o fim do set. A cada novo set voltam a ser dois.
 1276	Treinadora
 1277	Adjunta
-1278	{0} é treinado por {1}, com {2} como adjunta.
-1279	{0} é treinado por {1}, com {2} como adjunto.
-1280	{0} é treinado por {1}, com {2} como adjunta.
-1281	{0} é treinado por {1}.
+1278	A técnica de {0} é {1}, e a adjunta é {2}.
+1279	A técnica de {0} é {1}, e o adjunto é {2}.
+1280	O técnico de {0} é {1}, e a adjunta é {2}.
+1281	A técnica de {0} é {1}.
 1282	No banco de {0}, a treinadora {1}.
 1283	A técnica {0} reúne o time.
 1284	A técnica {0} tem algo a dizer ao time.
 1285	Enviado: {0}.
 1286	Meus times
-1287	📤 Compartilhar todas
-1288	Não foi possível abrir o compartilhamento – use «Copiar» em Importar / exportar.
-1289	times para Spike Six 🏐 No jogo: Times e elencos → Importar / exportar → «De arquivo» (ou cole a mensagem inteira) → Importar.
-1290	um torneio para Spike Six 🏐 No jogo: Times e elencos → Importar / exportar → «De arquivo» (ou cole a mensagem inteira) → Importar. Depois escolha-o na lista do Torneio.
-1291	uma liga para Spike Six 🏐 No jogo: Times e elencos → Importar / exportar → «De arquivo» (ou cole a mensagem inteira) → Importar. Depois escolha-a na lista da Liga.
+1287	📤 Compartilhar todos
+1288	Não foi possível abrir o compartilhamento – use “Copiar” em Importar / exportar.
+1289	times para Spike Six 🏐 No jogo: Times e elencos → Importar / exportar → “Do arquivo” (ou cole a mensagem inteira) → Importar.
+1290	um torneio para Spike Six 🏐 No jogo: Times e elencos → Importar / exportar → “Do arquivo” (ou cole a mensagem inteira) → Importar. Depois escolha-o na lista do Torneio.
+1291	uma liga para Spike Six 🏐 No jogo: Times e elencos → Importar / exportar → “Do arquivo” (ou cole a mensagem inteira) → Importar. Depois escolha-a na lista da Liga.
 1292	Feito: {0}.
 1293	baixa
 1294	média
@@ -1316,31 +1316,31 @@
 1315	Verde
 1316	Arco-íris
 1317	bola
-1318	rasto
+1318	rastro
 1319	título
 1320	nível
 1321	Desbloqueado
-1322	até ao nível
+1322	até o nível
 1323	próximo
 1324	nív.
 1325	Bola
-1326	Rasto após um ataque forte
+1326	Rastro após um ataque forte
 1327	vitória
 1328	jogo online
 1329	liga
 1330	torneio
 1331	Jogue uma partida
-1332	Faça pelo menos 4 ases em uma partida
+1332	Faça pelo menos 4 aces em uma partida
 1333	Faça pelo menos 5 pontos de bloqueio em uma partida
 1334	Um jogador seu marca pelo menos 15 pontos em uma partida
 1335	Vença uma partida em melhor de 3 ou 5 sets
 1336	Vença 5 partidas
 1337	Jogue 8 partidas
-1338	Faça 15 ases
+1338	Faça 15 aces
 1339	Faça 20 pontos de bloqueio
 1340	Vença 3 partidas em Difícil ou Especialista
 1341	Vença 12 sets
-1342	Termina uma liga ou um torneio
+1342	Termine uma liga ou um torneio
 1343	dia
 1344	dias
 1345	dias seguidos
@@ -1363,30 +1363,30 @@
 1362	Imparável
 1363	Jogue 30 dias seguidos
 1364	Plano semanal
-1365	Conclui um desafio semanal
-1366	Atinge o nível 10
+1365	Conclua um desafio semanal
+1366	Atinja o nível 10
 1367	⭐ Nível
 1368	🔥 Maior sequência de vitórias
 1369	📅 Maior sequência de dias
 1370	🏐 Mais pontos de um jogador num jogo
-1371	🎯 Mais ases num jogo
-1372	🧱 Mais blocos num jogo
+1371	🎯 Mais aces num jogo
+1372	🧱 Mais bloqueios num jogo
 1373	💥 Maior vitória num set
 1374	🏆 Jogos ganhos
 1375	🥇 Ligas e torneios ganhos
 1376	Amigo
 1377	Você
-1378	Compete com amigos
+1378	Disputa com amigos
 1379	Seu apelido
 1380	ex. Kasia
-1381	Desafia um amigo
+1381	Desafie um amigo
 1382	Carregar recordes de um amigo
-1383	Lideras em
+1383	Você lidera em
 1384	de
 1385	recordes
 1386	Envie seus recordes a um amigo – quando ele enviar os dele, vocês vão vê-los aqui lado a lado.
 1387	Digite primeiro um apelido.
-1388	meus recordes no Spike Six. Consegue bater? Carregue-os na Vitrine.
+1388	meus recordes no Spike Six. Consegue bater? Carregue-os na Galeria de troféus.
 1389	Estes não são recordes do Spike Six.
 1390	Recordes carregados
 1391	Sem conexão – a lista de pacotes aparece quando o celular estiver online.
@@ -1399,9 +1399,9 @@
 1398	Baixando…
 1399	🌐 Pacotes de times
 1400	Clubes fictícios com liga e copa para baixar. De vez em quando aparecem novos.
-1401	8 clubes femininos fictícios da montanha, liga e taça.
-1402	8 clubes fictícios do litoral, liga e taça.
-1403	Pacote de exemplo – 8 clubes fictícios, liga e taça.
+1401	8 clubes femininos fictícios da montanha, liga e copa.
+1402	8 clubes fictícios do litoral, liga e copa.
+1403	Pacote de exemplo – 8 clubes fictícios, liga e copa.
 1404	🔔 Lembrete de desafios
 1405	Ative as notificações do Spike Six nas configurações do celular.
 1406	todos os dias às
@@ -1410,14 +1410,14 @@
 1409	Lembrar você uma vez por dia dos novos desafios e da sequência? (Dá para mudar nas Configurações.)
 1410	Lembrete: todos os dias às
 1411	🔔 Lembretes
-1412	Ver na Vitrine
+1412	Ver na Galeria de troféus
 1413	Sem anúncios
 1414	Times e jogadores próprios sem limite
 1415	Designer de uniformes e logos para cada time
 1416	Ginásios próprios
 1417	Ligas e torneios próprios
 1418	Pacotes de ligas e times para enviar a amigos
-1419	Bola e rasto de platina
+1419	Bola e rastro de platina
 1420	Grátis fica o jogo todo: partidas, liga, torneio, online, desafios, níveis, pacotes para baixar e um time próprio.
 1421	O Premium é comprado no app Android Spike Six (Google Play).
 1422	Comprar Premium
@@ -1425,18 +1425,18 @@
 1424	Privacidade dos anúncios
 1425	ativo
 1426	Você tem Premium. Obrigado!
-1427	Premium de presente – obrigado por jogares desde o início!
-1428	A abrir o Google Play…
+1427	Premium de presente – obrigado por jogar desde o início!
+1428	Abrindo o Google Play…
 1429	Pagamento pendente – o Premium será ativado quando o Google confirmar.
 1430	A compra não foi concluída.
 1431	O Google Play está indisponível – tente mais tarde.
-1432	A verificar compras…
+1432	Verificando compras…
 1433	Premium ativo.
 1434	Não foi encontrada a compra Premium nesta conta Google.
 1435	Premium ativo – obrigado!
 1436	Sem anúncios com Premium – Configurações
 1437	Ver um anúncio
-1438	XP a dobrar
+1438	XP em dobro
 1439	Na versão grátis você tem um time próprio
 1440	Editar mais times faz parte do Premium.
 1441	Mais times são criados com o Premium.
@@ -1471,10 +1471,10 @@
 1470	Ambos os braços
 1471	Franja curta
 1472	Penteado para trás
-1473	Risca ao meio
+1473	Repartido no meio
 1474	Despenteado
 1475	Faux hawk
-1476	Caracóis com degradê
+1476	Cachos com degradê
 1477	Sem Premium você pode jogar com o time do seu amigo
 1478	jogos (como adversário – sem limite).
 1479	Partidas de convidado com o time do seu amigo esgotadas
@@ -1504,13 +1504,13 @@
 1503	checando toque na rede
 1504	TOQUE NA REDE
 1505	SEM TOQUE NA REDE
-1506	CHALLENGE · BLOQUEIO
-1507	CHALLENGE · REDE
-1508	Challenge para parar o jogo: {0}
-1509	Um challenge para parar o jogo! O técnico de {0} pede revisão, embora tudo parecesse claro – provavelmente só para cortar a sequência do rival.
-1510	Um challenge para parar o jogo! A técnica de {0} pede revisão, embora tudo parecesse claro – provavelmente só para cortar a sequência do rival.
-1511	Parece um challenge para parar o jogo – o técnico de {0} dá um respiro ao time.
-1512	Parece um challenge para parar o jogo – a técnica de {0} dá um respiro ao time.
+1506	DESAFIO · BLOQUEIO
+1507	DESAFIO · REDE
+1508	Desafio para parar o jogo: {0}
+1509	Um desafio para parar o jogo! O técnico de {0} pede revisão, embora tudo parecesse claro – provavelmente só para cortar a sequência do rival.
+1510	Um desafio para parar o jogo! A técnica de {0} pede revisão, embora tudo parecesse claro – provavelmente só para cortar a sequência do rival.
+1511	Parece um desafio para parar o jogo – o técnico de {0} dá um respiro ao time.
+1512	Parece um desafio para parar o jogo – a técnica de {0} dá um respiro ao time.
 1513	Na fita!
 1514	A bola raspou na fita!
 1515	Fita… e cai!
@@ -1618,16 +1618,16 @@
 1617	Este não é um arquivo do Spike Six.
 1618	a liga / o torneio “{0}”
 1619	ligas e torneios: {0}
-1620	(equipes: {0})
-1621	a equipe “{0}”
-1622	equipes: {0}
+1620	(times: {0})
+1621	o time “{0}”
+1622	times: {0}
 1623	Um amigo enviou {0}. Adicionar ao jogo?
 1624	Termine primeiro a partida online.
 1625	O arquivo do seu amigo está esperando – vamos perguntar depois da partida.
-1626	uma equipe para o Spike Six 🏐 Tem o app? Toque no arquivo e escolha Spike Six – a equipe é adicionada sozinha. No navegador: Equipes e elencos → Importar / exportar → cole esta mensagem inteira → Importar.
-1627	equipes para o Spike Six 🏐 Tem o app? Toque no arquivo e escolha Spike Six – as equipes são adicionadas sozinhas. No navegador: Equipes e elencos → Importar / exportar → “Do arquivo” → Importar.
-1628	um torneio para o Spike Six 🏐 Tem o app? Toque no arquivo e escolha Spike Six – o torneio é adicionado sozinho. No navegador: Equipes e elencos → Importar / exportar → “Do arquivo” → Importar. Depois escolha-o em Torneio na lista.
-1629	uma liga para o Spike Six 🏐 Tem o app? Toque no arquivo e escolha Spike Six – a liga é adicionada sozinha. No navegador: Equipes e elencos → Importar / exportar → “Do arquivo” → Importar. Depois escolha-a em Liga na lista.
+1626	um time para o Spike Six 🏐 Tem o app? Toque no arquivo e escolha Spike Six – o time é adicionado sozinho. No navegador: Times e elencos → Importar / exportar → cole esta mensagem inteira → Importar.
+1627	times para o Spike Six 🏐 Tem o app? Toque no arquivo e escolha Spike Six – os times são adicionados sozinhos. No navegador: Times e elencos → Importar / exportar → “Do arquivo” → Importar.
+1628	um torneio para o Spike Six 🏐 Tem o app? Toque no arquivo e escolha Spike Six – o torneio é adicionado sozinho. No navegador: Times e elencos → Importar / exportar → “Do arquivo” → Importar. Depois escolha-o em Torneio na lista.
+1629	uma liga para o Spike Six 🏐 Tem o app? Toque no arquivo e escolha Spike Six – a liga é adicionada sozinha. No navegador: Times e elencos → Importar / exportar → “Do arquivo” → Importar. Depois escolha-a em Liga na lista.
 1630	Tirar as mãos
 1631	Mãos tiradas
 1632	Tirou as mãos!
@@ -1647,7 +1647,7 @@
 1646	🔁 O rival quer revanche – jogue!
 1647	Esperando o rival…
 1648	Seus jogadores – temporada
-1649	Jogue uma partida com sua equipe – aqui ficam as estatísticas dos jogadores da temporada inteira.
+1649	Jogue uma partida com seu time – aqui ficam as estatísticas dos jogadores da temporada inteira.
 1650	Temporada anterior
 1651	mais pontos
 1652	ataque
@@ -1695,8 +1695,8 @@
 1694	Melhor atacante
 1695	Melhor do set
 1696	A bloqueadora tocou na rede – falta!
-1697	A bloqueadora caiu para lá da linha central – falta.
-1698	Falta de pé! A sacadora pisou a linha final.
+1697	A bloqueadora caiu do outro lado da linha central – falta.
+1698	Invasão no saque! A sacadora pisou na linha de fundo.
 1699	A levantadora conduziu a bola – apito do árbitro.
 1700	Braço de ferro sobre a fita – melhor {0}!
 1701	Disputa e ponto – {0} mais forte no ar!
@@ -2000,7 +2000,7 @@
 1999	O público francês adora defesas espetaculares – aqui cada bola levantada ganha uma ovação.
 2000	O clube de Tours venceu a Liga dos Campeões em 2005 – o maior sucesso do vôlei de clubes francês.
 2001	Em 2024, em Paris, a França defendeu o ouro olímpico diante da sua torcida.
-2002	Em 2023 mais de noventa e dois mil pessoas assistiram num estádio a um jogo de vôlei universitário feminino – recorde mundial.
+2002	Em 2023 mais de noventa e duas mil pessoas assistiram num estádio a um jogo de vôlei universitário feminino – recorde mundial.
 2003	Num ginásio americano a música rola como no basquete – o DJ agita a galera a cada pedido de tempo.
 2004	Nos Estados Unidos milhões de estudantes jogam vôlei – um dos esportes escolares mais populares.
 2005	Em 2022 Liubliana foi sede do Mundial junto com a Polônia.
@@ -2033,3 +2033,4 @@
 2032	Auto: partida rápida curta
 2033	Completa
 2034	Parede sem arquibancada – logos (até 6)
+2035	recepções
