@@ -2144,3 +2144,7 @@
 2143	plays in an unfinished match
 2144	Finish or end the competition, then delete the team.
 2145	one player chooses "With friends" and "Create match", the other enters the shown code and chooses "Join". Each plays their own team and sees the court from their side. Works best on Wi-Fi.
+2146	Hide in-match text
+2147	Show in-match text
+2148	In-match text on
+2149	In-match text off
