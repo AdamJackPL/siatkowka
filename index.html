@@ -3406,10 +3406,12 @@ function wantReplay(team, why) {
   if (demo || NET.live || TUT.on) return; // v3.08: w samouczku i treningu bez powtórek; ostatnia ciekawa akcja zostaje do udostępnienia także przy wyłączonych powtórkach
   const big = /As serwisowy|Blok punktowy|Obicie bloku/.test(why), kill = /Skuteczny atak|Sprytna kiwka/.test(why);
   if (big || state !== 'point' || REC.atk >= 4 || (kill && Math.random() < .35)) REC.want = {t: now, team, side: why === 'As serwisowy!' ? 'end' : 'side', sv: ball.server ? ball.server.t : serveTeam};
+  // v3.27: czysty as przy linii lub w róg – na końcu powtórki kamera jak w challenge'u nad śladem piłki
+  if (REC.want && why === 'As serwisowy!' && !ball.recBy && Math.abs(ball.x) <= HW + .1 && Math.abs(ball.z) <= HL + .1 && (HW - Math.abs(ball.x) < .8 || HL - Math.abs(ball.z) < 1.1)) REC.want.land = {x: ball.x, z: ball.z};
 }
 function startReplay() {
   const w = REC.want; REC.want = null;
-  const t1 = w.t + .35, t0 = Math.max(REC.rallyT0 - .2, w.t - 2.7);
+  const t1 = w.t + (w.land ? 1.7 : .35), t0 = Math.max(REC.rallyT0 - .2, w.t - 2.7);
   if (!REC.buf.length || REC.buf[0].n > t0 + .5) return;
   { const a0 = Math.max(REC.rallyT0 - .3, w.t - 18, REC.buf[0].n), buf = REC.buf.filter(s => s.n >= a0 - .3 && s.n <= t1 + .3); LASTREP = buf.length > 5 ? {t0: a0, t1, w, buf, sc: {score: [...score], sets: [...sets], setNo}} : null; } // film: cała akcja od zagrywki
   if (!REC.on) return;
@@ -3423,7 +3425,7 @@ function saveLive() {
 }
 function endReplay() {
   if (!REPLAY) return;
-  const S = REPLAY.save, wasRec = REPLAY.rec; REPLAY = null;
+  const S = REPLAY.save, wasRec = REPLAY.rec; REPLAY = null; if (chMark) chMark.visible = false;
   if (wasRec) repShareStop();
   ({state, stateT, now, serveTeam, setNo, lastWinner, pending, blockPlan, serveInfo, celeb, timeout, floats, banner, callout} = S);
   score = S.score; sets = S.sets;
@@ -3448,9 +3450,26 @@ function replayFrame(real) {
   for (const s of B) if (s.n > R.fxT && s.n <= R.rt) for (const e of s.fx) sfx(e[0], e[1]);
   R.fxT = R.rt;
 }
+function chMarkMake() { if (chMark) return chMark;
+  chMark = new T3.Group();
+  const m = (g, c) => { const o = new T3.Mesh(g, new T3.MeshBasicMaterial({color: c, transparent: true, depthWrite: false})); o.rotation.x = -Math.PI / 2; chMark.add(o); return o; };
+  chMark.userData = {dot: m(new T3.CircleGeometry(BV, 48), 0xffd400), ring: m(new T3.RingGeometry(BV * .8, BV * 1.04, 48), 0x0b1426), line: m(new T3.PlaneGeometry(.05, 7), 0xffffff)};
+  chMark.renderOrder = 3; scene.add(chMark); return chMark; }
 function replayCam(dt) {
   const R = REPLAY, b = ball;
   let px, py, pz;
+  if (R.w.land && R.rt > R.w.t - .5) { // as w róg: zjazd nad ślad piłki (jak Hawk-Eye w challenge'u)
+    const L = R.w.land, e0 = clamp((R.rt - (R.w.t - .5)) / 1, 0, 1), e = e0 * e0 * (3 - 2 * e0), sx = Math.sign(L.x) || 1, sz = Math.sign(L.z) || 1, onX = HW - Math.abs(L.x) < HL - Math.abs(L.z);
+    if (!R.hk) R.hk = {p: camera.position.clone(), l: R.cam ? new T3.Vector3(R.cam.lx, R.cam.ly, R.cam.lz) : new T3.Vector3(L.x, 0, L.z), f: camera.fov};
+    const tp = [L.x + sx * (onX ? 1.5 : .5), 2.1, L.z + sz * (onX ? .5 : 1.6)], H = R.hk;
+    camera.position.set(H.p.x + (tp[0] - H.p.x) * e, H.p.y + (tp[1] - H.p.y) * e, H.p.z + (tp[2] - H.p.z) * e);
+    camera.lookAt(H.l.x + (L.x - sx * .35 - H.l.x) * e, H.l.y * (1 - e), H.l.z + (L.z - sz * .5 - H.l.z) * e);
+    const f = H.f + (44 - H.f) * e; if (Math.abs(camera.fov - f) > .01) { camera.fov = f; camera.updateProjectionMatrix(); }
+    camera.updateMatrixWorld();
+    const M = chMarkMake(), U = M.userData, a = clamp((R.rt - R.w.t) / .25, 0, 1); M.visible = true; U.line.visible = false;
+    U.dot.position.set(L.x, .006, L.z); U.ring.position.set(L.x, .012, L.z); U.ring.renderOrder = 5; U.dot.renderOrder = 4; U.dot.material.opacity = .9 * a; U.ring.material.opacity = a;
+    return;
+  }
   if (R.w.side === 'block') { // z boku siatki, od strony atakującego, nisko przy rękach bloku – piłka przelatuje przez kadr
     const w = R.w, sx = w.bx > 0 ? 1 : -1;
     if (Math.abs(camera.fov - 34) > .01) { camera.fov = 34; camera.updateProjectionMatrix(); }
@@ -4202,6 +4221,11 @@ function planNext() {
     const tl = tauAt(BR), lp = tl != null ? posAt(tl) : cp;
     const out = Math.abs(lp.x) > HW + .15 || Math.abs(lp.z) > HL + .15;
     if (out && Math.random() < .55 + lvl(team).pass * .5) P.leave = true;
+    // v3.27: czysty as – zagrywka gracza tuż przy linii lub w róg: przyjmujący czasem nie zdąży (im mocniej, tym częściej)
+    if (!out && ball.kind === 'serve' && team === 1 && ball.server && ball.server.t === 0 && !NET.live && !TUT.on && !demo) {
+      const dx = HW - Math.abs(lp.x), dz = HL - Math.abs(lp.z), corner = dx < .6 && dz < 1.3, line = dx < .3 || dz < .4;
+      if ((corner || line) && Math.random() < (corner ? .28 : .12) + (ball.serveDiff || 0) * .22 + (ball.pw || 0) * .1 - lvl(team).pass * .08) P.noReach = true;
+    }
   }
   const tw = {x: cp.x, z: cp.z};
   if (type === 'attack' && safeO) { const back = team === 0 ? .15 : -.15; pl.gx = tw.x; pl.gz = tw.z + back; pl.spd = 6.4; pl.jumpPeak = -9; }
@@ -4217,6 +4241,7 @@ function planNext() {
     const back = team === 0 ? .15 : -.15;
     pl.gx = tw.x; pl.gz = tw.z + back; pl.spd = type === 'set' ? 7 : ball.kind === 'attack' ? (P.user ? 4.6 : 3.9) : 6.4;
     if (P.leave) { pl.gx = pl.x * .7 + tw.x * .3; pl.gz = pl.z * .7 + tw.z * .3; }
+    if (P.noReach) { pl.gx = pl.x * .35 + tw.x * .65; pl.gz = pl.z * .35 + tw.z * .65; pl.spd = 4.2; } // rzuca się, ale nie sięga
   }
   // piłka daleko w aucie (np. zagrywka 30 m w bok): zawodnik biegnie najwyżej do końca strefy wolnej, a nie przez całą halę
   pl.gx = clamp(pl.gx, -HW - 3.5, HW + 3.5); pl.gz = clamp(pl.gz, -HL - 5, HL + 5);
@@ -4678,6 +4703,7 @@ function processPending() {
     if (now >= P.tC) {
       pending = null;
       if (P.leave) { floatTxt(P.pl, 'Aut!'); return; }
+      if (P.noReach) return;
       if (P.type === 'pass') {
         const base = (ball.kind === 'serve' ? lvl(P.team).pass + .06 - ball.serveDiff * .3 : lvl(P.team).dig + ball.digMod) - (1 - (P.pl.st ?? 1)) * .12 + aD(P.pl, 'rec') - clutchErr(P.team);
         let q = clamp(base + rnd() * .38, 0, 1);
@@ -8431,13 +8457,8 @@ function chGeo() { // punkt upadku, najbliższy punkt linii, kierunek linii
 }
 function chCam(dt) {
   const R = CH.rev, G = chGeo(), tt = now - R.t0;
-  if (!chMark) {
-    chMark = new T3.Group();
-    const m = (g, c) => { const o = new T3.Mesh(g, new T3.MeshBasicMaterial({color: c, transparent: true, depthWrite: false})); o.rotation.x = -Math.PI / 2; chMark.add(o); return o; };
-    chMark.userData = {dot: m(new T3.CircleGeometry(BV, 48), 0xffd400), ring: m(new T3.RingGeometry(BV * .8, BV * 1.04, 48), 0x0b1426), line: m(new T3.PlaneGeometry(.05, 7), 0xffffff)};
-    chMark.renderOrder = 3; scene.add(chMark);
-  }
-  const U = chMark.userData; chMark.visible = true;
+  chMarkMake();
+  const U = chMark.userData; chMark.visible = true; U.line.visible = true;
   // ostra linia 5 cm nałożona na parkiet (tekstura podłogi jest za mało szczegółowa na takie zbliżenie); należy do boiska
   const lc = G.line - G.sg * .025;
   if (G.onX) { U.line.position.set(lc, .004, G.L.z); U.line.rotation.z = 0; } else { U.line.position.set(G.L.x, .004, lc); U.line.rotation.z = Math.PI / 2; }
