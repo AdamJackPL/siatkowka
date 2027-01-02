@@ -426,8 +426,7 @@ body:has(.ov:not([hidden]):not(#pause):not(#over):not(#subs)) #c{visibility:hidd
 @media (max-height:520px){#levels small,#setsSeg small,#ptsSeg small{font-size:11.5px}}
 #edRoster button.lkB::after{content:'✎';color:#fff;font-size:17px;text-shadow:0 0 3px #000,0 1px 2px #000}
 /* 7. mały telefon: „?” nie zasłania tytułu */
-@media (max-width:760px) and (orientation:landscape){#menuCorner #helpBtn{position:fixed;left:max(10px,env(safe-area-inset-left));top:max(8px,env(safe-area-inset-top));min-width:42px;min-height:38px}}
-</style>
+@media (max-width:760px) and (orientation:landscape){#menuCorner #helpBtn{position:fixed;left:max(10px,env(safe-area-inset-left));top:max(8px,env(safe-area-inset-top));min-width:42px;min-height:38px}}</style>
 </head>
 <body>
 <div id="rotMsg"><div class="rotIc">📱</div><b>Obróć telefon poziomo</b><span>Spike Six gra się w poziomie.</span><button class="go" id="rotFull">⛶ Pełny ekran w poziomie</button></div>
@@ -10609,9 +10608,10 @@ function hlLRender() {
       `<div class="tlFoot"><small>${l4}</small><span class="tlQ"><button type="button" class="small" data-q="facts" data-id="${esc(o.id)}" title="${esc(TR('Ciekawostki o hali'))}">💬${fa ? ' ' + fa : ''}</button><button type="button" class="small" data-q="prev" data-id="${esc(o.id)}" title="${esc(TR('Podgląd'))}">👁</button></span></div></div>`;
   }).join('') : `<p class="lbl">${TR('Brak hal w tym widoku.')}</p>`;
 }
-function hlLOpen(id, q) { openHalls(id, 'list');
+function hlLOpen(id, q) { hlPrevList = false; openHalls(id, 'list');
   if (q === 'facts') setTimeout(() => { const f = $('hl_facts'); if (f) { f.scrollIntoView({block: 'center'}); f.focus(); } }, 80);
-  if (q === 'prev') setTimeout(() => $('hlPrev').click(), 80); }
+  if (q === 'prev') setTimeout(() => { $('hlPrev').click(); hlPrevList = true; }, 80); }
+let hlPrevList = false; // podgląd otwarty z listy (👁) – „Wróć” wraca do listy hal
 function openHalls(id, from = 'menu') {
   hlFrom = from; showOnly('halls'); $('hlMsg').textContent = '';
   hlSelFill(); hlLoad(id && (TEAMS.some(t => t.id === id) || venueById(id)) ? id : opts.my);
@@ -11024,7 +11024,7 @@ $('helpBtn').onclick = () => { showOnly('help'); window.hOpenReset(); };
   document.querySelectorAll('#halls .hlGrid input, #halls .hlGrid select, #halls .hlGrid textarea').forEach(el => el.addEventListener('change', hlRead));
   $('hlRand').onclick = () => { const t = hlT(hlId); edHall = {...autoHall(t, t.id + Math.random()), name: $('hl_name').value || undefined, city: $('hl_city').value || undefined, logo: edHall && edHall.logo || undefined, lg: edHall && edHall.lg || undefined}; for (const k in edHall) if (edHall[k] === undefined) delete edHall[k]; hlFill(t); hlDraftSync(); };
   $('hlAuto').onclick = () => { edHall = null; hlFill(hlT(hlId)); hlDraftSync(); };
-  hlCamWire(); $('hlPrev').onclick = () => hlPreview(true); $('hlBack').onclick = () => hlPreview(false);
+  hlCamWire(); $('hlPrev').onclick = () => hlPreview(true); $('hlBack').onclick = () => { hlPreview(false); if (hlPrevList) { hlPrevList = false; openHlList(); } };
   // suwak „Siła” przesuwa wszystkie cechy o tyle samo; ręczna zmiana cechy przelicza siłę drużyny
   $('edOvr').oninput = e => { const v = +e.target.value, d = v - edOvrPrev; edOvrPrev = v; $('edOvrV').textContent = v;
     document.querySelectorAll('#edRoster input.at').forEach(el => el.value = clamp((+el.value || 30) + d, 30, 99));
