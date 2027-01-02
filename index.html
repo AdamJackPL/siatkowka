@@ -26,7 +26,7 @@ body.rot{position:fixed;left:0;top:0;transform-origin:0 0}
 #rotMsg{display:none;position:fixed;inset:0;z-index:9999;background:#070d18;color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;font-size:18px}#rotMsg b{font-size:26px}#rotMsg span{opacity:.75}
 .rotIc{font-size:64px;animation:rotIc 2s ease-in-out infinite}@keyframes rotIc{0%,25%{transform:rotate(0)}55%,100%{transform:rotate(-90deg)}}
 body.portrait #rotMsg{display:flex}body.portrait #wrap{visibility:hidden}
-#wrap{position:relative;width:min(var(--W),calc(var(--H) * 1000 / 560));aspect-ratio:1000/560;background:#0a1020}
+#wrap{position:relative;width:min(var(--W),calc(var(--H) * 1250 / 560));height:min(var(--H),calc(var(--W) * 560 / 1000));background:#0a1020} /* v3.27 etap 6B: obraz meczu do 1250×560 (dłuższe telefony bez pasów) */
 #gl,#c{position:absolute;inset:0;display:block;width:100%;height:100%}
 #c{cursor:crosshair}
 .ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:clamp(6px,1.4vw,12px);background:#050a14d9;padding:12px;text-align:center;overflow:auto}
@@ -3449,7 +3449,7 @@ function replayCam(dt) {
   camera.position.set(c.x, c.y, c.z); camera.lookAt(c.lx, c.ly, c.lz); camera.updateMatrixWorld();
 }
 function drawReplay() {
-  ctx.fillStyle = '#000000b0'; ctx.fillRect(0, 0, 1000, 34); ctx.fillRect(0, 526, 1000, 34);
+  ctx.fillStyle = '#000000b0'; ctx.fillRect(-OX, 0, VW, 34); ctx.fillRect(-OX, 526, VW, 34);
   ctx.textBaseline = 'middle'; ctx.textAlign = 'left'; ctx.font = '22px "Disp", sans-serif';
   ctx.fillStyle = '#dc143c'; ctx.beginPath(); ctx.arc(440, 17, 7, 0, 7); ctx.fill();
   ctx.fillStyle = '#fff'; ctx.fillText(REPLAY && REPLAY.ch ? (REPLAY.ch === 'net' ? 'CHALLENGE · SIATKA' : 'CHALLENGE · BLOK') : 'POWTÓRKA', 456, 18);
@@ -5041,7 +5041,7 @@ function drawFlag(cc, x, y, w, h, g = ctx) {
 }
 function drawAnthem() {
   const A = ANTH; if (!A) return;
-  ctx.fillStyle = '#000000a0'; ctx.fillRect(0, 0, 1000, 30); ctx.fillRect(0, 530, 1000, 30);
+  ctx.fillStyle = '#000000a0'; ctx.fillRect(-OX, 0, VW, 30); ctx.fillRect(-OX, 530, VW, 30);
   const t = A.k >= 0 ? A.order[A.k] : null;
   ctx.textBaseline = 'middle';
   if (t != null && A.ph !== 'wait') {
@@ -5238,7 +5238,7 @@ function mvpCam(dt) {
 }
 function drawMvp() {
   const M = MV; if (!M) return;
-  ctx.fillStyle = '#000000a0'; ctx.fillRect(0, 0, 1000, 30); ctx.fillRect(0, 530, 1000, 30);
+  ctx.fillStyle = '#000000a0'; ctx.fillRect(-OX, 0, VW, 30); ctx.fillRect(-OX, 530, VW, 30);
   const a = clamp((now - M.t0 - .4) / .4, 0, 1), x0 = 30 - (1 - a) * 60, K = kit(M.w), m = M.m;
   const rr = (x, y, w, h, r) => { ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, w, h, r) : ctx.rect(x, y, w, h); };
   ctx.globalAlpha = a; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
@@ -5319,7 +5319,7 @@ function introStats(t, p) {
 }
 function drawIntro() {
   const I = INTRO; if (!I) return;
-  ctx.fillStyle = '#000000a0'; ctx.fillRect(0, 0, 1000, 30); ctx.fillRect(0, 530, 1000, 30);
+  ctx.fillStyle = '#000000a0'; ctx.fillRect(-OX, 0, VW, 30); ctx.fillRect(-OX, 530, VW, 30);
   ctx.textBaseline = 'middle';
   const cur = I.k >= 0 && !I.end ? I.list[I.k] : null;
   const rr = (x, y, w, h, r) => { ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, w, h, r) : ctx.rect(x, y, w, h); };
@@ -5762,13 +5762,15 @@ const powerAt = () => { const u = (now - chargeT0) / (serveJump ? .76 : serveJF 
 
 // ================= wejście =================
 const ov = document.getElementById('c'), ctx = ov.getContext('2d');
+// v3.27 etap 6B: szerokość logiczna obrazu VW (1000–1250); napisy i przyciski gry rysują się w środkowym pasie 0–1000 przesuniętym o OX
+var VW = 1000, OX = 0;
 const toLogical = e => {
   if (document.body.classList.contains('rot')) { // ekran obrócony programowo (telefon trzymany pionowo)
     const w = document.getElementById('wrap'), neg = document.body.classList.contains('rotN');
     const bx = (neg ? innerHeight - e.clientY : e.clientY) - w.offsetLeft, by = (neg ? e.clientX : innerWidth - e.clientX) - w.offsetTop;
-    return [bx / ov.clientWidth * 1000, by / ov.clientHeight * 560];
+    return [bx / ov.clientWidth * VW - OX, by / ov.clientHeight * 560];
   }
-  const r = ov.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * 1000, (e.clientY - r.top) / r.height * 560];
+  const r = ov.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * VW - OX, (e.clientY - r.top) / r.height * 560];
 };
 // telefon trzymany pionowo (albo z blokadą obrotu): gra obraca się sama i działa poziomo
 let ROT_G = 0; // kierunek grawitacji (x) – w którą stronę trzymany jest telefon przy blokadzie obrotu
@@ -8434,13 +8436,13 @@ function chCam(dt) {
 }
 const V = new T3.Vector3();
 function proj(x, y, z) {
-  V.set(x, y, z).project(camera); const sx = (V.x + 1) * 500, sy = (1 - V.y) * 280;
+  V.set(x, y, z).project(camera); const sx = V.x * VW / 2 + 500, sy = (1 - V.y) * 280;
   V.set(x, y + 1, z).project(camera);
   return {x: sx, y: sy, s: Math.abs(sy - (1 - V.y) * 280)};
 }
 const ray = new T3.Raycaster(), ground = new T3.Plane(new T3.Vector3(0, 1, 0), 0), hit = new T3.Vector3();
 function unproj(sx, sy) {
-  ray.setFromCamera({x: sx / 500 - 1, y: 1 - sy / 280}, camera);
+  ray.setFromCamera({x: (sx - 500) / (VW / 2), y: 1 - sy / 280}, camera);
   return ray.ray.intersectPlane(ground, hit) ? {x: hit.x, z: hit.z} : null;
 }
 
@@ -8935,10 +8937,10 @@ function drawCallout() {
   ctx.fillStyle = '#fff'; ctx.fillText(callout.t, 500, 25); ctx.globalAlpha = 1;
 }
 function drawOverlay() {
-  ctx.clearRect(0, 0, 1000, 560);
+  ctx.clearRect(-OX, 0, VW, 560);
   if (REPLAY) { hint = ''; if (!atkEl.hidden) atkEl.hidden = true; if (!chEl.hidden) hideChoices(); drawHud(); drawReplay(); updMgr(); return; }
   if (state === 'anthem' && ANTH) { drawAnthem(); drawCallout(); updMgr(); return; }
-  if (state === 'tour') { hint = ''; if (!atkEl.hidden) atkEl.hidden = true; ctx.fillStyle = '#000000b0'; ctx.fillRect(0, 0, 1000, 34); ctx.fillRect(0, 526, 1000, 34); drawHud(); drawCallout(); updMgr(); return; }
+  if (state === 'tour') { hint = ''; if (!atkEl.hidden) atkEl.hidden = true; ctx.fillStyle = '#000000b0'; ctx.fillRect(-OX, 0, VW, 34); ctx.fillRect(-OX, 526, VW, 34); drawHud(); drawCallout(); updMgr(); return; }
   if (state === 'warm' && WARM) { hint = ''; if (!atkEl.hidden) atkEl.hidden = true; drawWarm(); drawHud(); drawCallout(); updMgr(); return; }
   if (state === 'intro' && INTRO) { hint = ''; if (!atkEl.hidden) atkEl.hidden = true; drawIntro(); drawCallout(); updMgr(); return; }
   if (state === 'mvp' && MV) { hint = ''; if (!atkEl.hidden) atkEl.hidden = true; if (!chEl.hidden) hideChoices(); drawMvp(); updMgr(); return; }
@@ -8956,8 +8958,10 @@ function drawOverlay() {
 function resize() {
   const r = {width: ov.clientWidth, height: ov.clientHeight}, dpr = Math.min(2, devicePixelRatio || 1);
   ov.width = Math.round(r.width * dpr); ov.height = Math.round(r.height * dpr);
-  ctx.setTransform(ov.width / 1000, 0, 0, ov.height / 560, 0, 0);
+  VW = clamp(r.height ? 560 * r.width / r.height : 1000, 1000, 1250); OX = (VW - 1000) / 2;
+  ctx.setTransform(ov.width / VW, 0, 0, ov.height / 560, OX * ov.width / VW, 0);
   renderer.setSize(r.width, r.height, false);
+  if (Math.abs(camera.aspect - VW / 560) > 1e-3) { camera.aspect = VW / 560; camera.updateProjectionMatrix(); }
 }
 const ro = new ResizeObserver(resize); ro.observe(ov);
 let last = performance.now(), acc = 0, overAt = 0;
