@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Buduje folder www/ dla aplikacji z ../index.html (wersji przeglądarkowej):
-biblioteka 3D i czcionki lokalnie (gra działa bez internetu) + obsługa przycisku Wstecz."""
+biblioteka 3D i czcionki lokalnie (gra działa bez internetu) + obsługa przycisku Wstecz jest w grze (goBack)."""
 import os, re, shutil
 H = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(H, '..', 'index.html')
@@ -28,29 +28,8 @@ s = re.sub(r'<link href="https://fonts\.googleapis\.com/[^"]*" rel="stylesheet">
 s = s.replace('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js', 'lib/three.min.js')
 s = s.replace('https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js', 'lib/peerjs.min.js')
 assert 'googleapis' not in s and 'cdnjs' not in s and 'jsdelivr' not in s, 'zostały odnośniki do internetu'
-ANDROID = """<script>
-// Android: przycisk Wstecz — w menu zamyka aplikację, w grze pauzuje / wznawia
-(function () {
-  const App = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
-  if (!App) return;
-  const vis = id => { const e = document.getElementById(id); return e && !e.hidden; };
-  App.addListener('backButton', () => {
-    if (vis('subs')) document.getElementById('subsOk').click();
-    else if (vis('stats')) document.getElementById('statsBack').click();
-    else if (vis('settings')) document.getElementById('setBack').click();
-    else if (vis('help')) document.getElementById('helpBack').click();
-    else if (vis('setup')) document.getElementById('setupBack').click();
-    else if (vis('teams')) document.getElementById('edBack').click();
-    else if (vis('net')) document.getElementById('netBack').click();
-    else if (vis('hub')) document.getElementById('hubMenu').click();
-    else if (vis('over')) document.getElementById('toMenu2').click();
-    else if (vis('pause')) document.getElementById('resume').click();
-    else if (vis('menu')) App.exitApp();
-    else dispatchEvent(new KeyboardEvent('keydown', {key: 'Escape'}));
-  });
-})();
-</script>
-</body>"""
+ANDROID = '</body>'  # v3.27: Wstecz obsługuje gra (goBack w index.html); druga obsługa tutaj cofała dwa ekrany i zamykała grę
+
 assert s.count('</body>') == 1
 # PRÓBA nowego modelu zawodnika (tylko APK TEST, zmienna GLB=1): model .glb + wczytywanie i przeniesienie ruchu
 GP = os.path.join(W, 'glb-proba')

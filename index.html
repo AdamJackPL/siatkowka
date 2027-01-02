@@ -123,7 +123,7 @@ table.fx td{border:0;padding:1px 6px}
 .carStats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:8px}.carStats span{background:#ffffff10;border-radius:12px;padding:6px 8px;font-size:12px;opacity:.95}.carStats b{display:block;font-size:15px;margin-top:2px}
 .carMsg{background:#ffd84d1f;border:1px solid #ffd84d55;border-radius:12px;padding:8px 10px;font-size:13.5px;margin-bottom:8px}.carMsg ul{margin:4px 0 0;padding-left:18px}
 .carT td,.carT th{padding:3px 6px}.carT tr.sep td{border-top:2px solid #ffffff33}#carP{max-height:74vh;overflow-y:auto;text-align:left}#carP .row,#carP .tabs{justify-content:center}.carClubs{max-height:44vh}.carClubs button{opacity:1}
-button.ov.scr .backTop::before{content:'';position:absolute;left:-100vw;right:-100vw;top:-40px;bottom:-14px;background:linear-gradient(#0a1222 72%,#0a122200);z-index:-1;pointer-events:none}.backTop{position:sticky;top:0;align-self:flex-start;z-index:6;flex:none;margin:0 0 -42px;min-height:38px;padding:4px 14px;background:#16243df2;box-shadow:0 2px 10px #0006}
+.backTop{position:sticky;top:0;align-self:flex-start;z-index:6;flex:none;margin:0 0 -42px;min-height:38px;padding:4px 14px;background:#16243df2;box-shadow:0 2px 10px #0006}
 .shead{position:sticky;top:-12px;z-index:6;background:#15223a;margin-left:-6px;margin-right:-6px;padding:6px;border-radius:14px}
 #tutCard{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(440px,88vw);background:#0f1b31f5;color:#fff;border:2px solid #ffd84d;border-radius:18px;padding:14px 18px 16px;z-index:60;text-align:center;box-shadow:0 10px 40px #000a}
 #tutBar{position:fixed;left:50%;top:calc(6px + env(safe-area-inset-top));transform:translateX(-50%);background:#0f1b31e6;color:#ffd84d;border:1.5px solid #ffd84d;border-radius:12px;padding:3px 14px;font:800 14px Nunito,sans-serif;z-index:40;pointer-events:none}
@@ -347,6 +347,27 @@ body.photo #wrap > *:not(#gl):not(#photoBar):not(#photoPad) { visibility: hidden
 .fri details{margin-top:8px}.fri summary{cursor:pointer;opacity:.85;font-weight:700}.fri .off{color:#ffb35c}.refBox input.nc{text-transform:none}
 .refBox input { flex: 1; min-width: 180px; padding: 8px; border-radius: 8px; border: 1px solid #fff4; background: #0006; color: #fff; text-transform: uppercase; }
 .refSt { display: flex; gap: 10px; flex-wrap: wrap; font-size: 13px; opacity: .8; } .refSt .on { opacity: 1; color: #8ef0b0; }
+
+/* v3.27: poprawki menu na telefonie (menu-poprawki.css) */
+/* Spike Six – wygoda menu na telefonie (wczytać po głównych stylach) */
+/* 1. ciemny pas pod „‹ Wróć” po przewinięciu (w starej regule był błędny selektor „button.ov.scr”) */
+.ov.scr .backTop::before{content:'';position:absolute;left:-100vw;right:-100vw;top:-40px;bottom:-10px;background:linear-gradient(#0a1222 80%,#0a122200);z-index:-1;pointer-events:none}
+.ov .backTop,.ov .saveTop{min-height:42px}
+/* 2. wynik meczu pokazowego nie przebija pod „‹ Wróć” */
+body:has(.ov:not([hidden]):not(#pause):not(#over):not(#subs)) #c{visibility:hidden}
+/* 3. Zapisz zawsze pod ręką w edytorze drużyny */
+.saveTop{position:sticky;top:0;align-self:flex-end;z-index:6;flex:none;margin:0 0 -46px;padding:4px 18px}
+.saveTop[hidden]{display:none}body.kb .saveTop{display:none}
+/* 4. wygląd zawodnika: większy przycisk, na początku wiersza */
+#edRoster button.lkB{width:38px;height:38px}
+/* 5. projektant stroju: „Kobieta” nie chowa się pod „Gotowe” */
+@media (max-height:520px){#kitDlg .kitView{flex-wrap:nowrap;max-width:none}#kitDlg .kitView button{font-size:12.5px;padding:4px 8px;min-width:0;white-space:nowrap}}
+/* 6. większe przyciski w menu głównym, gdy jest na nie miejsce */
+@media (min-height:360px) and (max-height:520px) and (min-width:761px){#menu .row.small button{min-height:42px;padding:6px 12px}#menuCorner button{min-height:40px;min-width:42px}#sexSw button{min-height:36px;padding:4px 16px}#menu{gap:5px}}
+@media (max-height:520px){#levels small,#setsSeg small,#ptsSeg small{font-size:11.5px}}
+#edRoster button.lkB::after{content:'✎';color:#fff;font-size:17px;text-shadow:0 0 3px #000,0 1px 2px #000}
+/* 7. mały telefon: „?” nie zasłania tytułu */
+@media (max-width:760px) and (orientation:landscape){#menuCorner #helpBtn{position:fixed;left:max(10px,env(safe-area-inset-left));top:max(8px,env(safe-area-inset-top));min-width:42px;min-height:38px}}
 </style>
 </head>
 <body>
@@ -9011,7 +9032,7 @@ const OVS = ['menu', 'setup', 'fmt', 'settings', 'ctry', 'help', 'cabS', 'car', 
 const showOnly = id => { { const sp = $('shelfP'); if (sp) sp.hidden = true; } OVS.forEach(o => { const e = $(o), was = !e.hidden; e.hidden = o !== id; if (o === id && !was) e.scrollTop = 0; }); ADS.place(id); };
 // ---- nawigacja wstecz: przycisk „‹” na każdym ekranie, systemowy Wstecz w Androidzie i klawisz Esc ----
 const BACKS = {premS: 'premBack', pkS: 'pkBack', mapDlg: 'mapCancel', clubDlg: 'clCancel', kitDlg: 'kitCancel', lookDlg: 'lkCancel', subs: 'subsOk', settings: 'setBack', stats: 'statsBack', pause: 'resume', over: 'toMenu2', help: 'helpBack', cabS: 'cabBack', teams: 'edBack', halls: 'hlClose',
-  net: 'netBack', hub: 'hubMenu', fmt: 'fmtBack', setup: 'setupBack', car: 'carBack'};
+  net: 'netBack', hub: 'hubMenu', fmt: 'fmtBack', setup: 'setupBack', car: 'carBack', ctry: 'ctryBack'};
 function backTarget() {
   if (!$('hlBack').hidden) return 'hlBack';
   for (const [ov, btn] of Object.entries(BACKS)) { const e = $(ov); if (e && !e.hidden && $(btn) && !$(btn).hidden) return btn; }
@@ -9019,6 +9040,8 @@ function backTarget() {
 }
 let backExitT = 0;
 function goBack() {
+  if (TXE.box && !TXE.box.hidden) return txeClose(); // v3.27: najpierw zamyka duże pole tekstu
+  { const c = $('tutCard'), ok = $('tutOk'); if (c && !c.hidden && ok) return ok.click(); } // karta samouczka: „Rozumiem”
   const t = backTarget(); if (t) return $(t).click();
   if (state !== 'menu' && $('menu').hidden) return togglePause();
   const App = window.Capacitor?.Plugins?.App; if (!App) return;
@@ -9238,6 +9261,9 @@ function addBackButtons() {
     // dolny przycisk powrotu dublowałby ten u góry: chowamy go (zostaje w DOM, bo obsługuje go też systemowy „wstecz”)
     const bb = $(BACKS[ov]), row = bb && bb.parentElement;
     if (bb) { if (row && row.classList.contains('row') && row.children.length === 1) row.style.display = 'none'; else bb.style.display = 'none'; } }
+  // v3.27: „Zapisz” w edytorze drużyny zawsze pod ręką (przy „‹ Wróć”)
+  { const o = $('edSave'), b = document.createElement('button'); b.className = 'saveTop go small'; b.textContent = TRx('Zapisz'); b.onclick = () => o.click(); $('teams').querySelector('.backTop').after(b); o.style.display = 'none';
+    new MutationObserver(() => { b.hidden = o.disabled; }).observe(o, {attributes: true, attributeFilter: ['disabled']}); }
   try { window.Capacitor?.Plugins?.App?.addListener('backButton', goBack); } catch (e) {}
 }
 // ================= reklamy =================
@@ -9997,10 +10023,10 @@ function edKindFill(v) {
   $('edKind').value = v;
 }
 function edRoster(ps) {
-  $('edRoster').innerHTML = '<tr><th>Poz.</th><th>Nr</th><th class="nm">Imię i nazwisko</th>' + ATTR_KEYS.map(k => `<th title="${ATTR_PL[k]}">${ATTR_AB[k]}</th>`).join('') + '<th title="Ocena ogólna na tej pozycji">OCN</th><th title="Wzrost w cm">CM</th><th title="Wygląd">👤</th><th title="' + TR('Ciekawostki o zawodniku dla komentatora') + '">💬</th></tr>' + (edLooks = ps.map(p => p.look || null), edFacts = ps.map(p => p.facts ? [...p.facts] : []), ps).map((p, i) => {
+  $('edRoster').innerHTML = '<tr><th>Poz.</th><th title="Wygląd">👤</th><th>Nr</th><th class="nm">Imię i nazwisko</th>' + ATTR_KEYS.map(k => `<th title="${ATTR_PL[k]}">${ATTR_AB[k]}</th>`).join('') + '<th title="Ocena ogólna na tej pozycji">OCN</th><th title="Wzrost w cm">CM</th><th title="' + TR('Ciekawostki o zawodniku dla komentatora') + '">💬</th></tr>' + (edLooks = ps.map(p => p.look || null), edFacts = ps.map(p => p.facts ? [...p.facts] : []), ps).map((p, i) => {
     const r = ROSTER_ALL[i], a = p.a || fixAttrs(null, r, +$('edOvr').value || 80, edId + ':' + p.no + ':' + p.name), w = ROLE_W[r];
-    return `<tr${i === 7 ? ' class="bench"' : ''}><td class="nm" title="${i >= 7 ? 'rezerwa: ' : ''}${ROLE_PL[r]}"><span translate="no">${roleSh(r)}</span>${i >= 7 ? '<i>rez.</i>' : ''}</td><td><input class="no" type="number" min="1" max="99" value="${p.no}" data-i="${i}"></td><td><input class="pn" maxlength="30" value="${esc(p.name)}" data-i="${i}"></td>` +
-      ATTR_KEYS.map(k => `<td><input class="at${w[k] ? ' key' : ''}" type="number" inputmode="numeric" min="30" max="99" value="${a[k]}" data-i="${i}" data-k="${k}"></td>`).join('') + `<td class="ocn" data-i="${i}">${plRating(a, r)}</td><td><input class="hg" type="number" inputmode="numeric" min="150" max="225" value="${p.h || defH(edId + ':' + p.name, r)}" data-i="${i}"></td><td>${lkBtn(i, p.name)}</td><td>${pfBtn(i)}</td></tr>`;
+    return `<tr${i === 7 ? ' class="bench"' : ''}><td class="nm" title="${i >= 7 ? 'rezerwa: ' : ''}${ROLE_PL[r]}"><span translate="no">${roleSh(r)}</span>${i >= 7 ? '<i>rez.</i>' : ''}</td><td>${lkBtn(i, p.name)}</td><td><input class="no" type="number" min="1" max="99" value="${p.no}" data-i="${i}"></td><td><input class="pn" maxlength="30" value="${esc(p.name)}" data-i="${i}"></td>` +
+      ATTR_KEYS.map(k => `<td><input class="at${w[k] ? ' key' : ''}" type="number" inputmode="numeric" min="30" max="99" value="${a[k]}" data-i="${i}" data-k="${k}"></td>`).join('') + `<td class="ocn" data-i="${i}">${plRating(a, r)}</td><td><input class="hg" type="number" inputmode="numeric" min="150" max="225" value="${p.h || defH(edId + ':' + p.name, r)}" data-i="${i}"></td><td>${pfBtn(i)}</td></tr>`;
   }).join('');
   edOvrPrev = +$('edOvr').value;
 }
@@ -10507,8 +10533,8 @@ $('helpBtn').onclick = () => { showOnly('help'); drillFill(); $('help').querySel
   $('helpBack').onclick = () => showOnly('menu');
   $('daily').onclick = e => { if (e.target.closest('.dXp')) $('cabBtn').click(); };
   // „Znajomi”: Gablota przewinięta do znajomych (profil online) albo do rywalizacji na rekordy
-  $('friBtn').onclick = () => { $('cabBtn').click(); requestAnimationFrame(() => { const P = $('cabP'), el = P.querySelector('.fri') || P.querySelector('.riv'); if (el) P.scrollTop = Math.max(0, el.offsetTop - P.offsetTop - 50); }); };
-  $('cabBtn').onclick = () => { $('cabP').innerHTML = cabHTML(); rivWire(); showOnly('cabS'); $('cabP').scrollTop = 0; friSync(); };
+  $('friBtn').onclick = () => { $('cabBtn').click(); document.querySelector('#cabS h1').textContent = TRx('🤝 Znajomi'); $('cabClr').hidden = true; requestAnimationFrame(() => { const P = $('cabP'), el = P.querySelector('.fri') || P.querySelector('.riv'); if (el) P.scrollTop = Math.max(0, el.offsetTop - P.offsetTop - 50); }); };
+  $('cabBtn').onclick = () => { document.querySelector('#cabS h1').textContent = TRx('🏆 Gablota'); $('cabClr').hidden = false; $('cabP').innerHTML = cabHTML(); rivWire(); showOnly('cabS'); $('cabP').scrollTop = 0; friSync(); };
   $('cabP').addEventListener('click', friClick);
   $('cabP').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'refIn') { e.preventDefault(); $('refGo').click(); e.target.blur(); } });
   $('cabP').addEventListener('click', e => {
