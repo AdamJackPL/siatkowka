@@ -2964,7 +2964,7 @@ function makeSnap() {
     pe: P ? {sj: P.sj || undefined, dp: window.__setDump && __setDump(P) ? 1 : undefined, tC: P.tC, tm: P.team, ty: P.type, i: teams[P.team].indexOf(P.pl), u: P.user ? 1 : 0, r: P.remote ? 1 : 0, tp: P.tap != null ? 1 : 0, cp: P.cp ? [r3(P.cp.x), r3(P.cp.y || 0), r3(P.cp.z)] : null} : null,
     bp: BP ? {tm: BP.team, bl: BP.blockers.map(p => teams[BP.team].indexOf(p)), tA: BP.tA, u: BP.user ? 1 : 0, r: BP.remote ? 1 : 0, tp: BP.tap != null ? 1 : 0} : null,
     si: S ? {s: pIdx(S.srv), te: S.tossEnd, u: S.user ? 1 : 0, r: S.remote ? 1 : 0, tp: S.tapT != null ? 1 : 0, tg: [r3(S.target.x), r3(S.target.z)], pw: r3(S.power), j: S.jump ? 1 : 0, jf: S.jf ? 1 : 0, sh: S.short ? 1 : 0} : null,
-    ce: c ? {tm: c.team, sy: c.style, t0: c.t0, sc: pIdx(c.scorer), cen: [r3(c.cen.x), r3(c.cen.z)], mo: c.mood, pa: [...c.partner].map(([a, b]) => [...pIdx(a), ...pIdx(b)]), sd: c.side} : null,
+    ce: c ? {bk: c.blk ? 1 : undefined, sl: c.sl ? [r3(c.sl.t0), r3(c.sl.x), r3(c.sl.z), r3(c.sl.ux), r3(c.sl.uz)] : undefined, tm: c.team, sy: c.style, t0: c.t0, sc: pIdx(c.scorer), cen: [r3(c.cen.x), r3(c.cen.z)], mo: c.mood, pa: [...c.partner].map(([a, b]) => [...pIdx(a), ...pIdx(b)]), sd: c.side} : null,
     to: timeout ? {tm: timeout.team, c: timeout.cen.map(q => [r3(q.x), r3(q.z)])} : null};
 }
 function netSnapshot() {
@@ -3023,7 +3023,8 @@ function applySnap(s0, s1, f, mir) {
   } else serveInfo = null;
   const ce = s0.ce;
   if (ce) {
-    if (!celeb || celeb.t0 !== ce.t0) celeb = {team: T(ce.tm), style: ce.sy, t0: ce.t0, scorer: pl(ce.sc), cen: {x: M(ce.cen[0]), z: M(ce.cen[1])}, mood: ce.mo, partner: new Map(), side: ce.sd};
+    if (!celeb || celeb.t0 !== ce.t0) celeb = {team: T(ce.tm), style: ce.sy, t0: ce.t0, scorer: pl(ce.sc), cen: {x: M(ce.cen[0]), z: M(ce.cen[1])}, mood: ce.mo, partner: new Map(), side: ce.sd,
+      blk: !!ce.bk, sl: ce.sl ? {t0: ce.sl[0], x: M(ce.sl[1]), z: M(ce.sl[2]), ux: M(ce.sl[3]), uz: M(ce.sl[4])} : undefined};
     celeb.partner = new Map(); for (const q of ce.pa) celeb.partner.set(teams[T(q[0])][q[1]], teams[T(q[2])][q[3]]);
   } else celeb = null;
   timeout = s0.to ? {team: T(s0.to.tm), cen: (mir ? [s0.to.c[1], s0.to.c[0]] : s0.to.c).map(q => ({x: M(q[0]), z: M(q[1])}))} : null;
@@ -5468,7 +5469,7 @@ function planCeleb(team, big) {
   const scorer = lt && lt.t === team && lt.zone !== 1 ? lt : ps.filter(isFront)[Math.floor(Math.random() * 3)] || ps[0];
   const sl = toW(team, scorer.x, scorer.z);
   const cen = {x: clamp(sl.x, -2.6, 2.6), z: clamp(sl.z, 2.2, 5)};
-  const c = {team, style, t0: now, scorer, cen: toW(team, cen.x, cen.z), mood: {}, partner: new Map(), side: Math.sign(sl.x) || 1};
+  const c = {team, style, t0: now, scorer, cen: toW(team, cen.x, cen.z), mood: {}, partner: new Map(), side: Math.sign(sl.x) || 1, blk: ball.kind === 'block'};
   const loser = teams[1 - team];
   loser.forEach((p, i) => { c.mood[p.num] = LOSER_MOODS[(i + Math.floor(Math.random() * 6)) % 6]; setGoal(p, ...xz(toW(1 - team, p.x, p.z)), 1.2); });
   // własny błąd: winowajca podnosi rękę „przepraszam”, najbliższy kolega go wspiera brawami
@@ -5490,7 +5491,7 @@ function planCeleb(team, big) {
     for (const m of mids) { m.x = clamp(m.x, -4, 4); m.z = clamp(m.z, 1, 7.8); }
     for (const [pi, [A, B]] of pairs.entries()) {
       const mx = mids[pi].x, mz = mids[pi].z;
-      setGoal(A, mx - .32, mz, 4.2); setGoal(B, mx + .32, mz, 4.2);
+      setGoal(A, mx - .43, mz, 4.2); setGoal(B, mx + .43, mz, 4.2); // v3.27: dłonie nowych modeli się spotykają
       c.partner.set(A, B); c.partner.set(B, A);
     }
   } else if (style === 'converge') {
@@ -5508,6 +5509,14 @@ function planCeleb(team, big) {
   } else if (style === 'roar') {
     others.forEach((p, i) => { const a = i / 5 * Math.PI * 2; setGoal(p, sl.x + Math.cos(a) * 1.15, clamp(sl.z + Math.sin(a) * .9, .6, 8.5), 3.6); });
     c.cen = {x: scorer.x, z: scorer.z};
+  }
+  // v3.27: ślizg na kolanach po wygranym secie i meczu (nowe modele)
+  if (big && window.ZawodnikWyglad && ZawodnikWyglad.droga('slizg', 9) > 0) {
+    let dx = -sl.x, dz = 4.6 - sl.z; const L = Math.hypot(dx, dz); if (L < .5) { dx = c.side; dz = 0; } else { dx /= L; dz /= L; }
+    const ex = clamp(sl.x + dx * 2.6, -4.2, 4.2), ez = clamp(sl.z + dz * 2.6, 1.2, 8), A = toW(team, sl.x, sl.z), B = toW(team, ex, ez), d = Math.hypot(B.x - A.x, B.z - A.z) || 1;
+    c.sl = {t0: now, x: A.x, z: A.z, ux: (B.x - A.x) / d, uz: (B.z - A.z) / d}; setGoal(scorer, sl.x, sl.z, 1);
+    others.forEach((p, i) => { const a = (i / 5 - .5) * 3.6 + Math.atan2(-dz, -dx), rr = 1.15 + (i % 2) * .35; setGoal(p, clamp(ex + Math.cos(a) * rr, -4.3, 4.3), clamp(ez + Math.sin(a) * rr, .8, 8.6), 4.6); });
+    c.cen = B;
   }
   celeb = c;
 }
@@ -8371,7 +8380,7 @@ function render3D(dt) {
     r.yaw += dy * (1 - Math.exp(-dt * 8)); r.yaw = Math.atan2(Math.sin(r.yaw), Math.cos(r.yaw));
     r.g.rotation.y = r.yaw;
     if (window.__glbOv) window.__glbOv(p, t, i, r, {now, dt, P, sinceA, celebrating, state, isBlocker, isAttacker, serving, srvJump: !!(serveInfo && serveInfo.srv === p && serveInfo.jump), tossT: state === 'toss' ? now - stateT : null,
-      cel: celebrating ? celeb : null, win: celebrating && celeb ? celeb.team === p.t : null, celT: celeb ? now - celeb.t0 : 0, anth: state === 'anthem' && !!ANTH && ANTH.k >= 0 && ANTH.order[ANTH.k] === t && ANTH.ph === 'play'}); // próbny model .glb (tylko wersja TEST)
+      cel: celeb, win: celebrating && celeb ? celeb.team === p.t : null, celT: celeb ? now - celeb.t0 : 0, anth: state === 'anthem' && !!ANTH && ANTH.k >= 0 && ANTH.order[ANTH.k] === t && ANTH.ph === 'play'}); // próbny model .glb (tylko wersja TEST)
   });
   // strefa zmian: zmieniony środkowy albo libero
   for (const t of [0, 1]) {
