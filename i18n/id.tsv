@@ -103,7 +103,7 @@
 102	Salin
 103	Salin tautan
 104	Kaus
-105	Cepat
+105	Quick
 106	Ada yang bergabung…
 107	Libero
 108	Terbaik
@@ -119,7 +119,7 @@
 118	Pertandingan: {0} (tuan rumah mengatur durasinya di menu).
 119	Menu
 120	Messenger
-121	Kekuatan
+121	Keras
 122	Minimal harus tersisa dua tim.
 123	Di lapangan
 124	Tempel skuad dulu atau pilih file.
@@ -142,7 +142,7 @@
 141	ONLINE · {0} ms
 142	Block-out
 143	Block-out!
-144	Kena blok, keluar!
+144	Block-out!
 145	Bertahan! Ketuk saat lingkaran menutup
 146	Putar ponselmu ke posisi mendatar,
 147	Online
@@ -159,9 +159,9 @@
 158	Bola jatuh di antara para pemain.
 159	Bola masuk
 160	Bola nyangkut di net
-161	Pukulan
+161	Terarah
 162	Pukulan terarah!
-163	Toss…
+163	Melambungkan bola…
 164	Serangan keras – {0}!
 165	Di luar antena
 166	Level
@@ -266,7 +266,7 @@
 265	Melanjutkan pertandingan
 266	Skuad sendiri:
 267	Italia
-268	Suara aktif
+268	Nyalakan suara
 269	Dari file
 270	Jump serve
 271	3:0 dan 3:1 memberi 3 poin, 3:2 memberi 2, dan yang kalah 2:3 dapat 1.
@@ -288,18 +288,18 @@
 287	Buat pertandingan
 288	Pergantian pemain untuk {0}. {1} masuk.
 289	Pergantian: {0} – {1} {2} masuk, {3} keluar
-290	Cadangan
+290	Pergantian
 291	Pergantian di set ini: {0} dari 6 · pemain cadangan menggantikan pemain di posisi yang sama
 292	Pemenang:
 293	atau masukkan kode
 294	memukul bola keluar
 295	memukul bola ke net
 296	opposite
-297	menyerang
+297	serangan
 298	sampai 15 poin
 299	sampai 25 poin
 300	best of 3 set
-301	siapa cepat 3 set
+301	menang 3 set lebih dulu
 302	ketuk saat lawan menyerang.
 303	grup dan final
 304	satu pemain memilih "Online" lalu "Buat pertandingan", yang lain memasukkan kode yang muncul dan memilih "Gabung". Masing-masing memainkan timnya sendiri dan melihat lapangan dari sisinya. Paling lancar di Wi-Fi.
@@ -311,7 +311,7 @@
 310	liga
 311	main pakai kode
 312	di antara reli kamu bisa meminta time-out (2 per set) – ini memutus momentum lawan dan memberi waktu istirahat – atau mengganti pemain yang lelah (6 pergantian per set). Pemain yang lelah menyerang lebih lemah. Setelah reli yang keren kamu akan melihat replay – ketuk untuk melewatinya (matikan di menu jeda).
-313	kekuatan
+313	keras
 314	mouse sebagai pengganti jari. Spasi: tahan dan lepas (kekuatan servis), lalu tekan di saat yang tepat. Tombol 1–6 memilih toss, Q/W/E/R jenis serangan, P untuk jeda.
 315	pakai kode
 316	di awal
@@ -343,7 +343,7 @@
 342	di kanan pilih jenisnya:
 343	pemain berlari sendiri ke arah bola, dan kamu ketuk saat lingkaran menutup. Jangan sentuh bola yang akan out!
 344	ubah ▾
-345	{0} tim, setengah kompetisi. {1}
+345	{0} tim, semua saling bertemu. {1}
 346	{0} kelelahan – lakukan pergantian (⇄)
 347	{0} menuntaskan serangan!
 348	{0} sudah {1} {2} beruntun!
@@ -352,14 +352,14 @@
 351	{0} mulai kehabisan tenaga.
 352	Servis {0} gagal.
 353	{0} mencetak poin lewat servis!
-354	{0} dengan tip yang cerdik!
+354	{0} melakukan tip yang cerdik!
 355	{0} di garis servis.
 356	{0} menghentikan serangan dengan blok!
 357	{0} – juara!
 358	{0}. Poin untuk {1}.
 359	{0}: sentuhan {1}/3
 360	· (tanpa iklan sendiri – bawaan)
-361	· Posisimu: {0}
+361	· Peringkatmu: {0}
 362	· liga
 363	· turnamen
 364	Mudah
@@ -543,7 +543,7 @@
 542	Ibu kota Belanda adalah Amsterdam, meski pemerintahannya berada di Den Haag.
 543	Set · poin per set
 544	1 set sampai {0} poin
-545	best of: menang {0} set lebih dulu, set sampai {1} poin
+545	menang {0} set lebih dulu, set sampai {1} poin
 546	Menang 2:0 memberi 3 poin, 2:1 memberi 2, dan yang kalah 1:2 dapat 1.
 547	poin
 548	set
@@ -1173,7 +1173,7 @@
 1172	Tempat kustom
 1173	Komentator juga akan mengatakan:
 1174	Profil klub disimpan.
-1175	m
+1175	jt
 1176	rb
 1177	sekitar
 1178	tidak ada
@@ -1187,7 +1187,7 @@
 1186	Penerima lemah
 1187	Bola nyebrang!
 1188	Bola nyebrang langsung dihajar!
-1189	Bola gratis!
+1189	Free ball!
 1190	Sentuh net
 1191	Sentuh net!
 1192	Pelanggaran garis tengah
@@ -1232,8 +1232,8 @@
 1231	Adu kuat di atas pita net – {0} lebih kuat!
 1232	Duel di atas net dan poin – {0} lebih unggul di udara!
 1233	Tertipu!
-1234	Middle blocker memukul quick – {0} menuntaskannya melawan single block!
-1235	Toss yang hebat! Blok mengikuti middle dan {0} mendapat net yang bersih.
+1234	Middle blocker lawan terkecoh quick – {0} menuntaskannya melawan single block!
+1235	Toss yang hebat! Blok mengikuti middle dan {0} bisa memukul tanpa adangan blok.
 1236	Slide
 1237	Libero memberi toss
 1238	Opposite memberi toss
@@ -1386,7 +1386,7 @@
 1385	rekor
 1386	Kirim rekormu ke teman – saat dia mengirim balik rekornya, kamu akan melihatnya berdampingan di sini.
 1387	Masukkan nama panggilan dulu.
-1388	rekor Spike Six-ku. Bisa kalahkan? Muat di Ruang trofi.
+1388	rekor Spike Six-ku. Bisa kalahkan? Muat di Lemari trofi.
 1389	Ini bukan rekor Spike Six.
 1390	Rekor dimuat
 1391	Tidak ada koneksi – daftar paket akan muncul saat ponselmu online.
@@ -1410,7 +1410,7 @@
 1409	Ingatkan sekali sehari tentang tantangan baru dan hari beruntunmu? (Bisa diubah di Pengaturan.)
 1410	Pengingat: setiap hari pukul
 1411	🔔 Pengingat
-1412	Lihat di Ruang trofi
+1412	Lihat di Lemari trofi
 1413	Tanpa iklan
 1414	Tim dan pemain sendiri tanpa batas
 1415	Desainer jersey dan logo untuk setiap tim
@@ -1518,7 +1518,7 @@
 1517	Bola menggelinding di pita net lalu jatuh – poin untuk {0}!
 1518	Pita net membantu – ace untuk {0}! Para penerima tak punya peluang.
 1519	Kamu dari mana?
-1520	Negaramu jadi tuan rumah: timnas yang kamu pakai di awal, suporter dengan warnanya, peta di profil klub, dan hall. Bahasa diatur terpisah.
+1520	Negaramu jadi tuan rumah: timnas yang kamu pakai di awal, suporter dengan warnanya, peta di profil klub, dan arena. Bahasa diatur terpisah.
 1521	🌍 Negara lain
 1522	Negara lain
 1523	🏳 Negaramu
@@ -1555,12 +1555,12 @@
 1554	Rekomendasi ini sudah dihitung.
 1555	Rekomendasi dihitung! Teman yang direkomendasikan: {0}.
 1556	kursi
-1557	Selamat datang di Flying Saucer! Arena bundar di bawah kubah datar ini adalah legenda – saat penuh, dindingnya bergetar karena gemuruh penonton.
+1557	Selamat datang di Piring Terbang! Arena bundar di bawah kubah datar ini adalah legenda – saat penuh, dindingnya bergetar karena gemuruh penonton.
 1558	Selamat datang di Ginásio do Sol! Kawah oval dan enam belas ribu suara – di sini voli terdengar seperti karnaval.
-1559	Selamat datang di Palazzetto Azzurro! Hall dua tingkat yang rapat dengan lantai kayu – suporter duduk tepat di atas lapangan.
+1559	Selamat datang di Palazzetto Azzurro! Arena dua tingkat yang rapat dengan lantai kayu – suporter duduk tepat di atas lapangan.
 1560	Selamat datang di Arena Sakura! Arena modern yang terang dan penonton yang bertepuk tangan untuk setiap dig.
 1561	Selamat datang di {0}! Tribunnya menampung {1} penonton.
-1562	Flying Saucer
+1562	Piring Terbang
 1563	Selamat datang di {0}!
 1564	Tribunnya menampung {0} penonton.
 1565	Arena bundar di bawah kubah datar – saat penuh, dindingnya bergetar karena gemuruh penonton.
@@ -1568,7 +1568,7 @@
 1567	Dua tingkat tribun tepat di atas lapangan – suasana makin panas di setiap reli.
 1568	Dua tingkat tribun dan lantai kayu – suporter duduk tepat di atas lapangan.
 1569	Arena raksasa yang modern – ini bakal jadi tontonan seru.
-1570	Hall yang intim, setiap kata pelatih terdengar jelas.
+1570	Arena yang intim, setiap kata pelatih terdengar jelas.
 1571	Teman
 1572	Buat profil untuk menambah teman dan melihat level, rekor, dan pertandingan terbaru mereka secara langsung. Rekomendasi juga akan dihitung otomatis.
 1573	Buat profil
@@ -1700,11 +1700,11 @@
 1699	Tosser menahan bola – peluit berbunyi.
 1700	Adu kuat di atas pita net – {0} lebih kuat!
 1701	Duel di atas net dan poin – {0} lebih unggul di udara!
-1702	Middle blocker memukul quick – {0} menuntaskannya melawan single block!
+1702	Middle blocker lawan terkecoh quick – {0} menuntaskannya melawan single block!
 1703	Pita net membantu – ace untuk {0}! Para penerima tak punya peluang.
 1704	Pemain blok dengan cerdik menarik tangannya – pukulan {0} out!
 1705	{0} kelelahan – lakukan pergantian (⇄)
-1706	Toss yang hebat! Blok mengikuti middle dan {0} mendapat net yang bersih.
+1706	Toss yang hebat! Blok mengikuti middle dan {0} bisa memukul tanpa adangan blok.
 1707	Tarik tangan yang jitu! {0} mengincar block-out dan pukulannya out.
 1708	{0} menang!
 1709	Set point: {0}
@@ -1750,7 +1750,7 @@
 1749	Pilih kecepatan game. Kami sarankan Normal untuk awal. Kamu bisa mengubahnya kapan saja di Pengaturan.
 1750	🧹 Mulai dari awal
 1751	Menghapus tim, progres, dan pengaturan
-1752	Mulai dari awal? Tim, hall, liga, trofi, level, dan pengaturanmu akan dihapus (Premium tetap ada). Tindakan ini tidak bisa dibatalkan.
+1752	Mulai dari awal? Tim, arena, liga, trofi, level, dan pengaturanmu akan dihapus (Premium tetap ada). Tindakan ini tidak bisa dibatalkan.
 1753	rival berat
 1754	Simpan dengan Premium
 1755	Suka jersey ini? Simpan dan bermainlah dengannya bersama Premium.
@@ -1969,7 +1969,7 @@
 1968	Nanti
 1969	Liga Turki
 1970	Ibu kota Turki adalah Ankara, sedangkan kota terbesarnya, Istanbul, terletak di dua benua.
-1971	Tim putri Turki menjuarai Liga Bangsa-Bangsa dan Kejuaraan Eropa pada 2023.
+1971	Tim putri Turki menjuarai Nations League dan Kejuaraan Eropa pada 2023.
 1972	{0} menyambut para penggemar!
 1973	Piring Terbang dibuka pada tahun 1971 dan selama lebih dari setengah abad menjadi salah satu arena paling terkenal di Eropa.
 1974	Atapnya tergantung pada kabel baja – salah satu struktur pertama di dunia yang memakai prinsip tensegritas.
@@ -2028,8 +2028,9 @@
 2027	📺 Papan LED
 2028	Teks papan (maks. 8, pisahkan dengan koma)
 2029	mis. KLUB OLAHRAGA, TERIMA KASIH SUPORTER, TOKO
-2030	Kosongkan – papan seperti biasa (nama tim tuan rumah dan iklan game). Logo perusahaan aula muncul di antara teks.
+2030	Kosongkan – papan seperti biasa (nama tim tuan rumah dan iklan game). Logo perusahaan dari pengaturan arena muncul di papan, di antara teks.
 2031	🎬 Acara sebelum laga
 2032	Otomatis: laga cepat singkat
 2033	Lengkap
 2034	Dinding tanpa tribun – logo (maks. 6)
+2035	penerimaan
