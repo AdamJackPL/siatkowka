@@ -42,7 +42,7 @@
 41	Error en los datos del equipo:
 42	Error de saque – {0}.
 43	Challenge (revisión de vídeo):
-44	¡Challenge! {0} pide la revisión.
+44	¡Challenge! Revisión solicitada por {0}.
 45	Challenge: {0}
 46	¡Qué jugada!
 47	¡Qué jugada! {0} {1} en juego
@@ -87,18 +87,18 @@
 86	Nombre y apellido
 87	Importar / exportar
 88	Importar
-89	Versión del juego distinta: actualizad los dos.
+89	Versión del juego distinta: actualicen ambos.
 90	¿Cómo se juega?
 91	Un anuncio por línea:
 92	¡FINTA! Toca justo detrás de la red rival
 93	Finta
-94	Finta del colocador
+94	Finta coloc.
 95	¡Finta del colocador!
 96	Finta – ¡{0} encuentra el hueco!
 97	Jornada {0}
 98	Jornada {0} de {1}
-99	Ordenador:
-100	¡Fin del partido! Gana {0}, {1} a {2} en sets!
+99	Computadora:
+100	¡Fin del partido! ¡Gana {0}, {1} a {2} en sets!
 101	Continuar ·
 102	Copiar
 103	Copiar enlace
@@ -129,7 +129,7 @@
 128	No hay ningún partido con ese código. Revisa el código.
 129	No puedo leer el JSON:
 130	No llegó
-131	No se pudo conectar. Prueba en la misma red Wi-Fi o intercambiad los papeles.
+131	No se pudo conectar. Prueba en la misma red Wi-Fi o intercambien los papeles.
 132	No se pudieron cargar los gráficos 3D. Recarga la página.
 133	No se pudo cargar el módulo de red. Revisa internet.
 134	No encontré jugadores en el texto.
@@ -138,7 +138,7 @@
 137	Nueva liga
 138	Nuevo torneo
 139	Números
-140	¡TOCADA EN EL BLOQUEO! Toca ahora (apunta a la mano del bloqueador)
+140	¡TOQUE EN EL BLOQUEO! Toca ahora (apunta a la mano del bloqueador)
 141	ONLINE · {0} ms
 142	Toque en el bloqueo
 143	¡Toque en el bloqueo!
@@ -168,7 +168,7 @@
 167	Conexión perdida durante más de 30 segundos.
 168	Se ha interrumpido la conexión.
 169	¡Conectados! Esperando el inicio…
-170	Prepara el ataque: {0} (cambia a la derecha)
+170	Prepara el ataque: {0} (cámbialo en el panel derecho)
 171	Recepción (perfecta %)
 172	Recepción y defensa
 173	Recepción y defensa:
@@ -214,7 +214,7 @@
 213	¡Ataque ganador!
 214	Pantalón
 215	Finta astuta
-216	¡Listo! {0} aprovecha el bloqueo rival.
+216	¡Qué astucia! {0} aprovecha el bloqueo rival.
 217	¡Tarde!
 218	Tarde tras la recepción
 219	Estadísticas
@@ -310,7 +310,7 @@
 309	líbero por el central
 310	liga
 311	partido con código
-312	entre jugadas puedes pedir tiempo muerto (2 por set) – corta la racha del rival y da descanso – o cambiar a un jugador cansado (6 cambios por set). Los jugadores cansados atacan peor. Tras las buenas jugadas verás una repetición: toca para saltarla (se desactiva en la pausa).
+312	entre jugadas puedes pedir tiempo muerto (2 por set) – corta la racha del rival y da descanso – o cambiar a un jugador cansado (6 cambios por set). Los jugadores cansados atacan peor. Tras las buenas jugadas verás una repetición: toca para saltarla (puedes desactivarlas en la pausa).
 313	potente
 314	ratón en vez del dedo. Espacio: mantén y suelta (fuerza del saque), luego pulsa en el momento justo. Las teclas 1–6 eligen la colocación, Q/W/E/R el tipo de ataque, P pausa.
 315	con código
@@ -355,7 +355,7 @@
 354	¡{0} con una finta astuta!
 355	{0} en el saque.
 356	¡{0} frena el ataque con un bloqueo!
-357	¡{0}, campeones!
+357	¡{0} gana el título!
 358	{0}. Punto para {1}.
 359	{0}: toque {1}/3
 360	· (sin publicidad propia: predeterminada)
@@ -469,7 +469,7 @@
 468	Rápida
 469	Bien
 470	Fatal
-471	Pase de mano
+471	Balón fácil
 472	Partido
 473	set {0} ({1})
 474	📢 Anuncios del servidor
@@ -496,7 +496,7 @@
 495	¡Una gran fiesta del voleibol! {0} recibe a {1}.
 496	¡Las selecciones están listas! {0} contra {1}, ¡emociones garantizadas!
 497	¡Bienvenidos al partido {0} – {1}! ¡Promete ser un gran espectáculo!
-498	¡Buenas noches! Pabellón lleno, y por delante el partido {0} – {1}!
+498	¡Buenas noches! ¡Pabellón lleno y por delante el partido {0} – {1}!
 499	¡Empezamos! {0} contra {1}, ¡todo puede pasar!
 500	¡Sí!
 501	¡Punto!
@@ -562,7 +562,7 @@
 561	Color de piel
 562	Peinado
 563	Color de pelo
-564	Barba incipiente
+564	Vello facial
 565	Rasgos faciales
 566	Aleatorio
 567	Predeterminado
@@ -588,7 +588,7 @@
 587	¡Directo al defensor, imposible de controlar!
 588	¡El balón rebota en el defensor y se escapa!
 589	¡Ataque potente, el defensor no la controla!
-590	{0} km/h!
+590	¡{0} km/h!
 591	Rapado
 592	Tupé
 593	Rizos
@@ -661,7 +661,7 @@
 660	Fría (LED)
 661	Cálida
 662	{0} asientos
-663	🏟 Hala {0}
+663	🏟 Pabellón {0}
 664	🏟 Arena {0}
 665	Pabellón propio
 666	Pabellón automático (según el equipo)
@@ -790,7 +790,7 @@
 789	Último aviso: otra mala temporada significa el despido.
 790	La directiva despide al entrenador tras tres malas temporadas seguidas.
 791	🏆 ¡Campeones!
-792	{0} se retira – sube el canterano {1} ({2})
+792	{0} se retira – sube el canterano {1} ({2} años)
 793	Fichado {0}. Se va {1}.
 794	¿Terminar la carrera? Se perderá el progreso (los trofeos se quedan en la vitrina).
 795	 · carrera
@@ -818,7 +818,7 @@
 817	🛡 Defensa
 818	Igual que la recepción: toca cuando el anillo se cierre. Cuanto más preciso, mejor balón para tu colocador.
 819	🎛 Colocación
-820	Abajo elige quién recibe el balón («Izquierda», alto a la banda, es lo más seguro) y a la derecha el tipo de ataque: fuerte, colocado, finta o block-out.
+820	Abajo elige quién recibe el balón («Izquierda», alto a la banda, es lo más seguro) y a la derecha el tipo de ataque: potente, colocado, finta o toque en el bloqueo.
 821	💥 Ataque
 822	Cuando el anillo alrededor del balón se cierre, toca el punto del campo rival donde quieres golpear. Apunta a los huecos entre defensores.
 823	✋ Bloqueo
@@ -914,7 +914,7 @@
 913	¡En la diana!
 914	Tus jugadores rematan por turnos: toca el campo rival cuando el anillo se cierre
 915	Saca a la diana amarilla: toca cuando el anillo se cierre
-916	¡Calientes! 🔥
+916	¡Bien calentados! 🔥
 917	Calentamiento correcto
 918	Manos frías…
 919	mejor reflejo en el set #
@@ -956,7 +956,7 @@
 955	Rayas
 956	Sombreado
 957	Marco alrededor
-958	Ajedrez
+958	Damero
 959	Arcos
 960	Patrocinadores en la pista
 961	p. ej. EMPRESA, TIENDA (vacío = como vallas, «-» = ninguno)
@@ -994,9 +994,9 @@
 993	masculina
 994	¡Ataque potentísimo! ¡Punto para Polonia!
 995	{0} es hoy el máximo anotador, ya lleva # {1}.
-996	{0} es hoy un muro en la red: ¡ya # {1} de bloqueo!
+996	{0} es hoy un muro en la red: ¡ya lleva # {1} de bloqueo!
 997	{0} saca con peligro, ¡ya lleva # {1}!
-998	{0} defiende hoy como en trance, ¡ya # {1}!
+998	{0} defiende hoy como en trance: ¡ya lleva # {1}!
 999	{0} ya gana #:#, el rival tiene que cambiar algo.
 1000	¡Saludos a todos los aficionados en {0}!
 1001	¡Cerca de # aficionados en las gradas!
@@ -1102,7 +1102,7 @@
 1101	Paneles laterales
 1102	Mangas de color
 1103	Hombros y mangas
-1104	Galones
+1104	Espiga
 1105	Mitad y mitad
 1106	Degradado
 1107	Raya diplomática
@@ -1234,7 +1234,7 @@
 1233	¡Engañado!
 1234	El central picó con la rápida: ¡{0} remata ante bloqueo individual!
 1235	¡Gran colocación! El bloqueo se fue con el central y {0} tuvo la red libre.
-1236	Fija por detrás (slide)
+1236	Slide
 1237	Coloca el líbero
 1238	Coloca el opuesto
 1239	Coloca el receptor
@@ -1259,9 +1259,9 @@
 1258	Entrenador
 1259	Asistente
 1260	nombre y apellido
-1261	{0} lo dirige {1}, con {2} como asistente.
+1261	{1} dirige a {0}, con {2} como asistente.
 1262	En el banquillo de {0}: el entrenador {1} y su asistente {2}.
-1263	{0} lo dirige {1}.
+1263	{1} dirige a {0}.
 1264	En el banquillo de {0}, el entrenador {1}.
 1265	El entrenador {0} reúne al equipo.
 1266	El entrenador {0} tiene algo que decir a sus jugadores.
@@ -1276,10 +1276,10 @@
 1275	los cuadraditos amarillos 📹 junto a la abreviatura del equipo en el marcador. Cada challenge fallido gasta uno; tras dos fallidos no se puede pedir revisión hasta el final del set. En cada set nuevo vuelve a haber dos.
 1276	Entrenadora
 1277	Asistente
-1278	{0} lo dirige la entrenadora {1}, con {2} como asistente.
-1279	{0} lo dirige la entrenadora {1}, con {2} como asistente.
-1280	{0} lo dirige {1}, con {2} como asistente.
-1281	{0} lo dirige la entrenadora {1}.
+1278	La entrenadora {1} dirige a {0}, con {2} como asistente.
+1279	La entrenadora {1} dirige a {0}, con {2} como asistente.
+1280	El entrenador {1} dirige a {0}, con {2} como asistente.
+1281	La entrenadora {1} dirige a {0}.
 1282	En el banquillo de {0}, la entrenadora {1}.
 1283	La entrenadora {0} reúne al equipo.
 1284	La entrenadora {0} tiene algo que decir al equipo.
@@ -1384,7 +1384,7 @@
 1383	Vas en cabeza en
 1384	de
 1385	récords
-1386	Envía tus récords a un amigo: cuando te mande los suyos, los veréis aquí lado a lado.
+1386	Envía tus récords a un amigo: cuando te mande los suyos, los verán aquí uno al lado del otro.
 1387	Escribe primero un apodo.
 1388	mis récords en Spike Six. ¿Los superas? Cárgalos en la Vitrina.
 1389	No son récords de Spike Six.
@@ -1478,10 +1478,10 @@
 1477	Sin Premium puedes jugar con el equipo de tu amigo
 1478	partidos (como rival, sin límite).
 1479	Has agotado los partidos de invitado con el equipo de tu amigo
-1480	Con Premium la juegas sin límites.
+1480	Con Premium juegas con él sin límite.
 1481	También puedes convertirlo en tu único equipo gratuito. ¿Hacerlo?
 1482	Equipo de un amigo – partido de invitado
-1483	Número y nombre
+1483	Número y apellido
 1484	Estilo del número
 1485	Con contorno
 1486	Sombra 3D
@@ -1631,10 +1631,10 @@
 1630	Quitar las manos
 1631	Manos fuera
 1632	¡Quitó las manos!
-1633	Manos fuera – ¡fuera!
-1634	¡Bien quitadas las manos! {0} buscaba la toque y la mandó fuera.
+1633	Manos retiradas: ¡fuera!
+1634	¡Bien quitadas las manos! {0} buscaba el toque y la mandó fuera.
 1635	El bloqueador retira las manos con astucia: ¡{0} ataca fuera!
-1636	Manos arriba… ¡y fuera! Fuera de {0}.
+1636	Manos arriba… ¡y las quita! {0} la manda fuera.
 1637	Quitar las manos:
 1638	cuando el rival ataca contra tu bloqueo, el juego se ralentiza un momento y aparece el botón «✋ Quitar las manos». Si el balón va fuera, quita las manos: sin toque del bloqueo es error del atacante. Si va dentro, deja las manos, el bloqueo puede pararlo. La computadora también quita las manos a veces.
 1639	BLOQUEO
@@ -1731,13 +1731,13 @@
 1730	Liga neerlandesa
 1731	Pronto habrá paquetes de equipos para tu país.
 1732	🎓 Lección 1/5: Saque
-1733	Cada jugada empieza con el saque. Saca 2 veces para que la pelota caiga en la cancha rival. El resto de la jugada la juega la computadora por ti.
+1733	Cada jugada empieza con el saque. Saca 2 veces para que el balón caiga en el campo rival. El resto de la jugada la juega la computadora por ti.
 1734	🎓 Lección 2/5: Ataque
-1735	El rival saca, tu equipo recibe y arma solo. Tú atacas: remata 2 veces para que la pelota pase al lado rival.
+1735	El rival saca, tu equipo recibe y coloca solo. Tú atacas: remata 2 veces para que el balón pase al campo rival.
 1736	🎓 Lección 3/5: Bloqueo
-1737	Ahora te defiendes del ataque rival. Toca la pantalla en el momento del remate y tus bloqueadores saltarán. Toca la pelota con el bloqueo al menos una vez.
+1737	Ahora te defiendes del ataque rival. Toca la pantalla en el momento del remate y tus bloqueadores saltarán. Toca el balón con el bloqueo al menos una vez.
 1738	🎓 Lección 4/5: Recepción
-1739	El rival saca hacia ti. Recibe 2 saques con precisión para el armador: toca cuando el anillo alrededor de la pelota se cierre.
+1739	El rival saca hacia ti. Recibe 2 saques con precisión al colocador: toca cuando el anillo alrededor del balón se cierre.
 1740	🎓 Lección 5/5: Ritmo de juego
 1741	El juego se puede acelerar. Mira 3 jugadas cortas: ritmo normal, rápido y muy rápido. Luego elige el ritmo que prefieras (puedes cambiarlo después en Ajustes).
 1742	Recepción
@@ -1763,26 +1763,26 @@
 1762	Automático
 1763	activado
 1764	Tu teléfono no da abasto: activo el ahorro de batería (30 fps). Puedes cambiarlo en Ajustes.
-1765	Nuevo estadio
-1766	Estadio
-1767	+ Nuevo estadio
-1768	Eliminar estadio
-1769	¿Eliminar el estadio
-1770	Estadios sin equipo
-1771	Estadios de equipos (local)
-1772	Estadio sin equipo – elígelo en el formato del torneo
-1773	Nuevo estadio – ponle nombre y ciudad, luego elígelo en el formato del torneo.
+1765	Nuevo pabellón
+1766	Pabellón
+1767	+ Nuevo pabellón
+1768	Eliminar pabellón
+1769	¿Eliminar el pabellón
+1770	Pabellones sin equipo
+1771	Pabellones de equipos (local)
+1772	Pabellón sin equipo – elígelo en el formato del torneo
+1773	Nuevo pabellón – ponle nombre y ciudad, luego elígelo en el formato del torneo.
 1774	elígelo en el formato del torneo (grupos, semifinales, final)
-1775	Estadio de mi equipo
-1776	Estadios y ciudades
+1775	Pabellón de mi equipo
+1776	Pabellones y ciudades
 1777	Todo el torneo
 1778	En casa del local
 1779	Como todo el torneo
 1780	Grupo
-1781	Estructura del estadio
-1782	Campos vacíos = como en el tipo de gradas elegido. Así recreas un estadio real.
+1781	Estructura del pabellón
+1782	Campos vacíos = como en el tipo de gradas elegido. Así recreas un pabellón real.
 1783	Techo
-1784	Como el tipo de estadio
+1784	Como el tipo de pabellón
 1785	Plano con cerchas
 1786	Cúpula
 1787	Arqueado
@@ -1821,45 +1821,45 @@
 1820	Ventanas altas en las paredes
 1821	Claraboyas en el techo
 1822	Ventanas y claraboyas
-1823	Borrador – se recuperaron los cambios sin guardar. Guarda el estadio para jugar en él.
-1824	Los cambios sin guardar quedaron como borrador – volverán al abrir este estadio.
+1823	Borrador – se recuperaron los cambios sin guardar. Guarda el pabellón para jugar en él.
+1824	Los cambios sin guardar quedaron como borrador – volverán al abrir este pabellón.
 1825	Borrador – se recuperaron los cambios sin guardar.
 1826	Descartar
 1827	Se restauró la versión guardada del equipo.
-1828	Curiosidades del estadio para el comentarista – una por línea
+1828	Curiosidades del pabellón para el comentarista – una por línea
 1829	Partidos de invitado con equipos de amigos agotados
 1830	Juega con ellos sin límite en Premium.
 1831	También puedes elegir este equipo como tu único equipo gratuito
 1832	¿Elegirlo?
 1833	Equipos de amigos – partido de invitado
-1834	Estadios de amigos: partidos de invitado agotados – jugamos en un estadio automático. Todos los estadios en Premium.
-1835	Estadio de un amigo – partido de invitado
-1836	Sin Premium puedes jugar con equipos y estadios de amigos un total de
+1834	Pabellones de amigos: partidos de invitado agotados – jugamos en un pabellón automático. Todos los pabellones en Premium.
+1835	Pabellón de un amigo – partido de invitado
+1836	Sin Premium puedes jugar con equipos y pabellones de amigos un total de
 1837	📨 Enviar a un amigo
-1838	Listo: estadios añadidos
-1839	Elígelos en el formato del torneo (🏟 Estadios y ciudades) y en el editor de estadios.
-1840	el estadio «{0}»
-1841	estadios: {0}
-1842	un estadio para Spike Six 🏐 ¿Tienes la app? Toca el archivo y elige Spike Six – el estadio se añade solo. En el navegador: Equipos y plantillas → Importar / exportar → «Desde archivo» → Importar.
-1843	Estadios propios:
-1844	en «Estadios» recreas cualquier estadio: forma de las gradas, techo, pantallas, color de los asientos, pista, logos y curiosidades que lee el comentarista. Los estadios sin equipo se asignan a grupos, semifinales y final del torneo. «📨 Enviar a un amigo» envía el estadio como archivo.
+1838	Listo: pabellones añadidos
+1839	Elígelos en el formato del torneo (🏟 Pabellones y ciudades) y en el editor de pabellones.
+1840	el pabellón «{0}»
+1841	pabellones: {0}
+1842	un pabellón para Spike Six 🏐 ¿Tienes la app? Toca el archivo y elige Spike Six – el pabellón se añade solo. En el navegador: Equipos y plantillas → Importar / exportar → «Desde archivo» → Importar.
+1843	Pabellones propios:
+1844	en «Pabellones» recreas cualquier pabellón: forma de las gradas, techo, pantallas, color de los asientos, pista, logos y curiosidades que lee el comentarista. Los pabellones sin equipo se asignan a grupos, semifinales y final del torneo. «📨 Enviar a un amigo» envía el pabellón como archivo.
 1845	Borrador:
-1846	los cambios en los editores de equipos y estadios se guardan solos como borrador (📝 en la lista). Si sales sin «Guardar», volverán la próxima vez; «Descartar» recupera la versión guardada.
-1847	🤝 Partidos ilimitados con equipos y estadios de amigos
+1846	los cambios en los editores de equipos y pabellones se guardan solos como borrador (📝 en la lista). Si sales sin «Guardar», volverán la próxima vez; «Descartar» recupera la versión guardada.
+1847	🤝 Partidos ilimitados con equipos y pabellones de amigos
 1848	Partidos de invitado que te quedan con equipos de amigos
 1849	Después, el resto de esta competición lo jugarás con Premium o eligiendo este equipo como tu equipo gratuito. ¿Empezamos?
 1850	Un equipo de un amigo solo puede elegirse una vez como tu equipo gratuito – esa opción ya se usó. La edición está en Premium.
 1851	Copiar de…
-1852	Aspecto del estadio copiado – nombre y ciudad se mantienen. Cambia lo que quieras y guarda.
+1852	Aspecto del pabellón copiado – nombre y ciudad se mantienen. Cambia lo que quieras y guarda.
 1853	el torneo en curso
 1854	ajustes del torneo
-1855	El estadio está asignado a
-1856	Esos partidos se jugarán en el estadio del local.
+1855	El pabellón está asignado a
+1856	Esos partidos se jugarán en el pabellón del local.
 1857	Estrellas – Blancos
 1858	Estrellas – Marino
 1859	Partido de las Estrellas
 1860	Volver a la liga
-1861	¡Bienvenidos al Partido de las Estrellas! ¡Los mejores de la temporada {0} en un solo estadio!
+1861	¡Bienvenidos al Partido de las Estrellas! ¡Los mejores de la temporada {0} en un solo pabellón!
 1862	¡Gran fiesta del vóley – el Partido de las Estrellas! Aquí solo juegan las estrellas de la liga.
 1863	🎯 Entrenos
 1864	🎯 Entrenos – 10 intentos de un elemento, puntos y estrellas. ¡Supera tu récord!
@@ -1930,26 +1930,26 @@
 1929	Entreno excelente: ¡tres estrellas!
 1930	¡Red! Ese intento se pierde.
 1931	Red – intento perdido
-1932	Tus estadios – completo con nombre
-1933	Plantillas – solo aspecto
-1934	Estadio asignado
-1935	Pulsa «Guardar estadio» para aplicarlo.
-1936	Estadios propios de los equipos
-1937	Tu estadio
-1938	Estadio propio de
-1939	Estadio automático de
+1932	Tus pabellones – completo con nombre
+1933	Modelos – solo aspecto
+1934	Pabellón asignado
+1935	Pulsa «Guardar pabellón» para aplicarlo.
+1936	Pabellones propios de los equipos
+1937	Tu pabellón
+1938	Pabellón propio de
+1939	Pabellón automático de
 1940	Locales
 1941	Quitar
-1942	ningún equipo – estadio para torneos
+1942	ningún equipo – pabellón para torneos
 1943	Asignar equipo…
-1944	El equipo vuelve a jugar en su estadio
+1944	El equipo vuelve a jugar en su pabellón
 1945	juega en casa en
-1946	Estadio integrado en el equipo
-1947	Convertir en estadio aparte
-1948	Listo: el estadio ahora es aparte y
+1946	Pabellón integrado en el equipo
+1947	Convertir en pabellón aparte
+1948	Listo: el pabellón ahora es aparte y
 1949	juega allí en casa. También puedes asignarlo a otros equipos.
 1950	locales
-1951	Estadio propio del equipo
+1951	Pabellón propio del equipo
 1952	Curiosidades para el comentarista
 1953	Curiosidades de la competición para el comentarista – una por línea
 1954	Guardar curiosidades
@@ -2017,7 +2017,7 @@
 2016	El voleibol neerlandés es famoso por sus jugadores altos: los neerlandeses están entre las personas más altas del mundo.
 2017	Estambul es la verdadera capital del voleibol femenino: sus clubes han ganado muchas veces la Liga de Campeonas.
 2018	La afición turca silba y canta tan fuerte que los jugadores apenas oyen sus propias voces.
-2019	Ahora volvemos a eso – ¡ahora la jugada!
+2019	Luego volvemos a eso; ¡ahora, la jugada!
 2020	¡Volveremos a eso, que pasa algo en la pista!
 2021	¡Pero atención, se juega!
 2022	Curiosidades del jugador para el comentarista
@@ -2033,3 +2033,4 @@
 2032	Auto: partido rápido corto
 2033	Completa
 2034	Pared sin grada – logos (hasta 6)
+2035	recepciones
