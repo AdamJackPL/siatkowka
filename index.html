@@ -3417,7 +3417,8 @@ function replayFrame(real) {
   if (R.rec) { // film: chwila stopklatki na start (koder w telefonie rusza z opóźnieniem), akcja w normalnym tempie, końcówka w zwolnieniu, stopklatka na koniec
     if (R.hold0 > 0) R.hold0 -= real; else R.rt = Math.min(R.t1, R.rt + real * (R.rt < R.w.t - 1.2 ? 1 : .45));
     if (R.rt >= R.t1 && (R.hold1 -= real) <= 0) return endReplay();
-  } else { R.rt += real * (R.slow || .45); if (R.rt >= R.t1) return endReplay(); }
+  } else { // v3.27: zwykła powtórka szybciej – rozbieg prawie w normalnym tempie, zwolnienie dopiero przy kluczowym momencie (challenge bez zmian)
+    const k = R.slow ? R.slow : R.w && R.w.t != null && R.rt < R.w.t - .8 ? .9 : .55; R.rt += real * k; if (R.rt >= R.t1) return endReplay(); }
   const B = R.buf || REC.buf;
   let i = 0; while (i < B.length - 1 && B[i + 1].n <= R.rt) i++;
   const s0 = B[i], s1 = B[i + 1] && B[i + 1].n > s0.n ? B[i + 1] : null;
