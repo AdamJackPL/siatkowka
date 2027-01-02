@@ -2025,3 +2025,7 @@
 2024	Came through the club academy, has played here for 10 years.
 2025	In his free time he coaches kids at a youth school.
 2026	You have unsaved changes to the team. Save them now?
+2027	📺 LED boards
+2028	Board messages (up to 8, comma-separated)
+2029	e.g. SPORTS CLUB, THANK YOU FANS, SHOP
+2030	Leave empty – boards as before (home team name and game ads). The hall company logo appears between the messages.

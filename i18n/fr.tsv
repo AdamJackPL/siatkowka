@@ -2025,3 +2025,7 @@
 2024	Formé au club, il y joue depuis 10 ans.
 2025	Pendant son temps libre, il entraîne des enfants dans une école.
 2026	Tu as des modifications non enregistrées dans l'équipe. Les enregistrer maintenant ?
+2027	📺 Panneaux LED
+2028	Textes des panneaux (jusqu’à 8, séparés par des virgules)
+2029	ex. CLUB SPORTIF, MERCI LES SUPPORTERS, MAGASIN
+2030	Vide : panneaux comme avant (nom de l’équipe à domicile et pubs du jeu). Le logo de l’entreprise de la salle apparaît entre les textes.
