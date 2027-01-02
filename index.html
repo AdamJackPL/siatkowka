@@ -314,7 +314,7 @@ input,textarea,select{scroll-margin-top:56px}
 #edRoster input.at{width:44px;padding:4px 2px;text-align:center}
 #edRoster input.hg{width:52px;padding:4px 2px;text-align:center}
 #edRoster input.at.key{background:#ffd84d26;border-color:#ffd84d88}
-#clubDlg{z-index:40;background:#050a14f7}.clubP{width:min(760px,100%);box-sizing:border-box;text-align:left}.clTa{display:flex;flex-direction:column;gap:3px;margin:6px 0;font-size:13px}.clTa textarea{width:100%;box-sizing:border-box;background:#0d1626;color:#fff;border:1px solid #ffffff30;border-radius:8px;padding:6px;font:inherit;font-size:13px;resize:vertical}.clAuto{font-size:12px;opacity:.75;text-align:left}
+#clubDlg{z-index:40;background:#050a14f7}.clubP{width:min(760px,100%);box-sizing:border-box;text-align:left}.clTa{display:flex;flex-direction:column;gap:3px;margin:6px 0;font-size:13px}.clTa[hidden]{display:none!important}.clTa textarea{width:100%;box-sizing:border-box;background:#0d1626;color:#fff;border:1px solid #ffffff30;border-radius:8px;padding:6px;font:inherit;font-size:13px;resize:vertical}.clAuto{font-size:12px;opacity:.75;text-align:left}
 #ctryGrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;width:min(860px,96%)}#ctryGrid button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;font-size:clamp(11px,1.5vw,14px)}#ctryGrid button.on{outline:3px solid #ffd84d}#ctryGrid canvas{width:54px;height:36px;border-radius:3px}
 #mapDlg{z-index:45;padding:0;background:#0a1628;justify-content:flex-start;overflow:hidden;touch-action:none}#mapCv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
 .mapTop{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:min(420px,60vw);z-index:2}#mapQ{width:100%;box-sizing:border-box;padding:8px 12px;border-radius:10px;border:1px solid #ffffff40;background:#0d1626ee;color:#fff;font-size:15px}
@@ -5893,7 +5893,8 @@ addEventListener('change', maxLenFix, true); addEventListener('focusout', maxLen
 // v3.27: na telefonie dłuższe pola (ciekawostki, opisy) piszemy w dużym edytorze nad klawiaturą – w poziomie klawiatura zasłania prawie cały ekran
 const TXE = {el: null, box: null, ta: null};
 function txeFit() { if (!TXE.box || TXE.box.hidden) return; const vv = window.visualViewport, B = TXE.box.style; B.height = Math.round(vv ? vv.height : innerHeight) + 'px'; B.top = Math.round(vv ? vv.offsetTop : 0) + 'px'; B.left = Math.round(vv ? vv.offsetLeft : 0) + 'px'; B.width = Math.round(vv ? vv.width : innerWidth) + 'px'; B.right = 'auto'; }
-function txeClose() { const el = TXE.el; if (!el) return; TXE.el = null; TXE.box.hidden = true; el.dispatchEvent(new Event('change', {bubbles: true})); if (document.activeElement === TXE.ta) TXE.ta.blur(); }
+function txeClose() { const el = TXE.el; if (!el) return; TXE.el = null; TXE.box.hidden = true; el.dispatchEvent(new Event('change', {bubbles: true})); if (document.activeElement === TXE.ta) TXE.ta.blur();
+  setTimeout(() => { if (scrollY || scrollX || document.documentElement.scrollTop || document.body.scrollTop) { scrollTo(0, 0); document.documentElement.scrollTop = document.body.scrollTop = 0; } }, 300); } // v3.27: strona nie zostaje przesunięta po zamknięciu klawiatury
 function txeOpen(el) {
   if (!TXE.box) { const b = TXE.box = document.createElement('div'); b.id = 'txEd'; b.hidden = true;
     b.innerHTML = '<div class="txH"><span></span><button type="button" class="txSay" hidden>🔊 ' + TR('Posłuchaj') + '</button><button type="button" class="txOk">' + TR('Gotowe') + '</button></div><textarea autocapitalize="sentences" autocorrect="on" spellcheck="true" autocomplete="on"></textarea>'; document.body.append(b);
