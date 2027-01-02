@@ -9429,6 +9429,11 @@ function addBackButtons() {
     new MutationObserver(() => { b.hidden = o.disabled; }).observe(o, {attributes: true, attributeFilter: ['disabled']});
     // kropka przy „Zapisz”, gdy są niezapisane zmiany (to samo porównanie co przy „Wróć”)
     setInterval(() => { if ($('teams').hidden) return; let d = false; try { const t0 = teamById(edId); d = !!(t0 && !t0.srv && edBase && !edLoading && JSON.stringify(edCollect()) !== edBase); } catch (e) {} b.classList.toggle('dirty', d); }, 700); }
+  // v3.27: pływające „Zapisz halę” jak w edytorze drużyn (kropka = niezapisane zmiany)
+  { const o = $('hlSave'), b = document.createElement('button'); b.className = 'saveTop go small'; b.id = 'hlSaveTop'; b.textContent = TRx('Zapisz'); b.onclick = () => o.click();
+    const bt = $('halls').querySelector('.backTop'); if (bt) bt.after(b); else $('hlH1').before(b); o.style.display = 'none';
+    new MutationObserver(() => { b.hidden = o.disabled; }).observe(o, {attributes: true, attributeFilter: ['disabled']}); b.hidden = o.disabled;
+    setInterval(() => { if ($('halls').hidden) return; let d = false; try { d = !!hlDirty() || hlFresh === hlId; } catch (e) {} b.classList.toggle('dirty', d); }, 700); }
   try { window.Capacitor?.Plugins?.App?.addListener('backButton', goBack); } catch (e) {}
 }
 // ================= reklamy =================
