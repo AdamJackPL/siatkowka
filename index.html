@@ -5053,7 +5053,7 @@ function drawAnthem() {
     if (A.ph === 'play' && A.buf[A.k] === 0) { ctx.font = '800 11px Nunito, sans-serif'; ctx.fillStyle = '#ffffff90'; ctx.fillText('(brak nagrania – sprawdź internet)', 230, 497); }
   } else if (A.ph === 'wait') { ctx.textAlign = 'center'; ctx.fillStyle = '#ffffffc0'; ctx.font = '800 14px Nunito, sans-serif'; ctx.fillText('Ładuję hymn…', 500, 515); }
   else { ctx.textAlign = 'center'; ctx.fillStyle = '#fff'; ctx.font = '30px "Disp", sans-serif'; ctx.fillText(kit(0).name + ' – ' + kit(1).name, 500, 470); ctx.font = '800 15px Nunito, sans-serif'; ctx.fillStyle = '#ffd84d'; ctx.fillText('Hymny narodowe', 500, 502); }
-  ctx.textAlign = 'right'; ctx.font = '800 14px Nunito, sans-serif'; ctx.fillStyle = '#ffffffb0'; ctx.fillText('Dotknij, aby pominąć', 980, 545);
+  ctx.textAlign = 'right'; ctx.font = '800 14px Nunito, sans-serif'; ctx.fillStyle = '#ffffffb0'; { const pb = document.getElementById('preSkip'); if (!pb || pb.hidden) ctx.fillText('Dotknij, aby pominąć', 980, 545); } // v3.27: przy przycisku „Pomiń” bez napisu (nakładały się)
 }
 
 // ================= prezentacja składów przed meczem (v1.70) =================
