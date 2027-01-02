@@ -8838,6 +8838,25 @@ function drawFloats() {
 }
 // v3.27: herb drużyny na tablicy wyników (obrazek z pliku, wczytany raz)
 const HERB_IMG = new Map();
+// v3.27: herb reprezentacji bez własnego herbu – tarcza z flagą kraju, złota obwódka, połysk i skrót (rysowany raz, potem z pamięci)
+const NAT_HERB = new Map();
+function natHerb(cc, t) {
+  if (NAT_HERB.has(cc)) return NAT_HERB.get(cc);
+  const W = 128, H = 150, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+  const sh = (p) => { g.beginPath(); g.moveTo(W / 2, 6 + p); g.quadraticCurveTo(W * .3, 14 + p, 8 + p, 14 + p); g.lineTo(8 + p, 70); g.bezierCurveTo(8 + p, 108, 40, 130, W / 2, H - 6 - p); g.bezierCurveTo(W - 40, 130, W - 8 - p, 108, W - 8 - p, 70); g.lineTo(W - 8 - p, 14 + p); g.quadraticCurveTo(W * .7, 14 + p, W / 2, 6 + p); g.closePath(); };
+  g.save(); g.shadowColor = '#0008'; g.shadowBlur = 6; g.shadowOffsetY = 2; sh(0); const gd = g.createLinearGradient(0, 0, W, H); gd.addColorStop(0, '#fff3b0'); gd.addColorStop(.45, '#e0b02c'); gd.addColorStop(1, '#8a6410'); g.fillStyle = gd; g.fill(); g.restore();
+  g.save(); sh(6); g.clip();
+  if ((NATS[cc] || {}).f) drawFlag(cc, 0, 0, W, H * .74, g); else { g.fillStyle = (t && t.shirt) || '#1a2a4a'; g.fillRect(0, 0, W, H); g.fillStyle = (t && (t.shirt2 && t.shirt2 !== t.shirt ? t.shirt2 : t.num)) || '#fff'; g.fillRect(0, H * .3, W, H * .16); }
+  { const F = (NATS[cc] || {}).f || ['h', '#1a2a4a']; const dk = g.createLinearGradient(0, H * .62, 0, H); dk.addColorStop(0, '#0b1424'); dk.addColorStop(1, '#05080f'); g.fillStyle = dk; g.fillRect(0, H * .72, W, H); g.fillStyle = '#e0b02c'; g.fillRect(0, H * .72, W, 3); }
+  const gl = g.createLinearGradient(0, 0, W * .8, H * .6); gl.addColorStop(0, '#ffffff66'); gl.addColorStop(.45, '#ffffff10'); gl.addColorStop(.46, '#ffffff00'); g.fillStyle = gl; g.fillRect(0, 0, W, H);
+  g.fillStyle = '#fff'; g.font = '900 22px Nunito, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(cc, W / 2, H * .8);
+  g.restore(); sh(6); g.lineWidth = 2; g.strokeStyle = '#ffffffcc'; g.stroke();
+  // złota gwiazda na szczycie tarczy
+  { const cx = W / 2, cy = 16, R = 12, q = R * .45; g.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? q : R; g.lineTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr); } g.closePath();
+    const sg = g.createLinearGradient(0, cy - R, 0, cy + R); sg.addColorStop(0, '#fff6c2'); sg.addColorStop(1, '#d49a12'); g.fillStyle = sg; g.fill(); g.lineWidth = 1.8; g.strokeStyle = '#5a3d00'; g.stroke(); }
+  let u = null; try { u = c.toDataURL('image/png'); } catch (e) {} NAT_HERB.set(cc, u); return u;
+}
+const herbFor = t => t ? t.herb || (natCode(t) && !t.srv ? natHerb(natCode(t), t) : null) : null;
 function herbImg(u) { if (!u) return null; let im = HERB_IMG.get(u); if (!im) { im = new Image(); im.src = u; HERB_IMG.set(u, im); } return im.complete && im.naturalWidth ? im : null; }
 function drawHud() {
   const x = 14, y = 12, o = kit(0).herb || kit(1).herb ? 26 : 0;
@@ -9809,7 +9828,7 @@ function tlRender() {
   $('tlGrid').innerHTML = L.length ? L.map(t => {
     const nf = ((t.club && t.club.facts) || []).length + t.players.reduce((s, p) => s + ((p.facts || []).length), 0), h = tlHall(t);
     const tags = (t.srv ? '<i title="' + esc(TR('Klub z serwera')) + '">🌐</i>' : '') + (t.id === opts.my ? '<i title="' + esc(TR('Twoja drużyna')) + '">⭐</i>' : '') + (t.id === free && !premHas() ? '<i title="' + esc(TR('Twoja darmowa drużyna')) + '">✎</i>' : '');
-    const ico = t.herb ? `<img class="tlHerb" src="${t.herb}" alt="">` : `<span class="kitMini tlKit" style="background:${patCss(t.pat || 'plain', t.shirt, t.shirt2 || t.shirt)}"></span>`;
+    const ico = herbFor(t) ? `<img class="tlHerb" src="${herbFor(t)}" alt="">` : `<span class="kitMini tlKit" style="background:${patCss(t.pat || 'plain', t.shirt, t.shirt2 || t.shirt)}"></span>`;
     // najlepszy zawodnik i średni wzrost szóstki
     let best = null, br = 0, hs = 0, hn = 0;
     t.players.forEach((p, i) => { const ro = ROSTER_ALL[i]; if (!ro) return; let rt = 0; try { rt = p.a ? plRating(p.a, ro) : 0; } catch (e) {} if (rt > br) { br = rt; best = p; }
@@ -9903,7 +9922,7 @@ function edHerbFile(f) { if (!f) return; const rd = new FileReader();
     c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); let u = imgURL(c); if (u.length > 60000) u = c.toDataURL('image/jpeg', .85); edHerb = u; edHerbUI(); };
     im.onerror = () => edMsg(TR('Nie mogę odczytać tego obrazka.'), true); im.src = rd.result; }; rd.readAsDataURL(f); }
 // herb: obrazek z pliku albo kółko w barwach ze skrótem
-function crestH(t) { return t.herb ? `<i class="crest" style="background:url(${t.herb}) center/contain no-repeat;border-color:transparent;box-shadow:none"></i>` : `<i class="crest" style="background:${esc(t.shirt)};color:${esc(t.num)};border-color:${esc(t.shorts)}">${esc(t.ab)}</i>`; }
+function crestH(t) { const hb = herbFor(t); return hb ? `<i class="crest" style="background:url(${hb}) center/contain no-repeat;border-color:transparent;box-shadow:none"></i>` : `<i class="crest" style="background:${esc(t.shirt)};color:${esc(t.num)};border-color:${esc(t.shorts)}">${esc(t.ab)}</i>`; }
 function edLogoBUI() { const im = $('ed_logoBI'), has = !!edLogoB; im.hidden = !has; if (has) im.src = edLogoB; $('ed_logoBX').hidden = $('ed_logoBBg').hidden = !has;
   $('ed_logoBB').textContent = '📁 ' + TR(has ? 'Zmień logo' : 'Logo na plecach'); $('kitLBw').hidden = has || !edLogo; $('kitBackPos').hidden = !(has || (edLogo && $('kitLB').checked));
   const b = edLBP || LOGOB_DEF(KD.fem); $('kitBY').value = b[0]; $('kitBS').value = Math.round(b[1] * 100); }
