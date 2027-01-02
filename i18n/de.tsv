@@ -42,7 +42,7 @@
 41	Fehler in den Teamdaten:
 42	Aufschlagfehler – {0}.
 43	Challenge (Videobeweis):
-44	Challenge! {0} verlangt den Videobeweis.
+44	Challenge! Videobeweis für {0}.
 45	Challenge: {0}
 46	Was für ein Ballwechsel!
 47	Was für ein Ballwechsel! {0} {1} im Spiel
@@ -52,7 +52,7 @@
 51	AUF GEHT'S,
 52	Die Entscheidung des Schiedsrichters bleibt.
 53	Entscheidung bestätigt
-54	Entscheidung bestätigt · {0} hat noch {1} Challenge
+54	Entscheidung bestätigt · {0}: noch {1} Challenge(s)
 55	Entscheidung geändert!
 56	Entscheidung geändert! Punkt für {0}.
 57	Entscheidung geändert! Punkt: {0}
@@ -98,7 +98,7 @@
 97	Spieltag {0}
 98	Spieltag {0} von {1}
 99	Computer:
-100	Spielende! {0} gewinnt mit {1} zu {2} Sätzen!
+100	Spielende! Sieg für {0} – {1}:{2} in Sätzen!
 101	Weiter ·
 102	Kopieren
 103	Link kopieren
@@ -299,7 +299,7 @@
 298	bis 15 Pkt.
 299	bis 25 Pkt.
 300	bis 3 Sätze
-301	bis 3 Gewinnsätze
+301	3 Gewinnsätze
 302	tippe, wenn der Gegner angreift.
 303	Gruppen und Finale
 304	eine Person wählt „Online“ und „Spiel erstellen“, die andere gibt den angezeigten Code ein und wählt „Beitreten“. Jeder spielt sein eigenes Team und sieht das Feld von seiner Seite. Funktioniert am besten im WLAN.
@@ -374,7 +374,7 @@
 373	⇄ Wechsel
 374	⏱ Auszeit
 375	⏱ Auszeit ({0})
-376	▶ Unterbrochenes Spiel beenden
+376	▶ Unterbrochenes Spiel fortsetzen
 377	▶ Spielen
 378	⚙ Einstellungen
 379	❓ Spielanleitung
@@ -469,7 +469,7 @@
 468	Schnell
 469	Gut
 470	Katastrophal
-471	Überspielt
+471	Direkt rüber
 472	Spiel
 473	Satz {0} ({1})
 474	📢 Werbung vom Server
@@ -543,7 +543,7 @@
 542	Die Hauptstadt der Niederlande ist Amsterdam, die Regierung sitzt jedoch in Den Haag.
 543	Sätze · Punkte pro Satz
 544	1 Satz bis {0} Pkt
-545	bis {0} Gewinnsätze, Sätze bis {1} Pkt
+545	{0} Gewinnsätze, Sätze bis {1} Pkt.
 546	Ein 2:0 bringt 3 Punkte, ein 2:1 – 2, der 1:2-Verlierer bekommt 1.
 547	Pkt
 548	Satz
@@ -562,7 +562,7 @@
 561	Hautfarbe
 562	Frisur
 563	Haarfarbe
-564	Bartstoppeln
+564	Bart
 565	Gesichtszüge
 566	Zufällig
 567	Standard
@@ -578,7 +578,7 @@
 577	Vollbart
 578	Kiefer
 579	Kinn
-580	Brauenbogen
+580	Brauenbögen
 581	Nase
 582	Gesichtsbreite
 583	Direkt auf den Spieler!
@@ -592,7 +592,7 @@
 591	Stoppelschnitt
 592	Tolle
 593	Locken
-594	Irokese
+594	Irokesenschnitt
 595	Dutt
 596	Dreadlocks
 597	Ziegenbart
@@ -648,7 +648,7 @@
 647	{0} Teams erreichen die K.-o.-Runde (zuerst die Gruppensieger, dann die Besten der folgenden Plätze).
 648	K.-o.-Runde: Der Verlierer scheidet aus, es gibt auch ein Spiel um Platz 3.
 649	Ohne K.-o.-Runde: Der Gruppensieger gewinnt.
-650	Mindestens 3 Teams werden benötigt. Füge sie unter „Teams und Kader“ hinzu.
+650	Mindestens 3 Teams werden benötigt. Füge sie unter „Teams & Kader“ hinzu.
 651	Gruppen und K.-o.-Runde
 652	Dein Platz: {0}
 653	🎲 Teams auslosen
@@ -661,7 +661,7 @@
 660	Kalt (LED)
 661	Warm
 662	{0} Plätze
-663	🏟 Hala {0}
+663	🏟 Halle {0}
 664	🏟 Arena {0}
 665	Eigene Halle
 666	Automatische Halle (passend zum Team)
@@ -790,7 +790,7 @@
 789	Letzte Warnung – noch eine schwache Saison bedeutet die Entlassung!
 790	Der Vorstand entlässt den Trainer nach drei schwachen Saisons.
 791	🏆 Meister!
-792	{0} beendet die Karriere – Nachwuchsspieler {1} ({2}) kommt
+792	{0} beendet die Karriere – aus dem Nachwuchs kommt {1} ({2} J.)
 793	{0} verpflichtet. {1} geht.
 794	Karriere beenden? Der Fortschritt geht verloren (Pokale bleiben in der Vitrine).
 795	 · Karriere
@@ -818,9 +818,9 @@
 817	🛡 Abwehr
 818	Wie bei der Annahme: tippe, wenn sich der Ring schließt. Je genauer, desto besser der Ball für deinen Zuspieler.
 819	🎛 Zuspiel
-820	Unten wählst du, wer den Ball bekommt („Links“, hoch auf die Außenposition, ist am sichersten), rechts die Angriffsart: hart, platziert, Lob oder Block-out.
+820	Unten wählst du, wer den Ball bekommt („Links“, hoch auf die Außenposition, ist am sichersten), rechts die Angriffsart: hart, platziert, Lob oder Block-Aus.
 821	💥 Angriff
-822	Wenn sich der Ring um den Ball schließt, tippe auf die Stelle im gegnerischen Feld, die du treffen willst. Ziele auf Lücken zwischen den Verteidigern.
+822	Wenn sich der Ring um den Ball schließt, tippe auf die Stelle im gegnerischen Feld, die du treffen willst. Ziele auf Lücken zwischen den Abwehrspielern.
 823	✋ Block
 824	Wenn der Gegner angreift, tippe genau im Moment seines Schlags. Deine Blockspieler springen hoch.
 825	🎓 Tutorial abgeschlossen! Probier jetzt ein schnelles Spiel, eine Liga oder eine Karriere.
@@ -945,7 +945,7 @@
 944	Sättigung
 945	Helligkeit
 946	Übernehmen
-947	Team für Spike Six 🏐 Im Spiel: Teams und Kader → Import / Export → diese ganze Nachricht einfügen → Importieren.
+947	Team für Spike Six 🏐 Im Spiel: Teams & Kader → Import / Export → diese ganze Nachricht einfügen → Importieren.
 948	An Freund senden
 949	📤 An Freund senden
 950	Team gesendet.
@@ -963,7 +963,7 @@
 962	🏟 Hallen
 963	Hallen
 964	Gastgeber
-965	🌐 Server-Klub – die Halle kann nur angesehen werden.
+965	🌐 Verein vom Server – die Halle kann nur angesehen werden.
 966	💡 Tribünen und Licht
 967	🏐 Boden
 968	📣 Bodenwerbung
@@ -997,7 +997,7 @@
 996	{0} macht heute dicht am Netz – schon # {1} per Block!
 997	{0} schlägt gefährlich auf, schon # {1}!
 998	{0} verteidigt heute wie in Trance, schon # {1}!
-999	{0} führt schon #:#, der Gegner muss etwas ändern.
+999	Schon #:# für {0} – der Gegner muss etwas ändern.
 1000	Grüße an alle Fans in der Halle {0}!
 1001	Fast # Fans auf den Rängen!
 1002	Ass
@@ -1068,7 +1068,7 @@
 1067	Mannschaftsvorstellung
 1068	Tippen – nächster Spieler
 1069	Überspringen
-1070	{0} sind bereit! Los geht's!
+1070	Bereit: {0}! Los geht's!
 1071	Alle auf dem Feld, die Spannung steigt!
 1072	Experte
 1073	für Geübte
@@ -1151,7 +1151,7 @@
 1150	Durch {0} fließt der Fluss {1}.
 1151	{0} vertritt die Woiwodschaft {1}.
 1152	{0} ist die Hauptstadt.
-1153	{0} ist heute rund {1} Kilometer angereist.
+1153	Das Team {0} ist heute rund {1} Kilometer angereist.
 1154	{0} begrüßt die Volleyballfans!
 1155	Derby! Auf den Rängen brodelt es.
 1156	Derby! Solche Spiele markieren Fans rot im Kalender.
@@ -1246,7 +1246,7 @@
 1245	🟨 Gelbe Karte: {0} – {1}
 1246	Gelbe Karte für {0} wegen {1}.
 1247	🟥 Rote Karte: {0} – Punkt für den Gegner
-1248	Rote Karte! {0} verliert einen Punkt.
+1248	Rote Karte! Punkt weg für {0}.
 1249	Protest
 1250	Spielverzögerung
 1251	Rote Karte
@@ -1259,9 +1259,9 @@
 1258	Trainer
 1259	Co-Trainer
 1260	Vor- und Nachname
-1261	{0} wird von {1} trainiert, Co-Trainer ist {2}.
+1261	Trainer von {0} ist {1}, Co-Trainer ist {2}.
 1262	Auf der Bank von {0}: Trainer {1} und Co-Trainer {2}.
-1263	{0} wird von {1} trainiert.
+1263	Trainer von {0} ist {1}.
 1264	Auf der Bank von {0}: Trainer {1}.
 1265	Trainer {0} versammelt das Team.
 1266	Trainer {0} hat seinen Spielern etwas zu sagen.
@@ -1271,15 +1271,15 @@
 1270	noch 2
 1271	Entscheidung bleibt · {0}: noch 1 Challenge in diesem Satz
 1272	Entscheidung bleibt · {0}: keine Challenges mehr in diesem Satz
-1273	Die Entscheidung bleibt. {0} hat beide Challenges in diesem Satz verbraucht.
+1273	Die Entscheidung bleibt. {0}: beide Challenges in diesem Satz verbraucht.
 1274	Verbleibende Challenges:
 1275	die gelben 📹-Kästchen neben dem Teamkürzel beim Spielstand. Jede erfolglose Challenge kostet eine; nach zwei erfolglosen gibt es bis zum Satzende keine Überprüfung mehr. In jedem neuen Satz gibt es wieder zwei.
 1276	Trainerin
 1277	Co-Trainerin
-1278	{0} wird von Trainerin {1} betreut, Co-Trainerin ist {2}.
-1279	{0} wird von Trainerin {1} betreut, Co-Trainer ist {2}.
-1280	{0} wird von {1} trainiert, Co-Trainerin ist {2}.
-1281	{0} wird von Trainerin {1} betreut.
+1278	Trainerin von {0} ist {1}, Co-Trainerin ist {2}.
+1279	Trainerin von {0} ist {1}, Co-Trainer ist {2}.
+1280	Trainer von {0} ist {1}, Co-Trainerin ist {2}.
+1281	Trainerin von {0} ist {1}.
 1282	Auf der Bank von {0}: Trainerin {1}.
 1283	Trainerin {0} versammelt das Team.
 1284	Trainerin {0} hat dem Team etwas zu sagen.
@@ -1287,9 +1287,9 @@
 1286	Meine Teams
 1287	📤 Alle teilen
 1288	Teilen konnte nicht geöffnet werden – nutze „Kopieren“ unter Import / Export.
-1289	Teams für Spike Six 🏐 Im Spiel: Teams und Kader → Import / Export → „Aus Datei“ (oder die ganze Nachricht einfügen) → Importieren.
-1290	ein Turnier für Spike Six 🏐 Im Spiel: Teams und Kader → Import / Export → „Aus Datei“ (oder die ganze Nachricht einfügen) → Importieren. Dann im Turnier aus der Liste wählen.
-1291	eine Liga für Spike Six 🏐 Im Spiel: Teams und Kader → Import / Export → „Aus Datei“ (oder die ganze Nachricht einfügen) → Importieren. Dann in der Liga aus der Liste wählen.
+1289	Teams für Spike Six 🏐 Im Spiel: Teams & Kader → Import / Export → „Aus Datei“ (oder die ganze Nachricht einfügen) → Importieren.
+1290	ein Turnier für Spike Six 🏐 Im Spiel: Teams & Kader → Import / Export → „Aus Datei“ (oder die ganze Nachricht einfügen) → Importieren. Dann im Turnier aus der Liste wählen.
+1291	eine Liga für Spike Six 🏐 Im Spiel: Teams & Kader → Import / Export → „Aus Datei“ (oder die ganze Nachricht einfügen) → Importieren. Dann in der Liga aus der Liste wählen.
 1292	Fertig: {0}.
 1293	niedrig
 1294	mittel
@@ -1418,7 +1418,7 @@
 1417	Eigene Ligen und Turniere
 1418	Liga- und Teampakete für Freunde
 1419	Platin-Ball und -Spur
-1420	Kostenlos bleibt das ganze Spiel: Spiele, Liga, Turnier, online, Herausforderungen, Level, Pakete laden und ein eigenes Team.
+1420	Kostenlos bleibt das ganze Spiel: Spiele, Liga, Turnier, online, Aufgaben, Level, Pakete laden und ein eigenes Team.
 1421	Premium gibt es in der Android-App Spike Six (Google Play).
 1422	Premium kaufen
 1423	Kauf wiederherstellen
@@ -1479,7 +1479,7 @@
 1478	Spiele (als Gegner – unbegrenzt).
 1479	Gastspiele mit dem Team deines Freundes aufgebraucht
 1480	Mit Premium spielst du ohne Limit.
-1481	Du kannst es auch als dein eines kostenloses Team festlegen. Festlegen?
+1481	Du kannst es auch als dein kostenloses Team festlegen. Festlegen?
 1482	Team vom Freund – Gastspiel
 1483	Nummer und Name
 1484	Nummernstil
@@ -1515,7 +1515,7 @@
 1514	Der Ball streift die Netzkante!
 1515	Netzkante… und er fällt!
 1516	Ass per Netzroller! Das Glück ist mit {0}.
-1517	Der Ball rollt über die Netzkante und fällt – Punkt {0}!
+1517	Der Ball rollt über die Netzkante und fällt – Punkt für {0}!
 1518	Die Netzkante half – Ass für {0}! Die Annahme war chancenlos.
 1519	Woher kommst du?
 1520	Dein Land ist der Gastgeber: die Nationalmannschaft zum Start, Fans in ihren Farben, die Karte im Vereinsprofil und die Halle. Die Sprache stellst du separat ein.
@@ -1537,7 +1537,7 @@
 1536	Dein Code
 1537	empfohlene Freunde
 1538	Ball „Freundschaft“
-1539	Schweif „Freunde“
+1539	Spur „Freunde“
 1540	Ball „Mannschaft“
 1541	Einem Freund empfehlen
 1542	Danke senden
@@ -1706,7 +1706,7 @@
 1705	{0} ist müde – wechsle aus (⇄)
 1706	Tolles Zuspiel! Der Block folgte der Mittelblockerin und {0} hatte freie Bahn.
 1707	Klasse, Hände weg! {0} wollte den Block anschlagen – Aus.
-1708	{0} gewinnt!
+1708	Sieg für {0}!
 1709	Satzball: {0}
 1710	Matchball: {0}
 1711	Satzball für {0}!
@@ -1757,7 +1757,7 @@
 1756	👀 Vorschau – probiere alles aus. Trikot und Logo speichern geht mit Premium.
 1757	⭐ Premium
 1758	⭐ Mit Premium speichern
-1759	fordernd
+1759	anspruchsvoll
 1760	🔋 Akkusparmodus
 1761	Akkusparmodus
 1762	Automatisch
@@ -1829,7 +1829,7 @@
 1828	Wissenswertes über die Halle für den Kommentator – eins pro Zeile
 1829	Gastspiele mit Teams von Freunden aufgebraucht
 1830	Mit Premium ohne Limit spielen.
-1831	Du kannst dieses Team auch als dein eines kostenloses Team festlegen
+1831	Du kannst dieses Team auch als dein kostenloses Team festlegen
 1832	Festlegen?
 1833	Teams von Freunden – Gastspiel
 1834	Hallen von Freunden: Gastspiele aufgebraucht – wir spielen in einer automatischen Halle. Alle Hallen mit Premium.
@@ -1840,7 +1840,7 @@
 1839	Du wählst sie im Turnierformat (🏟 Hallen und Städte) und im Hallen-Editor.
 1840	die Halle „{0}“
 1841	Hallen: {0}
-1842	eine Halle für Spike Six 🏐 Du hast die App? Tippe auf die Datei und wähle Spike Six – die Halle wird automatisch hinzugefügt. Im Browser: Teams und Kader → Import / Export → „Aus Datei“ → Importieren.
+1842	eine Halle für Spike Six 🏐 Du hast die App? Tippe auf die Datei und wähle Spike Six – die Halle wird automatisch hinzugefügt. Im Browser: Teams & Kader → Import / Export → „Aus Datei“ → Importieren.
 1843	Eigene Hallen:
 1844	unter „Hallen“ baust du jede Halle nach: Tribünenform, Dach, Bildschirme, Sitzfarben, Boden, Logos und Wissenswertes für den Kommentator. Hallen ohne Team weist du Gruppen, Halbfinals und dem Finale eines Turniers zu. „📨 An Freund senden“ verschickt die Halle als Datei.
 1845	Entwurf:
@@ -1873,7 +1873,7 @@
 1872	Neuer Rekord!
 1873	Versuch
 1874	Punkt!
-1875	Schlag 10 Aufschläge. Ein Punkt für jeden Ball im Feld, einer extra für ein Ass. Der Gegner nimmt ernsthaft an!
+1875	Schlag 10-mal auf. Ein Punkt für jeden Ball im Feld, einer extra für ein Ass. Der Gegner nimmt ernsthaft an!
 1876	Der Gegner schlägt auf wie im Spiel – hart und auf Schwachstellen. Ein Punkt für eine Annahme mindestens „Gut“, einer extra für „Perfekt!“.
 1877	10 Angriffe. Ein Punkt für jeden Ball auf der gegnerischen Seite, einer extra für einen direkten Punkt. Umgeh den Block!
 1878	Der Gegner greift 10-mal an. Tippe im Moment des Schlags – ein Punkt für jeden Block.
@@ -1985,7 +1985,7 @@
 1984	Die brasilianischen Fans hören keine Sekunde auf zu singen – Samba von den Rängen begleitet das ganze Spiel.
 1985	Der Name der Halle bedeutet auf Portugiesisch Halle der Sonne – und tatsächlich ist die Stimmung hier heiß wie zur Mittagszeit.
 1986	Die Italiener nennen solche Hallen Palazzetto – einen kleinen Sportpalast.
-1987	Die Stadt dieser Halle gilt in Italien als Hauptstadt des Volleyballs – der örtliche Klub hat rekordverdächtige zwölf Meistertitel.
+1987	Die Stadt dieser Halle gilt in Italien als Hauptstadt des Volleyballs – der örtliche Klub hält mit zwölf Meistertiteln den Rekord.
 1988	Die Halle wurde 1985 eröffnet und fasst gut fünftausend Zuschauer – jeder sitzt nah am Spielfeld.
 1989	Die zweistöckigen Tribünen sind so steil, dass der Gegner den Atem der Fans im Nacken spürt.
 1990	Das Holzparkett erinnert sich an große Champions – in den Neunzigern wurde Italien dreimal in Folge Weltmeister.
@@ -2002,7 +2002,7 @@
 2001	2024 verteidigte Frankreich in Paris sein olympisches Gold vor heimischem Publikum.
 2002	2023 sahen über zweiundneunzigtausend Menschen in einem Stadion ein College-Volleyballspiel der Frauen – Weltrekord.
 2003	In einer amerikanischen Halle läuft Musik wie beim Basketball – der DJ heizt bei jeder Auszeit ein.
-2004	In den USA spielen Millionen Schüler und Studenten Volleyball – einer der beliebtesten Schulsportarten.
+2004	In den USA spielen Millionen Schüler und Studenten Volleyball – eine der beliebtesten Schulsportarten.
 2005	2022 war Ljubljana zusammen mit Polen Gastgeber der Weltmeisterschaft.
 2006	Das Wahrzeichen Ljubljanas ist der Drache – kein Wunder, dass die Slowenen mit so viel Feuer spielen.
 2007	2002 war Argentinien Gastgeber der Volleyball-WM der Männer.
@@ -2033,3 +2033,4 @@
 2032	Auto: Schnelles Spiel kurz
 2033	Voll
 2034	Wand ohne Tribüne – Logos (bis 6)
+2035	Annahmen
