@@ -5203,7 +5203,7 @@ const WARM_LEN = 40;
 function warmWanted() { return WARMSET !== 2 && !demo && !NET.live && !NET.role && !TUT.on; }
 let WBM = null;
 function wbMeshes() {
-  if (!WBM) { WBM = []; for (let i = 0; i < 10; i++) { const m = ballMesh.clone(); m.visible = false; scene.add(m); WBM.push(m); } }
+  if (!WBM) { WBM = []; for (let i = 0; i < 10; i++) { const m = PILKA ? new T3.Mesh(ballMesh.geometry, PILKA.zapasowa) : ballMesh.clone(); m.visible = false; m.castShadow = true; scene.add(m); WBM.push(m); } }
   return WBM;
 }
 // piłka rozgrzewkowa: lot po paraboli od from do to w czasie T, potem odbicie od parkietu
@@ -8168,14 +8168,20 @@ const BX = 7.95, BZ = [3.5, 7.7], subR = [[], []], coachR = [], benchM = [];
 }
 
 // piłka
-const ballTex = canvasTex(256, 128, (g, w, h) => {
+// v3.27: nowa piłka (pilka.js: 18 paneli, szwy, obrót, rozmycie, gięta smuga); bez pliku – dawna piłka z tekstury
+const PILKA = window.Pilka ? Pilka.utworz(T3, {promien: .16, kolory: styBall().c, napis: 'SPIKE SIX'}) : null;
+let ballTex, ballMesh;
+if (PILKA) { ballTex = {redraw() { PILKA.kolory(styBall().c); }}; ballMesh = PILKA.mesh; } // wzór wybrany w profilu
+else {
+ballTex = canvasTex(256, 128, (g, w, h) => {
   const c = styBall().c; // wzór piłki wybrany w profilu (odblokowania za poziom)
   g.fillStyle = c[0]; g.fillRect(0, 0, w, h);
   for (let i = 0; i < 3; i++) { g.fillStyle = c[1 + i % (c.length - 1)]; g.beginPath(); g.ellipse(w * (i / 3 + .17), h / 2, w * .09, h * .55, 0, 0, Math.PI * 2); g.fill(); }
   g.strokeStyle = '#0b1424'; g.lineWidth = 2;
   for (let i = 0; i < 6; i++) { g.beginPath(); g.moveTo(w * i / 6, 0); g.bezierCurveTo(w * i / 6 + 20, h * .3, w * i / 6 - 20, h * .7, w * i / 6, h); g.stroke(); }
 });
-const ballMesh = new T3.Mesh(new T3.SphereGeometry(.16, 24, 16), new T3.MeshStandardMaterial({map: ballTex, roughness: .45}));
+ballMesh = new T3.Mesh(new T3.SphereGeometry(.16, 24, 16), new T3.MeshStandardMaterial({map: ballTex, roughness: .45}));
+}
 ballMesh.castShadow = true; scene.add(ballMesh);
 // smuga za piłką po idealnym ataku / zagrywce („gwóźdź”)
 const trailMesh = (() => {
@@ -8356,7 +8362,7 @@ function render3D(dt) {
     r.yaw += dy * (1 - Math.exp(-dt * 8)); r.yaw = Math.atan2(Math.sin(r.yaw), Math.cos(r.yaw));
     r.g.rotation.y = r.yaw;
     if (window.__glbOv) window.__glbOv(p, t, i, r, {now, dt, P, sinceA, celebrating, state, isBlocker, isAttacker, serving, srvJump: !!(serveInfo && serveInfo.srv === p && serveInfo.jump), tossT: state === 'toss' ? now - stateT : null,
-      win: celebrating && celeb ? celeb.team === p.t : null, celT: celeb ? now - celeb.t0 : 0, anth: state === 'anthem' && !!ANTH && ANTH.k >= 0 && ANTH.order[ANTH.k] === t && ANTH.ph === 'play'}); // próbny model .glb (tylko wersja TEST)
+      cel: celebrating ? celeb : null, win: celebrating && celeb ? celeb.team === p.t : null, celT: celeb ? now - celeb.t0 : 0, anth: state === 'anthem' && !!ANTH && ANTH.k >= 0 && ANTH.order[ANTH.k] === t && ANTH.ph === 'play'}); // próbny model .glb (tylko wersja TEST)
   });
   // strefa zmian: zmieniony środkowy albo libero
   for (const t of [0, 1]) {
@@ -8401,7 +8407,8 @@ function render3D(dt) {
     }
   }
   const vx = ball.free ? ball.fv.x : ball.v0 ? ball.v0.x : 0, vz = ball.free ? ball.fv.z : ball.v0 ? ball.v0.z : 0;
-  if (!ball.held && !(ball.float && ball.kind === 'serve')) { ballMesh.rotation.x += vz * dt * 3; ballMesh.rotation.z -= vx * dt * 3; }
+  if (PILKA) { PILKA.smuga(trailMesh, camera, scene); PILKA.krok(dt, {rodzaj: ball.kind, moc: ball.pw, trzymana: !!ball.held, wolna: !!ball.free, szybujaca: !!ball.float && ball.kind === 'serve'}); }
+  else if (!ball.held && !(ball.float && ball.kind === 'serve')) { ballMesh.rotation.x += vz * dt * 3; ballMesh.rotation.z -= vx * dt * 3; }
   // kibice skaczą przy punkcie dla Polski
   const f = fanMeshes[0];
   const jump = celebrating && lastWinner >= 0 && now - stateT < 2.4;
@@ -8474,7 +8481,7 @@ function bkInit() {
     for (const k of ['shirt', 'collar']) r.M[k].color.copy(C('#3d7a3a')); r.M.shorts.color.copy(C('#1b202b')); r.M.sock.color.copy(C('#f0f0f0'));
     r.numMB.visible = r.numMF.visible = false; r.g.traverse(o => o.castShadow = false);
     const q = toW(t, -5.6, HL + 2.4); r.g.position.set(q.x, 0, q.z); r.yaw = r.g.rotation.y = Math.atan2(-q.x * .3, -q.z);
-    const b = new T3.Mesh(ballMesh.geometry, ballMesh.material); b.scale.setScalar(.66); scene.add(b); // piłka zapasowa (r=0,105 m)
+    const b = new T3.Mesh(ballMesh.geometry, PILKA ? PILKA.zapasowa : ballMesh.material); b.scale.setScalar(.66); scene.add(b); // piłka zapasowa (r=0,105 m)
     BK.r.push(r); BK.b.push(b);
   }
 }
