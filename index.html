@@ -10682,10 +10682,11 @@ function hlLRender() {
     const cap = +H.cap || 0;
     return `<div class="tlCard" style="--c1:${esc(H.seats || '#2a3a5a')};--c2:${esc(H.court || '#e8893a')}"><button type="button" class="tlMain" data-id="${esc(o.id)}">${ico}<span class="tlTxt"><span class="tlN"><b>${esc(H.name || TR('Nowa hala'))}</b> ${tags}</span>` +
       (l2 ? `<small>${l2}</small>` : '') + (l3 ? `<small>${l3}</small>` : '') + `</span><span class="tlOvr"><small>${TR('Miejsca')}</small>${cap.toLocaleString('pl-PL')}<i style="--v:${Math.min(1, cap / 20000)}"></i></span></button>` +
-      `<div class="tlFoot"><small>${l4}</small><span class="tlQ"><button type="button" class="small" data-q="facts" data-id="${esc(o.id)}" title="${esc(TR('Ciekawostki o hali'))}">💬${fa ? ' ' + fa : ''}</button><button type="button" class="small" data-q="prev" data-id="${esc(o.id)}" title="${esc(TR('Podgląd'))}">👁</button></span></div></div>`;
+      `<div class="tlFoot"><small>${l4}</small><span class="tlQ"><button type="button" class="small" data-q="facts" data-id="${esc(o.id)}" title="${esc(TR('Ciekawostki o hali'))}">💬${fa ? ' ' + fa : ''}</button><button type="button" class="small" data-q="prev" data-id="${esc(o.id)}" title="${esc(TR('Podgląd'))}">👁</button>${o.mine ? `<button type="button" class="small tlDel" data-q="del" data-id="${esc(o.id)}" title="${esc(TR('Usuń halę'))}">🗑</button>` : ''}</span></div></div>`;
   }).join('') : `<p class="lbl">${TR('Brak hal w tym widoku.')}</p>`;
 }
-function hlLOpen(id, q) { hlPrevList = false; openHalls(id, 'list');
+function hlLOpen(id, q) { if (q === 'del') { if (venueById(id)) { hlId = id; hlDelNow(); } openHlList(); return; }
+  hlPrevList = false; openHalls(id, 'list');
   if (q === 'facts') setTimeout(() => { const f = $('hl_facts'); if (f) { f.scrollIntoView({block: 'center'}); f.focus(); } }, 80);
   if (q === 'prev') setTimeout(() => { $('hlPrev').click(); hlPrevList = true; }, 80); }
 let hlPrevList = false; // podgląd otwarty z listy (👁) – „Wróć” wraca do listy hal
