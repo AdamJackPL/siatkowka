@@ -8,11 +8,11 @@
 7	+ Nuova
 8	, es.
 9	. Compaiono sui LED intorno al campo quando questa squadra gioca in casa (la tua squadra nella partita veloce, la squadra di casa in campionato e torneo). Vuoto = pubblicità predefinita nei colori della squadra. Gli sponsor comuni a tutti i palazzetti sono nelle Impostazioni.
-10	. Mostrati sui LED dopo la pubblicità della squadra di casa. La pubblicità di una squadra si imposta in „Squadre e rose“.
+10	. Mostrati sui LED dopo la pubblicità della squadra di casa. La pubblicità di una squadra si imposta in «Squadre e rose».
 11	1 set
 12	1 set ai 15
 13	1 set ai 25
-14	1. appoggia il dito (o il cursore) sul punto del campo avversario che vuoi colpire e tieni premuto. 2. la barra della potenza sale e scende: rilascia nella zona verde (il rosso è troppo forte, facile finire fuori). 3. il giocatore lancia la palla: tocca quando l'anello intorno alla palla si chiude. La flottante è più sicura e „balla“, la battuta in salto è più veloce ma rischiosa. Battere tra i ricevitori o sulla linea rende difficile la ricezione.
+14	1. appoggia il dito (o il cursore) sul punto del campo avversario che vuoi colpire e tieni premuto. 2. la barra della potenza sale e scende: rilascia nella zona verde (il rosso è troppo forte, facile finire fuori). 3. il giocatore lancia la palla: tocca quando l'anello intorno alla palla si chiude. La flottante è più sicura e «balla», la battuta in salto è più veloce ma rischiosa. Battere tra i ricevitori o sulla linea rende difficile la ricezione.
 15	6 contro 6
 16	8 squadre: due gironi da 4, le prime due di ogni girone giocano le semifinali, poi la finale.
 17	ATTACCO
@@ -42,7 +42,7 @@
 41	Errore nei dati della squadra:
 42	Errore in battuta – {0}.
 43	Challenge (video check):
-44	Challenge! {0} chiede il video check.
+44	Challenge! Video check richiesto da {0}.
 45	Challenge: {0}
 46	Che scambio!
 47	Che scambio! {0} {1} in gioco
@@ -57,7 +57,7 @@
 56	Decisione ribaltata! Punto per {0}.
 57	Decisione ribaltata! Punto: {0}
 58	Batte {0}.
-59	Nuova squadra aggiunta: inserisci nome e giocatori, poi „Salva“.
+59	Nuova squadra aggiunta: inserisci nome e giocatori, poi «Salva».
 60	Squadre predefinite
 61	Tocca per saltare
 62	Entra
@@ -72,7 +72,7 @@
 71	Esporta tutte
 72	Fase a gironi · giornata {0} di 3
 73	Finale
-74	Finale e finale 3º posto
+74	Finale e finale per il 3º posto
 75	Flottante
 76	Fatto
 77	Fatto: aggiunte {0}, aggiornate {1}.
@@ -113,7 +113,7 @@
 112	MVP: {0} ({1}) · {2} punti
 113	Hai l'app Android? Apri la partita nell'app
 114	Quoz. punti
-115	Finale 3º posto
+115	Finale per il 3º posto
 116	Partita online
 117	Partita di pallavolo
 118	Partita: {0} (la durata la sceglie chi ospita nel menu).
@@ -150,7 +150,7 @@
 149	Pausa
 150	Partita intera
 151	Prima battuta:
-152	La palla arriva da voi…
+152	La palla arriva verso di voi…
 153	Match point per
 154	Match point:
 155	Palla non ricevuta
@@ -214,7 +214,7 @@
 213	Attacco vincente!
 214	Pantaloncini
 215	Pallonetto astuto
-216	Furbo! {0} sfrutta il muro avversario.
+216	Che furbizia! {0} sfrutta il muro avversario.
 217	In ritardo!
 218	In ritardo dopo la ricezione
 219	Statistiche
@@ -234,7 +234,7 @@
 233	L'allenatore calma il gioco
 234	Difficile
 235	Torneo
-236	Il torneo richiede almeno 8 squadre. Aggiungile in „Squadre e rose“.
+236	Il torneo richiede almeno 8 squadre. Aggiungile in «Squadre e rose».
 237	Qui (nell'anteprima di Claude) le connessioni sono bloccate. Il gioco online funziona nell'app Android e sulla pagina del gioco aperta in un normale browser, anche su iPhone.
 238	La tua squadra
 239	La tua squadra:
@@ -250,7 +250,7 @@
 249	Veloce a destra
 250	Veloce all'ala
 251	Veloce!
-252	Caricati {0} giocatori nella rosa di {1}. Controlla e clicca „Salva“.
+252	Caricati {0} giocatori nella rosa di {1}. Controlla e clicca «Salva».
 253	Caricamento del palazzetto…
 254	WhatsApp
 255	Incolla una rosa: file JSON da un'esportazione oppure un giocatore per riga
@@ -298,19 +298,19 @@
 297	attacchi
 298	ai 15 punti
 299	ai 25 punti
-300	al meglio dei 3 set
+300	a 3 set vinti
 301	a 3 set vinti
 302	tocca quando l'avversario attacca.
 303	gironi e finale
-304	una persona sceglie „Online“ e „Crea partita“, l'altra inserisce il codice mostrato e sceglie „Entra“. Ognuno gioca con la propria squadra e vede il campo dal proprio lato. Funziona meglio in Wi-Fi.
+304	una persona sceglie «Online» e «Crea partita», l'altra inserisce il codice mostrato e sceglie «Entra». Ognuno gioca con la propria squadra e vede il campo dal proprio lato. Funziona meglio in Wi-Fi.
 305	tutti contro tutti
-306	ogni giocatore ha 6 caratteristiche (30–99): ATT – attacco (potenza ed efficacia), MUR – muro, BAT – battuta, RIC – ricezione e difesa, ALZ – alzata (precisione), RES – resistenza (quanto si stanca). Le caratteristiche importanti per un ruolo sono evidenziate, e VAL è la valutazione del giocatore nel suo ruolo. La forza della squadra è la media dei primi sette; il cursore „Forza“ alza o abbassa tutte le caratteristiche insieme.
+306	ogni giocatore ha 6 caratteristiche (30–99): ATT – attacco (potenza ed efficacia), MUR – muro, BAT – battuta, RIC – ricezione e difesa, ALZ – alzata (precisione), RES – resistenza (quanto si stanca). Le caratteristiche importanti per un ruolo sono evidenziate, e VAL è la valutazione del giocatore nel suo ruolo. La forza della squadra è la media dei primi sette; il cursore «Forza» alza o abbassa tutte le caratteristiche insieme.
 307	pallonetto
 308	seconda del palleggiatore
 309	libero al posto del centrale
 310	campionato
 311	partita con codice
-312	tra un'azione e l'altra puoi chiamare un time-out (2 per set) – interrompe la serie avversaria e fa riposare – oppure cambiare un giocatore stanco (6 cambi per set). I giocatori stanchi attaccano peggio. Dopo le belle azioni vedrai il replay – tocca per saltarlo (si disattiva in pausa).
+312	tra un'azione e l'altra puoi chiamare un time-out (2 per set) – interrompe la serie avversaria e fa riposare – oppure cambiare un giocatore stanco (6 cambi per set). I giocatori stanchi attaccano peggio. Dopo le belle azioni vedrai il replay – tocca per saltarlo (puoi disattivarlo in pausa).
 313	potente
 314	mouse invece del dito. Spazio: tieni premuto e rilascia (potenza della battuta), poi premi al momento giusto. I tasti 1–6 scelgono l'alzata, Q/W/E/R il tipo di attacco, P mette in pausa.
 315	con codice
@@ -325,16 +325,16 @@
 324	palleggiatore
 325	controlliamo il tocco del muro
 326	controlliamo se la palla era dentro
-327	l'arbitro a volte sbaglia sulle palle vicino alla linea o sui tocchi del muro. Quando compare il pulsante dorato „📹 Challenge“, puoi chiedere il controllo. Hai 2 challenge per set; quella vinta non si perde. Anche il computer può chiedere il video check.
+327	l'arbitro a volte sbaglia sulle palle vicino alla linea o sui tocchi del muro. Quando compare il pulsante dorato «📹 Challenge», puoi chiedere il controllo. Hai 2 challenge per set; quello vinto non si perde. Anche il computer può chiedere il video check.
 328	così si gioca meglio.
 329	testo; colore di sfondo; colore del testo
 330	questa non è una squadra
 331	colpisce fuori dall'antenna
 332	fuori
 333	in rete
-334	in „Squadre e rose“ cambi nomi, numeri, giocatori, colori e forza della squadra. Puoi anche incollare una rosa (JSON o righe „numero; nome e cognome; ruolo“) ed esportarla per gli amici.
+334	in «Squadre e rose» cambi nomi, numeri, giocatori, colori e forza della squadra. Puoi anche incollare una rosa (JSON o righe «numero; nome e cognome; ruolo») ed esportarla per gli amici.
 335	veloce all'ala
-336	scegli la tua squadra, le altre partite della giornata si giocano da sole. I progressi si salvano automaticamente, così puoi tornare più tardi („Continua“).
+336	scegli la tua squadra, le altre partite della giornata si giocano da sole. I progressi si salvano automaticamente, così puoi tornare più tardi («Continua»).
 337	vince!
 338	equilibrato
 339	palla alta all'ala (sicura, ma c'è il muro a due), veloce al centro (rapida, serve una buona ricezione), ala destra, pipe dalla seconda linea,
@@ -355,7 +355,7 @@
 354	{0} con un pallonetto astuto!
 355	{0} in battuta.
 356	{0} ferma l'attacco a muro!
-357	{0} – campioni!
+357	{0} vince il titolo!
 358	{0}. Punto per {1}.
 359	{0}: tocco {1}/3
 360	· (nessuna pubblicità propria – predefinita)
@@ -369,7 +369,7 @@
 368	Medio
 369	centrale
 370	– entro…
-371	„Corta“ è una battuta corta appena dietro la rete, mentre i ricevitori stanno lontani. Il cerchio arancione indica il ricevitore di prima linea: se batti su di lui, dopo la ricezione attacca peggio e riceve meno palloni.
+371	«Corta» è una battuta corta appena dietro la rete, mentre i ricevitori stanno lontani. Il cerchio arancione indica il ricevitore di prima linea: se batti su di lui, dopo la ricezione attacca peggio e riceve meno palloni.
 372	‹ Indietro
 373	⇄ Cambi
 374	⏱ Time-out
@@ -434,7 +434,7 @@
 433	SÌ
 434	NO
 435	DEMO
-436	BIANCO-ROSSI
+436	BIANCOROSSI
 437	PALLAVOLO
 438	FORZA, {0}!
 439	Prima battuta: {0}
@@ -464,12 +464,12 @@
 463	Fase a gironi
 464	SPAZIO PUBBLICITARIO · 320×50
 465	⏩ Velocità di gioco
-466	Calma
+466	Lenta
 467	Normale
 468	Veloce
 469	Bene
 470	Pessimo
-471	Palla spinta
+471	Palla di là
 472	Partita
 473	set {0} ({1})
 474	📢 Pubblicità dal server
@@ -533,7 +533,7 @@
 532	La Slovenia ha poco più di due milioni di abitanti, e la sua capitale è Lubiana.
 533	L'Argentina ha vinto il bronzo olimpico a Seul nel 1988 e a Tokyo nel 2021.
 534	La capitale dell'Argentina è Buenos Aires, terra del tango e di grandi passioni sportive.
-535	Come Jugoslavia, la Serbia vinse l'oro olimpico a Sydney nel 2000.
+535	Con il nome di Jugoslavia, la Serbia vinse l'oro olimpico a Sydney nel 2000.
 536	La capitale della Serbia è Belgrado, alla confluenza tra Sava e Danubio.
 537	La Germania vinse il bronzo mondiale nel 2014 in Polonia.
 538	La capitale della Germania è Berlino, e la squadra tedesca è famosa per la sua battuta potente.
@@ -543,7 +543,7 @@
 542	La capitale dei Paesi Bassi è Amsterdam, anche se il governo ha sede all'Aia.
 543	Set · punti per set
 544	1 set ai {0} punti
-545	al meglio di {0} set vinti, set ai {1} punti
+545	a {0} set vinti, set ai {1} punti
 546	Il 2:0 vale 3 punti, il 2:1 – 2, e chi perde 1:2 ne prende 1.
 547	pt
 548	set
@@ -661,7 +661,7 @@
 660	Fredda (LED)
 661	Calda
 662	{0} posti
-663	🏟 Hala {0}
+663	🏟 Palazzetto {0}
 664	🏟 Arena {0}
 665	Palazzetto personalizzato
 666	Palazzetto automatico (adatto alla squadra)
@@ -681,24 +681,24 @@
 680	🎲 Palazzetto casuale
 681	Automatico
 682	‹ Torna al palazzetto
-683	Leghe e tornei pronti
+683	Campionati e tornei pronti
 684	Giochi con
-685	💾 Salva come lega
+685	💾 Salva come campionato
 686	📦 Pacchetto di esempio
 687	Scarico il pacchetto…
 688	Impossibile scaricare il pacchetto: controlla internet.
 689	Nations League
 690	Campionato europeo
-691	Lega dei migliori – TOP 6
-692	{0} non gioca in questa lega: giochi con {1}. Puoi cambiarlo in «Giochi con».
+691	Lega dei campioni del mondo – TOP 6
+692	{0} non gioca in questo campionato: giochi con {1}. Puoi cambiarlo in «Giochi con».
 693	Scegli prima almeno 3 squadre.
 694	Salvato: {0}. Sarà incluso anche nell’esportazione del pacchetto.
-695	Fatto: aggiunte {0}, aggiornate {1}, leghe e tornei: {2}.
+695	Fatto: aggiunte {0}, aggiornate {1}, campionati e tornei: {2}.
 696	🏆 {0}
 697	📋 {0}
-698	Lega immaginaria
+698	Campionato immaginario
 699	Coppa immaginaria
-700	Lega polacca
+700	Campionato polacco
 701	Coppa nazionale
 702	🏆 Bacheca
 703	Svuota bacheca
@@ -714,8 +714,8 @@
 713	Punti · ace · muri dei tuoi giocatori
 714	Più punti in una partita
 715	Trofei e piazzamenti
-716	Qui compariranno coppe e medaglie di leghe e tornei conclusi.
-717	{0}° posto
+716	Qui compariranno coppe e medaglie di campionati e tornei conclusi.
+717	{0}º posto
 718	eliminati
 719	campione: {0}
 720	🏅 Premi individuali
@@ -751,15 +751,15 @@
 750	💰 Budget
 751	⭐ Reputazione
 752	📅 Stagione
-753	Lega polacca {0}
+753	Campionato polacco {0}
 754	forza {0}
 755	Lotta per lo scudetto (posti 1–2)
 756	Podio (posti 1–3)
-757	Salvezza ({0}° posto o meglio)
-758	{0}° posto o meglio
+757	Salvezza ({0}º posto o meglio)
+758	{0}º posto o meglio
 759	▶ Continua stagione
 760	▶ Inizia stagione {0}
-761	🔁 Calciomercato
+761	🔁 Mercato
 762	Prima della stagione puoi comprare e vendere giocatori.
 763	#
 764	Giocatore
@@ -790,7 +790,7 @@
 789	Ultimo avvertimento: un’altra stagione negativa significa l’esonero!
 790	La dirigenza esonera l’allenatore dopo tre stagioni negative.
 791	🏆 Campioni!
-792	{0} si ritira – arriva il giovane {1} ({2})
+792	{0} si ritira – dal vivaio arriva {1} ({2} anni)
 793	Acquistato {0}. Parte {1}.
 794	Terminare la carriera? I progressi andranno persi (i trofei restano in bacheca).
 795	 · carriera
@@ -818,7 +818,7 @@
 817	🛡 Difesa
 818	Come la ricezione: tocca quando l'anello si chiude. Più sei preciso, migliore è la palla per il tuo palleggiatore.
 819	🎛 Alzata
-820	In basso scegli chi riceve la palla («Sinistra», alta in banda, è la più sicura), a destra il tipo di attacco: forte, piazzato, pallonetto o mani-out.
+820	In basso scegli chi riceve la palla («Sinistra», alta in banda, è la più sicura), a destra il tipo di attacco: potente, piazzata, pallonetto o mani-fuori.
 821	💥 Attacco
 822	Quando l'anello intorno alla palla si chiude, tocca il punto del campo avversario che vuoi colpire. Mira ai buchi tra i difensori.
 823	✋ Muro
@@ -848,17 +848,17 @@
 847	Fai 5 punti a muro in una partita
 848	Stella della partita
 849	Un giocatore fa 20 punti in una partita
-850	Disfatta
+850	Dominio
 851	Vinci un set con almeno 10 punti di scarto
 852	Cappotto
 853	Vinci una partita al meglio dei 5 set senza perdere un set
 854	Rimonta
 855	Vinci una partita dopo aver perso il primo set
 856	Nervi d'acciaio
-857	Vinci un tie-break (5° set)
+857	Vinci un tie-break (5º set)
 858	Senza pietà
 859	Vinci una partita a Difficile
-860	Campione di lega
+860	Campione nazionale
 861	Vinci un campionato
 862	Vincitore di coppa
 863	Vinci un torneo
@@ -921,7 +921,7 @@
 920	Squadre pronte a giocare
 921	🏃 Riscaldamento prima della partita
 922	Interattivo
-923	Solo guardare
+923	Solo visione
 924	Disattivato
 925	I giocatori entrano per il riscaldamento. Presto li vedremo a rete.
 926	Riscaldamento in corso. Le squadre si preparano alla partita.
@@ -995,7 +995,7 @@
 994	Attacco potentissimo! Punto per la Polonia!
 995	{0} è oggi il miglior marcatore, già # {1}.
 996	{0} è un muro a rete oggi – già # {1} a muro!
-997	{0} serve in modo pericoloso, già # {1}!
+997	{0} batte in modo insidioso, ha già # {1}!
 998	{0} difende oggi come in trance, già # {1}!
 999	{0} conduce già #:#, gli avversari devono cambiare qualcosa.
 1000	Un saluto a tutti i tifosi nel palazzetto {0}!
@@ -1068,7 +1068,7 @@
 1067	Presentazione delle squadre
 1068	Tocca – giocatore successivo
 1069	Salta
-1070	{0} è pronta! Si comincia!
+1070	Pronti, {0}! Si comincia!
 1071	Tutti in campo, cresce l'emozione!
 1072	Esperto
 1073	per giocatori esperti
@@ -1165,7 +1165,7 @@
 1164	Capitano
 1165	Il club e la città
 1166	Curiosità per il telecronista – una per riga
-1167	Qualche frase – il telecronista la leggerà durante la partita
+1167	Qualche frase – il telecronista le leggerà durante la partita
 1168	🔍 Cerca città…
 1169	Tocca una città sulla mappa o cercala. Puoi anche toccare un punto qualsiasi e scrivere un nome.
 1170	Nome della località
@@ -1214,9 +1214,9 @@
 1213	Errori diretti
 1214	Migliore del set
 1215	ricevitore – attacca subito dopo
-1216	Float in salto
-1217	Float in salto:
-1218	breve rincorsa e colpo senza rotazione: la palla balla come nel float ma va più veloce. Più sicuro della battuta in salto, più pericoloso del float normale.
+1216	Flottante in salto
+1217	Flottante in salto:
+1218	breve rincorsa e colpo senza rotazione: la palla balla come nella flottante ma va più veloce. Più sicura della battuta in salto, più pericolosa della flottante normale.
 1219	Cambio per la battuta: {0} – entra {1} {2}
 1220	Cambio per la battuta. {0} entra apposta per battere.
 1221	{0}: rientra {1} {2}
@@ -1229,7 +1229,7 @@
 1228	Contrasto vinto!
 1229	Contrasto vinto
 1230	{0} vince il contrasto sopra la rete!
-1231	Braccio di ferro sopra il nastro: meglio {0}!
+1231	Braccio di ferro sopra il nastro: ha la meglio {0}!
 1232	Contrasto e punto: {0} più forte in aria!
 1233	Ingannato!
 1234	Il centrale ci è cascato sulla veloce: {0} chiude contro il muro a uno!
@@ -1244,7 +1244,7 @@
 1243	Doppio cambio per {0}. Tre attaccanti a rete.
 1244	{0}: rientrano palleggiatore e opposto titolari
 1245	🟨 Cartellino giallo: {0} – {1}
-1246	Cartellino giallo per {0} per {1}.
+1246	Cartellino giallo a {0} per {1}.
 1247	🟥 Cartellino rosso: {0} – punto all’avversario
 1248	Cartellino rosso! {0} perde un punto.
 1249	proteste
@@ -1254,8 +1254,8 @@
 1253	Seconda sanzione della partita, stavolta rossa: punto di penalità.
 1254	Veloce +10%
 1255	Molto veloce +20%
-1256	Cambio: {0} – {1} {2} per {3} {4}. Il numero di giocatori di nome {5} non cambia 😄
-1257	Cambio tra due giocatori con lo stesso cognome. Il numero di giocatori di nome {0} in campo non cambia.
+1256	Cambio: {0} – {1} {2} per {3} {4}. Il numero di giocatori con il cognome {5} non cambia 😄
+1257	Cambio tra due giocatori con lo stesso cognome. Il numero di giocatori con il cognome {0} in campo non cambia.
 1258	Allenatore
 1259	Assistente
 1260	nome e cognome
@@ -1296,7 +1296,7 @@
 1295	alta
 1296	Esordiente
 1297	Dilettante
-1298	Giocatore di lega
+1298	Giocatore di campionato
 1299	Professionista
 1300	Nazionale
 1301	Stella
@@ -1389,8 +1389,8 @@
 1388	i miei record in Spike Six. Li batti? Caricali nella Bacheca.
 1389	Questi non sono record di Spike Six.
 1390	Record caricati
-1391	Nessuna connessione: l elenco dei pacchetti apparirà quando il telefono sarà online.
-1392	Carico l elenco dei pacchetti…
+1391	Nessuna connessione: l’elenco dei pacchetti apparirà quando il telefono sarà online.
+1392	Carico l’elenco dei pacchetti…
 1393	NUOVO
 1394	squadre
 1395	ideale in modalità Donne
@@ -1415,10 +1415,10 @@
 1414	Squadre e giocatori propri senza limiti
 1415	Designer di divise e loghi per ogni squadra
 1416	Palazzetti personalizzati
-1417	Leghe e tornei personalizzati
-1418	Pacchetti di leghe e squadre da inviare agli amici
+1417	Campionati e tornei personalizzati
+1418	Pacchetti di campionati e squadre da inviare agli amici
 1419	Pallone e scia platino
-1420	Gratis resta tutto il gioco: partite, lega, torneo, online, sfide, livelli, pacchetti da scaricare e una squadra tua.
+1420	Gratis resta tutto il gioco: partite, campionato, torneo, online, sfide, livelli, pacchetti da scaricare e una squadra tua.
 1421	Premium si acquista nell’app Android Spike Six (Google Play).
 1422	Acquista Premium
 1423	Ripristina acquisto
@@ -1443,8 +1443,8 @@
 1442	Nella versione gratuita puoi modificare una squadra. Renderla tua
 1443	Solo anteprima. Nella versione gratuita modifichi una squadra
 1444	I palazzetti personalizzati sono Premium. Puoi progettarli e vederli; per salvarli serve Premium.
-1445	Leghe e tornei personalizzati sono Premium. Leghe pronte e pacchetti scaricati sono gratis.
-1446	Inviare leghe e tornei personalizzati è Premium.
+1445	Campionati e tornei personalizzati sono Premium. Campionati pronti e pacchetti scaricati sono gratis.
+1446	Inviare campionati e tornei personalizzati è Premium.
 1447	Inviare tutte le squadre insieme è Premium. Una singola squadra si invia gratis.
 1448	Il designer di divise per altre squadre è Premium.
 1449	Il profilo del club per altre squadre è Premium.
@@ -1481,13 +1481,13 @@
 1480	Con Premium giochi senza limiti.
 1481	Puoi anche renderla la tua unica squadra gratuita. Procedere?
 1482	Squadra di un amico – partita ospite
-1483	Numero e nome
+1483	Numero e cognome
 1484	Stile del numero
 1485	Con contorno
 1486	Ombra 3D
 1487	Semplice
 1488	Contorno
-1489	Nome sulla schiena
+1489	Cognome sulla schiena
 1490	REPLAY
 1491	Successivo
 1492	Precedente
@@ -1515,7 +1515,7 @@
 1514	La palla ha sfiorato il nastro!
 1515	Nastro… e cade!
 1516	Ace sul nastro! La fortuna aiuta {0}.
-1517	La palla rotola sul nastro e cade – punto {0}!
+1517	La palla rotola sul nastro e cade – punto per {0}!
 1518	Il nastro aiuta – ace di {0}! I ricevitori non avevano scampo.
 1519	Di dove sei?
 1520	Il tuo paese è il padrone di casa: la nazionale con cui inizi, i tifosi con i suoi colori, la mappa nel profilo del club e il palazzetto. La lingua si imposta a parte.
@@ -1570,7 +1570,7 @@
 1569	Un'arena enorme e moderna: si preannuncia un vero spettacolo.
 1570	Un palazzetto raccolto dove si sente ogni parola dell'allenatore.
 1571	Amici
-1572	Crea un profilo per aggiungere amici e vedere in tempo reale livello, record e ultime partite. I suggerimenti verranno conteggiati da soli.
+1572	Crea un profilo per aggiungere amici e vedere in tempo reale livello, record e ultime partite. Gli inviti verranno conteggiati automaticamente.
 1573	Crea profilo
 1574	Sul server del gioco salviamo solo nickname, paese e statistiche di gioco, senza email né nome reale. Li vedono solo gli amici che aggiungi tu. Puoi eliminare il profilo in qualsiasi momento. Se hai meno di 16 anni, chiedi il permesso a un genitore.
 1575	Hai già un profilo su un altro telefono?
@@ -1632,7 +1632,7 @@
 1631	Mani tolte
 1632	Ha tolto le mani!
 1633	Mani tolte – fuori!
-1634	Mani tolte alla perfezione! {0} cercava il mani-out, palla fuori.
+1634	Mani tolte alla perfezione! {0} cercava il mani-fuori, palla fuori.
 1635	Il muro toglie furbo le mani: {0} attacca fuori!
 1636	Mani su… e tolte! Fuori {0}.
 1637	Togli le mani:
@@ -1698,14 +1698,14 @@
 1697	Il muro è atterrato oltre la linea centrale – fallo.
 1698	Fallo di piede! La battitrice ha pestato la linea di fondo.
 1699	La palleggiatrice ha trattenuto la palla – fischio.
-1700	Braccio di ferro sopra il nastro: meglio {0}!
+1700	Braccio di ferro sopra il nastro: ha la meglio {0}!
 1701	Contrasto e punto: {0} più forte in aria!
 1702	La centrale ci è cascata sulla veloce: {0} chiude contro il muro a uno!
 1703	Il nastro aiuta – ace di {0}! Le ricevitrici non avevano scampo.
 1704	Il muro toglie furbo le mani: {0} attacca fuori!
 1705	{0} è stanca – fai un cambio (⇄)
 1706	Ottima alzata! Il muro è andato con la centrale e {0} aveva la rete libera.
-1707	Mani tolte alla perfezione! {0} cercava il mani-out, palla fuori.
+1707	Mani tolte alla perfezione! {0} cercava il mani-fuori, palla fuori.
 1708	{0} vince!
 1709	Set point: {0}
 1710	Match point: {0}
@@ -1718,17 +1718,17 @@
 1717	Video salvato
 1718	Impossibile salvare il video
 1719	Nessuna azione da registrare
-1720	Lega italiana
-1721	Lega brasiliana
-1722	Lega argentina
-1723	Lega americana
-1724	Lega francese
-1725	Lega tedesca
-1726	Lega giapponese
-1727	Lega slovena
-1728	Lega serba
-1729	Lega canadese
-1730	Lega olandese
+1720	Campionato italiano
+1721	Campionato brasiliano
+1722	Campionato argentino
+1723	Campionato americano
+1724	Campionato francese
+1725	Campionato tedesco
+1726	Campionato giapponese
+1727	Campionato sloveno
+1728	Campionato serbo
+1729	Campionato canadese
+1730	Campionato olandese
 1731	I pacchetti di squadre per il tuo paese arriveranno presto.
 1732	🎓 Lezione 1/5: Battuta
 1733	Ogni azione inizia con la battuta. Batti 2 volte in modo che la palla cada nel campo avversario. Il resto dell'azione lo gioca il computer per te.
@@ -1750,7 +1750,7 @@
 1749	Scegli il ritmo di gioco. Per iniziare consigliamo Normale. Puoi cambiarlo quando vuoi nelle Impostazioni.
 1750	🧹 Ricomincia da capo
 1751	Elimina squadre, progressi e impostazioni
-1752	Ricominciare da capo? Squadre, palazzetti, leghe, trofei, livello e impostazioni verranno eliminati (Premium resta). Non si può annullare.
+1752	Ricominciare da capo? Squadre, palazzetti, campionati, trofei, livello e impostazioni verranno eliminati (Premium resta). Non si può annullare.
 1753	rivale tosto
 1754	Salva con Premium
 1755	Ti piace questa divisa? Salvala e gioca con essa in Premium.
@@ -1802,7 +1802,7 @@
 1801	Molto ripida
 1802	Seggiolini – motivo
 1803	Un colore
-1804	Strisce (ogni poche file)
+1804	Strisce (ogni tot file)
 1805	Settori
 1806	Mosaico
 1807	Scritta con i seggiolini
@@ -1874,7 +1874,7 @@
 1873	tentativo
 1874	Punto!
 1875	Batti 10 volte. Un punto per ogni palla in campo, uno in più per l'ace. L'avversario riceve sul serio!
-1876	L'avversario batte come in partita – forte e sui punti deboli. Un punto per una ricezione almeno «Buona», uno in più per «Perfetta!».
+1876	L'avversario batte come in partita – forte e sui punti deboli. Un punto per una ricezione almeno «Bene», uno in più per «Perfetto!».
 1877	10 attacchi. Un punto per ogni palla nel campo avversario, uno in più per l'attacco vincente. Evita il muro!
 1878	L'avversario attacca 10 volte. Tocca nel momento della schiacciata – un punto per ogni muro.
 1879	Bersagli
@@ -1882,12 +1882,12 @@
 1881	Centro!
 1882	Fuori bersaglio
 1883	centri
-1884	Ricevi le battute finché non sbagli – conta una ricezione almeno «Buona». A ogni palla l'avversario batte più forte. Quanto sarà lunga la tua serie?
+1884	Ricevi le battute finché non sbagli – conta una ricezione almeno «Bene». A ogni palla l'avversario batte più forte. Quanto sarà lunga la tua serie?
 1885	Serie finita
 1886	ricezioni
 1887	Stelle: 100, 200 e 300 punti.
 1888	Stelle: serie di 3, 6 e 10.
-1889	Allenamento al servizio. Dieci tentativi – mira al campo e cerca l'ace!
+1889	Allenamento in battuta. Dieci tentativi – mira al campo e cerca l'ace!
 1890	Allenamento in ricezione. Battute forti – mani tranquille e palla al palleggiatore!
 1891	Allenamento in attacco. Dieci alzate – evita il muro!
 1892	Allenamento a muro. Guarda l'attaccante e salta al momento della schiacciata!
@@ -2030,6 +2030,7 @@
 2029	es. CLUB SPORTIVO, GRAZIE TIFOSI, NEGOZIO
 2030	Vuoto: cartelloni come prima (nome della squadra di casa e pubblicità del gioco). Il logo aziendale del palazzetto appare tra le scritte.
 2031	🎬 Pre-partita
-2032	Auto: partita rapida breve
+2032	Auto: breve nella partita veloce
 2033	Completa
 2034	Parete senza tribuna – loghi (fino a 6)
+2035	ricezioni
