@@ -103,7 +103,7 @@
 102	Kopyala
 103	Bağlantıyı kopyala
 104	Forma
-105	Hızlı
+105	Kısa top
 106	Biri katılıyor…
 107	Libero
 108	Liderler
@@ -245,7 +245,7 @@
 244	Sil
 245	VS
 246	İÇERİDE
-247	Hücumcuya!
+247	Pasör çaprazına!
 248	Sola hızlı pas
 249	Sağa hızlı pas
 250	Hızlı kanat pası
@@ -266,7 +266,7 @@
 265	Maça devam ediliyor
 266	Kendi kadroların:
 267	İtalya
-268	Ses açık
+268	Sesi aç
 269	Dosyadan
 270	Smaç servis
 271	3:0 ve 3:1 galibiyet 3 puan, 3:2 galibiyet 2 puan getirir; 2:3 kaybeden 1 puan alır.
@@ -295,7 +295,7 @@
 294	auta vuruyor
 295	fileye vuruyor
 296	pasör çaprazı
-297	hücum ediyor
+297	hücum
 298	15 sayıya
 299	25 sayıya
 300	3 setin 2'si
@@ -359,7 +359,7 @@
 358	{0}. Sayı: {1}.
 359	{0}: dokunuş {1}/3
 360	· (kendi reklamı yok – varsayılanlar)
-361	· Pozisyonun: {0}
+361	· Sıran: {0}
 362	· lig
 363	· turnuva
 364	Kolay
@@ -368,7 +368,7 @@
 367	Diğer oyuncuya yeniden bağlanılıyor ({0} sn)
 368	Orta
 369	orta oyuncu
-370	– katılıyor…
+370	– katılıyorum…
 371	“Kısa”, filenin hemen arkasına atılan kısa servistir; karşılayıcılar ise geride durur. Turuncu daire ön hattaki karşılayıcıyı gösterir: servisi ona atarsan karşılamadan sonra daha zayıf hücum eder ve topu daha az alır.
 372	‹ Geri
 373	⇄ Değişiklik
@@ -427,7 +427,7 @@
 426	Devam · {0}
 427	{0} · Tur {1}/{2} · {3}
 428	Zemin: {0}
-429	Zemin: {0} · (kendi reklam yok – varsayılanlar)
+429	Zemin: {0} · (kendi reklamı yok – varsayılanlar)
 430	Takım kaydedildi: {0}.
 431	yedek: {0}
 432	yedek
@@ -543,7 +543,7 @@
 542	Hollanda'nın başkenti Amsterdam'dır, ancak hükümet Lahey'de bulunur.
 543	Setler · set başına sayı
 544	{0} sayılık 1 set
-545	{0} set kazanan alır, setler {1} sayılık
+545	{0} set alan kazanır, setler {1} sayılık
 546	2:0 galibiyet 3 puan, 2:1 galibiyet 2 puan getirir; 1:2 kaybeden 1 puan alır.
 547	sayı
 548	set
@@ -700,9 +700,9 @@
 699	Hayali Kupa
 700	Polonya Ligi
 701	Ulusal Kupa
-702	🏆 Kupa dolabı
-703	Dolabı boşalt
-704	Dolap boşaltılsın mı? Kupalar ve rekorlar silinecek.
+702	🏆 Kupa Odası
+703	Kupa Odası'nı temizle
+704	Kupa Odası temizlensin mi? Kupalar ve rekorlar silinecek.
 705	şampiyonluk
 706	ikincilik
 707	üçüncülük
@@ -721,7 +721,7 @@
 720	🏅 Bireysel ödüller
 721	Turnuva MVP'si
 722	En skorer
-723	En iyi smaçör
+723	En iyi hücumcu
 724	En iyi blokçu
 725	En iyi servisçi
 726	En iyi libero
@@ -755,7 +755,7 @@
 754	güç {0}
 755	Şampiyonluk yarışı (1.–2. sıra)
 756	Podyum (1.–3. sıra)
-757	Küme düşme (en az {0}. sıra)
+757	Ligde kalma (en az {0}. sıra)
 758	En az {0}. sıra
 759	▶ Sezona devam et
 760	▶ {0} sezonunu başlat
@@ -792,7 +792,7 @@
 791	🏆 Şampiyon!
 792	{0} emekli oluyor – altyapıdan {1} ({2} yaş) katılıyor
 793	Transfer: {0}. {1} ayrılıyor.
-794	Kariyer bitirilsin mi? İlerleme silinecek (kupalar dolapta kalır).
+794	Kariyer bitirilsin mi? İlerleme silinecek (kupalar Kupa Odası'nda kalır).
 795	 · kariyer
 796	Undercut
 797	Yandan ayrık
@@ -867,7 +867,7 @@
 866	Sosyal
 867	Bir arkadaşınla online maç oyna
 868	Günlük antrenman
-869	7 günlük görev tamamla
+869	7 kez günlük görev tamamla
 870	Bir maçta en az 2 servis sayısı yap
 871	Bir maçta en az 3 blok sayısı yap
 872	Oyuncularından biri bir maçta en az 10 sayı yapsın
@@ -945,7 +945,7 @@
 944	Doygunluk
 945	Parlaklık
 946	Uygula
-947	takımı, Spike Six için 🏐 Oyunda: Takımlar ve kadrolar → İçe / dışa aktar → bu mesajın tamamını yapıştır → İçe aktar.
+947	– Spike Six takımı 🏐 Oyunda: Takımlar ve kadrolar → İçe / dışa aktar → bu mesajın tamamını yapıştır → İçe aktar.
 948	Arkadaşına gönder
 949	📤 Arkadaşına gönder
 950	Takım gönderildi.
@@ -1025,7 +1025,7 @@
 1024	İlginç bilgi: standart bir maçta tie-break yalnızca on beş sayıya oynanır.
 1025	İlginç bilgi: en iyi smaçörler yerden üç buçuk metrenin üzerine ulaşır.
 1026	Akıllıca kısa servis – {0}! Rakip hiç beklemiyordu!
-1027	{0} filenin hemen üstünden kısa servisle rakibi avlıyor!
+1027	{0} filenin hemen arkasına kısa servisle rakibi avlıyor!
 1028	{0} kısa servis attı ve kimse zamanında yetişemedi!
 1029	Ne kadar akıllıca! {0} topu filenin hemen arkasına bırakıyor.
 1030	Ace! {0} float servisle karşılayanları kandırdı!
@@ -1150,7 +1150,7 @@
 1149	{0} yaklaşık {1} bin nüfusa sahip.
 1150	{0} şehrinden {1} nehri geçiyor.
 1151	{0}, {1} bölgesini temsil ediyor.
-1152	{0} başkent.
+1152	{0} ülkenin başkenti.
 1153	{0} bugün burada oynamak için yaklaşık {1} kilometre yol yaptı.
 1154	{0} voleybolseverleri ağırlıyor!
 1155	Bu bir derbi! Tribünler her zamankinden sıcak.
@@ -1184,7 +1184,7 @@
 1183	Telefonunu yan çevir
 1184	Spike Six yatay ekranda oynanır.
 1185	⛶ Yatay tam ekran
-1186	Zayıf manşetçi
+1186	Zayıf karşılama
 1187	Top karşıya geçti!
 1188	Geçen top cezalandırıldı!
 1189	Kolay top!
@@ -1210,13 +1210,13 @@
 1209	Hücum sayıları
 1210	Hücum verimi
 1211	Blok sayıları
-1212	Olumlu manşet
+1212	Olumlu karşılama
 1213	Kendi hataları
 1214	Setin en iyisi
-1215	manşetçi – sıradaki hücum onda
+1215	karşılayan – sıradaki hücum onda
 1216	Sıçrayarak float
 1217	Sıçrayarak float:
-1218	kısa bir koşu ve falsosuz vuruş – top float servis gibi dalgalanır ama daha hızlı gider. Sıçrayarak servisten daha güvenli, yerden float servisten daha tehlikeli.
+1218	kısa bir koşu ve falsosuz vuruş – top float servis gibi dalgalanır ama daha hızlı gider. Smaç servisten daha güvenli, yerden float servisten daha tehlikeli.
 1219	Servis değişikliği: {0} – {1} {2} oyuna giriyor
 1220	Servis için oyuncu değişikliği. {0} sadece servis atmak için oyuna giriyor.
 1221	{0}: {1} {2} geri dönüyor
@@ -1231,8 +1231,8 @@
 1230	{0} file üstündeki düelloyu kazanıyor!
 1231	File bandının üstünde mücadele – {0} daha güçlü!
 1232	Düello ve sayı – havada {0} daha güçlü!
-1233	Kandırdı!
-1234	Orta oyuncu çabuk topta – {0} tek bloğa karşı bitiriyor!
+1233	Aldandı!
+1234	Orta blokçu kısa topa aldandı – {0} tek bloğa karşı bitiriyor!
 1235	Harika pas! Blok ortayı takip etti ve {0} önünde blok olmadan vurdu.
 1236	Slide
 1237	Pası libero atıyor
@@ -1363,7 +1363,7 @@
 1362	Durdurulamaz
 1363	30 gün üst üste oyna
 1364	Haftalık plan
-1365	Bir haftalık görevi tamamla
+1365	Haftalık görevi tamamla
 1366	10. seviyeye ulaş
 1367	⭐ Seviye
 1368	🔥 En uzun galibiyet serisi
@@ -1418,7 +1418,7 @@
 1417	Kendi lig ve turnuvaların
 1418	Arkadaşlara gönderilecek lig ve tüm takım paketleri
 1419	Platin top ve iz
-1420	Sonsuza dek ücretsiz: oyunun tamamı – maçlar, lig, turnuva, online, görevler, seviyeler, takım paketi indirme ve kendine ait bir takım.
+1420	Ücretsiz kalanlar: oyunun tamamı – maçlar, lig, turnuva, online, görevler, seviyeler, takım paketi indirme ve kendine ait bir takım.
 1421	Premium, Spike Six Android uygulamasında (Google Play) mevcut.
 1422	Premium satın al
 1423	Satın alımı geri yükle
@@ -1469,7 +1469,7 @@
 1468	Sol kol
 1469	Sağ kol
 1470	İki kol
-1471	Dokulu kısa kesim
+1471	Kısa kâkül
 1472	Geriye taranmış
 1473	Ortadan ayrılmış
 1474	Dağınık
@@ -1684,9 +1684,9 @@
 1683	Rekorlar okunamıyor.
 1684	Yetişemedi
 1685	Ulaşamadı
-1686	Kandırdı!
+1686	Aldandı!
 1687	Kontrol edemedi!
-1688	Hücumcunun üstüne!
+1688	Pasör çaprazına!
 1689	Karşılamadan sonra geç kaldı
 1690	Doğrudan savunmacıya – kontrol etmek imkânsız!
 1691	Top savunmacıdan sekip uzaklaşıyor!
@@ -1700,7 +1700,7 @@
 1699	Pasör topu tuttu – düdük çalıyor.
 1700	File bandının üstünde mücadele – {0} daha güçlü!
 1701	Düello ve sayı – havada {0} daha güçlü!
-1702	Orta oyuncu çabuk topta – {0} tek bloğa karşı bitiriyor!
+1702	Orta blokçu kısa topa aldandı – {0} tek bloğa karşı bitiriyor!
 1703	File yardım etti – ace: {0}! Karşılayanların hiç şansı yoktu.
 1704	Blokçu ellerini akıllıca çekiyor – {0} auta vuruyor!
 1705	{0} yoruldu – oyuncu değiştir (⇄)
@@ -2028,8 +2028,9 @@
 2027	📺 LED panolar
 2028	Pano yazıları (en fazla 8, virgülle ayrılmış)
 2029	örn. SPOR KULÜBÜ, TEŞEKKÜRLER TARAFTAR, MAĞAZA
-2030	Boş bırakın – panolar eskisi gibi (ev sahibi takımın adı ve oyun reklamları). Salonun firma logosu yazıların arasında görünür.
+2030	Boş bırakırsan panolar eskisi gibi kalır (ev sahibi takımın adı ve oyun reklamları). Salonun firma logosu yazıların arasında görünür.
 2031	🎬 Maç öncesi gösteri
 2032	Otomatik: hızlı maçta kısa
 2033	Tam
 2034	Tribünsüz duvar – logolar (en fazla 6)
+2035	karşılama
