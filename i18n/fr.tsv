@@ -2029,3 +2029,6 @@
 2028	Textes des panneaux (jusqu’à 8, séparés par des virgules)
 2029	ex. CLUB SPORTIF, MERCI LES SUPPORTERS, MAGASIN
 2030	Vide : panneaux comme avant (nom de l’équipe à domicile et pubs du jeu). Le logo de l’entreprise de la salle apparaît entre les textes.
+2031	🎬 Avant-match
+2032	Auto : match rapide court
+2033	Complet

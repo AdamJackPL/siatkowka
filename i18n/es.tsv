@@ -2029,3 +2029,6 @@
 2028	Textos en las vallas (hasta 8, separados por comas)
 2029	p. ej. CLUB DEPORTIVO, GRACIAS AFICIÓN, TIENDA
 2030	Vacío: vallas como antes (nombre del equipo local y anuncios del juego). El logo de la empresa del pabellón aparece entre los textos.
+2031	🎬 Previa del partido
+2032	Auto: partido rápido corto
+2033	Completa
