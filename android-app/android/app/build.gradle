@@ -7,8 +7,8 @@ android {
         applicationId "com.spikesix.volleyball"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 230
-        versionName "3.26"
+        versionCode 231
+        versionName "3.27"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         // wersja testowa (./gradlew -Ptest …): osobny pakiet i nazwa, instaluje się obok wersji ze sklepu
         if (project.hasProperty('test')) {
