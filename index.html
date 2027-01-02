@@ -5360,7 +5360,7 @@ const WARM_NAMES = ['Interaktywna', 'Tylko do oglądania', 'Wyłączona'];
 let WARMSET = clamp(LS.get('siatk-warm', 0) | 0, 0, 2), WARM = null, warmBonus = 0;
 const WARM_PH = [['jog', 0, 'Bieg i rozciąganie'], ['pairs', 4.5, 'Odbicia w parach'], ['hit', 10.5, 'Atak z wystawy'], ['serve', 25.5, 'Zagrywka'], ['end', 37, 'Koniec rozgrzewki']];
 const WARM_LEN = 40;
-function warmWanted() { return WARMSET !== 2 && !demo && !NET.live && !NET.role && !TUT.on && !preOff(); }
+function warmWanted() { return WARMSET !== 2 && !demo && !NET.live && !NET.role && !TUT.on && !PRE_SKIP && (!preShort() || PRE === 'auto'); } // v3.27: rozgrzewka wraca też w szybkim meczu (oprawa „auto”); „Krótka” i Pomiń nadal ją pomijają
 let WBM = null;
 function wbMeshes() {
   if (!WBM) { WBM = []; for (let i = 0; i < 10; i++) { const m = PILKA ? new T3.Mesh(ballMesh.geometry, PILKA.zapasowa) : ballMesh.clone(); m.visible = false; m.castShadow = true; scene.add(m); WBM.push(m); } }
