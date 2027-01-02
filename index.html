@@ -329,6 +329,8 @@ input,textarea,select{scroll-margin-top:56px}
 #teams .edPane{width:min(980px,100%)}#teams .edPane .pick{flex-wrap:wrap;gap:6px 10px}#teams .edPane button{min-height:40px}
 #teams .edDanger{margin-top:14px;padding-top:10px;border-top:1px solid #ffffff22}
 #edRoster tr.pd{display:none}#edRoster tr.pd.open{display:table-row}
+#edRoster .swB{min-height:40px;min-width:52px;padding:2px 8px;display:inline-flex;gap:5px;align-items:center;justify-content:center;touch-action:none;font-weight:800}#edRoster .swB i{font-style:normal;opacity:.55;font-size:13px}
+#edRoster tr.pr.swSel td{background:#ffd84d2e}#edRoster tr.pr.swSel .swB{background:#ffd84d;color:#1a1200}#edRoster tr.pr.swOver td{background:#2fbf7133}
 #edRoster tr.pd td{padding:2px 4px 10px;border-top:0}
 #edRoster .pdIn{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:flex-end;justify-content:flex-start}
 #edRoster .atL{display:flex;flex-direction:column;align-items:center;font-size:12px;gap:2px;opacity:.95}
@@ -400,7 +402,7 @@ body.photo #wrap > *:not(#gl):not(#photoBar):not(#photoPad) { visibility: hidden
 body:has(.ov:not([hidden]):not(#pause):not(#over):not(#subs)) #c{visibility:hidden}
 /* 3. Zapisz zawsze pod ręką w edytorze drużyny */
 .saveTop{position:sticky;top:0;align-self:flex-end;z-index:6;flex:none;margin:0 0 -46px;padding:4px 18px}
-.saveTop[hidden]{display:none}body.kb .saveTop{display:none}
+.saveTop[hidden]{display:none}body.kb .saveTop{top:4px} /* v3.27: „Zapisz” zostaje widoczne także przy otwartej klawiaturze */
 /* 4. wygląd zawodnika: większy przycisk, na początku wiersza */
 #edRoster button.lkB{width:38px;height:38px}
 /* 5. projektant stroju: „Kobieta” nie chowa się pod „Gotowe” */
@@ -10168,14 +10170,35 @@ function edRoster(ps) {
   $('edRoster').innerHTML = '<tr><th>Poz.</th><th title="Wygląd">👤</th><th>Nr</th><th class="nm">Imię i nazwisko</th><th title="Ocena ogólna na tej pozycji">OCN</th><th><button type="button" class="small pdAll" title="' + TR('Pokaż cechy wszystkich') + '">▾</button></th></tr>' + (edLooks = ps.map(p => p.look || null), edFacts = ps.map(p => p.facts ? [...p.facts] : []), ps).map((p, i) => {
     const r = ROSTER_ALL[i], a = p.a || fixAttrs(null, r, +$('edOvr').value || 80, edId + ':' + p.no + ':' + p.name), w = ROLE_W[r];
     return (i === 7 ? `<tr class="resHd"><td colspan="6">${TR('Rezerwa')}</td></tr>` : '') +
-      `<tr class="pr${i >= 7 ? ' rez' : ''}"><td class="nm" title="${i >= 7 ? 'rezerwa: ' : ''}${ROLE_PL[r]}"><span translate="no">${roleSh(r)}</span></td><td>${lkBtn(i, p.name)}</td><td><input class="no" type="number" min="1" max="99" value="${p.no}" data-i="${i}"></td><td><input class="pn" maxlength="30" value="${esc(p.name)}" data-i="${i}"></td>` +
+      `<tr class="pr${i >= 7 ? ' rez' : ''}"><td class="nm" title="${i >= 7 ? 'rezerwa: ' : ''}${ROLE_PL[r]}"><button type="button" class="swB" data-i="${i}" title="${esc(TR('Przeciągnij albo dotknij i wybierz drugiego zawodnika, żeby zamienić miejscami'))}"><span translate="no">${roleSh(r)}</span><i>⇅</i></button></td><td>${lkBtn(i, p.name)}</td><td><input class="no" type="number" min="1" max="99" value="${p.no}" data-i="${i}"></td><td><input class="pn" maxlength="30" value="${esc(p.name)}" data-i="${i}"></td>` +
       `<td class="ocn" data-i="${i}">${plRating(a, r)}</td><td><button type="button" class="small pdT" data-i="${i}" aria-expanded="false" title="${TR('Cechy, wzrost i ciekawostki')}">›</button></td></tr>` +
       `<tr class="pd" data-i="${i}"><td colspan="6"><div class="pdIn">` + ATTR_KEYS.map(k => `<label class="atL" title="${ATTR_PL[k]}"><span>${ATTR_AB[k]}</span><input class="at${w[k] ? ' key' : ''}" type="number" inputmode="numeric" min="30" max="99" value="${a[k]}" data-i="${i}" data-k="${k}"></label>`).join('') +
       `<label class="atL" title="Wzrost w cm"><span>CM</span><input class="hg" type="number" inputmode="numeric" min="150" max="225" value="${p.h || defH(edId + ':' + p.name, r)}" data-i="${i}"></label>${pfBtn(i)}</div></td></tr>`;
   }).join('');
-  edOvrPrev = +$('edOvr').value;
+  edOvrPrev = +$('edOvr').value; swSel = -1;
 }
 let edOvrPrev = 80, edLooks = [], edFacts = [];
+// v3.27: zamiana miejscami w składzie – dotknij ⇅ u jednego i u drugiego zawodnika albo przeciągnij ⇅ na innego
+let swSel = -1;
+function edSwap(a, b) { if (a === b || a < 0 || b < 0) return;
+  const T = $('teams'), st = T ? T.scrollTop : 0, ps = edCollect().players, n1 = ps[a].name, n2 = ps[b].name;
+  [ps[a], ps[b]] = [ps[b], ps[a]]; edRoster(ps); if (T) T.scrollTop = st; swSel = -1;
+  toast('⇅ ' + n1 + ' ↔ ' + n2); }
+function edSwWire() { const R = $('edRoster'); let drag = null;
+  const rowAt = (x, y) => { const el = document.elementFromPoint(x, y), tr = el && el.closest('#edRoster tr.pr'); return tr ? +tr.querySelector('.swB').dataset.i : -1; };
+  const mark = () => R.querySelectorAll('tr.pr').forEach(tr => tr.classList.toggle('swSel', +tr.querySelector('.swB').dataset.i === swSel));
+  R.addEventListener('pointerdown', e => { const b = e.target.closest('button.swB'); if (!b) return; drag = {i: +b.dataset.i, x: e.clientX, y: e.clientY, mv: false, ov: -1}; try { b.setPointerCapture(e.pointerId); } catch (_) {} });
+  R.addEventListener('pointermove', e => { if (!drag) return; if (Math.abs(e.clientY - drag.y) > 8) drag.mv = true; if (!drag.mv) return;
+    const o = rowAt(e.clientX, e.clientY); if (o !== drag.ov) { R.querySelectorAll('tr.swOver').forEach(t => t.classList.remove('swOver')); drag.ov = o;
+      const tr = o >= 0 && o !== drag.i && R.querySelector(`.swB[data-i="${o}"]`); if (tr) tr.closest('tr').classList.add('swOver'); }
+    const T = $('teams'), h = innerHeight; if (T) { if (e.clientY < 70) T.scrollTop -= 12; else if (e.clientY > h - 50) T.scrollTop += 12; } });
+  const end = e => { if (!drag) return; const d = drag; drag = null; R.querySelectorAll('tr.swOver').forEach(t => t.classList.remove('swOver'));
+    if (d.mv) { const o = rowAt(e.clientX, e.clientY); if (o >= 0 && o !== d.i) edSwap(d.i, o); return; }
+    if (swSel < 0) { swSel = d.i; mark(); toast(TRx('Wybierz zawodnika do zamiany')); }
+    else if (swSel === d.i) { swSel = -1; mark(); }
+    else edSwap(swSel, d.i); };
+  R.addEventListener('pointerup', end); R.addEventListener('pointercancel', () => { drag = null; R.querySelectorAll('tr.swOver').forEach(t => t.classList.remove('swOver')); });
+}
 function edH1() { const h = $('edH1'), t = teamById(edId); if (h && t) h.textContent = t.name; }
 function edTab(v) { edH1();
   document.querySelectorAll('#edTabs button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
@@ -10465,6 +10488,7 @@ function lkWire() {
   cv.addEventListener('pointerdown', e => { px = e.clientX; cv.setPointerCapture(e.pointerId); });
   cv.addEventListener('pointermove', e => { if (px == null) return; LP.yaw += (e.clientX - px) * .012; px = e.clientX; });
   const up = () => px = null; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+  edSwWire();
   $('edRoster').addEventListener('click', e => { const b = e.target.closest('button.lkB'); if (b) lkOpen(+b.dataset.i); const f = e.target.closest('button.pfB'); if (f) pfOpen(+f.dataset.i);
     const t = e.target.closest('button.pdT'); if (t) { const d = $('edRoster').querySelector(`tr.pd[data-i="${t.dataset.i}"]`), o = !d.classList.contains('open'); d.classList.toggle('open', o); t.classList.toggle('on', o); t.setAttribute('aria-expanded', o); }
     if (e.target.closest('button.pdAll')) { const ds = [...$('edRoster').querySelectorAll('tr.pd')], o = !ds.every(d => d.classList.contains('open')); ds.forEach(d => d.classList.toggle('open', o)); $('edRoster').querySelectorAll('button.pdT').forEach(x => { x.classList.toggle('on', o); x.setAttribute('aria-expanded', o); }); } });
