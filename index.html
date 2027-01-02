@@ -4894,7 +4894,8 @@ function natIntro() {
   const A = kit(0).name, B = kit(1).name;
   if (bothNat()) {
     say(`${A} – ${B}`, 3, 2, pick([`Mecz reprezentacji! ${A} kontra ${B}. Zaczynamy!`, `Wielkie święto siatkówki! ${A} ${vb(A, 'podejmuje', 'podejmują')} drużynę ${B}.`, `Reprezentacje gotowe! ${A} kontra ${B}, emocje gwarantowane!`]));
-    const f = teamFact(1); if (f) speakSoon(f); { const hf = hallFact(); if (hf) speakSoon(hf); } { const cf = compFact(); if (cf) speakSoon(cf); } coachTalk();
+    const sf = preShort() ? t => VOICE.later.push(t) : speakSoon; // v3.27: krótka oprawa – ciekawostki między akcjami, nie przed 1. zagrywką
+    const f = teamFact(1); if (f) sf(f); { const hf = hallFact(); if (hf) sf(hf); } { const cf = compFact(); if (cf) sf(cf); } coachTalk();
   } else if (ASG) { say(TRx('Mecz Gwiazd'), 3, 2, pick([`Witamy na Meczu Gwiazd! ${ASG.lg}: najlepsi z całego sezonu w jednej hali!`, `Wielkie święto siatkówki – Mecz Gwiazd! Tu zagrają same gwiazdy ligi.`])); coachTalk();
   } else { say(`${A} – ${B}`, 3, 2, pick([`Witamy na meczu ${A} – ${B}! Zapowiada się wielkie widowisko!`, `Dobry wieczór! Hala pełna, a przed nami mecz ${A} – ${B}!`, `Zaczynamy! ${A} kontra ${B}, wszystko może się zdarzyć!`])); clubIntro(); coachTalk(); }
 }
@@ -5367,7 +5368,8 @@ function tourStart() {
   const v = (hw ? TR(`${n} wita kibiców!`) : TR(`Witamy w hali ${n}!`)) + (ty ? ' ' + TR(ty) : '') + ' ' + TR(`Na trybunach jest miejsce dla ${H.cap} kibiców.`);
   setTimeout(() => { if (state !== 'tour') return; if (TOUR && TOUR.sh) { say('', 3, 2, n); return; } say('', 5, 2, v); const hf = hallFact(); if (hf) speakSoon(hf); }, 600); // krótka oprawa: sama nazwa hali
 }
-function tourEnd() { if (state !== 'tour') return; TOUR = null; state = 'serve'; stateT = now; preChain(false); }
+function tourEnd() { if (state !== 'tour') return; TOUR = null; state = 'serve'; stateT = now; preChain(false);
+  if (state === 'serve') document.getElementById('serveT').hidden = !(serveTeam === 0 && !demo && !tutAuto('serve')); } // v3.27: po przelocie od razu wybór zagrywki (wcześniej przyciski pojawiały się dopiero po 1. akcji)
 // przelot kończy się dopiero, gdy komentator skończy zdanie o hali (najwyżej 9 s dłużej) – prezentacja nie ucina „…kibiców”
 function tourTick(dt) { const t = now - TOUR.t0; if (t > TOUR.dur && (TOUR.sh || !(voiceOK() && (VOICE.busy || VOICE.q.length)) || t > TOUR.dur + 9)) tourEnd(); }
 function tourCam(dt) {
@@ -5903,7 +5905,7 @@ function caretFix(el) { const o = CARET.val, p = CARET.pos, v = el.value;
     if (d.length <= 2 && /[^\x00-\x7f]/.test(d) && !/\s/.test(d)) { el.value = o.slice(0, p) + d + o.slice(p); el.setSelectionRange(p + d.length, p + d.length); } } }
 
 // ================= UI =================
-const chEl = document.getElementById('choices');
+const chEl = document.getElementById('choices'), serveTEl = document.getElementById('serveT');
 function showChoices(o) {
   const lab = k => k === 'X' ? (o.X === o.L ? 'Szybka na lewą' : 'Szybka na prawą') : SETS[k].label;
   chEl.innerHTML = SET_ORDER.filter(k => o[k]).map(k => `<button data-k="${k}">${lab(k)}</button>`).join('');
@@ -6357,7 +6359,7 @@ function step(dt) {
     if (state === 'rally' && pending) processPending();
     if (state === 'rally' && !ball.free && ball.p0 && ball.y <= BR && (ball.v0.y - (ball.g || G) * (now - ball.t0)) < 0) land();
   } else if (!ball.free && !ball.held && ball.p0 && state !== 'toss' && ball.y <= BR) land();
-  if (state === 'serve' && ((serveTeam === 1 && !NET.live) || demo || ((SIM || window.__autoUser || tutAuto('serve')) && serveTeam === 0)) && now - stateT > 1.8 && srvReady() && !TUT.card && !(VOICE.busy && VOICE.curLong && now - VOICE.curT < 9)) aiServe();
+  if (state === 'serve' && ((serveTeam === 1 && !NET.live) || demo || ((SIM || window.__autoUser || tutAuto('serve')) && serveTeam === 0)) && now - stateT > 1.8 && srvReady() && !TUT.card && !(VOICE.busy && VOICE.curLong && now - VOICE.curT < 9 && now - stateT < 6)) aiServe(); // v3.27: najwyżej 6 s czekania na komentatora
   chTick(); wdTick();
   if (state === 'anthem') anthTick();
   if (TUT.on && TUT.cut && now > TUT.cut) tutCutRally();
@@ -8872,7 +8874,7 @@ function drawHud() {
     if (banner.sub) { ctx.font = '800 17px Nunito, sans-serif'; ctx.fillStyle = '#ffd84d'; ctx.fillText(banner.sub, 500, 142); }
   }
   if (hint) {
-    const hy = chEl.hidden ? 512 : 432;
+    const hy = chEl.hidden && (state !== 'serve' || serveTEl.hidden) ? 512 : 432; // v3.27: nie pod przyciskami rodzaju zagrywki
     ctx.textAlign = 'center'; ctx.font = '800 18px Nunito, sans-serif';
     const w = ctx.measureText(hint).width + 28;
     ctx.fillStyle = '#0b1424cc'; ctx.fillRect(500 - w / 2, hy, w, 32);
