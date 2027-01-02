@@ -52,7 +52,7 @@
 51	COME ON,
 52	The referee's decision stands.
 53	Decision upheld
-54	Decision upheld · {0} still has {1} challenge
+54	Decision upheld · {0}: challenges left: {1}
 55	Decision overturned!
 56	Decision overturned! Point for {0}.
 57	Decision overturned! Point: {0}
@@ -88,7 +88,7 @@
 87	Import / export
 88	Import
 89	Different game version – both of you need to update.
-90	How to play?
+90	How to play
 91	One ad per line:
 92	TIP! Tap a spot just behind the opponent's net
 93	Tip
@@ -207,7 +207,7 @@
 206	Strength
 207	Copied to clipboard.
 208	Link copied. Paste it in a message.
-209	Invitation copied – paste it in a messenger or e-mail.
+209	Invitation copied – paste it into a messaging app or e-mail.
 210	Short
 211	Short serve!
 212	Successful attack – {0}.
@@ -228,7 +228,7 @@
 227	YOUR AD HERE
 228	This team plays in an ongoing league or tournament – it can't be deleted.
 229	This browser doesn't support online play.
-230	Table
+230	Standings
 231	This match already has two players.
 232	Fixtures and results
 233	The coach calms the game
@@ -304,13 +304,13 @@
 303	groups and final
 304	one player chooses "Online" and "Create match", the other enters the shown code and chooses "Join". Each plays their own team and sees the court from their side. Works best on Wi-Fi.
 305	round robin
-306	each player has 6 attributes (30–99): ATK – attack (power and efficiency), BLK – block, SRV – serve, REC – reception and defence, SET – setting (accuracy), STA – stamina (how fast he tires). Attributes that matter for a position are highlighted, and OVR is the player's rating in his position. Team strength is the average rating of the first seven; the "Strength" slider raises or lowers all attributes at once.
+306	each player has 6 attributes (30–99): ATK – attack (power and efficiency), BLK – block, SRV – serve, REC – reception and defence, SET – setting (accuracy), STA – stamina (how fast they tire). Attributes that matter for a position are highlighted, and OVR is the player's rating in their position. Team strength is the average rating of the first seven; the "Strength" slider raises or lowers all attributes at once.
 307	tip
 308	setter dump
 309	libero for the middle
 310	league
 311	match by code
-312	between rallies you can call a time-out (2 per set) – it breaks the opponent's run and gives a rest – or substitute a tired player (6 subs per set). Tired players attack weaker. After nice rallies you'll see a replay – tap to skip it (turn them off in pause).
+312	between rallies you can call a time-out (2 per set) – it breaks the opponent's run and gives a rest – or substitute a tired player (6 subs per set). Tired players attack less effectively. After nice rallies you'll see a replay – tap to skip it (you can turn them off in the pause menu).
 313	power
 314	mouse instead of a finger. Space: hold and release (serve power), then press at the right moment. Keys 1–6 choose the set, Q/W/E/R the attack type, P pauses.
 315	by code
@@ -341,7 +341,7 @@
 340	challenge
 341	vs computer
 342	on the right choose the type:
-343	the player runs to the ball himself, and you tap when the ring closes. Don't touch a ball going out!
+343	the player runs to the ball on their own, and you tap when the ring closes. Don't touch a ball going out!
 344	change ▾
 345	{0} teams, round robin. {1}
 346	{0} is tired – make a substitution (⇄)
@@ -358,8 +358,8 @@
 357	{0} – champions!
 358	{0}. Point for {1}.
 359	{0}: touch {1}/3
-360	· (no own ads – defaults)
-361	· Your position: {0}
+360	· (no custom ads – defaults)
+361	· Your place: {0}
 362	· league
 363	· tournament
 364	Easy
@@ -369,7 +369,7 @@
 368	Medium
 369	middle blocker
 370	– joining…
-371	"Short" is a short serve just behind the net, while the receivers stand deep. The orange circle shows the front-row receiver: if you serve at him, he attacks weaker after receiving and gets the ball less often.
+371	"Short" is a short serve just behind the net, while the receivers stand deep. The orange circle shows the front-row receiver: if you serve at this player, they attack less effectively after receiving and get the ball less often.
 372	‹ Back
 373	⇄ Subs
 374	⏱ Time-out
@@ -377,7 +377,7 @@
 376	▶ Finish the interrupted match
 377	▶ Play
 378	⚙ Settings
-379	❓ How to play?
+379	❓ How to play
 380	🎙 Voice commentary
 381	🏟 Arena ads (when this team is the host)
 382	🏟 Arena sponsors (in all matches)
@@ -427,7 +427,7 @@
 426	Continue · {0}
 427	{0} · Round {1} of {2} · {3}
 428	Floor: {0}
-429	Floor: {0} · (no own ads – defaults)
+429	Floor: {0} · (no custom ads – defaults)
 430	Team {0} saved.
 431	substitute: {0}
 432	sub.
@@ -493,13 +493,13 @@
 492	What an atmosphere! Please rise for the national anthems.
 493	Big emotions ahead! First, the national anthems.
 494	A national team clash! {0} against {1}. Here we go!
-495	A great day for volleyball! {0} host {1}.
+495	A great day for volleyball! {0} hosts {1}.
 496	The teams are ready! {0} versus {1}, emotions guaranteed!
 497	Welcome to {0} – {1}! This promises to be a great show!
 498	Good evening! A packed arena, and ahead of us {0} – {1}!
 499	Here we go! {0} against {1}, anything can happen!
 500	Yes!
-501	That's the point!
+501	And that's a point!
 502	Bravo!
 503	Fantastic!
 504	Incredible!
@@ -514,18 +514,18 @@
 513	{0}:{1}! Huge emotions in the closing stage!
 514	All square! It's a new game!
 515	We're level, who will pull away first?
-516	Poland are three-time world champions: in 1974, 2014 and 2018.
+516	Poland is a three-time world champion: in 1974, 2014 and 2018.
 517	Poland won Olympic gold in Montreal in 1976 under Hubert Wagner.
 518	The capital of Poland is Warsaw, and volleyball is one of the most popular sports in the country.
 519	Brazil won the world championship three times in a row: in 2002, 2006 and 2010.
-520	Brazil have three Olympic gold medals: from Barcelona, Athens and Rio de Janeiro.
+520	Brazil has three Olympic gold medals: from Barcelona, Athens and Rio de Janeiro.
 521	Brazil is the largest country in South America, and its capital is Brasília.
 522	In the nineties, Italy won three world championships in a row.
-523	Despite many successes, Italy are still waiting for men's Olympic volleyball gold.
+523	Despite many successes, Italy is still waiting for men's Olympic volleyball gold.
 524	The capital of Italy is Rome, and the Italian Superlega is one of the strongest leagues in the world.
 525	France won Olympic gold in Tokyo and defended it in Paris in 2024.
 526	The capital of France is Paris, and the French team is famous for its superb defence.
-527	The United States have three Olympic gold medals: from Los Angeles, Seoul and Beijing.
+527	The United States has three Olympic gold medals: from Los Angeles, Seoul and Beijing.
 528	Volleyball was invented in 1895 by William Morgan in Holyoke, in the United States.
 529	Japan won Olympic gold in Munich in 1972.
 530	The capital of Japan is Tokyo, and the Japanese team is famous for its fast, technical game.
@@ -543,7 +543,7 @@
 542	The capital of the Netherlands is Amsterdam, although the government sits in The Hague.
 543	Sets · points per set
 544	1 set to {0} pts
-545	best of: first to {0} sets, sets to {1} pts
+545	first to {0} sets, {1} pts per set
 546	A 2:0 win gives 3 points, 2:1 gives 2, and the 1:2 loser gets 1.
 547	pts
 548	set
@@ -593,7 +593,7 @@
 592	Quiff
 593	Curls
 594	Mohawk
-595	Man bun
+595	Bun
 596	Dreadlocks
 597	Goatee
 598	Moustache
@@ -648,7 +648,7 @@
 647	{0} teams advance to the bracket (group winners first, then the best of the next places).
 648	Bracket: the loser is out, and there is also a 3rd-place match.
 649	No bracket: the group winner wins.
-650	At least 3 teams are needed. Add them in “Teams and rosters”.
+650	At least 3 teams are needed. Add them in “Teams & rosters”.
 651	groups and bracket
 652	Your place: {0}
 653	🎲 Random teams
@@ -661,12 +661,12 @@
 660	Cool (LED)
 661	Warm
 662	{0} seats
-663	🏟 Hala {0}
+663	🏟 {0} Hall
 664	🏟 Arena {0}
 665	Custom arena
 666	Automatic arena (matched to the team)
 667	🏟 Arena
-668	🏟 Home arena – what the hall looks like when this team plays at home
+668	🏟 Home arena – what the arena looks like when this team plays at home
 669	Arena name
 670	City
 671	Capacity
@@ -715,7 +715,7 @@
 714	Most points in a match
 715	Trophies and placings
 716	Cups and medals from finished leagues and tournaments will appear here.
-717	{0}. place
+717	Place {0}
 718	eliminated
 719	champion: {0}
 720	🏅 Individual awards
@@ -735,7 +735,7 @@
 734	Career
 735	club coach
 736	Season {0}
-737	💼 Coach career
+737	💼 Coaching career
 738	‹ Menu
 739	Pick a club. The board sets a season goal and you lead the team for years: matches, player development, transfers and budget.
 740	Season
@@ -771,7 +771,7 @@
 770	Buy
 771	The first 7 are the starting six and libero, below are subs. Young players improve, after thirty they decline. A sold player is replaced by a youth player.
 772	The transfer window is open only between seasons.
-773	Who does he replace in the squad?
+773	Who does this player replace in the squad?
 774	Budget: {0}
 775	{0}k PLN
 776	{0}M PLN
@@ -818,7 +818,7 @@
 817	🛡 Defence
 818	Same as reception: tap when the ring closes. The more precise, the better the ball for your setter.
 819	🎛 Setting
-820	At the bottom choose who gets the ball ("Left", a high ball to the wing, is the safest), and on the right the attack type: hard, placed, tip or block-out.
+820	At the bottom choose who gets the ball ("Left", a high ball to the wing, is the safest), and on the right the attack type: power, shot, tip or block-out.
 821	💥 Attack
 822	When the ring around the ball closes, tap the spot on the opponent's court you want to hit. Aim for gaps between defenders.
 823	✋ Block
@@ -897,7 +897,7 @@
 896	A contract expires after its last season. ✍ extends it by 2 years, 👋 releases the player. If you don't decide before the season starts, the player leaves.
 897	Release {0}? A youth player will take the spot.
 898	✍ {0}: contract expires – extend or release in the Squad tab
-899	👋 {0} retires – youth player {1} (# y.) joins
+899	👋 {0} retires – youth player {1} (age #) joins
 900	National Cup: {0}.
 901	🏆 National Cup!
 902	won
@@ -945,11 +945,11 @@
 944	Saturation
 945	Brightness
 946	Set
-947	team for Spike Six 🏐 In the game: Teams and rosters → Import / export → paste this whole message → Import.
+947	team for Spike Six 🏐 In the game: Teams & rosters → Import / export → paste this whole message → Import.
 948	Send to a friend
 949	📤 Send to a friend
 950	Team sent.
-951	Copied – paste it to your friend in a messenger or email.
+951	Copied – paste it to your friend in a messaging app or e-mail.
 952	Could not open sharing – use “Copy”.
 953	Surround pattern
 954	Plain
@@ -996,8 +996,8 @@
 995	{0} is today's top scorer, already on # {1}.
 996	{0} is a wall at the net today – already # {1} from blocks!
 997	{0} is serving dangerously, already # {1}!
-998	{0} is defending like a man possessed, already # {1}!
-999	{0} lead #:# now, the opponents must change something.
+998	{0} is defending like someone possessed, already # {1}!
+999	{0} leads #:# now, the opponents must change something.
 1000	Greetings to all the fans in {0}!
 1001	Close to # fans in the stands!
 1002	ace
@@ -1068,7 +1068,7 @@
 1067	Team presentation
 1068	Tap – next player
 1069	Skip
-1070	{0} are ready! Let's go!
+1070	{0} is ready! Let's go!
 1071	Everyone's on court, the excitement is building!
 1072	Expert
 1073	for skilled players
@@ -1259,9 +1259,9 @@
 1258	Coach
 1259	Assistant
 1260	first and last name
-1261	{0} are coached by {1}, with {2} as assistant.
+1261	{0} is coached by {1}, with {2} as assistant.
 1262	On the {0} bench: coach {1} and assistant {2}.
-1263	{0} are coached by {1}.
+1263	{0} is coached by {1}.
 1264	On the {0} bench, coach {1}.
 1265	Coach {0} gathers the team.
 1266	Coach {0} has something to tell the players.
@@ -1271,15 +1271,15 @@
 1270	2 left
 1271	Decision stands · {0}: 1 challenge left in this set
 1272	Decision stands · {0}: no challenges left in this set
-1273	The referee’s decision stands. {0} have used both challenges in this set.
+1273	The referee’s decision stands. {0} has used both challenges in this set.
 1274	Challenges left:
 1275	the yellow 📹 squares next to the team’s abbreviation by the score. Each unsuccessful challenge uses one up; after two unsuccessful ones you cannot ask for a review until the end of the set. Each new set starts with two again.
 1276	Coach
 1277	Assistant
-1278	{0} are coached by {1}, with {2} as assistant.
-1279	{0} are coached by {1}, with {2} as assistant.
-1280	{0} are coached by {1}, with {2} as assistant.
-1281	{0} are coached by {1}.
+1278	{0} is coached by {1}, with {2} as assistant.
+1279	{0} is coached by {1}, with {2} as assistant.
+1280	{0} is coached by {1}, with {2} as assistant.
+1281	{0} is coached by {1}.
 1282	On the {0} bench, coach {1}.
 1283	Coach {0} gathers the team.
 1284	Coach {0} has something to tell the team.
@@ -1380,13 +1380,13 @@
 1379	Your nickname
 1380	e.g. Kate
 1381	Challenge a friend
-1382	Load a friend s records
+1382	Load a friend's records
 1383	You lead in
 1384	of
 1385	records
 1386	Send your records to a friend – when they send theirs back, you will see them side by side here.
 1387	Enter a nickname first.
-1388	my Spike Six records. Can you beat them? Load them in the Trophy room.
+1388	my Spike Six records. Can you beat them? Load them in the Trophy cabinet.
 1389	These are not Spike Six records.
 1390	Records loaded
 1391	No connection – the list of packs will appear when your phone is online.
@@ -1399,7 +1399,7 @@
 1398	Downloading…
 1399	🌐 Team packs
 1400	Fictional clubs with a league and cup to download. New ones appear from time to time.
-1401	8 fictional women s clubs from the mountains, a league and a cup.
+1401	8 fictional women's clubs from the mountains, a league and a cup.
 1402	8 fictional seaside clubs, a league and a cup.
 1403	Sample pack – 8 fictional clubs, a league and a cup.
 1404	🔔 Challenge reminder
@@ -1410,15 +1410,15 @@
 1409	Remind you once a day about new challenges and your day streak? (You can change this in Settings.)
 1410	Reminder: daily at
 1411	🔔 Reminders
-1412	See it in the Trophy room
+1412	See it in the Trophy cabinet
 1413	No ads
-1414	Unlimited own teams and players
+1414	Unlimited custom teams and players
 1415	Kit and logo designer for every team
 1416	Your own arenas
 1417	Your own leagues and tournaments
 1418	League and all-team packs to send to friends
 1419	Platinum ball and trail
-1420	Free forever: the whole game – matches, league, tournament, online, challenges, levels, team pack downloads and one team of your own.
+1420	Still free: the whole game – matches, league, tournament, online, challenges, levels, team pack downloads and one team of your own.
 1421	Premium is available in the Spike Six Android app (Google Play).
 1422	Buy Premium
 1423	Restore purchase
@@ -1497,7 +1497,7 @@
 1496	The ball touched the line
 1497	# cm from the line, in
 1498	# cm beyond the line
-1499	What do we check?
+1499	What are we checking?
 1500	📏 In / out
 1501	✋ Block touch
 1502	🕸 Net touch
@@ -1515,10 +1515,10 @@
 1514	The ball clipped the tape!
 1515	Off the tape… and it drops!
 1516	An ace off the tape! Luck is on {0}'s side.
-1517	The ball rolled along the tape and dropped – point {0}!
+1517	The ball rolled along the tape and dropped – point to {0}!
 1518	The tape helped – ace for {0}! The passers had no chance.
 1519	Where are you from?
-1520	Your country is the host: the national team you start with, fans in its colours, the map in the club profile and the hall. Language is set separately.
+1520	Your country is the host: the national team you start with, fans in its colours, the map in the club profile and the arena. Language is set separately.
 1521	🌍 Other country
 1522	Other country
 1523	🏳 Your country
@@ -1544,9 +1544,9 @@
 1543	Code from a friend (SPK-… or DZK-…)
 1544	Enter code
 1545	Your friend enters your code and gets a reward. Then they send you a thank-you code – once you enter it, the recommendation counts for you.
-1546	Copied – paste it in a messenger.
-1547	Play Spike Six – 6v6 volleyball – with me! 🏐 Enter my code {0} in Trophy cabinet → Recommend the game, and we both get rewards.
-1548	Thanks for recommending Spike Six! 🏐 Enter my thank-you code in Trophy cabinet → Recommend the game: {0}
+1546	Copied – paste it into a messaging app.
+1547	Play Spike Six – 6v6 volleyball – with me! 🏐 Enter my code {0} in the Trophy cabinet → Recommend the game, and we both get rewards.
+1548	Thanks for recommending Spike Six! 🏐 Enter my thank-you code in the Trophy cabinet → Recommend the game: {0}
 1549	That's your own code – send it to your friends.
 1550	A friend's code can be entered only once.
 1551	Thanks! You got the “Friendship” ball. Send your friend a thank-you – they'll get a reward too.
@@ -1632,8 +1632,8 @@
 1631	Hands pulled
 1632	Hands pulled!
 1633	Hands pulled – out!
-1634	Great hands pulled! {0} went for the block-out and hit it out.
-1635	The blocker cleverly pulls his hands – {0} hits it out!
+1634	Great block read – hands pulled! {0} went for the block-out and hit it out.
+1635	The blocker cleverly pulls their hands away – {0} hits it out!
 1636	Hands up… and pulled! {0} hits out.
 1637	Pull hands:
 1638	when the opponent hits into your block, the game briefly slows down and a “✋ Pull hands” button appears. If the ball is heading out, pull your hands: without a block touch it is the attacker's error. If it is heading in, keep your hands up, the block may stop it. The computer sometimes pulls its hands too.
@@ -1705,7 +1705,7 @@
 1704	The blocker cleverly pulls her hands – {0} hits it out!
 1705	{0} is tired – make a substitution (⇄)
 1706	Great setting! The block followed the middle and {0} had a clean net.
-1707	Great hands pulled! {0} went for the block-out and hit it out.
+1707	Great block read – hands pulled! {0} went for the block-out and hit it out.
 1708	{0} wins!
 1709	Set point: {0}
 1710	Match point: {0}
@@ -1750,7 +1750,7 @@
 1749	Choose the game speed. We recommend Normal to start. You can change it anytime in Settings.
 1750	🧹 Start over
 1751	Deletes teams, progress and settings
-1752	Start over? Your teams, halls, leagues, trophies, level and settings will be deleted (Premium stays). This cannot be undone.
+1752	Start over? Your teams, arenas, leagues, trophies, level and settings will be deleted (Premium stays). This cannot be undone.
 1753	tough rival
 1754	Save with Premium
 1755	Like this kit? Save it and play in it with Premium.
@@ -1776,7 +1776,7 @@
 1775	My team's arena
 1776	Arenas and cities
 1777	Whole tournament
-1778	At the match host
+1778	At the home team's arena
 1779	Same as tournament
 1780	Group
 1781	Arena structure
@@ -1840,7 +1840,7 @@
 1839	Pick them in the tournament format (🏟 Arenas and cities) and in the arena editor.
 1840	the arena “{0}”
 1841	arenas: {0}
-1842	an arena for Spike Six 🏐 Have the app? Tap the file and choose Spike Six – the arena is added automatically. In the browser: Teams and rosters → Import / export → “From file” → Import.
+1842	an arena for Spike Six 🏐 Have the app? Tap the file and choose Spike Six – the arena is added automatically. In the browser: Teams & rosters → Import / export → “From file” → Import.
 1843	Custom arenas:
 1844	in “Arenas” you can recreate any arena: stand shape, roof, screens, seat colours, floor, logos and trivia read by the commentator. Arenas without a team can be assigned to tournament groups, semi-finals and the final. “📨 Send to a friend” sends the arena as a file.
 1845	Draft:
@@ -1960,7 +1960,7 @@
 1959	Saved competition loaded
 1960	Delete saved competition
 1961	Start a new competition? The current one will be saved – you can return to it from “📂 Saved”.
-1962	Too slow? The tutorial plays calmer on purpose. At the end you'll pick your game speed, and you can change it any time in Settings.
+1962	Too slow? The tutorial is slower on purpose. At the end you'll pick your game speed, and you can change it any time in Settings.
 1963	🏛 Team profile & facts
 1964	OUT
 1965	POWER
@@ -2028,8 +2028,9 @@
 2027	📺 LED boards
 2028	Board messages (up to 8, comma-separated)
 2029	e.g. SPORTS CLUB, THANK YOU FANS, SHOP
-2030	Leave empty – boards as before (home team name and game ads). The hall company logo appears between the messages.
+2030	Leave empty – boards as before (home team name and game ads). The company logo from the arena settings appears between the messages.
 2031	🎬 Pre-match show
-2032	Auto: quick match short
+2032	Auto: short in quick matches
 2033	Full
 2034	Wall without stands – logos (up to 6)
+2035	receptions
