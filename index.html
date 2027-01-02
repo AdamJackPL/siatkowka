@@ -137,7 +137,7 @@ table.fx td{border:0;padding:1px 6px}
 .netCard{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:6px;background:#ffffff10;border:1px solid #ffffff26;border-radius:14px;padding:10px 12px}
 .netCard>b{font-size:19px}.netCard>small{font-size:12.5px;opacity:.8;min-height:2.6em}.netCard button{min-height:44px;min-width:140px}.netCard .pick{margin:0;gap:6px}
 .netCard #netIn{width:7.5em;text-align:center;font-size:18px;letter-spacing:.15em;text-transform:uppercase}
-#net .simRow{opacity:.85;font-size:13px;margin-top:10px}#net .simRow button{min-height:40px}
+#net .simRow{opacity:.85;font-size:13px;margin-top:10px}#net .simRow[hidden]{display:none}#net .simRow button{min-height:40px}
 #net .netPane{width:min(760px,100%)}#rivP{text-align:left}
 :is(#cabP,#rivP) .riv{text-align:left}.rivTop{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.rivTop label{display:flex;gap:6px;align-items:center;font-weight:700;font-size:13px}.rivTop input{width:130px}.rivTop button{min-height:36px;padding:4px 10px;font-size:13px}
 .rivSum{font-size:13px;opacity:.85;margin:6px 2px}.rivT{overflow-x:auto}.rivT td:first-child{text-align:left}.rivT td.best{color:#5cff8a;font-weight:800}.rivT th small{display:block;font-size:10px;opacity:.6;font-weight:600}.rivX{min-height:0;padding:0 5px;font-size:11px;background:#ffffff1a;margin-left:2px}
@@ -643,7 +643,7 @@ body .ov{position:fixed;padding-left:max(12px,env(safe-area-inset-left));padding
     </div>
     <div id="netHostBox" hidden><div class="code" id="netCode"></div><div class="lbl" style="opacity:1">Wyślij zaproszenie – druga osoba kliknie link i od razu dołączy:</div><div class="row inv"><button class="small go" id="invShare">📨 Udostępnij…</button><button class="small" data-inv="wa">WhatsApp</button><button class="small" data-inv="fb">Messenger</button><button class="small" data-inv="sms">SMS</button><button class="small" data-inv="mail">E-mail</button><button class="small" id="netCopy">Kopiuj link</button></div></div><div id="netApp" class="lbl" hidden style="opacity:1"><a href="#" id="netAppLink" style="color:var(--gold)">Masz aplikację na Androida? Otwórz mecz w aplikacji</a></div>
     <div id="netMsg" class="lbl" style="opacity:1;max-width:600px"></div>
-    <div class="pick simRow"><label>🤖 Trening online z botem <select id="netSimLat"><option value="40">Dobre łącze</option><option value="120" selected>Średnie łącze</option><option value="260">Słabe łącze (przycięcia)</option></select></label><button id="netSimBtn">Zagraj z botem</button></div>
+    <div class="pick simRow" hidden><label>🤖 Trening online z botem <select id="netSimLat"><option value="40">Dobre łącze</option><option value="120" selected>Średnie łącze</option><option value="260">Słabe łącze (przycięcia)</option></select></label><button id="netSimBtn">Zagraj z botem</button></div>
     </div>
     <div class="panel help netPane" id="rivP" data-p="riv" hidden></div>
     <div class="row"><button id="netBack">Wróć</button></div></div>
@@ -1195,7 +1195,7 @@ const OWNER_H = 'f3b522c8983823f41e3e5787ae79a5c61f1005587e6a56730490c2907109b2f
 async function ownerCode(v) {
   try { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(v).trim().toUpperCase()));
     const h = [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
-    if (h === OWNER_H) { LS.set('siatk-prem-early', true); try { premUI(); } catch (e) {} try { refreshMenu(); } catch (e) {} toast('⭐ ' + TRx('Premium aktywne – dziękujemy!'), 4500); return true; }
+    if (h === OWNER_H) { LS.set('siatk-prem-early', true); LS.set('siatk-owner', true); try { premUI(); } catch (e) {} try { refreshMenu(); } catch (e) {} toast('⭐ ' + TRx('Premium aktywne – dziękujemy!'), 4500); return true; }
   } catch (e) {}
   toast(TRx('Nieprawidłowy kod.'), 3500); return false;
 }
@@ -2827,7 +2827,9 @@ function netErrTxt(e) {
   return /network|server-error|socket/.test(e.type || '') ? 'Brak połączenia z serwerem gry. Sprawdź internet i spróbuj ponownie.' : e.type === 'browser-incompatible' ? 'Ta przeglądarka nie obsługuje gry online.' : 'Błąd połączenia: ' + (e.type || e.message);
 }
 function webrtcOK() { return typeof RTCPeerConnection !== 'undefined'; }
-function netTab(v) { // v3.27 etap 3
+// v3.27: „Trening online z botem” to narzędzie do sprawdzania gry przy słabym łączu – widzi je tylko właściciel (kod właściciela albo przytrzymanie nagłówka 2 s)
+function simRowSync() { const e = document.querySelector('#net .simRow'); if (e) e.hidden = !LS.get('siatk-owner', false); }
+function netTab(v) { simRowSync(); // v3.27 etap 3
   document.querySelectorAll('#netTabs button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
   document.querySelectorAll('#net .netPane').forEach(p => p.hidden = p.dataset.p !== v);
   if (v === 'riv') { $('rivP').innerHTML = rivalHTML(cabGet()); rivWire(); friSync(); }
@@ -10992,6 +10994,8 @@ $('helpBtn').onclick = () => { showOnly('help'); window.hOpenReset(); };
     const v = L[(L.indexOf(VOICE.cur) + 1) % L.length]; LS.set('siatk-vname-' + LANG, v.name); voiceUse(v);
     const dm = demo; demo = false; const on = VOICE.on; VOICE.on = true; speak(TR('Potężny atak! Punkt dla Polski!'), 2); VOICE.on = on; demo = dm; };
   $('wdBtn').addEventListener('pointerdown', e => { e.stopPropagation(); e.preventDefault(); wdTap(); });
+  { const h = document.querySelector('#net h1'); let tm = 0; h.addEventListener('pointerdown', () => { clearTimeout(tm); tm = setTimeout(() => { LS.set('siatk-owner', !LS.get('siatk-owner', false)); simRowSync(); toast(LS.get('siatk-owner', false) ? '🤖 ✓' : '🤖 ✕', 1200); }, 2000); });
+    ['pointerup', 'pointercancel'].forEach(ev => h.addEventListener(ev, () => clearTimeout(tm))); }
   $('netJoinBtn').onclick = netJoin; $('netSimBtn').onclick = netSim;
   $('netIn').onkeydown = e => { if (e.key === 'Enter') netJoin(); };
   $('netBack').onclick = () => { netClose(); showOnly('menu'); refreshMenu(); };
