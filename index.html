@@ -3532,6 +3532,10 @@ function commentFor(team, why) {
   if (why === 'Piłka nieodebrana') return pick(['Nikt nie sięgnął piłki!', 'Piłka spada między zawodników.']);
   return why;
 }
+// v3.27: po polsku nazwy w liczbie mnogiej (Włochy, Niemcy, Czechy…) chcą czasownika w liczbie mnogiej – „Włochy proszą”, nie „Włochy prosi”
+const PL_PLUR = /^(Włochy|Niemcy|Czechy|Węgry|Chiny|Stany Zjednoczone|USA|Filipiny|Indie|Niderlandy|Bahamy|Seszele|Malediwy|Komory|Zjednoczone Emiraty Arabskie)$/;
+const plPl = n => LANG === 'pl' && PL_PLUR.test(String(n || '').trim());
+const vb = (n, one, many) => plPl(n) ? many : one;
 function afterPointTalk(team) {
   if (streak.team === team) streak.n++; else streak = {team, n: 1};
   if (state === 'point') {
@@ -3540,7 +3544,7 @@ function afterPointTalk(team) {
     if (score[w] >= tgt - 1 && score[w] > score[1 - w] && LANG === 'pl' && Math.random() < .85) setTimeout(() => { if (state === 'point' || state === 'serve' || state === 'toss') lastChant(w); }, 1400);
     if (score[w] >= tgt - 1 && score[w] > score[1 - w]) say((sets[w] === need - 1 ? 'Piłka meczowa: ' : 'Piłka setowa: ') + kit(w).name, 3.5, 1, (sets[w] === need - 1 ? 'Piłka meczowa dla drużyny ' : 'Piłka setowa dla drużyny ') + kit(w).name + '!');
     else if (plHasFact(lastScorer, team) && Math.random() < .7) { const f = plFact(lastScorer); if (f) speakSoon(sur(lastScorer) + '! ' + f); } // v3.27: ciekawostka o zdobywcy punktu (częściej – wcześniej rzadko dochodziła do głosu)
-    else if (streak.n >= 3) say(`Seria ${streak.n} punktów: ${kit(team).name}`, 3, 1, `${kit(team).name} ma już ${streak.n} ${plN(streak.n, 'punkt', 'punkty', 'punktów')} z rzędu!`);
+    else if (streak.n >= 3) say(`Seria ${streak.n} punktów: ${kit(team).name}`, 3, 1, `${kit(team).name} ${vb(kit(team).name, 'ma', 'mają')} już ${streak.n} ${plN(streak.n, 'punkt', 'punkty', 'punktów')} z rzędu!`);
     else if (REC.atk >= 5) say(`Co za wymiana! ${REC.atk} ${plN(REC.atk, 'atak', 'ataki', 'ataków')} w akcji`, 3, 1, pick(['Co za wymiana!', 'Co za wymiana! Hala szaleje!', 'Niesamowita akcja, kibice aż wstali z miejsc!']));
     else if (score[0] === score[1] && score[0] >= 20) say(`Remis ${score[0]}:${score[1]}!`, 2.5, 1, pick([`Remis ${score[0]}:${score[1]}! Nerwy na hali!`, `${score[0]}:${score[1]}! Wielkie emocje w końcówce!`]));
     else if (streak.n === 1 && streak.team !== -1 && Math.abs(score[0] - score[1]) === 0 && score[0] >= 10 && Math.random() < .5) speak(pick(['Wyrównanie! Gra zaczyna się od nowa!', 'Mamy remis, kto pierwszy ucieknie?']), 1);
@@ -3565,7 +3569,7 @@ function sideTalk() {
   const bl = top(o => o.blk, 2); if (bl) L.push(`${surname(bl.name)} stawia dziś szczelny blok – już ${bl.blk} ${plN(bl.blk, 'punkt', 'punkty', 'punktów')} blokiem!`);
   const ac = top(o => o.ace, 2); if (ac) L.push(`${surname(ac.name)} groźnie zagrywa, ma już na koncie ${ac.ace} ${plN(ac.ace, 'asa', 'asy', 'asów')}!`);
   const dg = top(o => o.dig, 4); if (dg) L.push(`${surname(dg.name)} broni dziś jak w transie, już ${dg.dig} ${plN(dg.dig, 'obrona', 'obrony', 'obron')}!`);
-  const w = score[0] > score[1] ? 0 : 1; if (score[w] - score[1 - w] >= 4) L.push(`${kit(w).name} prowadzi już ${score[w]}:${score[1 - w]}, rywale muszą coś zmienić.`);
+  const w = score[0] > score[1] ? 0 : 1; if (score[w] - score[1 - w] >= 4) L.push(`${kit(w).name} ${vb(kit(w).name, 'prowadzi', 'prowadzą')} już ${score[w]}:${score[1 - w]}, rywale muszą coś zmienić.`);
   const H = HALL_NOW ? HALL_NOW.H : hallOf(hallSrc(MT.find(t => t && t.id === hallCur) || MT[0])); if (H && H.name) { L.push(hallWord(TRx(H.name)) ? `${H.name} wita kibiców!` : `Pozdrawiamy wszystkich kibiców w hali ${H.name}!`); if (H.cap) L.push(`Na trybunach blisko ${H.cap} kibiców!`); }
   for (const f of (HALL_NOW && HALL_NOW.H.facts) || []) if (!factUsed.has(f)) L.push(f);
   for (const f of compFacts()) if (!factUsed.has(f)) L.push(f);
@@ -3638,7 +3642,7 @@ function chAsk(t, k) {
   if (czaso) { const F = MT[t] && MT[t].coachF, n = kit(t).name;
     say(`Czasochallenge: ${n}`, 3, 2, pick(F ? [`Czasochallenge! Trenerka drużyny ${n} bierze challenge, choć wszystko wyglądało jasno – raczej żeby przerwać serię rywali.`, `To wygląda na czasochallenge – trenerka drużyny ${n} daje zespołowi chwilę oddechu.`]
       : [`Czasochallenge! Trener drużyny ${n} bierze challenge, choć wszystko wyglądało jasno – raczej żeby przerwać serię rywali.`, `To wygląda na czasochallenge – trener drużyny ${n} daje zespołowi chwilę oddechu.`])); }
-  else say(`Challenge: ${kit(t).name}`, 2.5, 2, `Challenge! ${kit(t).name} prosi o weryfikację.`);
+  else say(`Challenge: ${kit(t).name}`, 2.5, 2, `Challenge! ${kit(t).name} ${vb(kit(t).name, 'prosi', 'proszą')} o weryfikację.`);
   sfx('whistle');
   if (L.kind === 'touch' || L.kind === 'net') chBlockReplay();
   return true;
@@ -4802,7 +4806,7 @@ function natIntro() {
   if (demo) return; VOICE.later = [];
   const A = kit(0).name, B = kit(1).name;
   if (bothNat()) {
-    say(`${A} – ${B}`, 3, 2, pick([`Mecz reprezentacji! ${A} kontra ${B}. Zaczynamy!`, `Wielkie święto siatkówki! ${A} podejmuje drużynę ${B}.`, `Reprezentacje gotowe! ${A} przeciwko ${B}, emocje gwarantowane!`]));
+    say(`${A} – ${B}`, 3, 2, pick([`Mecz reprezentacji! ${A} kontra ${B}. Zaczynamy!`, `Wielkie święto siatkówki! ${A} ${vb(A, 'podejmuje', 'podejmują')} drużynę ${B}.`, `Reprezentacje gotowe! ${A} przeciwko ${B}, emocje gwarantowane!`]));
     const f = teamFact(1); if (f) speakSoon(f); { const hf = hallFact(); if (hf) speakSoon(hf); } { const cf = compFact(); if (cf) speakSoon(cf); } coachTalk();
   } else if (ASG) { say(TRx('Mecz Gwiazd'), 3, 2, pick([`Witamy na Meczu Gwiazd! Najlepsi zawodnicy sezonu ${ASG.lg} w jednej hali!`, `Wielkie święto siatkówki – Mecz Gwiazd! Tu zagrają same gwiazdy ligi.`])); coachTalk();
   } else { say(`${A} – ${B}`, 3, 2, pick([`Witamy na meczu ${A} – ${B}! Zapowiada się wielkie widowisko!`, `Dobry wieczór! Hala pełna, a przed nami mecz ${A} – ${B}!`, `Zaczynamy! ${A} kontra ${B}, wszystko może się zdarzyć!`])); clubIntro(); coachTalk(); }
@@ -4994,7 +4998,7 @@ function introTick() {
       I.hud[t] = now; const c = {x: 0, z: 4.4};
       six.forEach((p, i) => { const a = i / 6 * Math.PI * 2; p.iph = 9; setGoal(p, c.x + Math.cos(a) * .78, c.z + Math.sin(a) * .64, 4.6); });
       I.cen = I.cen || []; I.cen[t] = toW(t, c.x, c.z);
-      if (t === 0) { I.end = true; I.t0 = now; crowdTo(.6, .3); say('', 2.5, 2, pick([`${kit(0).name} gotowi! Zaczynamy!`, `Wszyscy na boisku, emocje rosną!`])); }
+      if (t === 0) { I.end = true; I.t0 = now; crowdTo(.6, .3); say('', 2.5, 2, pick([plPl(kit(0).name) || LANG !== 'pl' ? `${kit(0).name} gotowi! Zaczynamy!` : `${kit(0).name} – wszyscy gotowi! Zaczynamy!`, `Wszyscy na boisku, emocje rosną!`])); }
     }
   }
   if (I.end) { if (now - I.t0 > 3.2) introEnd(); return; }
@@ -8940,7 +8944,7 @@ function showOver() {
   if (!demo && !TUT.on && !ASG) try { cabMatch(); } catch (e) { console.warn("cabMatch", e); }
   if ($('overX2')) $('overX2').hidden = true; if (!demo) ADS.rewardOffer();
   const win = sets[0] > sets[1];
-  { const wt = TR(`${kit(win ? 0 : 1).name} wygrywa!`); document.getElementById('overT').innerHTML = win ? '<b>' + esc(wt) + '</b>' : esc(wt); }
+  { const wn = kit(win ? 0 : 1).name, wt = plPl(wn) ? `${wn} wygrywają!` : TR(`${wn} wygrywa!`); document.getElementById('overT').innerHTML = win ? '<b>' + esc(wt) + '</b>' : esc(wt); }
   document.getElementById('overS').textContent = lenSets(opts.len) > 1 ? `Sety ${sets[0]}:${sets[1]} (${ST.sets.map(x => x.join(':')).join(', ')})` : `Wynik ${score[0]}:${score[1]}`;
   const mvp = mvpOf(win ? 0 : 1);
   document.getElementById('overM').textContent = mvp ? `MVP: ${mvp.name} (${kit(mvp.t).ab}) · ${pPts(mvp)} pkt` : '';
