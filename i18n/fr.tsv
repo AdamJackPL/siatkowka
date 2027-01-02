@@ -42,11 +42,11 @@
 41	Erreur dans les données de l'équipe :
 42	Faute de service – {0}.
 43	Challenge (arbitrage vidéo) :
-44	Challenge ! {0} demande la vidéo.
+44	Challenge ! Demande de vidéo : {0}.
 45	Challenge : {0}
 46	Quel échange !
 47	Quel échange ! {0} {1} en jeu
-48	Temps mort pour {0}.
+48	Temps mort : {0}.
 49	Temps morts et changements :
 50	ALLEZ !
 51	ALLEZ,
@@ -54,7 +54,7 @@
 53	Décision confirmée
 54	Décision confirmée · {0} a encore {1} challenge
 55	Décision annulée !
-56	Décision annulée ! Point pour {0}.
+56	Décision annulée ! Point : {0}.
 57	Décision annulée ! Point : {0}
 58	{0} au service.
 59	Nouvelle équipe ajoutée : saisis le nom et les joueurs, puis « Enregistrer ».
@@ -92,19 +92,19 @@
 91	Une publicité par ligne :
 92	FEINTE ! Touche juste derrière le filet adverse
 93	Feinte
-94	Deuxième main du passeur
+94	2e main passeur
 95	Deuxième main du passeur !
 96	Feinte – {0} trouve le trou !
 97	Journée {0}
 98	Journée {0} sur {1}
 99	Ordinateur :
-100	Fin du match ! {0} gagne, {1} sets à {2} !
+100	Fin du match ! Vainqueur : {0}, {1} sets à {2} !
 101	Continuer ·
 102	Copier
 103	Copier le lien
 104	Maillot
 105	Courte
-106	Quelqu'un rejoint…
+106	Quelqu'un se connecte…
 107	Libéro
 108	Meilleurs
 109	Championnat
@@ -151,10 +151,10 @@
 150	Match complet
 151	Premier service :
 152	Le ballon arrive chez vous…
-153	Balle de match pour
+153	Balle de match :
 154	Balle de match :
 155	Ballon non réceptionné
-156	Balle de set pour
+156	Balle de set :
 157	Balle de set :
 158	Le ballon tombe entre les joueurs.
 159	Ballon dedans
@@ -196,7 +196,7 @@
 195	Service (3 étapes) :
 196	Service adverse…
 197	{0} sert.
-198	Set pour {0}, {1} à {2} !
+198	{0} : set gagné {1} à {2} !
 199	Sets {0}:{1} ({2})
 200	Sets : {0}
 201	Filet !
@@ -250,7 +250,7 @@
 249	Rapide à droite
 250	Rapide à l'aile
 251	Rapide !
-252	{0} joueurs chargés dans l'effectif de {1}. Vérifie et clique « Enregistrer ».
+252	{0} joueurs chargés dans l'effectif de {1}. Vérifie et clique sur « Enregistrer ».
 253	Chargement de la salle…
 254	WhatsApp
 255	Colle un effectif : fichier JSON d'un export ou un joueur par ligne
@@ -261,8 +261,8 @@
 260	Couper le son
 261	Score {0}:{1}
 262	Envoyer une invitation
-263	Envoie une invitation ou donne le code et attends que l'autre personne rejoigne.
-264	Envoie une invitation – l'autre personne clique sur le lien et rejoint tout de suite :
+263	Envoie une invitation ou donne le code et attends que l'autre personne te rejoigne.
+264	Envoie une invitation – l'autre personne clique sur le lien et te rejoint tout de suite :
 265	Reprise du match
 266	Effectifs personnalisés :
 267	Italie
@@ -286,7 +286,7 @@
 285	Le joueur va au service…
 286	Sélectionne le texte et copie-le à la main.
 287	Créer un match
-288	Changement pour {0}. {1} entre en jeu.
+288	Changement – {0}. {1} entre en jeu.
 289	Changement : {0} – entre {1} {2}, sort {3}
 290	Changements
 291	Changements dans ce set : {0} sur 6 · le remplaçant entre à la place d'un joueur au même poste
@@ -355,8 +355,8 @@
 354	{0} avec une feinte habile !
 355	{0} au service.
 356	{0} stoppe l'attaque au contre !
-357	{0} – champions !
-358	{0}. Point pour {1}.
+357	{0} – titre remporté !
+358	{0}. Point : {1}.
 359	{0} : touche {1}/3
 360	· (pas de publicité propre – par défaut)
 361	· Ta place : {0}
@@ -551,18 +551,18 @@
 550	sets
 551	▶ Continuer
 552	▶ Commencer
-553	‹ Ligue en cours
+553	‹ Championnat en cours
 554	‹ Tournoi en cours
 555	Efficacité en attaque : points / tentatives
 556	Réception : nombre · parfaites % (✗ = fautes)
 557	Apparence :
-558	Visage – glissez sur l’aperçu pour le faire pivoter.
+558	Visage – glisse sur l’aperçu pour le faire pivoter.
 559	Corps entier
 560	Visage
 561	Couleur de peau
 562	Coiffure
 563	Couleur des cheveux
-564	Barbe de trois jours
+564	Pilosité faciale
 565	Traits du visage
 566	Aléatoire
 567	Par défaut
@@ -583,12 +583,12 @@
 582	Largeur du visage
 583	Droit sur le joueur !
 584	Renvoyé par le corps !
-585	Il ne la contrôle pas !
+585	Il ne le contrôle pas !
 586	Renvoyé par le défenseur
 587	Droit sur le défenseur – impossible à contrôler !
 588	Le ballon rebondit sur le défenseur et s’échappe !
-589	Attaque puissante, le défenseur ne la contrôle pas !
-590	{0} km/h!
+589	Attaque puissante, le défenseur ne contrôle pas le ballon !
+590	{0} km/h !
 591	Coupe en brosse
 592	Banane
 593	Boucles
@@ -602,13 +602,13 @@
 601	Tableau
 602	Format et équipes
 603	modifier ›
-604	Format de la ligue
+604	Format du championnat
 605	Format du tournoi
 606	Nombre d’équipes
-607	Nombre de groupes
-608	Équipes par groupe
+607	Nombre de poules
+608	Équipes par poule
 609	Matchs
-610	Matchs de groupe
+610	Matchs de poule
 611	Un match
 612	Aller-retour
 613	chacun contre chacun une fois
@@ -631,9 +631,9 @@
 630	{0} journée
 631	{0} journées
 632	{0} journées
-633	{0} groupes de {1}
-634	{0} groupes de {1}
-635	{0} groupe ({1} équipes)
+633	{0} poules de {1}
+634	{0} poules de {1}
+635	{0} poule ({1} équipes)
 636	sans tableau
 637	finale
 638	tableau dès les demi-finales
@@ -643,7 +643,7 @@
 642	Huitièmes de finale
 643	Seizièmes de finale
 644	Tour à élimination directe
-645	Groupe {0}
+645	Poule {0}
 646	{0} équipes accèdent au tableau ({1} par groupe).
 647	{0} équipes accèdent au tableau (d’abord les vainqueurs de groupe, puis les meilleurs des places suivantes).
 648	Tableau : le perdant est éliminé, et il y a aussi un match pour la 3e place.
@@ -661,7 +661,7 @@
 660	Froide (LED)
 661	Chaude
 662	{0} places
-663	🏟 Hala {0}
+663	🏟 Salle {0}
 664	🏟 Arena {0}
 665	Salle personnalisée
 666	Salle automatique (adaptée à l’équipe)
@@ -681,16 +681,16 @@
 680	🎲 Salle au hasard
 681	Automatique
 682	‹ Retour à la salle
-683	Ligues et tournois prêts
+683	Championnats et tournois prêts
 684	Tu joues avec
-685	💾 Enregistrer comme ligue
+685	💾 Enregistrer comme championnat
 686	📦 Pack d’exemple
 687	Téléchargement du pack…
 688	Impossible de télécharger le pack – vérifie Internet.
 689	Ligue des nations
 690	Championnat d’Europe
 691	Ligue des meilleurs – TOP 6
-692	{0} ne joue pas dans cette ligue – tu joues avec {1}. Modifiable dans « Tu joues avec ».
+692	{0} ne joue pas dans ce championnat – tu joues avec {1}. Modifiable dans « Tu joues avec ».
 693	Choisis d’abord au moins 3 équipes.
 694	Enregistré : {0}. Inclus aussi dans l’export du pack.
 695	Terminé : {0} ajoutées, {1} mises à jour, ligues et tournois : {2}.
@@ -714,7 +714,7 @@
 713	Points · aces · contres de tes joueurs
 714	Le plus de points en un match
 715	Trophées et classements
-716	Les coupes et médailles des ligues et tournois terminés apparaîtront ici.
+716	Les coupes et médailles des championnats et tournois terminés apparaîtront ici.
 717	{0}e place
 718	éliminés
 719	champion : {0}
@@ -730,8 +730,8 @@
 729	{0} contres
 730	{0} aces
 731	{0} défenses et réceptions
-732	🏅 {0}: {1} ({2})
-733	🏅 MVP: {0}
+732	🏅 {0} : {1} ({2})
+733	🏅 MVP : {0}
 734	Carrière
 735	entraîneur de club
 736	Saison {0}
@@ -790,7 +790,7 @@
 789	Dernier avertissement – une autre mauvaise saison et c’est le renvoi !
 790	La direction renvoie l’entraîneur après trois mauvaises saisons.
 791	🏆 Champions !
-792	{0} prend sa retraite – le jeune {1} ({2}) arrive
+792	{0} prend sa retraite – le jeune {1} ({2} ans) arrive
 793	{0} recruté. {1} part.
 794	Terminer la carrière ? La progression sera perdue (les trophées restent dans la vitrine).
 795	 · carrière
@@ -823,7 +823,7 @@
 822	Quand l'anneau autour du ballon se referme, touche l'endroit du terrain adverse que tu veux viser. Vise les trous entre les défenseurs.
 823	✋ Contre
 824	Quand l'adversaire attaque, touche l'écran pile au moment de sa frappe. Tes contreurs sauteront.
-825	🎓 Tutoriel terminé ! Essaie maintenant un match rapide, une ligue ou une carrière.
+825	🎓 Tutoriel terminé ! Essaie maintenant un match rapide, un championnat ou une carrière.
 826	Rejouer
 827	Succès
 828	Défi du jour :
@@ -858,8 +858,8 @@
 857	Gagne un tie-break (5e set)
 858	Sans pitié
 859	Gagne un match en Difficile
-860	Champion de ligue
-861	Gagne une ligue
+860	Champion du championnat
+861	Gagne un championnat
 862	Vainqueur de coupe
 863	Gagne un tournoi
 864	Collectionneur de médailles
@@ -902,11 +902,11 @@
 901	🏆 Coupe nationale !
 902	gagnée
 903	demi-finale
-904	phase de groupes
+904	phase de poules
 905	pas joué
 906	Course et étirements
 907	Échanges à deux
-908	Attaques en ligne
+908	Attaques sur passe
 909	Fin de l'échauffement
 910	ÉCHAUFFEMENT
 911	Passer ›
@@ -945,12 +945,12 @@
 944	Saturation
 945	Luminosité
 946	Valider
-947	équipe pour Spike Six 🏐 Dans le jeu : Équipes et effectifs → Import / export → collez tout ce message → Importer.
+947	équipe pour Spike Six 🏐 Dans le jeu : Équipes et effectifs → Import / export → colle tout ce message → Importer.
 948	Envoyer à un ami
 949	📤 Envoyer à un ami
 950	Équipe envoyée.
-951	Copié – collez-le à votre ami dans une messagerie ou un e-mail.
-952	Impossible d’ouvrir le partage – utilisez « Copier ».
+951	Copié – colle-le à ton ami dans une messagerie ou un e-mail.
+952	Impossible d’ouvrir le partage – utilise « Copier ».
 953	Motif autour
 954	Uni
 955	Rayures
@@ -969,7 +969,7 @@
 968	📣 Publicité au sol
 969	Sponsors (4 max, séparés par des virgules)
 970	ex. ENTREPRISE, MAGASIN
-971	Vide – mêmes publicités que sur les panneaux. Tapez « - » pour un sol sans publicité.
+971	Vide – mêmes publicités que sur les panneaux. Tape « - » pour un sol sans publicité.
 972	Enregistrer la salle
 973	👁 Aperçu
 974	🎲 Aléatoire
@@ -977,8 +977,8 @@
 976	📁 Logo d’entreprise depuis un fichier
 977	Supprimer le logo
 978	Le logo sera réduit et placé au sol (en alternance avec les sponsors).
-979	Logo ajouté – enregistrez la salle.
-980	Impossible de lire ce fichier – choisissez une image PNG, JPG ou SVG.
+979	Logo ajouté – enregistre la salle.
+980	Impossible de lire ce fichier – choisis une image PNG, JPG ou SVG.
 981	elle s'affiche quand cette équipe joue à domicile (hôte)
 982	🖼 Logos à des places fixes
 983	Deux le long de la ligne de côté gauche et trois sur le terrain. Les logos sur le terrain sont légèrement transparents pour garder les lignes visibles.
@@ -993,16 +993,16 @@
 992	par défaut
 993	masculine
 994	Attaque surpuissante ! Point pour la Pologne !
-995	{0} est le meilleur marqueur du jour, déjà # {1}.
+995	{0} marque à tout va aujourd'hui, déjà # {1}.
 996	{0} est un mur au filet aujourd'hui – déjà # {1} au contre !
 997	{0} sert dangereusement, déjà # {1} !
 998	{0} défend comme en transe, déjà # {1} !
 999	{0} mène déjà #:#, l'adversaire doit changer quelque chose.
 1000	Salut à tous les supporters de la salle {0} !
 1001	Près de # supporters dans les tribunes !
-1002	as
-1003	as
-1004	as
+1002	ace
+1003	aces
+1004	aces
 1005	défense
 1006	défenses
 1007	défenses
@@ -1091,7 +1091,7 @@
 1090	Changer le logo
 1091	👁 Aperçu du maillot
 1092	Maillot
-1093	Logo ajouté – enregistrez l’équipe pour le garder.
+1093	Logo ajouté – enregistre l’équipe pour le garder.
 1094	Impossible de lire cette image.
 1095	Uni
 1096	Uni avec liserés
@@ -1167,7 +1167,7 @@
 1166	Anecdotes pour le commentateur – une par ligne
 1167	Quelques phrases – lues par le commentateur pendant le match
 1168	🔍 Chercher une ville…
-1169	Touchez une ville sur la carte ou cherchez-la. Vous pouvez aussi toucher n’importe quel endroit et saisir un nom.
+1169	Touche une ville sur la carte ou cherche-la. Tu peux aussi toucher n’importe quel endroit et saisir un nom.
 1170	Nom du lieu
 1171	Choisir
 1172	Lieu personnalisé
@@ -1216,7 +1216,7 @@
 1215	réceptionneur – attaque ensuite
 1216	Flottante sautée
 1217	Flottante sautée :
-1218	courte course d’élan et frappe sans rotation : le ballon flotte comme un service flottant mais va plus vite. Plus sûr que le smash-service, plus dangereux qu’un flottant classique.
+1218	courte course d’élan et frappe sans rotation : le ballon flotte comme un service flottant mais va plus vite. Plus sûr que le service smashé, plus dangereux qu’un flottant classique.
 1219	Changement pour le service : {0} – entrée de {1} {2}
 1220	Changement pour le service. {0} entre uniquement pour servir.
 1221	{0} : retour de {1} {2}
@@ -1241,10 +1241,10 @@
 1240	Le central passe
 1241	PAS DE TOUCHE – FAUTE
 1242	Double changement : {0} – entrée de {1} {2} et {3} {4}
-1243	Double changement pour {0}. Trois attaquants au filet.
+1243	Double changement – {0}. Trois attaquants au filet.
 1244	{0} : retour du passeur et de l’attaquant titulaires
 1245	🟨 Carton jaune : {0} – {1}
-1246	Carton jaune pour {0} pour {1}.
+1246	Carton jaune – {0} ({1}).
 1247	🟥 Carton rouge : {0} – point pour l’adversaire
 1248	Carton rouge ! {0} perd un point.
 1249	contestation
@@ -1259,9 +1259,9 @@
 1258	Entraîneur
 1259	Adjoint
 1260	prénom et nom
-1261	{0} est entraîné par {1}, avec {2} comme adjoint.
+1261	{0} – entraîneur : {1}, adjoint : {2}.
 1262	Sur le banc de {0} : l’entraîneur {1} et son adjoint {2}.
-1263	{0} est entraîné par {1}.
+1263	{0} – entraîneur : {1}.
 1264	Sur le banc de {0}, l’entraîneur {1}.
 1265	L’entraîneur {0} rassemble l’équipe.
 1266	L’entraîneur {0} a quelque chose à dire à ses joueurs.
@@ -1276,10 +1276,10 @@
 1275	les petits carrés jaunes 📹 à côté de l’abréviation de l’équipe près du score. Chaque challenge perdu en retire un ; après deux challenges perdus, plus de vérification jusqu’à la fin du set. Chaque nouveau set redonne deux challenges.
 1276	Entraîneuse
 1277	Adjointe
-1278	{0} est entraîné par {1}, avec {2} comme adjointe.
-1279	{0} est entraîné par {1}, avec {2} comme adjoint.
-1280	{0} est entraîné par {1}, avec {2} comme adjointe.
-1281	{0} est entraîné par {1}.
+1278	{0} – entraîneuse : {1}, adjointe : {2}.
+1279	{0} – entraîneuse : {1}, adjoint : {2}.
+1280	{0} – entraîneur : {1}, adjointe : {2}.
+1281	{0} – entraîneuse : {1}.
 1282	Sur le banc de {0}, l’entraîneuse {1}.
 1283	L’entraîneuse {0} rassemble l’équipe.
 1284	L’entraîneuse {0} a quelque chose à dire à l’équipe.
@@ -1320,14 +1320,14 @@
 1319	titre
 1320	niveau
 1321	Débloqué
-1322	jusqu au niveau
+1322	jusqu'au niveau
 1323	prochain
 1324	niv.
 1325	Ballon
 1326	Traînée après une attaque puissante
 1327	victoire
 1328	match en ligne
-1329	ligue
+1329	championnat
 1330	tournoi
 1331	Joue un match
 1332	Marque au moins 4 aces dans un match
@@ -1340,10 +1340,10 @@
 1339	Marque 20 points au contre
 1340	Gagne 3 matchs en Difficile ou Expert
 1341	Gagne 12 sets
-1342	Termine une ligue ou un tournoi
+1342	Termine un championnat ou un tournoi
 1343	jour
 1344	jours
-1345	jours d affilée
+1345	jours d'affilée
 1346	défi de la semaine
 1347	Défi de la semaine réussi !
 1348	défi du jour
@@ -1354,22 +1354,22 @@
 1353	Les trois
 1354	Défi de la semaine
 1355	Série de jours
-1356	Joue au moins un match par jour : chaque jour d affilée rapporte plus d XP (jusqu à 200).
+1356	Joue au moins un match par jour : chaque jour d'affilée rapporte plus d'XP (jusqu'à 200).
 1357	Record
 1358	Échauffé
-1359	Joue 3 jours d affilée
+1359	Joue 3 jours d'affilée
 1360	Une semaine de volley
-1361	Joue 7 jours d affilée
+1361	Joue 7 jours d'affilée
 1362	Inarrêtable
-1363	Joue 30 jours d affilée
+1363	Joue 30 jours d'affilée
 1364	Plan de la semaine
 1365	Réussis un défi de la semaine
 1366	Atteins le niveau 10
 1367	⭐ Niveau
 1368	🔥 Plus longue série de victoires
 1369	📅 Plus longue série de jours
-1370	🏐 Plus de points d un joueur en un match
-1371	🎯 Plus d aces en un match
+1370	🏐 Plus de points d'un joueur en un match
+1371	🎯 Plus d'aces en un match
 1372	🧱 Plus de contres en un match
 1373	💥 Plus large set gagné
 1374	🏆 Matchs gagnés
@@ -1380,12 +1380,12 @@
 1379	Ton pseudo
 1380	p. ex. Kasia
 1381	Défie un ami
-1382	Charger les records d un ami
+1382	Charger les records d'un ami
 1383	Tu mènes dans
 1384	sur
 1385	records
 1386	Envoie tes records à un ami : quand il renverra les siens, vous les verrez ici côte à côte.
-1387	Saisis d abord un pseudo.
+1387	Saisis d'abord un pseudo.
 1388	mes records dans Spike Six. Tu les bats ? Charge-les dans la Vitrine.
 1389	Ce ne sont pas des records Spike Six.
 1390	Records chargés
@@ -1397,16 +1397,16 @@
 1396	Télécharger à nouveau
 1397	Télécharger
 1398	Téléchargement…
-1399	🌐 Packs d équipes
+1399	🌐 Packs d'équipes
 1400	Clubs fictifs avec ligue et coupe à télécharger. De nouveaux arrivent de temps en temps.
 1401	8 clubs féminins fictifs de montagne, ligue et coupe.
 1402	8 clubs fictifs du bord de mer, ligue et coupe.
-1403	Pack d exemple : 8 clubs fictifs, ligue et coupe.
+1403	Pack d'exemple : 8 clubs fictifs, ligue et coupe.
 1404	🔔 Rappel des défis
 1405	Active les notifications de Spike Six dans les réglages du téléphone.
 1406	chaque jour à
-1407	ne la casse pas ! De nouveaux défis du jour t attendent.
-1408	3 nouveaux défis du jour et un défi de la semaine t attendent. Un match ?
+1407	ne la casse pas ! De nouveaux défis du jour t'attendent.
+1408	3 nouveaux défis du jour et un défi de la semaine t'attendent. Un match ?
 1409	Te rappeler une fois par jour les nouveaux défis et ta série ? (Modifiable dans les Réglages.)
 1410	Rappel : chaque jour à
 1411	🔔 Rappels
@@ -1414,22 +1414,22 @@
 1413	Sans publicité
 1414	Équipes et joueurs perso illimités
 1415	Créateur de maillots et logos pour chaque équipe
-1416	Vos propres salles
-1417	Vos propres ligues et tournois
+1416	Tes propres salles
+1417	Tes propres championnats et tournois
 1418	Packs de ligues et d’équipes à envoyer aux amis
 1419	Ballon et traînée platine
-1420	Gratuit : tout le jeu – matchs, ligue, tournoi, en ligne, défis, niveaux, packs à télécharger et une équipe perso.
+1420	Gratuit : tout le jeu – matchs, championnat, tournoi, en ligne, défis, niveaux, packs à télécharger et une équipe perso.
 1421	Premium s’achète dans l’app Android Spike Six (Google Play).
 1422	Acheter Premium
 1423	Restaurer l’achat
 1424	Confidentialité des pubs
 1425	actif
-1426	Vous avez Premium. Merci !
+1426	Tu as Premium. Merci !
 1427	Premium offert – merci de jouer depuis le début !
 1428	Ouverture de Google Play…
 1429	Paiement en attente – Premium s’activera après confirmation de Google.
 1430	L’achat n’a pas abouti.
-1431	Google Play est indisponible – réessayez plus tard.
+1431	Google Play est indisponible – réessaie plus tard.
 1432	Vérification des achats…
 1433	Premium actif.
 1434	Aucun achat Premium trouvé sur ce compte Google.
@@ -1437,14 +1437,14 @@
 1436	Sans pub avec Premium – Réglages
 1437	Regarder une pub
 1438	XP double
-1439	Dans la version gratuite, vous avez une équipe perso
+1439	Dans la version gratuite, tu as une équipe perso
 1440	Modifier d’autres équipes fait partie de Premium.
 1441	D’autres équipes se créent avec Premium.
-1442	Dans la version gratuite, vous pouvez modifier une équipe. En faire la vôtre
-1443	Aperçu. Dans la version gratuite, vous modifiez une équipe
+1442	Dans la version gratuite, tu peux modifier une équipe. En faire la tienne
+1443	Aperçu. Dans la version gratuite, tu modifies une équipe
 1444	Les salles perso font partie de Premium. Conception et aperçu libres – l’enregistrement demande Premium.
-1445	Les ligues et tournois perso font partie de Premium. Les ligues prêtes et les packs téléchargés sont gratuits.
-1446	Envoyer vos ligues et tournois fait partie de Premium.
+1445	Les championnats et tournois perso font partie de Premium. Les championnats prêts et les packs téléchargés sont gratuits.
+1446	Envoyer tes championnats et tournois fait partie de Premium.
 1447	Envoyer toutes les équipes d’un coup fait partie de Premium. Une seule équipe s’envoie gratuitement.
 1448	Le créateur de maillots pour d’autres équipes fait partie de Premium.
 1449	Le profil du club pour d’autres équipes fait partie de Premium.
@@ -1503,7 +1503,7 @@
 1502	🕸 Filet touché
 1503	on vérifie une touche de filet
 1504	FILET TOUCHÉ
-1505	PAS DE FILET
+1505	FILET NON TOUCHÉ
 1506	CHALLENGE · CONTRE
 1507	CHALLENGE · FILET
 1508	Challenge temps mort : {0}
@@ -1515,17 +1515,17 @@
 1514	Le ballon a frôlé la bande !
 1515	La bande… et il tombe !
 1516	Un ace après la bande ! La chance sourit à {0}.
-1517	Le ballon roule sur la bande et tombe – point {0} !
+1517	Le ballon roule sur la bande et tombe – point : {0} !
 1518	La bande a aidé – ace pour {0} ! Les réceptionneurs n'avaient aucune chance.
 1519	D'où viens-tu ?
 1520	Ton pays est l'hôte : l'équipe nationale de départ, les supporters à ses couleurs, la carte du profil du club et la salle. La langue se règle à part.
 1521	🌍 Autre pays
 1522	Autre pays
 1523	🏳 Ton pays
-1524	Soucoupe volante (cuvette ronde sous un dôme)
+1524	Soucoupe volante (salle ronde sous un dôme)
 1525	Arène ovale (chaudron)
 1526	📷 Photo
-1527	Faites glisser pour tourner la caméra ; deux doigts ou la molette pour zoomer
+1527	Fais glisser pour tourner la caméra ; deux doigts ou la molette pour zoomer
 1528	📸 Enregistrer la photo
 1529	Enregistrer la photo
 1530	Photo enregistrée
@@ -1616,7 +1616,7 @@
 1615	🤝 Amis
 1616	Impossible d’ouvrir le fichier.
 1617	Ce n’est pas un fichier Spike Six.
-1618	la ligue / le tournoi « {0} »
+1618	le championnat / le tournoi « {0} »
 1619	ligues et tournois : {0}
 1620	(équipes : {0})
 1621	l’équipe « {0} »
@@ -1632,8 +1632,8 @@
 1631	Mains retirées
 1632	Mains retirées !
 1633	Mains retirées – faute !
-1634	Superbe retrait des mains ! {0} cherchait le bloc-out, c’est dehors.
-1635	Le contreur retire malin ses mains – {0} attaque dehors !
+1634	Superbe retrait des mains ! {0} cherchait le block-out, c’est dehors.
+1635	Le contreur retire habilement ses mains – {0} attaque dehors !
 1636	Mains en l’air… et retirées ! Dehors pour {0}.
 1637	Retirer les mains :
 1638	quand l’adversaire attaque dans ton contre, le jeu ralentit un instant et le bouton « ✋ Retire les mains » apparaît. Si le ballon part dehors, retire les mains : sans touche du contre, c’est la faute de l’attaquant. S’il va dans le terrain, garde les mains, le contre peut l’arrêter. L’ordinateur retire aussi parfois ses mains.
@@ -1677,20 +1677,20 @@
 1676	Jeu en pause – en attente du retour ({0} s)
 1677	Jeu en pause – reconnexion ({0} s)
 1678	Réussis : {0}/{1}
-1679	Ma ligue
+1679	Mon championnat
 1680	Mon tournoi
-1681	Nom de la ligue / du tournoi :
+1681	Nom du championnat / du tournoi :
 1682	Records chargés : {0} – à voir dans la Vitrine.
 1683	Impossible de lire les records.
 1684	Pas arrivée à temps
 1685	Pas arrivée à temps
 1686	Feintée !
-1687	Elle ne la contrôle pas !
+1687	Elle ne le contrôle pas !
 1688	Sur l'attaquante !
 1689	En retard après la réception
 1690	Droit sur la défenseure – impossible à contrôler !
 1691	Le ballon rebondit sur la défenseure et s’échappe !
-1692	Attaque puissante, la défenseure ne la contrôle pas !
+1692	Attaque puissante, la défenseure ne contrôle pas le ballon !
 1693	Meilleure contreuse
 1694	Meilleure attaquante
 1695	Meilleure du set
@@ -1702,15 +1702,15 @@
 1701	Duel et point – {0} est plus forte dans les airs !
 1702	La centrale a mordu sur la courte – {0} conclut face à une seule contreuse !
 1703	La bande a aidé – ace pour {0} ! Les réceptionneuses n'avaient aucune chance.
-1704	La contreuse retire malin ses mains – {0} attaque dehors !
+1704	La contreuse retire habilement ses mains – {0} attaque dehors !
 1705	{0} est fatiguée – fais un changement (⇄)
 1706	Superbe passe ! Le contre a suivi la centrale et {0} avait le filet libre.
-1707	Superbe retrait des mains ! {0} cherchait le bloc-out, c’est dehors.
-1708	{0} gagne !
+1707	Superbe retrait des mains ! {0} cherchait le block-out, c’est dehors.
+1708	Victoire : {0} !
 1709	Balle de set : {0}
 1710	Balle de match : {0}
-1711	Balle de set pour {0} !
-1712	Balle de match pour {0} !
+1711	Balle de set : {0} !
+1712	Balle de match : {0} !
 1713	🎬 Partager
 1714	🎬 Dernière action
 1715	Partager le ralenti
@@ -1753,7 +1753,7 @@
 1752	Recommencer à zéro ? Tes équipes, salles, ligues, trophées, ton niveau et tes réglages seront supprimés (Premium est conservé). Action irréversible.
 1753	rival coriace
 1754	Enregistrer avec Premium
-1755	Ce maillot te plaît ? Enregistre-le et joue avec grâce à Premium.
+1755	Ce maillot te plaît ? Avec Premium, enregistre-le et joue avec.
 1756	👀 Aperçu – essaie tout. L’enregistrement du maillot et du logo nécessite Premium.
 1757	⭐ Premium
 1758	⭐ Enregistrer avec Premium
@@ -1772,13 +1772,13 @@
 1771	Salles des équipes (hôte)
 1772	Salle sans équipe – à choisir dans le format du tournoi
 1773	Nouvelle salle – donne-lui un nom et une ville, puis choisis-la dans le format du tournoi.
-1774	choisis-la dans le format du tournoi (groupes, demi-finales, finale)
+1774	choisis-la dans le format du tournoi (poules, demi-finales, finale)
 1775	Salle de mon équipe
 1776	Salles et villes
 1777	Tout le tournoi
 1778	Chez l'équipe hôte
 1779	Comme le tournoi
-1780	Groupe
+1780	Poule
 1781	Structure de la salle
 1782	Champs vides = comme le type de tribunes choisi. Reproduis ainsi une vraie salle.
 1783	Toit
@@ -1828,7 +1828,7 @@
 1827	Version enregistrée de l'équipe restaurée.
 1828	Anecdotes sur la salle pour le commentateur – une par ligne
 1829	Matchs invités avec les équipes d'amis épuisés
-1830	Joue avec eux sans limite avec Premium.
+1830	Avec Premium, joue avec elles sans limite.
 1831	Tu peux aussi choisir cette équipe comme ton unique équipe gratuite
 1832	La choisir ?
 1833	Équipes d'amis – match invité
@@ -1858,7 +1858,7 @@
 1857	Étoiles – Blancs
 1858	Étoiles – Marine
 1859	Match des Étoiles
-1860	Retour à la ligue
+1860	Retour au championnat
 1861	Bienvenue au Match des Étoiles ! Les meilleurs joueurs de la saison {0} dans une seule salle !
 1862	Une grande fête du volley – le Match des Étoiles ! Ici ne jouent que les stars de la ligue.
 1863	🎯 Entraînements
@@ -1913,7 +1913,7 @@
 1912	Près du centre – très bon service.
 1913	Vingt-cinq points, presque parfait !
 1914	Au bord de la cible, mais ça compte !
-1915	Dix points – elle a effleuré la cible.
+1915	Dix points – le ballon a effleuré la cible.
 1916	À côté – vise mieux la prochaine fois.
 1917	Raté. Du calme, vise le centre.
 1918	Trois réceptions d'affilée !
@@ -2033,3 +2033,4 @@
 2032	Auto : match rapide court
 2033	Complet
 2034	Mur sans tribune – logos (jusqu’à 6)
+2035	réceptions
